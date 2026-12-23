@@ -31,11 +31,11 @@ pnpm dev               # http://localhost:5173
 `vercel.json` holds the build settings, so importing the repository is enough. Then, in the Vercel project:
 
 1. **Storage**: add a Postgres database, such as Neon, and connect it to the project. This sets `DATABASE_URL`.
-2. **Settings > Environment Variables**: add `APP_PASSWORD`. Everyone who uses the workspace signs in with it.
+2. Sign-in is off for now, so anyone with the address can use the workspace. To turn it on, add `APP_PASSWORD` and `REQUIRE_SIGN_IN=true` in **Settings > Environment Variables**.
 3. Add `OPENAI_API_KEY` for voice. Without it, text features use Vercel's AI Gateway and its credits.
 4. **Redeploy**. Each production deployment updates the tables, and fills in starter content where a table is empty.
 
 ## Good to know
 
-- One deployment is one workspace. Everyone with the password shares the same Vault, goals and scores.
+- One deployment is one workspace. Everyone who can open it shares the same Vault, goals and scores.
 - Uploads are kept in the database, up to 25 MB each.

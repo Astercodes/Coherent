@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SIGNED_OUT_EVENT, apiFetch, postJson } from "./api";
 
-/** open: no password set, which only happens in development. */
+/** open: the server does not require sign-in. */
 type AuthStatus = { state: "open" | "signed_in" | "signed_out" | "not_configured"; missing?: string[] };
 
 type Auth = {

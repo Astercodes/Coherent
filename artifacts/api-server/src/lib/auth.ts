@@ -3,10 +3,11 @@ import { Router, type Request, type RequestHandler } from "express";
 import { databaseUrl } from "@workspace/db";
 
 /**
- * Coherent is a single-person workspace: every table is shared by whoever can
- * reach the API. APP_PASSWORD keeps strangers out of the data and off the AI
- * bill. It is optional in development and required in production.
+ * Coherent is a single workspace: every table is shared by whoever can reach
+ * the API. Sign-in is off for now, so that is anyone with the site's address.
+ * Set REQUIRE_SIGN_IN=true, along with APP_PASSWORD, to put the password back.
  */
+const signInRequired = process.env.REQUIRE_SIGN_IN === "true";
 const password = process.env.APP_PASSWORD ?? "";
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -33,7 +34,7 @@ function isSignedIn(req: Request): boolean {
 
 /** Settings the workspace can't open without. */
 const missing = [
-  ...(!password && isProduction ? ["APP_PASSWORD"] : []),
+  ...(signInRequired && !password ? ["APP_PASSWORD"] : []),
   ...(!databaseUrl ? ["DATABASE_URL"] : []),
 ];
 
@@ -41,7 +42,7 @@ type AuthState = "open" | "signed_in" | "signed_out" | "not_configured";
 
 function authState(req: Request): AuthState {
   if (missing.length) return "not_configured";
-  if (!password) return "open";
+  if (!signInRequired) return "open";
   return isSignedIn(req) ? "signed_in" : "signed_out";
 }
 
