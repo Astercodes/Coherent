@@ -17,7 +17,12 @@ type ParticipantEmotion = { id: string; emotion: string };
 
 // ─── Generate system prompt ───────────────────────────────────────────────────
 
-function buildSystemPrompt(arenaType: string, subScenario: string, scenarioContext: string, customPrompt?: string) {
+type Cast = Array<{ name: string; role: string; personality: string }>;
+
+function buildSystemPrompt(arenaType: string, subScenario: string, scenarioContext: string, participants: Cast, customPrompt?: string) {
+  const cast = participants.length
+    ? `\n\nPARTICIPANTS (the user sees these people on screen, so use only them, by these exact names):\n${participants.map((p) => `- ${p.name}, ${p.role}: ${p.personality}`).join("\n")}`
+    : "";
   const base = customPrompt
     ? `You are a hyper-realistic communication simulation engine.
 The user has requested a CUSTOM scenario: "${customPrompt}"
@@ -25,11 +30,11 @@ Generate and play ALL participants with distinct, realistic personalities for th
     : `You are a hyper-realistic communication simulation engine running the "${arenaType} — ${subScenario}" scenario.
 SCENARIO CONTEXT: ${scenarioContext}`;
 
-  return `${base}
+  return `${base}${cast}
 
 SIMULATION RULES:
 1. Play ALL non-user participants with distinct, fully-realised personalities
-2. Start each response with an emotion reaction in [brackets]: [Sarah leans forward, eyes narrowing] 
+2. Start each response with an emotion reaction in [brackets]: [NAME leans forward, eyes narrowing]
 3. Make pressure REAL — tension, interruptions, hard questions, silence
 4. Keep each response punchy: 2-4 sentences max per character turn
 5. After 6-8 user exchanges, wrap up naturally with token: <SESSION_COMPLETE>
@@ -140,7 +145,7 @@ router.post("/start", async (req, res): Promise<void> => {
 
   if (!finalConfig.arenaType) { res.status(400).json({ error: "arenaType is required" }); return; }
 
-  const systemPrompt = buildSystemPrompt(finalConfig.arenaType, finalConfig.subScenario, finalConfig.scenarioContext, customPrompt);
+  const systemPrompt = buildSystemPrompt(finalConfig.arenaType, finalConfig.subScenario, finalConfig.scenarioContext, finalConfig.participants, customPrompt);
 
   const messages: Message[] = [
     { role: "system", content: systemPrompt },
