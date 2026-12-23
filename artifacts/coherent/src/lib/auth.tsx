@@ -3,11 +3,13 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SIGNED_OUT_EVENT, apiFetch, postJson } from "./api";
 
 /** open: the server does not require sign-in. */
-type AuthStatus = { state: "open" | "signed_in" | "signed_out" | "not_configured"; missing?: string[] };
+type AuthStatus = { state: "open" | "signed_in" | "signed_out" | "not_configured"; missing?: string[]; temporary?: boolean };
 
 type Auth = {
   state: AuthStatus["state"] | "loading" | "unreachable";
   missing: string[];
+  /** No database is connected yet, so work is only kept for a while. */
+  temporary: boolean;
   signIn: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
   retry: () => void;
@@ -36,6 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         state: data?.state ?? (isPending ? "loading" : "unreachable"),
         missing: data?.missing ?? [],
+        temporary: data?.temporary ?? false,
         signIn: async (password) => {
           await postJson("/api/auth/login", { password }, { quiet: true });
           await refetch();

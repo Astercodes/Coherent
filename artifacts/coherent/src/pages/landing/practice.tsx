@@ -1,0 +1,108 @@
+import { useState } from "react";
+import { Link } from "wouter";
+import { Rings } from "@/components/brand/rings";
+import { ROOMS, SCENARIOS } from "./content";
+import { Choices, FeatureLink, SectionTitle } from "./ui";
+
+function Simulations() {
+  return (
+    <div className="mt-14 grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div>
+        <h3 className="text-3xl font-bold tracking-tight">Simulations</h3>
+        <p className="mt-3 text-lg text-muted-foreground text-pretty">
+          100 one-to-one conversations. Choose who you're talking to, how formal it is and how hard they push. Type, or talk out loud.
+        </p>
+        <p className="mt-4 text-lg text-muted-foreground text-pretty">
+          Afterwards you get a score for fluency, adaptability, engagement, patterns and vocabulary, with your own words quoted back and a better line to try.
+        </p>
+        <p className="mt-6"><FeatureLink href="/simulations">Browse all 100</FeatureLink></p>
+      </div>
+      <ul className="border-t border-border">
+        {SCENARIOS.map(({ area, titles }) => (
+          <li key={area} className="grid gap-1.5 border-b border-border py-4 md:grid-cols-[140px_1fr] md:items-baseline md:gap-6">
+            <h4 className="font-semibold text-secondary">{area}</h4>
+            <p className="flex flex-wrap gap-x-6 gap-y-1 text-lg font-semibold tracking-tight">
+              {titles.map((title) => (
+                <Link key={title} href={`/simulations?q=${encodeURIComponent(title)}`} className="rounded py-0.5 transition-colors duration-200 hover:text-primary">
+                  {title}
+                </Link>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Arena() {
+  const [active, setActive] = useState(3);
+  const room = ROOMS[active];
+  return (
+    <article className="relative mt-20 overflow-hidden rounded-3xl bg-primary p-6 text-background md:mt-28 md:p-12">
+      <div className="bg-grid absolute inset-0" />
+      <Rings className="absolute -bottom-40 -right-40 h-[520px] w-[520px] text-secondary" />
+      <div className="relative">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+          <h3 className="text-4xl font-bold leading-none tracking-tight md:text-5xl">Arena: walk into a room that won't go easy on you.</h3>
+          <p className="text-lg font-medium text-pretty">
+            Several people at once, each with a name, a job and an agenda. They interrupt, react to how you're doing and answer out loud. Pick one of 24 rooms with four scenes each, or describe your own and the AI builds it.
+          </p>
+        </div>
+        <Choices
+          label="Choose a room"
+          options={ROOMS.map((r) => r.name)}
+          active={active}
+          onChange={setActive}
+          on="bg-background text-foreground"
+          off="bg-background/10 hover:bg-background/20"
+          className="mt-10"
+        />
+        <div className="mt-6 grid gap-6 rounded-2xl bg-background p-6 text-foreground md:grid-cols-[1fr_auto] md:items-end md:p-8" aria-live="polite">
+          <div>
+            <p className="font-semibold text-secondary">{room.scene}</p>
+            <p className="mt-2 max-w-2xl text-2xl font-bold leading-tight tracking-tight text-balance md:min-h-[2.5em] md:text-3xl">{room.text}</p>
+          </div>
+          <FeatureLink href="/arena">Enter the Arena</FeatureLink>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function Practice() {
+  return (
+    <section id="practice" className="scroll-mt-16 px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionTitle>Which conversation is on your mind?</SectionTitle>
+        <Simulations />
+        <Arena />
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <article className="flex flex-col rounded-3xl bg-white p-6 text-background md:p-10">
+            <h3 className="text-3xl font-bold tracking-tight">Scenario Search</h3>
+            <p className="mt-3 text-lg font-medium text-pretty">Something is happening this week? Describe it, and get a plan with steps, a tone, words to use and patterns that fit.</p>
+            <div className="mb-8 mt-8">
+              <p className="rounded-2xl rounded-bl-md bg-background p-4 font-medium text-foreground">I need to settle a conflict between two teammates in a meeting.</p>
+              <ol className="mt-4 flex flex-wrap items-center gap-2 text-sm font-bold" aria-label="Suggested plan">
+                {["Empathy", "Neutral framing", "Alignment", "Action step"].map((step) => (
+                  <li key={step} className="rounded-full bg-secondary px-3.5 py-2">{step}</li>
+                ))}
+              </ol>
+            </div>
+            <p className="mt-auto"><FeatureLink href="/scenario">Plan a conversation</FeatureLink></p>
+          </article>
+          <article className="flex flex-col rounded-3xl bg-secondary p-6 text-background md:p-10">
+            <h3 className="text-3xl font-bold tracking-tight">Missions</h3>
+            <p className="mt-3 text-lg font-medium text-pretty">Then leave the app. Missions send you to try one small thing with a real person and write down what you said.</p>
+            <ul className="mb-8 mt-8 divide-y divide-background/20 border-y border-background/20 text-lg font-bold">
+              {["Say no to extra work", "Listen without fixing", "Ask for a better price", "Introduce yourself in 30 seconds"].map((mission) => (
+                <li key={mission} className="py-2.5">{mission}</li>
+              ))}
+            </ul>
+            <p className="mt-auto"><FeatureLink href="/missions">Choose a mission</FeatureLink></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}

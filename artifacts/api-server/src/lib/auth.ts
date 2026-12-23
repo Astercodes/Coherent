@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { Router, type Request, type RequestHandler } from "express";
-import { databaseUrl } from "@workspace/db";
+import { databaseUrl, isTemporary } from "@workspace/db";
 
 /**
  * Coherent is a single workspace: every table is shared by whoever can reach
@@ -35,7 +35,7 @@ function isSignedIn(req: Request): boolean {
 /** Settings the workspace can't open without. */
 const missing = [
   ...(signInRequired && !password ? ["APP_PASSWORD"] : []),
-  ...(!databaseUrl ? ["DATABASE_URL"] : []),
+  ...(!databaseUrl && !isTemporary ? ["DATABASE_URL"] : []),
 ];
 
 type AuthState = "open" | "signed_in" | "signed_out" | "not_configured";
@@ -60,7 +60,7 @@ export const requireAuth: RequestHandler = (req, res, next) => {
 export const authRouter = Router();
 
 authRouter.get("/status", (req, res) => {
-  res.json({ state: authState(req), missing });
+  res.json({ state: authState(req), missing, temporary: isTemporary });
 });
 
 authRouter.post("/login", async (req, res): Promise<void> => {

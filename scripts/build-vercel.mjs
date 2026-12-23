@@ -20,13 +20,7 @@ function run(...args) {
 
 run("--filter", "@workspace/coherent", "build");
 
-// Only production deployments change the database, so a preview can't alter live data.
 const hasDatabase = Boolean(process.env.DATABASE_URL || process.env.POSTGRES_URL);
-if (process.env.VERCEL_ENV === "production" && hasDatabase) {
-  run("--filter", "@workspace/scripts", "setup-db");
-} else if (!hasDatabase) {
-  console.warn("No DATABASE_URL yet. The site will load, but the app needs a database. See README.md.");
-}
 
 await rm(output, { recursive: true, force: true });
 await mkdir(functionDir, { recursive: true });
@@ -35,6 +29,16 @@ await cp(path.join(root, "artifacts/coherent/dist/public"), path.join(output, "s
 await bundle("src/app.ts", path.join(functionDir, "index.mjs"), {
   define: { "process.env.NODE_ENV": '"production"' },
 });
+if (hasDatabase) {
+  // Only production deployments change the database, so a preview can't alter live data.
+  if (process.env.VERCEL_ENV === "production") run("--filter", "@workspace/scripts", "setup-db");
+} else {
+  console.warn("No DATABASE_URL yet, so the app will use a temporary database. See README.md.");
+  run("--filter", "@workspace/scripts", "setup-db", "--pack", path.join(functionDir, "starter-db.tar.gz"));
+  const pglite = path.join(root, "lib/db/node_modules/@electric-sql/pglite/dist");
+  for (const file of ["pglite.wasm", "pglite.data"]) await cp(path.join(pglite, file), path.join(functionDir, file));
+}
+
 await json(path.join(functionDir, "package.json"), { type: "module" });
 await json(path.join(functionDir, ".vc-config.json"), {
   runtime: "nodejs22.x",

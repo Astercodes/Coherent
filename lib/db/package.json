@@ -11,6 +11,7 @@
     "generate": "drizzle-kit generate --config ./drizzle.config.ts"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.3.16",
     "drizzle-orm": "catalog:",
     "drizzle-zod": "^0.8.3",
     "pg": "^8.20.0",
