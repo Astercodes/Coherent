@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SIGNED_OUT_EVENT, apiFetch, postJson } from "./api";
+import { takeTurns } from "./take-turns";
 
 /** open: the server does not require sign-in. */
 type AuthStatus = { state: "open" | "signed_in" | "signed_out" | "not_configured"; missing?: string[]; temporary?: boolean };
@@ -22,7 +23,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const client = useQueryClient();
   const { data, isPending, refetch } = useQuery({
     queryKey: KEY,
-    queryFn: async () => (await apiFetch("/api/auth/status", { quiet: true })).json() as Promise<AuthStatus>,
+    queryFn: async () => {
+      const status = (await (await apiFetch("/api/auth/status", { quiet: true })).json()) as AuthStatus;
+      if (status.temporary) takeTurns();
+      return status;
+    },
     staleTime: Infinity,
     throwOnError: false,
   });
