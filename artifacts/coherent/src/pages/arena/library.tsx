@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
+import { Person, restingFace } from "@/components/practice/person";
+import { scoreColor } from "@/components/practice/ui";
 import { ARENA_CATEGORIES, type ArenaCategory, type SubScenario } from "./data";
 import { House } from "./house";
-import { roomLook, scoreColor } from "./look";
-import { Person, restingFace } from "./person";
+import { roomLook } from "./look";
 import type { PastSession } from "./types";
 
 const SCENES = ARENA_CATEGORIES.flatMap((category) => category.subScenarios.map((sub) => ({ category, sub })));

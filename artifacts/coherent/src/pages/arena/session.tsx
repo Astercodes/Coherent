@@ -10,7 +10,7 @@ import {
   getPreferredMimeType,
   type AmbientHandle,
 } from "./audio";
-import { Person } from "./person";
+import { Person } from "@/components/practice/person";
 import { Room, sceneConfig } from "./room";
 import type { FloatingReaction, ParticipantEmotion, ScoreBreakdown, SessionConfig, SessionMessage } from "./types";
 

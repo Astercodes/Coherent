@@ -1,123 +1,88 @@
-import { useGetSimulation, useCreateSimulationSession } from "@workspace/api-client-react";
-import { useParams, useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { useState, type CSSProperties } from "react";
+import {
+  useCreateSimulationSession, useGetSimulation,
+  type NewSimulationSessionDifficulty, type NewSimulationSessionTone,
+} from "@workspace/api-client-react";
+import { ArrowRight, Clock, Loader2 } from "lucide-react";
+import { useLocation, useParams } from "wouter";
+import { BackButton, DifficultyMeter, FaceChoice } from "@/components/practice/ui";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
-import { Clock, Play } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState } from "react";
-import { NewSimulationSessionDifficulty, NewSimulationSessionTone } from "@workspace/api-client-react";
+import { categoryLook, counterpart, moodFor } from "./look";
+import { Stage } from "./stage";
+
+const TONES: { value: NewSimulationSessionTone; label: string; hint: string }[] = [
+  { value: "casual", label: "Casual", hint: "Relaxed" },
+  { value: "neutral", label: "Neutral", hint: "Professional" },
+  { value: "formal", label: "Formal", hint: "Strict" },
+];
+const LEVELS: { value: NewSimulationSessionDifficulty; label: string; hint: string }[] = [
+  { value: "beginner", label: "Beginner", hint: "Forgiving" },
+  { value: "intermediate", label: "Intermediate", hint: "Standard" },
+  { value: "advanced", label: "Advanced", hint: "Challenging" },
+];
 
 export default function SimulationDetail() {
   const { id } = useParams();
   const [, setLocation] = useLocation();
   const simId = id ? parseInt(id, 10) : 0;
-  
   const { data: sim, isLoading } = useGetSimulation(simId);
-
   const createSession = useCreateSimulationSession();
-  
+
   const [tone, setTone] = useState<NewSimulationSessionTone>("neutral");
   const [chosenDifficulty, setDifficulty] = useState<NewSimulationSessionDifficulty>();
   const difficulty = chosenDifficulty ?? sim?.difficulty ?? "intermediate";
 
   const handleStart = () => {
-    createSession.mutate({
-      data: {
-        simulationId: simId,
-        tone,
-        difficulty
-      }
-    }, {
-      onSuccess: (session) => {
-        setLocation(`/simulations/session/${session.id}`);
-      }
-    });
+    createSession.mutate(
+      { data: { simulationId: simId, tone, difficulty } },
+      { onSuccess: (session) => setLocation(`/simulations/session/${session.id}`) },
+    );
   };
 
   if (isLoading) {
     return (
-      <div className="max-w-2xl mx-auto space-y-6">
-        <Skeleton className="h-10 w-64 mb-2" />
-        <Skeleton className="h-32 w-full" />
+      <div className="grid gap-4 lg:grid-cols-[7fr_5fr]" aria-busy="true" aria-label="Loading">
+        <Skeleton className="h-[640px] rounded-[2rem] bg-card" />
+        <Skeleton className="h-[640px] rounded-[2rem] bg-card" />
       </div>
     );
   }
 
   if (!sim) return null;
 
+  const { hue, label } = categoryLook(sim.category);
+  const person = counterpart(sim.id, sim.category);
+  const starting = createSession.isPending;
+
   return (
-    <div className="max-w-2xl mx-auto space-y-8 pb-8">
-      <div className="space-y-4">
-        <div className="flex items-center gap-3">
-          <Badge variant="outline" className="bg-primary/10 text-primary border-none text-sm capitalize">{sim.category.replace("_", "-")}</Badge>
-          <div className="flex items-center gap-1 text-sm text-muted-foreground font-medium">
-            <Clock className="w-4 h-4" />
-            {sim.estimatedMinutes} min
-          </div>
+    <div className="grid gap-4 pb-8 lg:h-full lg:min-h-[640px] lg:grid-cols-[7fr_5fr] lg:pb-0" style={{ "--hue": hue } as CSSProperties}>
+      <Stage hue={hue} {...person} emotion={moodFor(difficulty, tone)} difficulty={difficulty} gaze={starting ? [0, -1] : undefined} className="ar-flood h-[600px] [--clear:250px] rounded-[2rem] lg:h-auto">
+        <div className="relative p-6 md:p-8">
+          <BackButton onClick={() => setLocation("/simulations")}>All simulations</BackButton>
+          <h1 className="mt-4 max-w-xl text-4xl font-bold leading-[0.95] tracking-tight text-balance md:text-5xl">{sim.title}</h1>
+          <p className="mt-3 max-w-md text-lg font-semibold leading-snug text-pretty">{sim.description}</p>
         </div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-balance">{sim.title}</h1>
-        <p className="text-lg text-muted-foreground">{sim.description}</p>
-      </div>
+      </Stage>
 
-      <div className="flex flex-wrap gap-2">
-        {sim.tags.map(tag => (
-          <Badge key={tag} variant="secondary" className="bg-secondary/10 text-secondary border-none px-3 py-1 text-sm">
-                        {tag}
-          </Badge>
-        ))}
-      </div>
+      <section className="flex flex-col rounded-[2rem] bg-card p-5 md:p-8">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+          <span>{label}</span>
+          <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" aria-hidden="true" />{sim.estimatedMinutes} min</span>
+          <DifficultyMeter level={sim.difficulty} steps={3} />
+        </div>
+        <p className="mt-2 text-muted-foreground">Practises {sim.tags.join(", ")}</p>
 
-      <Card className="bg-card border-border mt-8 overflow-hidden">
-        <CardHeader>
-          <CardTitle>Set up your session</CardTitle>
-          <CardDescription>Choose who you will be talking to.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <label htmlFor="tone" className="text-sm font-medium">Their tone</label>
-            <Select value={tone} onValueChange={(v: any) => setTone(v)}>
-              <SelectTrigger id="tone">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="casual">Casual & Relaxed</SelectItem>
-                <SelectItem value="neutral">Neutral & Professional</SelectItem>
-                <SelectItem value="formal">Formal & Strict</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          
-          <div className="space-y-2">
-            <label htmlFor="difficulty" className="text-sm font-medium">Difficulty</label>
-            <Select value={difficulty} onValueChange={(v: any) => setDifficulty(v)}>
-              <SelectTrigger id="difficulty">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="beginner">Beginner (Forgiving)</SelectItem>
-                <SelectItem value="intermediate">Intermediate (Standard)</SelectItem>
-                <SelectItem value="advanced">Advanced (Challenging)</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </CardContent>
-        <CardFooter className="bg-muted/30 pt-6 border-t border-border">
-          <Button 
-            className="w-full text-lg py-6" 
-            onClick={handleStart}
-            disabled={createSession.isPending}
-          >
-            {createSession.isPending ? "Starting…" : (
-              <>
-                <Play fill="currentColor" />
-                Start the conversation
-              </>
-            )}
-          </Button>
-        </CardFooter>
-      </Card>
+        <div className="my-8 space-y-7 lg:my-auto lg:py-6">
+          <FaceChoice<NewSimulationSessionTone> legend="Their tone" name="tone" value={tone} onChange={setTone} {...person} options={TONES.map((t) => ({ ...t, face: moodFor(difficulty, t.value) }))} />
+          <FaceChoice<NewSimulationSessionDifficulty> legend="Difficulty" name="difficulty" value={difficulty} onChange={setDifficulty} {...person} options={LEVELS.map((l) => ({ ...l, face: moodFor(l.value, tone) }))} />
+        </div>
+
+        <button type="button" onClick={handleStart} disabled={starting} className="ar-enter group shrink-0">
+          {starting
+            ? <><Loader2 className="h-5 w-5 animate-spin" /> Starting…</>
+            : <>Start the conversation <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" /></>}
+        </button>
+      </section>
     </div>
   );
 }

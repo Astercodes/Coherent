@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import type { EmotionState } from "./data";
+import "./practice.css";
+
+export type EmotionState = "neutral" | "engaged" | "skeptical" | "confused" | "impressed" | "bored" | "hostile" | "nodding";
 
 const INK = "#0D0D0D";
 
