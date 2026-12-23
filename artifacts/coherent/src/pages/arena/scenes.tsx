@@ -1,0 +1,111 @@
+import type { CSSProperties } from "react";
+import { ArrowRight, Clock, Loader2, MapPin, BarChart3 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { ArenaCategory, SubScenario } from "./data";
+import { BackButton, DifficultyMeter, roomLook } from "./look";
+import { Person, restingFace } from "./person";
+import { Room, sceneConfig } from "./room";
+
+// ─── Sub-scenario panel ───────────────────────────────────────────────────────
+
+export function SubScenarioPanel({ category, onSelect, onBack }: {
+  category: ArenaCategory;
+  onSelect: (sub: SubScenario) => void;
+  onBack: () => void;
+}) {
+  const { hue, icon: Icon } = roomLook(category.id);
+  return (
+    <div className="space-y-4" style={{ "--hue": hue } as CSSProperties}>
+      <header className="ar-flood relative overflow-hidden rounded-[2rem] p-6 text-[#0D0D0D] md:p-10">
+        <Icon className="absolute -bottom-10 -right-6 h-56 w-56 opacity-15 md:h-80 md:w-80" strokeWidth={1.4} aria-hidden="true" />
+        <div className="relative">
+          <BackButton onClick={onBack}>All rooms</BackButton>
+          <h1 className="mt-8 max-w-3xl text-4xl font-bold leading-[0.95] tracking-tight text-balance md:mt-14 md:text-7xl">{category.label}</h1>
+          <p className="mt-4 max-w-xl text-lg font-semibold leading-snug text-pretty">{category.description}</p>
+        </div>
+      </header>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {category.subScenarios.map((sub, i) => (
+          <button
+            type="button"
+            key={sub.id}
+            onClick={() => onSelect(sub)}
+            className="ar-scene ar-rise group flex flex-col overflow-hidden rounded-3xl bg-card text-left"
+            style={{ "--i": i + 2 } as CSSProperties}
+          >
+            <Room scene={sub.scene} participants={sub.participants} className="aspect-[16/9] w-full" />
+            <span className="flex w-full flex-1 flex-col p-5 md:p-6">
+              <span className="flex items-start justify-between gap-4">
+                <span className="text-2xl font-bold leading-tight tracking-tight">{sub.label}</span>
+                <DifficultyMeter level={sub.difficulty} className="mt-1.5" />
+              </span>
+              <span className="mt-2 text-[15px] leading-snug text-muted-foreground text-pretty">{sub.description}</span>
+              <span className="mt-auto flex items-center gap-x-5 pt-5 text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{sceneConfig(sub.scene).label}</span>
+                <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{sub.duration}</span>
+                <ArrowRight className="ar-go ml-auto h-10 w-10 rounded-full p-2.5" aria-hidden="true" />
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Briefing screen ──────────────────────────────────────────────────────────
+
+export function BriefingScreen({ sub, category, onStart, onBack, starting }: {
+  sub: SubScenario; category: ArenaCategory;
+  onStart: () => void; onBack: () => void; starting: boolean;
+}) {
+  const { hue } = roomLook(category.id);
+  const scene = sceneConfig(sub.scene);
+  return (
+    <div style={{ "--hue": hue } as CSSProperties}>
+      <BackButton onClick={onBack} className="mb-3 text-muted-foreground hover:text-foreground">{category.label}</BackButton>
+
+      <Room
+        scene={sub.scene}
+        participants={sub.participants}
+        thinking={starting}
+        names
+        className={cn("ar-open h-[300px] rounded-[2rem] md:h-[420px]", starting && "ar-starting")}
+      />
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
+        <div>
+          <h1 className="text-4xl font-bold leading-[0.95] tracking-tight text-balance md:text-6xl">{sub.label}</h1>
+          <p className="mt-4 text-lg text-muted-foreground text-pretty">{sub.description}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
+            <DifficultyMeter level={sub.difficulty} />
+            <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{sub.duration}</span>
+            <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{scene.label}</span>
+            <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-4 w-4" />6-dimension scoring</span>
+          </div>
+          <button type="button" onClick={onStart} disabled={starting} className="ar-enter group mt-8">
+            {starting
+              ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>
+              : <>Enter Arena <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" /></>}
+          </button>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-bold tracking-tight">Who you'll face</h2>
+          <ul className="mt-3 divide-y divide-border">
+            {sub.participants.map((p, i) => (
+              <li key={p.id} className="ar-rise flex items-center gap-4 py-4" style={{ "--i": i + 3 } as CSSProperties}>
+                <Person color={p.color} index={i} emotion={restingFace(p.personality)} className="h-14 w-14" />
+                <div className="min-w-0">
+                  <p className="text-lg font-bold leading-tight">{p.name} <span className="ml-1 text-sm font-semibold capitalize text-muted-foreground">{p.role}</span></p>
+                  <p className="mt-0.5 text-[15px] text-muted-foreground first-letter:uppercase">{p.personality}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
