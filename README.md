@@ -1,0 +1,41 @@
+# Coherent
+
+Practice the conversation before it counts. Coherent plays the other person in a hard conversation, scores what you said, and keeps the lines that work.
+
+## What's here
+
+| Folder | What it is |
+| --- | --- |
+| `artifacts/coherent` | The website: landing page and app (React, Vite, Tailwind) |
+| `artifacts/api-server` | The API (Express) |
+| `lib/db` | Database tables and migrations (Postgres, Drizzle) |
+| `lib/api-spec` | The API description. `pnpm --filter @workspace/api-spec codegen` regenerates `lib/api-zod` and `lib/api-client-react` |
+| `lib/integrations-openai-ai-*` | AI text and voice |
+| `scripts` | Database setup, starter content, and the Vercel build |
+
+## Run it on your computer
+
+You need Node.js 22, pnpm and a Postgres database.
+
+```sh
+pnpm install
+cp .env.example .env   # then fill it in
+pnpm setup-db          # creates the tables and adds the starter content
+pnpm dev               # http://localhost:5173
+```
+
+`pnpm typecheck` checks the types, and `pnpm build` builds everything.
+
+## Deploy to Vercel
+
+`vercel.json` holds the build settings, so importing the repository is enough. Then, in the Vercel project:
+
+1. **Storage**: add a Postgres database, such as Neon, and connect it to the project. This sets `DATABASE_URL`.
+2. **Settings > Environment Variables**: add `APP_PASSWORD`. Everyone who uses the workspace signs in with it.
+3. Add `OPENAI_API_KEY` for voice. Without it, text features use Vercel's AI Gateway and its credits.
+4. **Redeploy**. Each production deployment updates the tables, and fills in starter content where a table is empty.
+
+## Good to know
+
+- One deployment is one workspace. Everyone with the password shares the same Vault, goals and scores.
+- Uploads are kept in the database, up to 25 MB each.

@@ -1,0 +1,122 @@
+import type { InsertPattern } from "@workspace/db";
+
+/** `related` names other patterns. It becomes the links in the Vault's pattern map. */
+export const PATTERNS: (Omit<InsertPattern, "connectedTo"> & { related: string[] })[] = [
+  {
+    name: "Empathy Bridge",
+    description: "Name what the other person is feeling before you make your own point, so they are ready to listen.",
+    formula: "I understand + [their feeling or concern] + [your point]",
+    useCases: ["Calming an upset customer", "Giving difficult feedback", "Repairing a tense relationship"],
+    exampleSentences: [
+      "I understand this delay puts you in a hard spot with your team. Here is what I can do today.",
+      "It sounds like you felt left out of that decision. I want to fix how we handle the next one.",
+    ],
+    context: "empathy",
+    difficulty: "beginner",
+    related: ["Validation First", "Neutral Framing", "Alignment Hook"],
+  },
+  {
+    name: "Validation First",
+    description: "Agree with the part that is true before you add or challenge anything.",
+    formula: "That's a fair point about + [what is true] + [what you want to add]",
+    useCases: ["Responding to criticism", "Disagreeing with your manager", "Handling objections"],
+    exampleSentences: [
+      "That's a fair point about the budget. What I'd add is the cost of waiting another quarter.",
+      "You're right that we missed the date. Let me show you what has changed since.",
+    ],
+    context: "conflict",
+    difficulty: "beginner",
+    related: ["Empathy Bridge", "Reframe"],
+  },
+  {
+    name: "Neutral Framing",
+    description: "Describe what you observed, without judging the person, so the conversation stays on facts.",
+    formula: "I noticed + [specific, observable fact] + [effect]",
+    useCases: ["Raising a problem with a colleague", "Performance conversations", "De-escalating conflict"],
+    exampleSentences: [
+      "I noticed the last two reports came in after the review. That left us guessing in the meeting.",
+      "From what I see, we have two different deadlines written down.",
+    ],
+    context: "conflict",
+    difficulty: "intermediate",
+    related: ["Empathy Bridge", "Clarifying Question", "Action Step"],
+  },
+  {
+    name: "Clarifying Question",
+    description: "Ask for the detail behind a vague statement before you respond to it.",
+    formula: "Help me understand + [the unclear part] + [why it matters]",
+    useCases: ["Vague instructions", "Client discovery", "Unclear objections"],
+    exampleSentences: [
+      "Help me understand what done looks like for you, so I aim at the right thing.",
+      "What specifically feels risky about this plan?",
+    ],
+    context: "professional",
+    difficulty: "beginner",
+    related: ["Neutral Framing", "Evidence Stack"],
+  },
+  {
+    name: "Alignment Hook",
+    description: "Open with a goal you share, so what follows sounds like teamwork and not opposition.",
+    formula: "We both want + [shared goal] + [your proposal]",
+    useCases: ["Opening a negotiation", "Pitching an idea", "Cross-team disagreements"],
+    exampleSentences: [
+      "We both want this launch to land well, so let's look at what could slow it down.",
+      "I think we agree on the outcome. Where we differ is the route.",
+    ],
+    context: "negotiation",
+    difficulty: "intermediate",
+    related: ["Empathy Bridge", "Evidence Stack", "Future Pacing"],
+  },
+  {
+    name: "Evidence Stack",
+    description: "Support a claim with two or three concrete results in a row, strongest last.",
+    formula: "[Claim] + for example, [result 1] + [result 2] + [strongest result]",
+    useCases: ["Interview answers", "Asking for a raise", "Defending a recommendation"],
+    exampleSentences: [
+      "I'm ready to lead this. For example, I ran the spring launch, trained two new hires and cut our response time in half.",
+      "The data points one way: fewer returns, faster checkout and higher repeat orders.",
+    ],
+    context: "persuasion",
+    difficulty: "intermediate",
+    related: ["Alignment Hook", "Clarifying Question", "Future Pacing"],
+  },
+  {
+    name: "Reframe",
+    description: "Offer a more useful way to look at the same facts.",
+    formula: "Another way to look at this is + [new frame] + [what it makes possible]",
+    useCases: ["Handling \"you lack experience\"", "Price objections", "Coaching someone who is stuck"],
+    exampleSentences: [
+      "Another way to look at my background is that I'll question habits your team stopped noticing.",
+      "Instead of asking what it costs, let's ask what it replaces.",
+    ],
+    context: "persuasion",
+    difficulty: "advanced",
+    related: ["Validation First", "Future Pacing"],
+  },
+  {
+    name: "Future Pacing",
+    description: "Help the listener picture the result as if it had already happened.",
+    formula: "Imagine + [specific moment in the future] + [what is better]",
+    useCases: ["Leadership vision", "Sales conversations", "Closing a presentation"],
+    exampleSentences: [
+      "Imagine opening Monday's report and seeing every order already matched.",
+      "Picture this team in six months, with the backlog gone and Fridays free for new ideas.",
+    ],
+    context: "leadership",
+    difficulty: "advanced",
+    related: ["Reframe", "Alignment Hook", "Action Step"],
+  },
+  {
+    name: "Action Step",
+    description: "Finish with who does what by when, so the conversation leads somewhere.",
+    formula: "The next step is + [action] + [owner] + by [date]",
+    useCases: ["Closing meetings", "Following up on ignored messages", "Delegating clearly"],
+    exampleSentences: [
+      "The next step is a one-page draft. I'll send it by Thursday, and you'll mark it up by Friday.",
+      "Let's agree on one change to try this week and follow up on Monday.",
+    ],
+    context: "professional",
+    difficulty: "beginner",
+    related: ["Neutral Framing", "Future Pacing"],
+  },
+];

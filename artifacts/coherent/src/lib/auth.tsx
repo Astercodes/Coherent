@@ -1,0 +1,60 @@
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { SIGNED_OUT_EVENT, apiFetch, postJson } from "./api";
+
+/** open: no password set, which only happens in development. */
+type AuthStatus = { state: "open" | "signed_in" | "signed_out" | "not_configured"; missing?: string[] };
+
+type Auth = {
+  state: AuthStatus["state"] | "loading" | "unreachable";
+  missing: string[];
+  signIn: (password: string) => Promise<void>;
+  signOut: () => Promise<void>;
+  retry: () => void;
+};
+
+const AuthContext = createContext<Auth | null>(null);
+const KEY = ["auth"];
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const client = useQueryClient();
+  const { data, isPending, refetch } = useQuery({
+    queryKey: KEY,
+    queryFn: async () => (await apiFetch("/api/auth/status", { quiet: true })).json() as Promise<AuthStatus>,
+    staleTime: Infinity,
+    throwOnError: false,
+  });
+
+  useEffect(() => {
+    const onSignedOut = () => client.setQueryData<AuthStatus>(KEY, { state: "signed_out" });
+    window.addEventListener(SIGNED_OUT_EVENT, onSignedOut);
+    return () => window.removeEventListener(SIGNED_OUT_EVENT, onSignedOut);
+  }, [client]);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        state: data?.state ?? (isPending ? "loading" : "unreachable"),
+        missing: data?.missing ?? [],
+        signIn: async (password) => {
+          await postJson("/api/auth/login", { password }, { quiet: true });
+          await refetch();
+        },
+        signOut: async () => {
+          await postJson("/api/auth/logout", {});
+          client.clear();
+          client.setQueryData<AuthStatus>(KEY, { state: "signed_out" });
+        },
+        retry: () => void refetch(),
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth(): Auth {
+  const auth = useContext(AuthContext);
+  if (!auth) throw new Error("useAuth needs an AuthProvider above it");
+  return auth;
+}

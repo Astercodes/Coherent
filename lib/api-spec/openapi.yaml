@@ -1,0 +1,1069 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: COHERENT Communication Intelligence Platform API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: simulations
+    description: Simulation engine
+  - name: missions
+    description: Real-life mission challenges
+  - name: vault
+    description: Communication vault (patterns, vocabulary, strategies)
+  - name: dissector
+    description: Communication dissector engine
+  - name: portfolio
+    description: Communication portfolio
+  - name: insights
+    description: Scoring and analytics
+  - name: scenario
+    description: Scenario search and recommendations
+  - name: dashboard
+    description: Dashboard summaries
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # ─── DASHBOARD ───────────────────────────────────────────────────────────────
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get overall dashboard summary with scores and recent activity
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  # ─── SIMULATIONS ─────────────────────────────────────────────────────────────
+  /simulations:
+    get:
+      operationId: listSimulations
+      tags: [simulations]
+      summary: List available simulation scenarios
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: difficulty
+          in: query
+          schema:
+            type: string
+        - name: completed
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of simulations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Simulation"
+
+  /simulations/{id}:
+    get:
+      operationId: getSimulation
+      tags: [simulations]
+      summary: Get a single simulation by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Simulation detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Simulation"
+
+  /simulations/sessions:
+    post:
+      operationId: createSimulationSession
+      tags: [simulations]
+      summary: Start a new simulation session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewSimulationSession"
+      responses:
+        "201":
+          description: Session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationSession"
+
+  /simulations/sessions/{id}:
+    get:
+      operationId: getSimulationSession
+      tags: [simulations]
+      summary: Get a simulation session with message history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Session with messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationSession"
+
+  /simulations/sessions/{id}/messages:
+    post:
+      operationId: sendSimulationMessage
+      tags: [simulations]
+      summary: Send a message in a simulation session and get AI response
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendMessageBody"
+      responses:
+        "200":
+          description: AI response with pattern tags
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationMessageResponse"
+
+  /simulations/sessions/{id}/complete:
+    post:
+      operationId: completeSimulationSession
+      tags: [simulations]
+      summary: Complete a session and get final feedback scores
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Completion feedback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationFeedback"
+
+  /simulations/sessions/recent:
+    get:
+      operationId: getRecentSimulationSessions
+      tags: [simulations]
+      summary: Get recent simulation sessions for the portfolio
+      responses:
+        "200":
+          description: Recent sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SimulationSession"
+
+  # ─── MISSIONS ────────────────────────────────────────────────────────────────
+  /missions:
+    get:
+      operationId: listMissions
+      tags: [missions]
+      summary: List all missions
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of missions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Mission"
+
+  /missions/{id}:
+    get:
+      operationId: getMission
+      tags: [missions]
+      summary: Get mission detail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Mission detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mission"
+
+  /missions/{id}/complete:
+    post:
+      operationId: completeMission
+      tags: [missions]
+      summary: Submit a mission reflection/completion
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MissionCompletion"
+      responses:
+        "200":
+          description: Mission completion result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissionResult"
+
+  # ─── VAULT ───────────────────────────────────────────────────────────────────
+  /vault/patterns:
+    get:
+      operationId: listVaultPatterns
+      tags: [vault]
+      summary: List saved communication patterns
+      parameters:
+        - name: context
+          in: query
+          schema:
+            type: string
+        - name: difficulty
+          in: query
+          schema:
+            type: string
+        - name: q
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Patterns list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Pattern"
+
+  /vault/patterns/{id}:
+    get:
+      operationId: getVaultPattern
+      tags: [vault]
+      summary: Get a single pattern detail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pattern detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pattern"
+
+  /vault/vocabulary:
+    get:
+      operationId: listVaultVocabulary
+      tags: [vault]
+      summary: List saved vocabulary and grammar entries
+      parameters:
+        - name: context
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vocabulary list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VocabularyEntry"
+
+  /vault/stats:
+    get:
+      operationId: getVaultStats
+      tags: [vault]
+      summary: Get vault stats (pattern count, vocabulary count, mastery levels)
+      responses:
+        "200":
+          description: Vault stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VaultStats"
+
+  # ─── DISSECTOR ───────────────────────────────────────────────────────────────
+  /dissector/analyze:
+    post:
+      operationId: analyzeContent
+      tags: [dissector]
+      summary: Analyze text content and extract communication patterns
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContentAnalysisInput"
+      responses:
+        "200":
+          description: Dissection result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DissectionResult"
+
+  /dissector/history:
+    get:
+      operationId: getDissectorHistory
+      tags: [dissector]
+      summary: Get past dissection analyses
+      responses:
+        "200":
+          description: Dissection history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DissectionResult"
+
+  # ─── SCENARIO SEARCH ─────────────────────────────────────────────────────────
+  /scenario/search:
+    post:
+      operationId: searchScenario
+      tags: [scenario]
+      summary: Search for communication strategies given a real-world scenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScenarioSearchBody"
+      responses:
+        "200":
+          description: Recommended strategies
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScenarioSearchResult"
+
+  # ─── PORTFOLIO ───────────────────────────────────────────────────────────────
+  /portfolio:
+    get:
+      operationId: getPortfolio
+      tags: [portfolio]
+      summary: Get the full user portfolio summary
+      responses:
+        "200":
+          description: Portfolio data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Portfolio"
+
+  /portfolio/score-timeline:
+    get:
+      operationId: getScoreTimeline
+      tags: [portfolio]
+      summary: Get score evolution over time
+      responses:
+        "200":
+          description: Score timeline data points
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ScoreTimelinePoint"
+
+  /portfolio/pattern-mastery:
+    get:
+      operationId: getPatternMastery
+      tags: [portfolio]
+      summary: Get pattern mastery map data
+      responses:
+        "200":
+          description: Pattern mastery nodes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PatternMasteryNode"
+
+  # ─── INSIGHTS ────────────────────────────────────────────────────────────────
+  /insights/scores:
+    get:
+      operationId: getInsightScores
+      tags: [insights]
+      summary: Get all communication scores for the user
+      responses:
+        "200":
+          description: All scores
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserScores"
+
+  /insights/recommendations:
+    get:
+      operationId: getRecommendations
+      tags: [insights]
+      summary: Get personalized improvement recommendations
+      responses:
+        "200":
+          description: Recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recommendation"
+
+  /insights/heatmap:
+    get:
+      operationId: getSkillHeatmap
+      tags: [insights]
+      summary: Get skill strength vs weakness heatmap data
+      responses:
+        "200":
+          description: Heatmap data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HeatmapEntry"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    # ─── DASHBOARD ─────────────────────────────────────────────────────────────
+    DashboardSummary:
+      type: object
+      properties:
+        communicationScore:
+          type: integer
+        fluencyScore:
+          type: integer
+        adaptabilityScore:
+          type: integer
+        engagementScore:
+          type: integer
+        patternMasteryScore:
+          type: integer
+        streakDays:
+          type: integer
+        totalSimulations:
+          type: integer
+        totalMissions:
+          type: integer
+        totalPatternsLearned:
+          type: integer
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+        recommendedMission:
+          $ref: "#/components/schemas/Mission"
+        recommendedSimulation:
+          $ref: "#/components/schemas/Simulation"
+      required:
+        - communicationScore
+        - fluencyScore
+        - adaptabilityScore
+        - engagementScore
+        - patternMasteryScore
+        - streakDays
+        - totalSimulations
+        - totalMissions
+        - totalPatternsLearned
+        - recentActivity
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [simulation, mission, dissector, vault]
+        title:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, type, title, description, createdAt]
+
+    # ─── SIMULATIONS ───────────────────────────────────────────────────────────
+    Simulation:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [interview, meeting, networking, conflict, casual, negotiation, presentation, workplace, leadership, high_stakes]
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        estimatedMinutes:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+        lastScore:
+          type: integer
+          nullable: true
+      required: [id, title, description, category, difficulty, estimatedMinutes, tags]
+
+    NewSimulationSession:
+      type: object
+      properties:
+        simulationId:
+          type: integer
+        tone:
+          type: string
+          enum: [formal, casual, neutral]
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+      required: [simulationId, tone, difficulty]
+
+    SimulationSession:
+      type: object
+      properties:
+        id:
+          type: integer
+        simulationId:
+          type: integer
+        simulationTitle:
+          type: string
+        tone:
+          type: string
+        difficulty:
+          type: string
+        status:
+          type: string
+          enum: [active, completed]
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/SimulationMessage"
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+        feedback:
+          $ref: "#/components/schemas/SimulationFeedback"
+          description: Present once the session is completed.
+      required: [id, simulationId, simulationTitle, tone, difficulty, status, messages, createdAt]
+
+    SimulationMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        role:
+          type: string
+          enum: [user, ai]
+        content:
+          type: string
+        patternTags:
+          type: array
+          items:
+            type: string
+        toneIndicator:
+          type: string
+          nullable: true
+        feedback:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, role, content, patternTags, createdAt]
+
+    SendMessageBody:
+      type: object
+      properties:
+        content:
+          type: string
+      required: [content]
+
+    SimulationMessageResponse:
+      type: object
+      properties:
+        userMessage:
+          $ref: "#/components/schemas/SimulationMessage"
+        aiMessage:
+          $ref: "#/components/schemas/SimulationMessage"
+      required: [userMessage, aiMessage]
+
+    SimulationFeedback:
+      type: object
+      properties:
+        sessionId:
+          type: integer
+        communicationScore:
+          type: integer
+        fluencyScore:
+          type: integer
+        patternUsageScore:
+          type: integer
+        engagementScore:
+          type: integer
+        whatWorked:
+          type: array
+          items:
+            type: string
+        whatToImprove:
+          type: array
+          items:
+            type: string
+        patternsDetected:
+          type: array
+          items:
+            type: string
+        savedToVault:
+          type: boolean
+      required:
+        - sessionId
+        - communicationScore
+        - fluencyScore
+        - patternUsageScore
+        - engagementScore
+        - whatWorked
+        - whatToImprove
+        - patternsDetected
+        - savedToVault
+
+    # ─── MISSIONS ──────────────────────────────────────────────────────────────
+    Mission:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [career, social, leadership, negotiation, networking]
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        objectives:
+          type: array
+          items:
+            type: string
+        recommendedPatterns:
+          type: array
+          items:
+            type: string
+        estimatedMinutes:
+          type: integer
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+        outcome:
+          type: string
+          nullable: true
+      required: [id, title, description, category, difficulty, objectives, recommendedPatterns, estimatedMinutes]
+
+    MissionCompletion:
+      type: object
+      properties:
+        whatHappened:
+          type: string
+        whatYouSaid:
+          type: string
+        outcome:
+          type: string
+          enum: [successful, partial, unsuccessful]
+        reflection:
+          type: string
+      required: [whatHappened, whatYouSaid, outcome, reflection]
+
+    MissionResult:
+      type: object
+      properties:
+        missionId:
+          type: integer
+        score:
+          type: integer
+        feedback:
+          type: string
+        patternsUsed:
+          type: array
+          items:
+            type: string
+        savedToPortfolio:
+          type: boolean
+      required: [missionId, score, feedback, patternsUsed, savedToPortfolio]
+
+    # ─── VAULT ─────────────────────────────────────────────────────────────────
+    Pattern:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        formula:
+          type: string
+        useCases:
+          type: array
+          items:
+            type: string
+        exampleSentences:
+          type: array
+          items:
+            type: string
+        context:
+          type: string
+          enum: [professional, casual, conflict, persuasion, empathy, leadership, negotiation]
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        masteryLevel:
+          type: integer
+          minimum: 0
+          maximum: 100
+        usageCount:
+          type: integer
+      required: [id, name, description, formula, useCases, exampleSentences, context, difficulty, masteryLevel, usageCount]
+
+    VocabularyEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        word:
+          type: string
+        type:
+          type: string
+          enum: [word, phrase, structure]
+        definition:
+          type: string
+        exampleUsage:
+          type: string
+        context:
+          type: string
+        masteryLevel:
+          type: integer
+          minimum: 0
+          maximum: 100
+        frequency:
+          type: integer
+      required: [id, word, type, definition, exampleUsage, context, masteryLevel, frequency]
+
+    VaultStats:
+      type: object
+      properties:
+        totalPatterns:
+          type: integer
+        masteredPatterns:
+          type: integer
+        totalVocabulary:
+          type: integer
+        averageMastery:
+          type: integer
+        topContexts:
+          type: array
+          items:
+            type: string
+      required: [totalPatterns, masteredPatterns, totalVocabulary, averageMastery, topContexts]
+
+    # ─── DISSECTOR ─────────────────────────────────────────────────────────────
+    ContentAnalysisInput:
+      type: object
+      properties:
+        text:
+          type: string
+        source:
+          type: string
+          enum: [text, url, transcript]
+        sourceUrl:
+          type: string
+          nullable: true
+      required: [text, source]
+
+    DissectionResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        inputText:
+          type: string
+        source:
+          type: string
+        detectedPatterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/DetectedPattern"
+        extractedVocabulary:
+          type: array
+          items:
+            type: string
+        formulaSequence:
+          type: string
+        overallTone:
+          type: string
+        insights:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, inputText, source, detectedPatterns, extractedVocabulary, formulaSequence, overallTone, insights, createdAt]
+
+    DetectedPattern:
+      type: object
+      properties:
+        name:
+          type: string
+        excerpt:
+          type: string
+        confidence:
+          type: integer
+          minimum: 0
+          maximum: 100
+      required: [name, excerpt, confidence]
+
+    # ─── SCENARIO ──────────────────────────────────────────────────────────────
+    ScenarioSearchBody:
+      type: object
+      properties:
+        situation:
+          type: string
+      required: [situation]
+
+    ScenarioSearchResult:
+      type: object
+      properties:
+        situation:
+          type: string
+        recommendedPatterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/Pattern"
+        strategySequence:
+          type: string
+        vocabularySuggestions:
+          type: array
+          items:
+            type: string
+        toneSuggestion:
+          type: string
+        stepByStepGuide:
+          type: array
+          items:
+            type: string
+      required: [situation, recommendedPatterns, strategySequence, vocabularySuggestions, toneSuggestion, stepByStepGuide]
+
+    # ─── PORTFOLIO ─────────────────────────────────────────────────────────────
+    Portfolio:
+      type: object
+      properties:
+        communicationScore:
+          type: integer
+        keyStrengths:
+          type: array
+          items:
+            type: string
+        recentGrowth:
+          type: integer
+        signatureStyle:
+          type: string
+        totalSimulations:
+          type: integer
+        totalMissions:
+          type: integer
+        patternsLearned:
+          type: integer
+        aiInsightSummary:
+          type: string
+      required:
+        - communicationScore
+        - keyStrengths
+        - recentGrowth
+        - signatureStyle
+        - totalSimulations
+        - totalMissions
+        - patternsLearned
+        - aiInsightSummary
+
+    ScoreTimelinePoint:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        communicationScore:
+          type: integer
+        fluencyScore:
+          type: integer
+        adaptabilityScore:
+          type: integer
+        engagementScore:
+          type: integer
+      required: [date, communicationScore, fluencyScore, adaptabilityScore, engagementScore]
+
+    PatternMasteryNode:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        masteryLevel:
+          type: integer
+        category:
+          type: string
+        connectedTo:
+          type: array
+          items:
+            type: integer
+      required: [id, name, masteryLevel, category, connectedTo]
+
+    # ─── INSIGHTS ──────────────────────────────────────────────────────────────
+    UserScores:
+      type: object
+      properties:
+        communicationScore:
+          type: integer
+        fluencyScore:
+          type: integer
+        adaptabilityScore:
+          type: integer
+        patternMasteryScore:
+          type: integer
+        vocabularyScore:
+          type: integer
+        engagementScore:
+          type: integer
+        weeklyTrend:
+          type: number
+        monthlyTrend:
+          type: number
+      required:
+        - communicationScore
+        - fluencyScore
+        - adaptabilityScore
+        - patternMasteryScore
+        - vocabularyScore
+        - engagementScore
+        - weeklyTrend
+        - monthlyTrend
+
+    Recommendation:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [simulation, mission, pattern, vocabulary]
+        title:
+          type: string
+        reason:
+          type: string
+        priority:
+          type: string
+          enum: [high, medium, low]
+        resourceId:
+          type: integer
+          nullable: true
+      required: [id, type, title, reason, priority]
+
+    HeatmapEntry:
+      type: object
+      properties:
+        skill:
+          type: string
+        score:
+          type: integer
+        category:
+          type: string
+          enum: [strength, developing, weakness]
+      required: [skill, score, category]
