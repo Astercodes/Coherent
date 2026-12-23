@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const WIDTH = 640;
 const TOP = 104;
-const ROW = 104;
+const ROW = 88;
 const LEFT = 78;
 const RIGHT = WIDTH - 78;
 const TURN = ROW / 2;
@@ -41,7 +41,7 @@ function pointAt(distance: number) {
 export function Trail({ missions, at, category, onHover, onLeave, onPick }: {
   missions: Mission[]; at: number; category: string; onHover: (index: number) => void; onLeave: () => void; onPick: (mission: Mission) => void;
 }) {
-  const rows = Math.max(1, Math.ceil(missions.length / 5.4));
+  const rows = Math.max(1, Math.ceil(missions.length / 10));
   const { d, length } = road(rows);
   const height = TOP + (rows - 1) * ROW + 56;
   const stop = (i: number) => (missions.length > 1 ? (i / (missions.length - 1)) * length : 0);
@@ -49,7 +49,7 @@ export function Trail({ missions, at, category, onHover, onLeave, onPick }: {
 
   return (
     <svg viewBox={`0 0 ${WIDTH} ${height}`} className="ms-trail block w-full overflow-visible" aria-hidden="true" onPointerLeave={(e) => { if (e.pointerType === "mouse") onLeave(); }}>
-      <path d={d} fill="none" stroke="#0D0D0D" strokeWidth="48" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ms-road" />
+      <path d={d} fill="none" stroke="#0D0D0D" strokeWidth="42" strokeLinecap="round" strokeLinejoin="round" pathLength="1" className="ms-road" />
       {missions.map((mission, i) => {
         const { x, y } = pointAt(stop(i));
         const off = category !== "all" && mission.category !== category;
@@ -62,9 +62,9 @@ export function Trail({ missions, at, category, onHover, onLeave, onPick }: {
             onClick={() => (i === at ? onPick(mission) : onHover(i))}
             className="cursor-pointer"
           >
-            <circle r="27" fill="transparent" />
+            <circle r="26" fill="transparent" />
             <g className={cn("ms-stop", off && "ms-stop-off")} style={{ "--i": i } as CSSProperties}>
-              <circle r="15" fill={mission.completedAt ? "#FFFFFF" : missionDot(mission, category)} />
+              <circle r="13" fill={mission.completedAt ? "#FFFFFF" : missionDot(mission, category)} />
               {mission.completedAt && <path d="M-6 0l4.5 4.5L6.5-4.5" fill="none" stroke="#0D0D0D" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
             </g>
           </g>
