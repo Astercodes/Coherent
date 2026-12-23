@@ -621,9 +621,10 @@ Return ONLY JSON:
   "communicationScore": 0-100 (overall effectiveness),
   "fluencyScore": 0-100 (clarity and flow),
   "engagementScore": 0-100 (listening, rapport, holding attention),
-  "whatWorked": [1-3 specific points that quote the user],
-  "whatToImprove": [1-3 specific points, each with a better line to try]
-}`,
+  "whatWorked": ["1-3 plain sentences, each a specific point that quotes the user"],
+  "whatToImprove": ["1-3 plain sentences, each a specific point that ends with a better line to try"]
+}
+Every item in both lists is a single string, never an object.`,
       },
     ],
   });
@@ -635,7 +636,10 @@ Return ONLY JSON:
     if (!Number.isFinite(value)) throw new Error(`The model returned no ${key}`);
     return Math.round(Math.min(100, Math.max(0, value)));
   };
-  const points = (key: string) => (Array.isArray(review[key]) ? review[key].map(String).slice(0, 3) : []);
+  // Models sometimes send { point, betterLine } in place of a sentence, so join the parts.
+  const sentence = (item: unknown) =>
+    item && typeof item === "object" ? Object.values(item).filter((part) => typeof part === "string").join(" ") : String(item ?? "");
+  const points = (key: string) => (Array.isArray(review[key]) ? review[key].map(sentence).filter(Boolean).slice(0, 3) : []);
 
   const patternsDetected = [...new Set(userMessages.flatMap((m) => m.patternTags))];
   const turnsWithPattern = userMessages.filter((m) => m.patternTags.length > 0).length;
