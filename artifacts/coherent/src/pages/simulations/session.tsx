@@ -1,18 +1,34 @@
 import { RequestError, announce, apiFetch, blobToBase64, errorMessage } from "@/lib/api";
-import { useGetSimulationSession, useSendSimulationMessage, useCompleteSimulationSession } from "@workspace/api-client-react";
+import {
+  getGetSimulationQueryKey, useCompleteSimulationSession, useGetSimulation, useGetSimulationSession, useSendSimulationMessage,
+} from "@workspace/api-client-react";
 import { useVoiceRecorder } from "@workspace/integrations-openai-ai-react";
 import { useAudioPlayback } from "@workspace/integrations-openai-ai-react";
-import { useParams, useLocation } from "wouter";
-import { useState, useRef, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Textarea } from "@/components/ui/textarea";
-import { Send, Flag, Tag, Mic, MicOff, MessageSquare, Volume2, Lightbulb } from "lucide-react";
+import { Link, useParams, useLocation } from "wouter";
+import { useState, useRef, useEffect, useCallback, type CSSProperties } from "react";
+import { ArrowUp, Flag, Keyboard, Lightbulb, Loader2, Mic, Square } from "lucide-react";
+import { Person } from "@/components/practice/person";
+import { BackButton, DifficultyMeter } from "@/components/practice/ui";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { categoryLook, counterpart, moodFor } from "./look";
+import { Stage } from "./stage";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 const WORKLET_PATH = `${BASE}/audio-playback-worklet.js`;
+
+/** True for about as long as it takes to say the newest line, so their mouth moves with it. */
+function useSaying(line?: { id: number; content: string }) {
+  const [saying, setSaying] = useState(false);
+  const { id, content } = line ?? {};
+  useEffect(() => {
+    if (!content) return;
+    setSaying(true);
+    const t = setTimeout(() => setSaying(false), Math.min(9000, 800 + content.length * 45));
+    return () => clearTimeout(t);
+  }, [id, content]);
+  return saying;
+}
 
 export default function SimulationSession() {
   const { id } = useParams();
@@ -21,35 +37,44 @@ export default function SimulationSession() {
 
   const { data: session, isLoading, refetch } = useGetSimulationSession(sessionId);
 
+  const simulationId = session?.simulationId ?? 0;
+  // Only for the look of the person, so the conversation doesn't fail with it.
+  const { data: sim, isLoading: simLoading } = useGetSimulation(simulationId, {
+    query: { queryKey: getGetSimulationQueryKey(simulationId), enabled: simulationId > 0, throwOnError: false },
+  });
+
   const sendMessage = useSendSimulationMessage();
   const completeSession = useCompleteSimulationSession();
 
   const [content, setContent] = useState("");
+  /** What was just sent, shown until the saved conversation comes back with it. */
+  const [sending, setSending] = useState<string | null>(null);
   const [voiceMode, setVoiceMode] = useState(false);
   const [isProcessingVoice, setIsProcessingVoice] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [liveTranscript, setLiveTranscript] = useState("");
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const transcriptRef = useRef<HTMLDivElement>(null);
 
   const recorder = useVoiceRecorder();
   const playback = useAudioPlayback(WORKLET_PATH);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const lastMessage = session?.messages.at(-1);
+  const saying = useSaying(lastMessage?.role === "ai" ? lastMessage : undefined);
 
+  // Scrolls the conversation only, never the page around it.
   useEffect(() => {
-    scrollToBottom();
-  }, [session?.messages, liveTranscript]);
+    transcriptRef.current?.scrollTo({ top: transcriptRef.current.scrollHeight, behavior: "smooth" });
+  }, [session?.messages, liveTranscript, sending]);
 
   const handleSend = () => {
-    if (!content.trim() || !sessionId) return;
+    if (!content.trim() || !sessionId || sending) return;
     const msg = content;
     setContent("");
+    setSending(msg);
     sendMessage.mutate({ id: sessionId, data: { content: msg } }, {
-      onSuccess: () => refetch(),
+      onSuccess: () => void refetch().finally(() => setSending(null)),
       // Hand the words back, so a failed send doesn't lose them.
-      onError: (error) => { setContent(msg); announce(error); },
+      onError: (error) => { setSending(null); setContent(msg); announce(error); },
     });
   };
 
@@ -147,189 +172,167 @@ export default function SimulationSession() {
     }
   }, [recorder, playback, sessionId, refetch]);
 
-  if (isLoading) {
+  if (isLoading || simLoading) {
     return (
-      <div className="flex flex-col h-full">
-        <Skeleton className="h-16 w-full mb-4" />
-        <Skeleton className="flex-1 w-full" />
+      <div className="grid h-full min-h-[640px] grid-rows-[12rem_1fr] gap-3 lg:grid-cols-[5fr_7fr] lg:grid-rows-1 lg:gap-4" aria-busy="true" aria-label="Loading">
+        <Skeleton className="rounded-[2rem] bg-card" />
+        <Skeleton className="rounded-[2rem] bg-card" />
       </div>
     );
   }
 
   if (!session) return null;
 
-  const isDisabled = sendMessage.isPending || session.status === "completed" || isProcessingVoice;
+  const finished = session.status === "completed";
+  const recording = recorder.state === "recording";
+  const isDisabled = sending !== null || finished || isProcessingVoice;
+  const waiting = sending !== null || isProcessingVoice;
+  const heard = liveTranscript && liveTranscript !== "Transcribing…" ? liveTranscript : null;
+
+  const { hue } = categoryLook(sim?.category);
+  const person = counterpart(session.simulationId, sim?.category);
+  const speaking = !waiting && !recording && (playback.state === "playing" || saying);
+  // They warm up when your last line used a pattern.
+  const spotted = session.messages.findLast((m) => m.role === "user")?.patternTags ?? [];
+  const emotion = recording ? "engaged" : spotted.length > 0 && !waiting ? "nodding" : moodFor(session.difficulty, session.tone);
+  const used = [...new Set(session.messages.filter((m) => m.role === "user").flatMap((m) => m.patternTags ?? []))];
 
   return (
-    <div className="flex flex-col h-full min-h-[420px] max-w-4xl mx-auto border border-border rounded-3xl overflow-hidden bg-card/50">
-      {/* Header */}
-      <div className="flex flex-wrap justify-between items-center gap-3 p-4 border-b border-border bg-card">
-        <div>
-          <h1 className="font-bold text-lg">{session.simulationTitle}</h1>
-          <div className="flex gap-2 text-xs text-muted-foreground">
-            <span className="capitalize">{session.tone} tone, {session.difficulty}</span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          {/* Voice / Text mode toggle */}
-          <div className="flex items-center gap-1 border border-border rounded-lg p-1 bg-muted/30">
-            <button
-              onClick={() => setVoiceMode(false)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                !voiceMode ? "bg-card shadow text-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <MessageSquare className="w-3 h-3" />
-              Text
-            </button>
-            <button
-              onClick={() => setVoiceMode(true)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                voiceMode ? "bg-card shadow text-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Mic className="w-3 h-3" />
-              Voice
-            </button>
-          </div>
-          <Button size="sm" onClick={handleComplete} disabled={completeSession.isPending || session.status === "completed"}>
-            <Flag />
-            {completeSession.isPending ? "Scoring…" : "End and score"}
-          </Button>
-        </div>
-      </div>
-
-      {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-6">
-        {session.messages.map((msg) => (
-          <div key={msg.id} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-            <div className={`max-w-[80%] space-y-2 ${msg.role === "user" ? "items-end flex flex-col" : "items-start"}`}>
-              <Card className={`${
-                msg.role === "user"
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card border-border"
-              }`}>
-                <CardContent className="p-4 whitespace-pre-wrap text-sm leading-relaxed">
-                  {msg.content}
-                </CardContent>
-              </Card>
-
-              {msg.feedback && msg.role === "ai" && (
-                <div className="flex items-start gap-2 ml-1 text-xs text-muted-foreground max-w-[95%]">
-                  <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary" aria-label="Coach" />
-                  <span>{msg.feedback}</span>
-                </div>
-              )}
-
-              {msg.patternTags && msg.patternTags.length > 0 && (
-                <div className={`flex flex-wrap gap-1 mt-1 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                  {msg.patternTags.map(tag => (
-                    <Badge key={tag} variant="secondary" className="bg-secondary/20 text-secondary border-none text-[11px]">
-                      <Tag className="w-3 h-3 mr-1" />
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-
-        {/* Live voice transcript / pending state */}
-        {(sendMessage.isPending || isProcessingVoice) && (
-          <div className="flex justify-start">
-            <div className="max-w-[80%] space-y-2">
-              {liveTranscript && liveTranscript !== "Transcribing…" && (
-                <div className="flex justify-end">
-                  <Card className="bg-primary/70 text-primary-foreground border-primary/50">
-                    <CardContent className="p-3 text-sm italic">{liveTranscript}</CardContent>
-                  </Card>
-                </div>
-              )}
-              <Card className="bg-card border-border">
-                <CardContent className="p-4">
-                  <div className="flex items-center gap-2">
-                    {isProcessingVoice && <Volume2 className="w-4 h-4 text-primary animate-pulse" />}
-                    <div className="flex gap-1">
-                      <span className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" />
-                      <span className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: "0.2s" }} />
-                      <span className="w-2 h-2 rounded-full bg-primary/50 animate-bounce" style={{ animationDelay: "0.4s" }} />
-                    </div>
-                    {isProcessingVoice && liveTranscript === "Transcribing…" && (
-                      <span className="text-xs text-muted-foreground">Transcribing…</span>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        )}
-
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Input Area */}
-      <div className="p-4 border-t border-border bg-card">
-        {voiceError && (
-          <div className="mb-3 px-3 py-2 rounded-lg bg-destructive/10 text-destructive text-xs">
-            {voiceError}
-          </div>
-        )}
-
-        {voiceMode ? (
-          /* Voice input */
-          <div className="flex flex-col items-center gap-3 py-2">
-            <button
-              aria-label={recorder.state === "recording" ? "Stop and send" : "Start recording"}
-              onClick={handleVoiceSend}
-              disabled={isDisabled && recorder.state !== "recording"}
-              className={`relative w-20 h-20 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg ${
-                recorder.state === "recording"
-                  ? "bg-destructive scale-110 animate-pulse"
-                  : isProcessingVoice
-                  ? "bg-muted cursor-not-allowed"
-                  : "bg-primary hover:scale-105 active:scale-95"
-              }`}
-            >
-              {recorder.state === "recording" ? (
-                <MicOff className="w-8 h-8 text-white" />
-              ) : (
-                <Mic className="w-8 h-8 text-white" />
-              )}
-              {recorder.state === "recording" && (
-                <span className="absolute inset-0 rounded-full border-2 border-destructive animate-ping opacity-60" />
-              )}
-            </button>
-            <p className="text-xs text-muted-foreground text-center">
-              {recorder.state === "recording"
-                ? "Recording. Tap to send."
-                : isProcessingVoice
-                ? "Thinking…"
-                : "Tap the mic to speak your response"}
+    <div className="flex h-full min-h-[640px] flex-col" style={{ "--hue": hue } as CSSProperties}>
+      <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 lg:grid-cols-[5fr_7fr] lg:grid-rows-1 lg:gap-4">
+        {/* ── Them ── */}
+        <Stage
+          hue={hue}
+          {...person}
+          emotion={emotion}
+          difficulty={session.difficulty}
+          speaking={speaking}
+          gaze={waiting ? [0.2, -1] : undefined}
+          className="ar-open h-56 rounded-[2rem] [--at:74%] lg:h-auto lg:[--at:50%] lg:[--clear:200px]"
+        >
+          <div className="relative flex h-full flex-col p-5 lg:p-7">
+            <BackButton onClick={() => setLocation(`/simulations/${session.simulationId}`)} className="-mt-2 w-fit lg:mb-2">Leave</BackButton>
+            <h1 className="max-w-[48%] text-xl font-bold leading-[1.05] tracking-tight text-balance lg:max-w-none lg:text-4xl lg:leading-[0.98]">{session.simulationTitle}</h1>
+            <p className="mt-2 flex max-w-[45%] flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold lg:max-w-none">
+              <span className="first-letter:uppercase">{session.tone} tone</span>
+              <DifficultyMeter level={session.difficulty} steps={3} plain />
             </p>
           </div>
-        ) : (
-          /* Text input */
-          <div className="relative">
-            <Textarea
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              onKeyDown={handleKeyDown}
-              aria-label="Your reply"
-              placeholder="What would you say?"
-              className="min-h-[80px] resize-none pr-14 pb-2"
-              disabled={isDisabled}
-            />
-            <Button
-              className="absolute bottom-2 right-2 h-8 w-8 p-0 rounded-full"
-              aria-label="Send"
-              onClick={handleSend}
-              disabled={!content.trim() || isDisabled}
-            >
-              <Send className="w-4 h-4" />
-            </Button>
+        </Stage>
+
+        {/* ── The conversation ── */}
+        <div className="flex min-h-[360px] flex-col overflow-hidden rounded-[2rem] bg-card lg:min-h-0">
+          <div className="flex items-center justify-between gap-3 border-b border-border p-3 md:px-5">
+            <p className="min-w-0 truncate pl-1 text-sm font-semibold" title={used.join(", ")}>
+              {used.length > 0
+                ? <><span className="text-secondary">{used.length} pattern{used.length !== 1 && "s"} used</span><span className="ml-2 hidden text-muted-foreground md:inline">{used.join(", ")}</span></>
+                : <span className="text-muted-foreground">No patterns used yet</span>}
+            </p>
+            {finished ? (
+              <Link href={`/simulations/session/${session.id}/feedback`} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-secondary px-5 font-bold text-[#0D0D0D]">See your score</Link>
+            ) : (
+              <button type="button" onClick={handleComplete} disabled={completeSession.isPending} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-5 font-bold text-[#0D0D0D] transition-colors duration-200 hover:bg-secondary disabled:opacity-70">
+                {completeSession.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Flag className="h-4 w-4" />}
+                {completeSession.isPending ? "Scoring…" : "End and score"}
+              </button>
+            )}
           </div>
-        )}
+
+          <div ref={transcriptRef} className="flex-1 space-y-6 overflow-y-auto p-4 md:p-6" aria-live="polite">
+            {session.messages.map((msg) => msg.role === "user" ? (
+              <div key={msg.id} className="flex flex-col items-end">
+                <p className="ar-say-me w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-primary px-5 py-3 text-[17px] font-semibold leading-snug text-[#0D0D0D]">{msg.content}</p>
+                {(msg.patternTags?.length ?? 0) > 0 && (
+                  <ul className="mt-2 flex flex-wrap justify-end gap-1.5" aria-label="Patterns you used">
+                    {msg.patternTags?.map((tag) => <li key={tag} className="sm-spotted rounded-full bg-secondary px-3 py-1 text-[13px] font-bold text-[#0D0D0D]">{tag}</li>)}
+                  </ul>
+                )}
+              </div>
+            ) : (
+              <div key={msg.id} className="ar-say grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-3 pr-[8%]">
+                <Person {...person} emotion={moodFor(session.difficulty, session.tone)} className="h-10 w-10" />
+                <p className="w-fit whitespace-pre-wrap break-words rounded-3xl rounded-bl-md bg-muted px-5 py-3 text-[17px] leading-relaxed">{msg.content}</p>
+                <div className="col-start-2">
+                  {(msg.patternTags?.length ?? 0) > 0 && <p className="mt-2 pl-1 text-[13px] font-semibold text-muted-foreground">They used {msg.patternTags?.join(", ")}</p>}
+                  {msg.feedback && (
+                    <p className="mt-2 flex items-start gap-2 pl-1 text-[15px] leading-snug text-secondary">
+                      <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-label="Coach" /> {msg.feedback}
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))}
+
+            {heard && <p className="ar-say-me ml-auto w-fit max-w-[85%] rounded-3xl rounded-br-md bg-primary px-5 py-3 text-[17px] font-semibold leading-snug text-[#0D0D0D]">{heard}</p>}
+            {sending !== null && (
+              <p className="ar-say-me ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-primary px-5 py-3 text-[17px] font-semibold leading-snug text-[#0D0D0D]">{sending}</p>
+            )}
+            {waiting && (
+              <div className="flex items-end gap-3" role="status">
+                <Person {...person} emotion={emotion} className="h-10 w-10" />
+                <div className="sm-think flex min-h-12 items-center gap-1.5 rounded-3xl rounded-bl-md bg-muted px-5">
+                  {[0, 1, 2].map((i) => <i key={i} style={{ "--i": i } as CSSProperties} />)}
+                  <span className={liveTranscript === "Transcribing…" ? "ml-2 text-sm font-semibold" : "sr-only"}>{liveTranscript === "Transcribing…" ? liveTranscript : "They are thinking"}</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* ── You ── */}
+          <div className="border-t border-border p-3 md:p-4">
+            {voiceError && <p role="alert" className="mb-3 rounded-2xl bg-destructive px-4 py-2.5 text-sm font-semibold text-[#0D0D0D]">{voiceError}</p>}
+
+            {finished ? (
+              <p className="py-3 text-center font-semibold text-muted-foreground">This conversation is finished.</p>
+            ) : voiceMode ? (
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  aria-label={recording ? "Stop and send" : "Start recording"}
+                  onClick={() => void handleVoiceSend()}
+                  disabled={isDisabled && !recording}
+                  className={cn("ar-mic h-16! w-16!", recording && "ar-mic-on animate-pulse")}
+                  style={{ "--level": 0.4 } as CSSProperties}
+                >
+                  {isProcessingVoice ? <Loader2 className="h-7 w-7 animate-spin" /> : recording ? <Square className="h-6 w-6 fill-current" /> : <Mic className="h-7 w-7" />}
+                </button>
+                <p className="flex-1 font-semibold" role="status">
+                  {recording ? "Recording. Tap to send." : isProcessingVoice ? "Thinking…" : "Tap the mic to speak your response"}
+                </p>
+                <button type="button" onClick={() => setVoiceMode(false)} disabled={recording} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-muted px-4 text-sm font-semibold transition-colors duration-200 enabled:hover:bg-white enabled:hover:text-[#0D0D0D] disabled:opacity-40">
+                  <Keyboard className="h-4 w-4" aria-hidden="true" /> Type
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-end gap-3">
+                <button type="button" onClick={() => setVoiceMode(true)} aria-label="Switch to voice" title="Switch to voice" className="ar-mic">
+                  <Mic className="h-6 w-6" />
+                </button>
+                <div className="flex min-w-0 flex-1 items-end rounded-[1.75rem] bg-background p-1.5 ring-1 ring-border transition-shadow focus-within:ring-2 focus-within:ring-secondary">
+                  <textarea
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    aria-label="Your reply"
+                    placeholder="What would you say?"
+                    disabled={isDisabled}
+                    rows={1}
+                    className="field-sizing-content max-h-40 min-h-11 min-w-0 flex-1 resize-none bg-transparent px-4 py-2.5 text-base leading-6 outline-none placeholder:text-muted-foreground"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSend}
+                    disabled={!content.trim() || isDisabled}
+                    aria-label="Send"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-[#0D0D0D] transition-[background-color,color,transform] duration-200 enabled:hover:scale-105 disabled:bg-muted disabled:text-muted-foreground"
+                  >
+                    <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

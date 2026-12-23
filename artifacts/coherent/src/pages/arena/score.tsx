@@ -1,31 +1,14 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, RotateCcw, TriangleAlert } from "lucide-react";
-import type { EmotionState } from "./data";
+import { Person, type EmotionState } from "@/components/practice/person";
+import { scoreColor, useCountUp } from "@/components/practice/ui";
 import { House } from "./house";
-import { scoreColor } from "./look";
-import { Person } from "./person";
 import type { ScoreBreakdown, SessionConfig } from "./types";
 
 const SCORE_LABELS: Record<string, string> = {
   fluency: "Fluency", structure: "Structure", persuasion: "Persuasion",
   confidence: "Confidence", engagement: "Engagement", adaptability: "Adaptability",
 };
-
-/** Counts up to the score while the seats fill. */
-function useCountUp(target: number, ms = 1600) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setValue(target); return; }
-    const start = performance.now();
-    let frame = requestAnimationFrame(function step(now) {
-      const t = Math.min(1, Math.max(0, now - start) / ms);
-      setValue(Math.round(target * (1 - (1 - t) ** 3)));
-      if (t < 1) frame = requestAnimationFrame(step);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [target, ms]);
-  return value;
-}
 
 export function ScorePanel({ scores, config, onRestart }: { scores: ScoreBreakdown; config: SessionConfig; onRestart: () => void }) {
   const shown = useCountUp(scores.overall);

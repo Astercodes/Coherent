@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { Person, restingFace } from "@/components/practice/person";
 import { cn } from "@/lib/utils";
 import { EMOTION_CONFIG, SCENE_CONFIGS, type EmotionState, type Participant, type SceneType } from "./data";
-import { Person, restingFace } from "./person";
 import type { FloatingReaction } from "./types";
 
 // ─── Backdrops ────────────────────────────────────────────────────────────────

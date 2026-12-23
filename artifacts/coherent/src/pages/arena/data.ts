@@ -1,3 +1,5 @@
+import type { EmotionState } from "@/components/practice/person";
+
 // ─── 25 Arena Categories with Sub-scenarios ─────────────────────────────────
 
 export type Difficulty = "beginner" | "intermediate" | "advanced" | "expert";
@@ -888,7 +890,7 @@ export const SCENE_CONFIGS: Record<SceneType, SceneConfig> = {
   },
 };
 
-export type EmotionState = "neutral" | "engaged" | "skeptical" | "confused" | "impressed" | "bored" | "hostile" | "nodding";
+export type { EmotionState };
 
 export const EMOTION_CONFIG: Record<EmotionState, {
   label: string; emoji: string; ring: string; glow: string; text: string;

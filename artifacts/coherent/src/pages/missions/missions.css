@@ -1,0 +1,55 @@
+/* Missions. A road with a stop for each one, and a target to aim at. */
+
+.ms-title { font-size: clamp(4rem, 23cqw, 8.25rem); line-height: 0.86; letter-spacing: -0.055em; margin-left: -0.04em; }
+
+/* ── The road ── */
+.ms-road { stroke-dasharray: 1; animation: ms-road 1.5s cubic-bezier(0.65, 0, 0.35, 1); }
+@keyframes ms-road { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ms-stop { transition: transform 0.4s cubic-bezier(0.34, 1.6, 0.64, 1), opacity 0.3s; animation: ms-pop 0.5s cubic-bezier(0.34, 1.6, 0.64, 1) backwards; animation-delay: calc(150ms + var(--i) * 80ms); }
+.ms-stop circle { transition: fill 0.3s; }
+.ms-stop-off { transform: scale(0.45); opacity: 0.6; }
+g:hover > .ms-stop { transform: scale(1.2); }
+@keyframes ms-pop { from { transform: scale(0); } }
+.ms-walker { offset-rotate: 0deg; pointer-events: none; transition: offset-distance 0.9s cubic-bezier(0.5, 0, 0.2, 1); }
+.ms-hop { animation: ms-hop 0.3s ease-in-out 3; }
+@keyframes ms-hop { 50% { transform: translateY(-13px) rotate(3deg); } }
+
+/* ── Targets ── */
+.ms-target { overflow: visible; }
+.ms-ring { fill: transparent; stroke: var(--ring-off, #3a3a3a); stroke-width: 3; transform-origin: 100px 100px; transition: fill 0.3s, stroke 0.3s, transform 0.5s cubic-bezier(0.34, 1.5, 0.64, 1); transition-delay: calc((2 - var(--i)) * 50ms); }
+.ms-ring[data-on] { fill: var(--ring-on, var(--hue)); fill-opacity: calc(0.34 + var(--i) * 0.33); stroke: var(--ring-on, var(--hue)); }
+.ms-tick { fill: none; stroke: #0d0d0d; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+
+.ms-card { position: relative; isolation: isolate; overflow: hidden; transition: color 0.3s, translate 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.ms-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hue); clip-path: circle(0% at calc(100% - 3.5rem) calc(100% - 3.5rem)); transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.ms-card .ms-target { position: absolute; right: -1.75rem; bottom: -1.75rem; width: 9rem; height: 9rem; z-index: -1; }
+.ms-card:is(:hover, :focus-visible) { --ring-on: #0d0d0d; --ring-off: rgb(13 13 13 / 0.35); color: #0d0d0d; translate: 0 -4px; }
+.ms-card:is(:hover, :focus-visible)::before { clip-path: circle(150% at calc(100% - 3.5rem) calc(100% - 3.5rem)); }
+.ms-card:is(:hover, :focus-visible) .ms-ring { transform: scale(1.12); }
+.ms-card:is(:hover, :focus-visible) .ms-tick { stroke: var(--hue); }
+.ms-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ms-tag { color: var(--hue); transition: color 0.3s; }
+.ms-card:is(:hover, :focus-visible) .ms-tag { color: inherit; }
+
+.ms-poster { --ring-on: #0d0d0d; --ring-off: rgb(13 13 13 / 0.45); }
+.ms-poster .ms-ring { animation: ms-hoop 0.7s cubic-bezier(0.34, 1.5, 0.64, 1) backwards; animation-delay: calc(250ms + (2 - var(--i)) * 110ms); }
+.ms-poster .ms-tick { stroke: var(--hue); }
+
+/* ── The score ── */
+.ms-hoop { transform-origin: 200px 200px; animation: ms-hoop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; animation-delay: calc(var(--i) * 80ms); }
+@keyframes ms-hoop { from { transform: scale(0); } }
+.ms-dart { animation: ms-dart 0.45s cubic-bezier(0.6, 0, 1, 0.7) 0.9s backwards; }
+@keyframes ms-dart { from { transform: translate(420px, -420px) scale(2.2); } }
+.ms-hit { fill: none; stroke: #ffc72c; stroke-width: 6; opacity: 0; animation: ms-hit 0.8s ease-out 1.35s; }
+@keyframes ms-hit { from { transform: scale(0.3); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+
+/* ── The report ── */
+.ms-field { display: block; width: 100%; min-height: 7rem; resize: vertical; border-radius: 1.25rem; padding: 1rem 1.25rem; font-size: 1.0625rem; line-height: 1.45; background: hsl(var(--muted)); outline: none; transition: box-shadow 0.2s; }
+.ms-field::placeholder { color: hsl(0 0% 72%); }
+.ms-field:focus-visible { box-shadow: 0 0 0 3px hsl(var(--secondary)); }
+.ms-said { border-radius: 1.5rem 1.5rem 0.375rem 1.5rem; background: hsl(var(--primary)); color: #0d0d0d; font-weight: 600; }
+.ms-said::placeholder { color: rgb(13 13 13 / 0.72); }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="ms-"], [class*="ms-"]::before { animation: none !important; transition: none !important; }
+}

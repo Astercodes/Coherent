@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, Clock, Loader2, MapPin, BarChart3 } from "lucide-react";
+import { Person, restingFace } from "@/components/practice/person";
+import { BackButton, DifficultyMeter } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
 import type { ArenaCategory, SubScenario } from "./data";
-import { BackButton, DifficultyMeter, roomLook } from "./look";
-import { Person, restingFace } from "./person";
+import { roomLook } from "./look";
 import { Room, sceneConfig } from "./room";
 
 // ─── Sub-scenario panel ───────────────────────────────────────────────────────

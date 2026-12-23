@@ -1,8 +1,8 @@
 import { useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { EmotionState } from "./data";
-import { BackButton } from "./look";
-import { Person } from "./person";
+import { Person } from "@/components/practice/person";
+import { BackButton } from "@/components/practice/ui";
 import type { SessionConfig } from "./types";
 
 const EXAMPLES = [

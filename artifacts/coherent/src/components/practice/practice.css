@@ -1,0 +1,51 @@
+/* What the practice screens (Arena, Simulations, Missions) share: people, entrances and controls. */
+
+/* ── Entrances ── */
+.ar-rise { animation: ar-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes ar-rise { from { opacity: 0; transform: translateY(20px); } }
+.ar-flood { background: var(--hue); animation: ar-flood 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes ar-flood { from { clip-path: circle(0% at 8% 10%); } to { clip-path: circle(150% at 8% 10%); } }
+.ar-open { animation: ar-open 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes ar-open { from { clip-path: inset(0 50% round 2rem); } to { clip-path: inset(0 0% round 2rem); } }
+.ar-fill { transform-origin: left; animation: ar-fill 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(500ms + var(--i) * 90ms); }
+@keyframes ar-fill { from { transform: scaleX(0); } }
+
+/* ── People ── */
+.ar-person ellipse, .ar-person path, .ar-brow, .ar-face { transition: all 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.ar-face { transform: translate(calc(var(--px, var(--gx, 0)) * 7px), calc(var(--py, var(--gy, 0)) * 5px)); transition-duration: 0.28s; }
+.ar-eyes { transform-origin: 50px 44px; animation: ar-blink 4.6s infinite; animation-delay: calc(var(--blink) * -1); }
+@keyframes ar-blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.08); } }
+.ar-head { transform-origin: 50px 80px; transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+[data-emotion="confused"] .ar-head { transform: rotate(-9deg); }
+[data-emotion="skeptical"] .ar-head { transform: rotate(5deg); }
+[data-emotion="impressed"] .ar-head { transform: translateY(-5px); }
+[data-emotion="hostile"] .ar-head { transform: scale(1.05); }
+[data-emotion="nodding"] .ar-head { animation: ar-nod 0.9s ease-in-out 3; }
+@keyframes ar-nod { 50% { transform: translateY(7px); } }
+.ar-mouth { transform-origin: 50px 59px; }
+[data-speaking] .ar-mouth { animation: ar-talk 0.26s ease-in-out infinite alternate; }
+@keyframes ar-talk { from { transform: scale(0.9, 0.8); } to { transform: scale(0.8, 2.4); } }
+
+/* ── Controls ── */
+.ar-enter { display: flex; min-height: 3.75rem; width: 100%; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 99px; background: hsl(var(--primary)); color: #0d0d0d; font-size: 1.25rem; font-weight: 700; transition: background-color 0.3s, transform 0.3s; }
+.ar-enter:hover:not(:disabled) { background: hsl(var(--secondary)); }
+.ar-enter:active:not(:disabled) { transform: scale(0.98); }
+.ar-enter:disabled { background: hsl(var(--primary) / 0.45); }
+.ar-mic { display: flex; width: 3.5rem; height: 3.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; background: hsl(var(--primary)); color: #0d0d0d; transition: background-color 0.2s, box-shadow 0.12s, transform 0.2s; }
+.ar-mic:hover:not(:disabled) { transform: scale(1.06); }
+.ar-mic:disabled { opacity: 0.4; }
+.ar-mic-on { background: #fff; box-shadow: 0 0 0 calc(4px + var(--level) * 14px) hsl(var(--primary)); }
+.ar-choice { display: flex; flex-direction: column; align-items: center; padding: 0.875rem 0.375rem 0.75rem; border-radius: 1.25rem; background: hsl(var(--muted)); text-align: center; cursor: pointer; transition: background-color 0.25s, color 0.25s, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.ar-choice:hover { background: #343434; }
+.ar-choice:active { transform: scale(0.96); }
+.ar-choice:has(:checked) { background: #fff; color: #0d0d0d; }
+.ar-choice .ar-person { transition: transform 0.45s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.ar-choice:has(:checked) .ar-person { transform: scale(1.12); }
+.ar-choice:has(:focus-visible) { outline: 3px solid hsl(var(--secondary)); outline-offset: 2px; }
+.ar-say { animation: ar-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.ar-say-me { transform-origin: 100% 100%; animation: ar-say-me 0.4s cubic-bezier(0.34, 1.4, 0.64, 1); }
+@keyframes ar-say-me { from { opacity: 0; transform: scale(0.7); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="ar-"], [class*="ar-"]::before { animation: none !important; transition: none !important; }
+}

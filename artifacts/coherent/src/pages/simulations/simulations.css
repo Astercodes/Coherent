@@ -1,0 +1,56 @@
+/* Simulations. One person, face to face, and the speech bubbles between you. */
+
+.sm-title { font-size: clamp(3.5rem, 17.5cqw, 7.5rem); line-height: 0.86; letter-spacing: -0.055em; margin-left: -0.04em; }
+.sm-tail::after { content: ""; position: absolute; z-index: 1; background: inherit; width: 2.5rem; height: 2.5rem; bottom: -1.1rem; right: 3.5rem; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+@media (min-width: 64rem) {
+  .sm-tail::after { right: -1.1rem; bottom: 5rem; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+}
+
+/* ── The person across from you ── */
+.sm-stage { position: relative; isolation: isolate; overflow: hidden; container-type: size; background: var(--hue); color: #0d0d0d; transition: background-color 0.5s; }
+.sm-stage::before { content: ""; position: absolute; z-index: -1; left: var(--at, 50%); bottom: 0; width: min(120cqw, 104cqh); aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--hue) 72%, white); transform: translate(-50%, 34%); }
+/* Even leaning all the way in, the head stays below `--clear`, the height kept for the words above it. */
+.sm-who { position: absolute; left: var(--at, 50%); bottom: -3cqh; width: min(74cqw, calc((100cqh - var(--clear, 0px)) / 1.32)); aspect-ratio: 100 / 128; transform: translateX(-50%) scale(var(--lean, 1)); transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.sm-who > .ar-person { position: relative; width: 100%; height: 100%; }
+.sm-enter { animation: sm-enter 0.75s cubic-bezier(0.34, 1.25, 0.64, 1); }
+@keyframes sm-enter { from { translate: 0 90%; } }
+.sm-sound { position: absolute; left: 50%; top: 36%; width: 78%; aspect-ratio: 1; margin: -39% 0 0 -39%; border: 4px solid #0d0d0d; border-radius: 50%; animation: sm-sound 1.8s linear infinite; }
+.sm-sound:nth-child(2) { animation-delay: -0.6s; }
+.sm-sound:nth-child(3) { animation-delay: -1.2s; }
+@keyframes sm-sound { from { transform: scale(0.85); opacity: 0.5; } to { transform: scale(1.9); opacity: 0; } }
+.sm-spotted { animation: sm-spotted 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) backwards; }
+@keyframes sm-spotted { from { opacity: 0; transform: translateY(24px) scale(0.6); } }
+
+/* ── Browse ── */
+.sm-area { position: relative; isolation: isolate; overflow: hidden; transition: color 0.3s; }
+.sm-area::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hue); clip-path: circle(0% at 2.75rem 50%); transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.sm-area:is(:hover, :focus-visible, [aria-expanded="true"]) { color: #0d0d0d; }
+.sm-area:is(:hover, :focus-visible, [aria-expanded="true"])::before { clip-path: circle(150% at 2.75rem 50%); }
+.sm-area-icon { color: var(--hue); transition: color 0.3s; }
+.sm-area:is(:hover, :focus-visible, [aria-expanded="true"]) .sm-area-icon { color: inherit; }
+.sm-area:focus-visible, .sm-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sm-peek { transform: translateY(28px); transition: transform 0.5s cubic-bezier(0.34, 1.5, 0.64, 1); transition-delay: calc(var(--i) * 45ms); }
+.sm-area:is(:hover, :focus-visible, [aria-expanded="true"]) .sm-peek { transform: translateY(8px); }
+
+.sm-card { --gx: 0.5; --gy: -0.9; border-radius: 1.5rem; }
+.sm-card-bubble { position: relative; isolation: isolate; border-radius: 1.5rem 1.5rem 1.5rem 0.25rem; background: hsl(var(--card)); overflow: hidden; transition: color 0.3s; }
+.sm-card-bubble::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hue); clip-path: circle(0% at 0% 100%); transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.sm-card:is(:hover, :focus-visible) .sm-card-bubble { color: #0d0d0d; }
+.sm-card:is(:hover, :focus-visible) .sm-card-bubble::before { clip-path: circle(150% at 0% 100%); }
+.sm-card .ar-person { transition: transform 0.45s cubic-bezier(0.34, 1.6, 0.64, 1); }
+.sm-card:is(:hover, :focus-visible) .ar-person { transform: translateY(-3px) scale(1.12); }
+.sm-card:is(:hover, :focus-visible) .ar-mouth { animation: ar-talk 0.26s ease-in-out infinite alternate; }
+.sm-go { background: hsl(var(--muted)); transition: background-color 0.3s, color 0.3s, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.sm-card:is(:hover, :focus-visible) .sm-go { background: var(--hue); color: #0d0d0d; transform: scale(1.1); }
+
+/* ── Scores ── */
+.sm-bubble { position: relative; aspect-ratio: 6 / 5; container-type: inline-size; }
+.sm-bubble > div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 15%; }
+.sm-bubble b { font-size: 46cqw; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+
+.sm-think i { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--hue); animation: sm-think 1.1s ease-in-out infinite; animation-delay: calc(var(--i) * 0.14s); }
+@keyframes sm-think { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-70%); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="sm-"], [class*="sm-"]::before { animation: none !important; transition: none !important; }
+}
