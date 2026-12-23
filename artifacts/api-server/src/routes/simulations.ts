@@ -71,6 +71,13 @@ Important rules:
 - Do not narrate actions (no asterisks or stage directions).`;
 }
 
+/** Separates what the character says from the coaching line after it. */
+function splitCoaching(reply: string): { content: string; feedback: string | null } {
+  const match = reply.match(/💡 Feedback:(.*?)$/ms);
+  if (!match) return { content: reply, feedback: null };
+  return { content: reply.replace(/💡 Feedback:.*$/ms, "").trim(), feedback: match[1].trim() };
+}
+
 function formatFeedback(session: SimulationSession) {
   return {
     sessionId: session.id,
@@ -196,7 +203,8 @@ router.post("/sessions", async (req, res): Promise<void> => {
         { role: "user", content: "[START SIMULATION — open the scene with a realistic opening line as your character. Set the stage naturally.]" },
       ],
     });
-    openingContent = opening.choices[0]?.message?.content ?? openingContent;
+    // Nothing has been said yet, so there is nothing to coach.
+    openingContent = splitCoaching(opening.choices[0]?.message?.content ?? "").content || openingContent;
   } catch {
     // fall back to static opening
   }
@@ -371,7 +379,7 @@ router.post("/sessions/:id/messages", async (req, res): Promise<void> => {
 
   // The reply comes first: if the AI is unavailable, nothing is saved and the user can resend.
   let aiContent: string;
-  let aiFeedback: string | null = null;
+  let aiFeedback: string | null;
 
   {
     const completion = await openai.chat.completions.create({
@@ -387,14 +395,7 @@ router.post("/sessions/:id/messages", async (req, res): Promise<void> => {
     const fullResponse = completion.choices[0]?.message?.content ?? "";
     if (!fullResponse.trim()) throw new Error("The model returned an empty reply");
 
-    // Split out feedback line if present
-    const feedbackMatch = fullResponse.match(/💡 Feedback:(.*?)$/ms);
-    if (feedbackMatch) {
-      aiFeedback = feedbackMatch[1].trim();
-      aiContent = fullResponse.replace(/💡 Feedback:.*$/ms, "").trim();
-    } else {
-      aiContent = fullResponse;
-    }
+    ({ content: aiContent, feedback: aiFeedback } = splitCoaching(fullResponse));
   }
 
   const userPatternTags = detectPatterns(body.data.content);
@@ -537,14 +538,7 @@ router.post("/sessions/:id/voice-messages", async (req, res): Promise<void> => {
 
     const fullResponse = completion.choices[0]?.message?.content;
     if (!fullResponse) throw new Error("The reply didn't come back. Please try again.");
-    const feedbackMatch = fullResponse.match(/💡 Feedback:(.*?)$/ms);
-    let aiFeedback: string | null = null;
-    let aiContent = fullResponse;
-
-    if (feedbackMatch) {
-      aiFeedback = feedbackMatch[1].trim();
-      aiContent = fullResponse.replace(/💡 Feedback:.*$/ms, "").trim();
-    }
+    const { content: aiContent, feedback: aiFeedback } = splitCoaching(fullResponse);
 
     send({ type: "ai_text", data: aiContent, feedback: aiFeedback ?? undefined });
 
@@ -608,6 +602,7 @@ router.post("/sessions/:id/complete", async (req, res): Promise<void> => {
   const completion = await openai.chat.completions.create({
     model: "gpt-5.1",
     max_completion_tokens: 700,
+    response_format: { type: "json_object" },
     messages: [
       {
         role: "user",

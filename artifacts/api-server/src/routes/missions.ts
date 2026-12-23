@@ -70,6 +70,7 @@ router.post("/:id/complete", async (req, res): Promise<void> => {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 400,
+      response_format: { type: "json_object" },
       messages: [
         {
           role: "user",
