@@ -66,7 +66,7 @@ function MissionCard({ mission, index }: { mission: Mission; index: number }) {
     <Link
       href={`/missions/${mission.id}`}
       className="ms-card ar-rise flex min-h-[19rem] flex-col rounded-[1.75rem] bg-card p-6"
-      style={{ "--hue": missionHue(mission.category), "--i": index } as CSSProperties}
+      style={{ "--hue": missionHue(mission.category), "--i": index % 12 } as CSSProperties}
     >
       <Target level={LEVEL[mission.difficulty] ?? 1} done={Boolean(mission.completedAt)} />
       <span className="flex items-center justify-between text-sm font-semibold">
