@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { DashboardSummary } from "@workspace/api-client-react";
 import { Flame } from "lucide-react";
 import { Link } from "wouter";
@@ -8,8 +8,14 @@ import { useCountUp, useWatchPointer } from "@/components/practice/ui";
 import { readStored } from "@/lib/stored";
 import { ownFace } from "@/pages/portfolio/pass";
 import { PLANS_KEY } from "@/pages/scenario/plans";
-import { FLOORS, floorOf, isNew, signFor, type Room } from "./look";
+import { FLOORS, ROOMS, floorOf, isNew, signFor, type Room } from "./look";
 import { SCENES } from "./scenes";
+
+/** Takes you to a section further down the page. */
+const jumpTo = (id: string) => ({
+  href: `#${id}`,
+  onClick: (e: MouseEvent) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" }); },
+});
 
 function Window({ room, index, sign, lit, onEnter }: { room: Room; index: number; sign: string; lit: boolean; onEnter: () => void }) {
   const [near, setNear] = useState(false);
@@ -39,7 +45,7 @@ export function Building({ summary }: { summary: DashboardSummary }) {
   const [plans] = useState(() => readStored(PLANS_KEY, 0));
   const areas = new Map(summary.areas.map((a) => [a.area as string, a]));
   const isLit = (id: string) => (id === "scenario" ? plans > 0 : !!areas.get(id)?.used);
-  const lights = FLOORS.flatMap((f) => f.rooms).filter((r) => isLit(r.id)).length;
+  const lights = ROOMS.filter((r) => isLit(r.id)).length;
 
   // You wait on the floor you used last.
   const [floor, setFloor] = useState(() => floorOf(summary.recentActivity[0]?.area ?? "simulations"));
@@ -52,18 +58,18 @@ export function Building({ summary }: { summary: DashboardSummary }) {
         <div className="db-words">
           <h1 className="db-title font-bold">{isNew(summary) ? "Welcome" : "Welcome back"}</h1>
           <p className="mt-5 max-w-sm text-lg font-semibold leading-snug text-pretty md:mb-9">
-            {lights === 0 ? "Twelve rooms to practice in. Use one, and its light comes on."
-              : lights === 12 ? "All twelve rooms are lit. You've used everything here."
-              : `${lights} of 12 rooms lit. Use a new one, and its light comes on.`}
+            {lights === 0 ? `${ROOMS.length} rooms to practice in. Use one, and its light comes on.`
+              : lights === ROOMS.length ? `All ${lights} rooms are lit. You've used everything here.`
+              : `${lights} of ${ROOMS.length} rooms lit. Use a new one, and its light comes on.`}
           </p>
         </div>
         <div className="db-roof">
-          <Link href="/insights" className="db-board bg-white" style={{ "--i": 0 } as CSSProperties}>
+          <a {...jumpTo("skills")} className="db-board bg-white" style={{ "--i": 0 } as CSSProperties}>
             <span className="font-bold leading-tight md:text-lg">Overall score</span>
             <span className="db-figure">{formatScore(score)}</span>
             <span className="font-semibold leading-tight">{!summary.communicationScore ? "Finish one to get it" : trend ? `${trend > 0 ? "Up" : "Down"} ${Math.abs(trend)} this week` : "Out of 100"}</span>
-          </Link>
-          <a href="#week" onClick={(e) => { e.preventDefault(); document.getElementById("week")?.scrollIntoView({ behavior: "smooth", block: "center" }); }} className="db-board bg-[#FFC72C]" style={{ "--i": 1 } as CSSProperties}>
+          </a>
+          <a {...jumpTo("week")} className="db-board bg-[#FFC72C]" style={{ "--i": 1 } as CSSProperties}>
             <span className="flex items-center justify-between gap-1 font-bold leading-tight md:text-lg">Day streak <Flame className="db-flame h-6 w-6" data-on={streak > 0 || undefined} aria-hidden="true" /></span>
             <span className="db-figure">{streak}</span>
             <span className="font-semibold leading-tight">{!streak ? "Practice to start it" : summary.week.at(-1)?.count ? "Done for today" : "Practice to keep it"}</span>
@@ -81,8 +87,8 @@ export function Building({ summary }: { summary: DashboardSummary }) {
         {FLOORS.map(({ label, rooms }, i) => (
           <section key={label} className="db-floor" aria-label={label}>
             <h2 className="db-slab">{label}</h2>
-            <div className="db-rooms">
-              {rooms.map((room, j) => <Window key={room.id} room={room} index={i * 4 + j} lit={isLit(room.id)} sign={signFor(room.id, areas.get(room.id), plans)} onEnter={() => setFloor(i)} />)}
+            <div className="db-rooms" style={{ "--rooms": rooms.length } as CSSProperties}>
+              {rooms.map((room) => <Window key={room.id} room={room} index={ROOMS.indexOf(room)} lit={isLit(room.id)} sign={signFor(room.id, areas.get(room.id), plans)} onEnter={() => setFloor(i)} />)}
             </div>
           </section>
         ))}

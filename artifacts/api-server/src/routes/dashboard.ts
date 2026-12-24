@@ -23,7 +23,7 @@ const router = Router();
 
 const LATEST = 7;
 
-type Area = "simulations" | "arena" | "missions" | "dissector" | "observatory" | "library" | "models" | "vault" | "goals" | "insights" | "portfolio";
+type Area = "simulations" | "arena" | "missions" | "dissector" | "observatory" | "library" | "models" | "vault" | "goals" | "portfolio";
 type Item = { id: number; area: Area; title: string; description: string; href: string; score?: number; createdAt: Date };
 
 const newestFirst = (a: Item, b: Item) => b.createdAt.getTime() - a.createdAt.getTime();
@@ -260,7 +260,6 @@ router.get("/summary", async (_req, res): Promise<void> => {
       db.select({ total: count(), done: countWhere(sql`${userGoalsTable.isCompleted}`) }).from(userGoalsTable),
     ]);
 
-  const overall = progress.scores.communicationScore;
   const areas: { area: Area; count: number; total?: number; used: boolean }[] = [
     { area: "simulations", count: progress.totalSimulations, used: activity.some((a) => a.area === "simulations") },
     { area: "arena", count: arena.total, used: arena.total > 0 },
@@ -271,7 +270,6 @@ router.get("/summary", async (_req, res): Promise<void> => {
     { area: "models", count: models.total, used: models.custom > 0 },
     { area: "vault", count: vault.total, used: vault.touched + progress.drills > 0 },
     { area: "goals", count: goals.done, total: goals.total, used: goals.total > 0 },
-    { area: "insights", count: overall, used: overall > 0 },
     { area: "portfolio", count: progress.patternUses.length, used: progress.attempts > 0 },
   ];
 

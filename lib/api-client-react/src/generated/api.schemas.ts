@@ -26,7 +26,6 @@ export const Area = {
   models: "models",
   vault: "vault",
   goals: "goals",
-  insights: "insights",
   portfolio: "portfolio",
 } as const;
 
@@ -411,60 +410,6 @@ export interface PatternMasteryNode {
   masteryLevel: number;
   category: string;
   connectedTo: number[];
-}
-
-export interface UserScores {
-  communicationScore: number;
-  fluencyScore: number;
-  adaptabilityScore: number;
-  patternMasteryScore: number;
-  vocabularyScore: number;
-  engagementScore: number;
-  weeklyTrend: number;
-  monthlyTrend: number;
-}
-
-export type RecommendationType =
-  (typeof RecommendationType)[keyof typeof RecommendationType];
-
-export const RecommendationType = {
-  simulation: "simulation",
-  mission: "mission",
-  pattern: "pattern",
-  vocabulary: "vocabulary",
-} as const;
-
-export type RecommendationPriority =
-  (typeof RecommendationPriority)[keyof typeof RecommendationPriority];
-
-export const RecommendationPriority = {
-  high: "high",
-  medium: "medium",
-  low: "low",
-} as const;
-
-export interface Recommendation {
-  id: number;
-  type: RecommendationType;
-  title: string;
-  reason: string;
-  priority: RecommendationPriority;
-  resourceId?: number | null;
-}
-
-export type HeatmapEntryCategory =
-  (typeof HeatmapEntryCategory)[keyof typeof HeatmapEntryCategory];
-
-export const HeatmapEntryCategory = {
-  strength: "strength",
-  developing: "developing",
-  weakness: "weakness",
-} as const;
-
-export interface HeatmapEntry {
-  skill: string;
-  score: number;
-  category: HeatmapEntryCategory;
 }
 
 export type ListSimulationsParams = {

@@ -29,9 +29,9 @@ export function Progress() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
           <div>
-            <h3 className="text-3xl font-bold tracking-tight">Insights</h3>
-            <p className="mt-3 text-lg text-muted-foreground text-pretty">Six scores show where you're strong and where you slip, and suggest what to practice next.</p>
-            <p className="mt-6"><FeatureLink href="/insights">See Insights</FeatureLink></p>
+            <h3 className="text-3xl font-bold tracking-tight">Your scores</h3>
+            <p className="mt-3 text-lg text-muted-foreground text-pretty">Six scores on your Dashboard show where you're strong and where you slip. Next to them is what to practice next.</p>
+            <p className="mt-6"><FeatureLink href="/dashboard">See your scores</FeatureLink></p>
           </div>
           <div>
             <dl className="space-y-4">

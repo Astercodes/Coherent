@@ -3,17 +3,13 @@ import type { DashboardSummary } from "@workspace/api-client-react";
 import { ArrowRight, BarChart3, Library, MessageSquare } from "lucide-react";
 import { Link } from "wouter";
 import { Person } from "@/components/practice/person";
-import { SKILLS, faceOf } from "@/pages/insights/look";
-import { roomOf } from "./look";
+import { SKILLS, faceOf, roomOf } from "./look";
 
 /** Your five skills in a race to 100. */
 export function Race({ summary }: { summary: DashboardSummary }) {
   return (
-    <section className="rounded-[2rem] bg-white p-6 text-[#0D0D0D] md:p-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="db-h2">How you're coming across</h2>
-        <Link href="/insights" className="db-more">See insights</Link>
-      </div>
+    <section id="skills" className="rounded-[2rem] bg-white p-6 text-[#0D0D0D] md:p-10">
+      <h2 className="db-h2">How you're coming across</h2>
       <ul className="mt-6 space-y-2">
         {SKILLS.map(({ key, name, color }, i) => {
           const score = summary[key];

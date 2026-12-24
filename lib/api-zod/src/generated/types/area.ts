@@ -18,6 +18,5 @@ export const Area = {
   models: "models",
   vault: "vault",
   goals: "goals",
-  insights: "insights",
   portfolio: "portfolio",
 } as const;

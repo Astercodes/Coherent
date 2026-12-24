@@ -21,7 +21,6 @@ import type {
   DashboardSummary,
   DissectionResult,
   HealthStatus,
-  HeatmapEntry,
   ListMissionsParams,
   ListSimulationsParams,
   ListVaultPatternsParams,
@@ -33,7 +32,6 @@ import type {
   Pattern,
   PatternMasteryNode,
   Portfolio,
-  Recommendation,
   ScenarioSearchBody,
   ScenarioSearchResult,
   ScoreTimelinePoint,
@@ -42,7 +40,6 @@ import type {
   SimulationFeedback,
   SimulationMessageResponse,
   SimulationSession,
-  UserScores,
   VaultStats,
   VocabularyEntry,
 } from "./api.schemas";
@@ -1904,231 +1901,6 @@ export function useGetPatternMastery<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getGetPatternMasteryQueryOptions(options);
-
-  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
-    queryKey: QueryKey;
-  };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-/**
- * @summary Get all communication scores for the user
- */
-export const getGetInsightScoresUrl = () => {
-  return `/api/insights/scores`;
-};
-
-export const getInsightScores = async (
-  options?: RequestInit,
-): Promise<UserScores> => {
-  return customFetch<UserScores>(getGetInsightScoresUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getGetInsightScoresQueryKey = () => {
-  return [`/api/insights/scores`] as const;
-};
-
-export const getGetInsightScoresQueryOptions = <
-  TData = Awaited<ReturnType<typeof getInsightScores>>,
-  TError = ErrorType<unknown>,
->(options?: {
-  query?: UseQueryOptions<
-    Awaited<ReturnType<typeof getInsightScores>>,
-    TError,
-    TData
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
-
-  const queryKey = queryOptions?.queryKey ?? getGetInsightScoresQueryKey();
-
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getInsightScores>>
-  > = ({ signal }) => getInsightScores({ signal, ...requestOptions });
-
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getInsightScores>>,
-    TError,
-    TData
-  > & { queryKey: QueryKey };
-};
-
-export type GetInsightScoresQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getInsightScores>>
->;
-export type GetInsightScoresQueryError = ErrorType<unknown>;
-
-/**
- * @summary Get all communication scores for the user
- */
-
-export function useGetInsightScores<
-  TData = Awaited<ReturnType<typeof getInsightScores>>,
-  TError = ErrorType<unknown>,
->(options?: {
-  query?: UseQueryOptions<
-    Awaited<ReturnType<typeof getInsightScores>>,
-    TError,
-    TData
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
-  const queryOptions = getGetInsightScoresQueryOptions(options);
-
-  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
-    queryKey: QueryKey;
-  };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-/**
- * @summary Get personalized improvement recommendations
- */
-export const getGetRecommendationsUrl = () => {
-  return `/api/insights/recommendations`;
-};
-
-export const getRecommendations = async (
-  options?: RequestInit,
-): Promise<Recommendation[]> => {
-  return customFetch<Recommendation[]>(getGetRecommendationsUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getGetRecommendationsQueryKey = () => {
-  return [`/api/insights/recommendations`] as const;
-};
-
-export const getGetRecommendationsQueryOptions = <
-  TData = Awaited<ReturnType<typeof getRecommendations>>,
-  TError = ErrorType<unknown>,
->(options?: {
-  query?: UseQueryOptions<
-    Awaited<ReturnType<typeof getRecommendations>>,
-    TError,
-    TData
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
-
-  const queryKey = queryOptions?.queryKey ?? getGetRecommendationsQueryKey();
-
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getRecommendations>>
-  > = ({ signal }) => getRecommendations({ signal, ...requestOptions });
-
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getRecommendations>>,
-    TError,
-    TData
-  > & { queryKey: QueryKey };
-};
-
-export type GetRecommendationsQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getRecommendations>>
->;
-export type GetRecommendationsQueryError = ErrorType<unknown>;
-
-/**
- * @summary Get personalized improvement recommendations
- */
-
-export function useGetRecommendations<
-  TData = Awaited<ReturnType<typeof getRecommendations>>,
-  TError = ErrorType<unknown>,
->(options?: {
-  query?: UseQueryOptions<
-    Awaited<ReturnType<typeof getRecommendations>>,
-    TError,
-    TData
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
-  const queryOptions = getGetRecommendationsQueryOptions(options);
-
-  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
-    queryKey: QueryKey;
-  };
-
-  return { ...query, queryKey: queryOptions.queryKey };
-}
-
-/**
- * @summary Get skill strength vs weakness heatmap data
- */
-export const getGetSkillHeatmapUrl = () => {
-  return `/api/insights/heatmap`;
-};
-
-export const getSkillHeatmap = async (
-  options?: RequestInit,
-): Promise<HeatmapEntry[]> => {
-  return customFetch<HeatmapEntry[]>(getGetSkillHeatmapUrl(), {
-    ...options,
-    method: "GET",
-  });
-};
-
-export const getGetSkillHeatmapQueryKey = () => {
-  return [`/api/insights/heatmap`] as const;
-};
-
-export const getGetSkillHeatmapQueryOptions = <
-  TData = Awaited<ReturnType<typeof getSkillHeatmap>>,
-  TError = ErrorType<unknown>,
->(options?: {
-  query?: UseQueryOptions<
-    Awaited<ReturnType<typeof getSkillHeatmap>>,
-    TError,
-    TData
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}) => {
-  const { query: queryOptions, request: requestOptions } = options ?? {};
-
-  const queryKey = queryOptions?.queryKey ?? getGetSkillHeatmapQueryKey();
-
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getSkillHeatmap>>> = ({
-    signal,
-  }) => getSkillHeatmap({ signal, ...requestOptions });
-
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getSkillHeatmap>>,
-    TError,
-    TData
-  > & { queryKey: QueryKey };
-};
-
-export type GetSkillHeatmapQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getSkillHeatmap>>
->;
-export type GetSkillHeatmapQueryError = ErrorType<unknown>;
-
-/**
- * @summary Get skill strength vs weakness heatmap data
- */
-
-export function useGetSkillHeatmap<
-  TData = Awaited<ReturnType<typeof getSkillHeatmap>>,
-  TError = ErrorType<unknown>,
->(options?: {
-  query?: UseQueryOptions<
-    Awaited<ReturnType<typeof getSkillHeatmap>>,
-    TError,
-    TData
-  >;
-  request?: SecondParameter<typeof customFetch>;
-}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
-  const queryOptions = getGetSkillHeatmapQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

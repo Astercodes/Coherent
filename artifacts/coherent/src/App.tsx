@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Route, Router as WouterRouter, Switch } from "wouter";
+import { Redirect, Route, Router as WouterRouter, Switch } from "wouter";
 import { PageErrorBoundary } from "@/components/layout/error-boundary";
 import MainLayout from "@/components/layout/main-layout";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -23,7 +23,6 @@ const Vault = lazy(() => import("@/pages/vault"));
 const Dissector = lazy(() => import("@/pages/dissector"));
 const Scenario = lazy(() => import("@/pages/scenario"));
 const Portfolio = lazy(() => import("@/pages/portfolio"));
-const Insights = lazy(() => import("@/pages/insights"));
 const Goals = lazy(() => import("@/pages/goals"));
 const Arena = lazy(() => import("@/pages/arena"));
 const Observatory = lazy(() => import("@/pages/observatory/index"));
@@ -86,7 +85,7 @@ function Workspace() {
             <Route path="/dissector" component={Dissector} />
             <Route path="/scenario" component={Scenario} />
             <Route path="/portfolio" component={Portfolio} />
-            <Route path="/insights" component={Insights} />
+            <Route path="/insights"><Redirect to="/dashboard" replace /></Route>
             <Route path="/goals" component={Goals} />
             <Route path="/arena" component={Arena} />
             <Route path="/observatory" component={Observatory} />
