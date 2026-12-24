@@ -1,11 +1,14 @@
 /* Library. Real shelves, with books you pull out by the spine. */
 
 .lb-title { font-size: clamp(4.5rem, 30cqw, 10rem); line-height: 0.82; padding-bottom: 0.16em; letter-spacing: -0.06em; margin-left: -0.05em; }
-.lb-search { display: flex; min-height: 3.75rem; min-width: 0; flex: 1; align-items: center; gap: 0.75rem; border-radius: 99px; padding: 0 0.5rem 0 1.5rem; background: #fff; cursor: text; }
-.lb-search input { min-width: 0; flex: 1; background: transparent; font-size: 1.125rem; font-weight: 600; outline: none; }
+.lb-search { display: flex; min-height: 4.25rem; min-width: 0; flex: 1; align-items: center; gap: 0.75rem; border-radius: 99px; padding: 0 0.5rem 0 1.5rem; background: #fff; cursor: text; }
+.lb-search input { min-width: 0; flex: 1; background: transparent; font-size: 1.125rem; font-weight: 600; text-overflow: ellipsis; outline: none; }
 .lb-search input::placeholder { color: rgb(13 13 13 / 0.62); }
 .lb-search input::-webkit-search-cancel-button { display: none; }
 .lb-search:has(input:focus-visible) { box-shadow: 0 0 0 4px #0d0d0d; }
+.lb-add { width: 4.25rem; min-height: 4.25rem; flex-shrink: 0; }
+.lb-add span { display: none; }
+@container (min-width: 27rem) { .lb-add { width: auto; padding: 0 1.75rem; } .lb-add span { display: inline; } }
 
 /* ── Someone reading ── */
 .lb-reading { position: relative; aspect-ratio: 560 / 330; }
