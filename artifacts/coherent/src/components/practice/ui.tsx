@@ -78,7 +78,7 @@ export function FaceChoice<T extends string>({ legend, name, options, value, onC
 }
 
 /** Makes the people inside `ref` watch the pointer, wherever it is on the page. */
-export function useWatchPointer(ref: RefObject<HTMLElement | null>) {
+export function useWatchPointer(ref: RefObject<HTMLElement | SVGElement | null>) {
   useEffect(() => {
     const look = (e: PointerEvent) => {
       const el = ref.current;

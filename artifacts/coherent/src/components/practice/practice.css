@@ -46,6 +46,19 @@
 .ar-say-me { transform-origin: 100% 100%; animation: ar-say-me 0.4s cubic-bezier(0.34, 1.4, 0.64, 1); }
 @keyframes ar-say-me { from { opacity: 0; transform: scale(0.7); } }
 
+/* ── Forms, on white or bright panels ── */
+.ar-mode { display: flex; min-width: 0; min-height: 4rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem; border-radius: 1.25rem; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.ar-mode:hover { background: rgb(13 13 13 / 0.08); }
+.ar-mode:has(:checked) { background: #0d0d0d; color: #fff; }
+.ar-mode svg { transition: transform 0.45s cubic-bezier(0.34, 1.6, 0.64, 1); }
+.ar-mode:has(:checked) svg { transform: translateY(-1px) scale(1.12); }
+.ar-mode:has(:focus-visible), .ar-drop:has(:focus-visible) { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+.ar-field { display: block; width: 100%; border-radius: 1.25rem; padding: 1rem 1.25rem; background: rgb(13 13 13 / 0.07); font-size: 1.125rem; font-weight: 600; line-height: 1.45; outline: none; transition: box-shadow 0.2s; }
+.ar-field::placeholder { color: rgb(13 13 13 / 0.66); }
+.ar-field:focus-visible { box-shadow: inset 0 0 0 3px #0d0d0d; }
+.ar-drop { position: relative; display: flex; height: 11rem; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed rgb(13 13 13 / 0.35); border-radius: 1.25rem; padding: 1rem; text-align: center; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.ar-drop:hover, .ar-drop[data-over] { border-color: #0d0d0d; background: hsl(var(--secondary)); }
+
 /* ── Patterns in order ── */
 .ar-link { --tip: 0.8rem; display: flex; min-height: 2.5rem; align-items: center; margin-right: calc(var(--tip) * -1 + 4px); padding: 0.25rem calc(var(--tip) + 0.75rem); background: #0d0d0d; color: #fff; font-size: 0.9375rem; font-weight: 700; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%); }
 .ar-link:first-child { padding-left: 1rem; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); }

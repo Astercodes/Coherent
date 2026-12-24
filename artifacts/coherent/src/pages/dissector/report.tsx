@@ -7,7 +7,8 @@ import { BackButton, useWatchPointer } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
 import { DetailDialog } from "./detail";
 import { connectorDetail, patternDetail, phraseDetail, structureDetail, toneShiftDetail, vocabularyDetail } from "./details";
-import { KINDS, toneFace, toneLook, type Analysis, type AutoSaveResult, type Detail, type Kind } from "./look";
+import { KINDS, type Kind } from "@/components/practice/kinds";
+import { toneFace, toneLook, type Analysis, type AutoSaveResult, type Detail } from "./look";
 import { TextSheet } from "./sheet";
 import { Template } from "./template";
 

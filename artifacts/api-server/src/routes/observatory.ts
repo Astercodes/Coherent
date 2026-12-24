@@ -295,6 +295,7 @@ Rules:
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 3000,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: prompt }],
     });
     const raw = (completion.choices[0]?.message?.content ?? "")
@@ -404,6 +405,7 @@ Return ONLY this JSON:
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 1000,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: prompt }],
     });
     const raw = (completion.choices[0]?.message?.content ?? "")
@@ -490,6 +492,7 @@ router.post("/sessions/:id/labs/observation", async (req, res): Promise<void> =>
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 1000,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: `Generate 5 deep observation questions for someone studying this content. Questions should surface hidden patterns, unstated assumptions, missing evidence, and emotional transitions — things most readers miss.
 
 Content: "${content?.slice(0, 1500) ?? ""}"
@@ -593,6 +596,7 @@ router.post("/sessions/:id/labs/socratic", async (req, res): Promise<void> => {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 800,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: `You are Socrates. The student claims: "${statement}"
 
 Generate 4 probing Socratic questions that challenge hidden assumptions, surface counterexamples, reveal definitional gaps, and force deeper thinking. Be intellectually relentless but not hostile.
@@ -645,6 +649,7 @@ router.post("/sessions/:id/labs/concept", async (req, res): Promise<void> => {
   const completion = await openai.chat.completions.create({
     model: "gpt-5.1",
     max_completion_tokens: 2000,
+    response_format: { type: "json_object" },
     messages: [{ role: "user", content: `Extract 4-6 key concepts from this content. Each concept should be clearly defined with examples, connections to related ideas, and practice questions.
 
 Content: "${content?.slice(0, 2000) ?? ""}"
@@ -732,6 +737,7 @@ router.post("/sessions/:id/labs/challenge", async (req, res): Promise<void> => {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 1200,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: `Create 3 thinking challenges based on this content — easy, medium, and hard. These are real-world application scenarios requiring genuine intellectual effort, NOT knowledge quizzes.
 
 Content: "${content?.slice(0, 1500) ?? ""}"
@@ -755,6 +761,7 @@ Return ONLY JSON:
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 500,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: `Evaluate this response to a thinking challenge. Score the depth, originality, and practical application.
 
 Challenge: "${challenge}"
@@ -799,6 +806,7 @@ router.post("/sessions/:id/labs/reconstruct", async (req, res): Promise<void> =>
   const completion = await openai.chat.completions.create({
     model: "gpt-5.1",
     max_completion_tokens: 800,
+    response_format: { type: "json_object" },
     messages: [{ role: "user", content: `The user studied this content and reconstructed it from memory without looking.
 
 Original: "${content?.slice(0, 1500) ?? ""}"
@@ -842,6 +850,7 @@ router.post("/sessions/:id/labs/debate", async (req, res): Promise<void> => {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 1200,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: `Generate a balanced, intellectually rigorous debate on this concept.
 
 Concept: "${concept}"
@@ -960,6 +969,7 @@ Write the ${cType} directly — no preamble, no meta-commentary. Format it clear
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 600,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: `Evaluate this creative intellectual work produced after studying content.
 
 Creation type: ${creationType ?? "framework"}
@@ -1001,6 +1011,7 @@ router.post("/sessions/:id/labs/wisdom", async (req, res): Promise<void> => {
   const completion = await openai.chat.completions.create({
     model: "gpt-5.1",
     max_completion_tokens: 500,
+    response_format: { type: "json_object" },
     messages: [{ role: "user", content: `Refine this raw insight into a timeless, memorable principle.
 
 Raw insight: "${insight}"

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import { KINDS, type Kind } from "./look";
+import { KINDS, type Kind } from "@/components/practice/kinds";
 
 /** One message, reading top to bottom, cut into the six kinds of thing the Dissector looks for. */
 const PARTS: { kind: Kind; text: string; what: string }[] = [

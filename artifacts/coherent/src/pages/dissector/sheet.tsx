@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { cutText } from "./cut";
-import { KINDS, type Analysis, type Detail, type Kind } from "./look";
+import { KINDS, type Kind } from "@/components/practice/kinds";
+import type { Analysis, Detail } from "./look";
 
 /** The original words, with everything that was found coloured in where it was found. */
 export function TextSheet({ result, onOpen }: { result: Analysis; onOpen: (detail: Detail) => void }) {

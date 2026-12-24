@@ -1,5 +1,6 @@
 import type { DissectionResult } from "@workspace/api-client-react";
 import { FileText, Link2, MessagesSquare, Mic, Upload, type LucideIcon } from "lucide-react";
+import type { Kind } from "@/components/practice/kinds";
 import { restingFace, type EmotionState } from "@/components/practice/person";
 
 export type Analysis = DissectionResult & {
@@ -12,20 +13,8 @@ export type Analysis = DissectionResult & {
 
 export type AutoSaveResult = { saved: number; breakdown: Record<string, number> };
 
-export type Kind = "pattern" | "phrase" | "connector" | "structure" | "tone_shift" | "vocabulary";
-
 /** One found thing, opened up. */
 export type Detail = { kind: Kind; name: string; content: string; explanation?: string; example?: string; practice: string };
-
-/** Each kind keeps its colour wherever it appears: the example, the text, the results and the dialog. */
-export const KINDS: Record<Kind, { one: string; many: string; hue: string }> = {
-  pattern: { one: "Pattern", many: "Patterns", hue: "#FF6A4A" },
-  phrase: { one: "Phrase", many: "Phrases", hue: "#5AA2FF" },
-  connector: { one: "Connector", many: "Connectors", hue: "#2DD4BF" },
-  structure: { one: "Structure", many: "Structures", hue: "#B98CFF" },
-  tone_shift: { one: "Tone shift", many: "Tone shifts", hue: "#FFC72C" },
-  vocabulary: { one: "Vocabulary", many: "Vocabulary", hue: "#FF7AB8" },
-};
 
 export type InputMode = "text" | "url" | "file" | "audio" | "conversation";
 

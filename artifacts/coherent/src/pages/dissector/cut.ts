@@ -1,4 +1,5 @@
-import type { Analysis, Detail, Kind } from "./look";
+import type { Kind } from "@/components/practice/kinds";
+import type { Analysis, Detail } from "./look";
 import { phraseDetail, patternDetail, connectorDetail, vocabularyDetail } from "./details";
 
 export type Piece = { text: string; detail?: Detail };
