@@ -3,10 +3,8 @@ import { apiFetch, postJson } from "@/lib/api";
 
 export type ToneProfile = { primary: string; secondary: string; arc: string[]; formality: string; energy: string };
 
-export type Model = {
-  id: number; name: string; slug: string; category: string; styleSummary: string; strengths: string[]; signatureTraits: string[];
-  overviewText: string; toneProfile: ToneProfile | null; patternCount: number; contentCount: number; isCustom: boolean;
-};
+/** What the gallery knows about someone. */
+export type Model = { id: number; name: string; slug: string; category: string; country: string; styleSummary: string; tone?: string | null; patternCount: number; isCustom: boolean };
 export type Match = Model & { matchReason?: string };
 
 export type Pattern = {
@@ -16,12 +14,18 @@ export type Pattern = {
 export type Material = {
   id: number; title: string; sourceType: string; url: string | null; description: string; isSystem: boolean; isExtracted: boolean; addedBy: string | null;
 };
-export type FullModel = Model & { patterns: Pattern[]; content: Material[] };
+export type FullModel = Model & {
+  strengths: string[]; signatureTraits: string[]; overviewText: string; toneProfile: ToneProfile | null; contentCount: number;
+  patterns: Pattern[]; content: Material[];
+};
+
+/** The filters the gallery had, so that coming back from someone's page returns to them. */
+export const gallery = { search: "" };
 
 export const modelsKey = ["models"];
 export const modelKey = (slug: string) => ["models", slug];
 
-export const useModels = () => useQuery({ queryKey: modelsKey, queryFn: async () => (await apiFetch("/api/models")).json() as Promise<Model[]> });
+export const useModels = () => useQuery({ queryKey: modelsKey, queryFn: async () => (await apiFetch("/api/models")).json() as Promise<Model[]>, staleTime: 60_000 });
 export const useModel = (slug: string) => useQuery({
   queryKey: modelKey(slug),
   queryFn: async () => (await apiFetch(`/api/models/${slug}`, { quiet: true })).json() as Promise<FullModel>,

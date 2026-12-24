@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { connection, databaseUrl } from "@workspace/db";
 import { seedCollections } from "./seed-collections";
 import { seedLibrary } from "./seed-library";
+import { seedPeople } from "./seed-people";
 import { seedPractice } from "./seed-practice";
 import { seedProfiles } from "./seed-profiles";
 
@@ -31,6 +32,7 @@ try {
   console.log(await seedPractice());
   console.log(await seedLibrary());
   console.log(await seedProfiles());
+  console.log(await seedPeople());
   console.log(await seedCollections());
   if (packTo && connection.dump) await writeFile(packTo, await connection.dump());
 } finally {

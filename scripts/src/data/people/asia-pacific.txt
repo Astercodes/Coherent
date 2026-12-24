@@ -1,0 +1,666 @@
+# IN
+Mahatma Gandhi|act|Lawyer who led a nonviolent campaign for independence|Quiet voice, plain words, one symbolic act at a time|image,values|Mahatma Gandhi
+Rabindranath Tagore|ent|Poet who was the first Asian to win a Nobel Prize, in 1913|Musical, universal and tender|lyric,vision|Rabindranath Tagore
+B. R. Ambedkar|pol|Jurist who led the drafting of India's constitution|Precise argument against caste|argue,truth|B. R. Ambedkar
+Jawaharlal Nehru|pol|Independence leader and first prime minister|Literary, hopeful, slightly professorial|vision,lyric|Jawaharlal Nehru
+A. P. J. Abdul Kalam|edu|Engineer who became president and loved meeting students|Asks young people to repeat their dreams aloud|call,vision|A. P. J. Abdul Kalam
+Swami Vivekananda|fai|Monk whose 1893 Chicago speech introduced many to Hinduism|Opened with "sisters and brothers" and won the room|bridge,bold|Swami Vivekananda
+Sarojini Naidu|pol|Poet and independence leader called the Nightingale of India|Lyrical and witty from the platform|lyric,wit|Sarojini Naidu
+Narendra Modi|pol|Prime minister since 2014|Slogans, pauses and questions to the crowd|call,simple|Narendra Modi
+Shashi Tharoor|pol|Writer, former UN official and politician|Ornate vocabulary and sharp debating|argue,wit|Shashi Tharoor
+Shah Rukh Khan|ent|Actor known as the king of Bollywood|Self-mocking charm|wit,humble|Shah Rukh Khan
+Arundhati Roy|ent|Novelist who won the Booker Prize for The God of Small Things|Lyrical anger|image,truth|Arundhati Roy
+Sachin Tendulkar|spo|Cricketer who scored 100 international centuries|Gentle and grateful|humble,discipline|Sachin Tendulkar
+Kiran Bedi|act|First woman officer in the Indian Police Service|Brisk, disciplined advice|discipline,plain|Kiran Bedi
+Ratan Tata|biz|Industrialist who led the Tata Group|Soft-spoken decency|values,humble|Ratan Tata
+Kailash Satyarthi|act|Campaigner against child labour who shared the 2014 Nobel Peace Prize|Story after story of one child|story,rally|Kailash Satyarthi
+Indira Gandhi|pol|First woman prime minister of India|Short, commanding slogans|simple,bold|Indira Gandhi
+Sadhguru|fai|Yoga teacher who founded the Isha Foundation|Jokes and riddling analogies|image,wit|Sadhguru
+Amartya Sen|tho|Economist who won the 1998 Nobel Prize|Courteous, layered reasoning|argue,evidence|Amartya Sen
+# PK
+Muhammad Ali Jinnah|pol|Lawyer who founded Pakistan|Icy precision in a tailored suit|argue,dignity|Muhammad Ali Jinnah
+Benazir Bhutto|pol|First woman to lead a modern Muslim-majority country|Fiery on the stage, polished in interviews|stake,rally|Benazir Bhutto
+Abdul Sattar Edhi|com|Humanitarian who built a volunteer ambulance network|Barely spoke of himself|humble,compassion|Abdul Sattar Edhi
+Allama Iqbal|ent|Poet and philosopher|Verses that call the self to rise|lyric,vision|Muhammad Iqbal
+Faiz Ahmed Faiz|ent|Poet of love and protest|Soft tone, revolutionary meaning|lyric,truth|Faiz Ahmad Faiz
+Imran Khan|pol|Cricket captain who became prime minister|Off-the-cuff sporting stories|story,bold|Imran Khan
+Asma Jahangir|act|Lawyer who co-founded the Human Rights Commission of Pakistan|Fearless, laughing defiance|truth,wit|Asma Jahangir
+Nusrat Fateh Ali Khan|ent|Qawwali singer who reached the world|Builds one line to ecstasy|repeat,lyric|Nusrat Fateh Ali Khan
+Abdus Salam|edu|Physicist who shared the 1979 Nobel Prize|Pleads for science in poorer countries|vision,evidence|Abdus Salam
+Saadat Hasan Manto|ent|Short story writer of Partition|Shocks with a single line|truth,simple|Saadat Hasan Manto
+Sharmeen Obaid-Chinoy|med|Film-maker who won two Academy Awards|Lets survivors speak|listen,compassion|Sharmeen Obaid-Chinoy
+Wasim Akram|spo|Cricketer known as the sultan of swing|Easy humour and craft tips|teach,wit|Wasim Akram
+Mukhtar Mai|act|Survivor who took her attackers to court and opened schools|Plain words, great courage|stake,simple|Mukhtar Mai
+Bano Qudsia|ent|Novelist who wrote Raja Gidh|Reflective moral storytelling|story,values|Bano Qudsia
+Jahangir Khan|spo|Squash player who won 555 matches in a row|Modest about dominance|humble,discipline|Jahangir Khan
+Mohsin Hamid|ent|Novelist who wrote The Reluctant Fundamentalist|Speaks straight to "you"|question,stake|Mohsin Hamid
+Arfa Karim|edu|Computer prodigy who became a Microsoft professional at nine|Bright, fearless curiosity|curiosity,bold|Arfa Karim
+Arshad Nadeem|spo|Javelin thrower who won Olympic gold in 2024|Humble village pride|humble,identity|Arshad Nadeem
+Muniba Mazari|act|Artist and speaker who uses a wheelchair|Turns pain into punchlines and purpose|reframe,stake|Muniba Mazari
+# BD
+Muhammad Yunus|biz|Economist who founded Grameen Bank and won the 2006 Nobel Peace Prize|Simple stories about tiny loans|story,reframe|Muhammad Yunus
+Sheikh Mujibur Rahman|pol|Independence leader and founding president|Thunderous, rhythmic speech without notes|rally,repeat|Sheikh Mujibur Rahman
+Kazi Nazrul Islam|ent|Rebel poet and composer|Explosive rhythm|bold,lyric|Kazi Nazrul Islam
+Fazle Hasan Abed|com|Founder of the development organisation BRAC|Quiet, practical ambition|humble,data|Fazle Hasan Abed
+Begum Rokeya|edu|Writer who founded a school for Muslim girls|Satire that turns the tables|satire,teach|Begum Rokeya
+Shakib Al Hasan|spo|Cricketer and long-time leading all-rounder|Unbothered and confident|bold,calm|Shakib Al Hasan
+Taslima Nasrin|act|Doctor and writer living in exile|Uncompromising|truth,stake|Taslima Nasrin
+Fazlur Rahman Khan|edu|Engineer who made modern skyscrapers possible|Technology in service of people|teach,values|Fazlur Rahman Khan
+Lalon|fai|Mystic singer|Riddles about the body and the soul|question,lyric|Lalon
+Jasimuddin|ent|Poet of village life|Folk simplicity|story,plain|Jasimuddin
+Humayun Ahmed|ent|Novelist and film-maker|Conversational, comic and sad|wit,character|Humayun Ahmed
+Rizwana Hasan|act|Environmental lawyer|Precise and persistent|argue,evidence|Rizwana Hasan
+Angela Gomes|com|Founder of a rural women's group, Banchte Shekha|Learned from the women she served|listen,compassion|Angela Gomes
+Zainul Abedin|ent|Painter of the 1943 famine|Bare sketches that accuse|image,truth|Zainul Abedin
+Mashrafe Mortaza|spo|Cricket captain who played through injury|Big brother's honesty|team,plain|Mashrafe Mortaza
+Selina Hossain|ent|Novelist who writes on the 1971 war|Humane national memory|story,identity|Selina Hossain
+Tareque Masud|ent|Director of The Clay Bird|Gentle questions about faith|question,compassion|Tareque Masud
+Tahmima Anam|ent|Novelist who wrote A Golden Age|Family scenes inside great events|detail,story|Tahmima Anam
+Shahidul Alam|med|Photographer who founded Drik|Insists on telling one's own story|identity,truth|Shahidul Alam
+Runa Laila|ent|Singer in many languages|Sparkling stagecraft|lyric,bridge|Runa Laila
+# LK
+Sirimavo Bandaranaike|pol|World's first woman prime minister|Resolute and motherly|stake,identity|Sirimavo Bandaranaike
+Kumar Sangakkara|spo|Cricketer whose 2011 Cowdrey lecture was widely praised|Eloquent, layered and personal|identity,story|Kumar Sangakkara
+Michael Ondaatje|ent|Sri Lankan-born novelist who wrote The English Patient|Fragments and hush|detail,silence|Michael Ondaatje
+Muttiah Muralitharan|spo|Cricketer with a record 800 Test wickets|Smiling simplicity|humble,wit|Muttiah Muralitharan
+Arjuna Ranatunga|spo|Captain who won the 1996 World Cup|Stood his ground|bold,team|Arjuna Ranatunga
+Shehan Karunatilaka|ent|Novelist who won the Booker Prize for The Seven Moons of Maali Almeida|Gallows humour|satire,wit|Shehan Karunatilaka
+Christopher Weeramantry|pol|Judge at the International Court of Justice|Moral law in clear prose|values,argue|Christopher Weeramantry
+A. T. Ariyaratne|com|Founder of the Sarvodaya movement|Gentle village wisdom|proverb,compassion|A. T. Ariyaratne
+Lasantha Wickrematunge|med|Editor whose last column foretold his own murder|Unflinching|truth,stake|Lasantha Wickrematunge
+Susanthika Jayasinghe|spo|Sprinter who won an Olympic medal in 2000|Raw and outspoken|stake,truth|Susanthika Jayasinghe
+Geoffrey Bawa|ent|Architect of tropical modernism|Let buildings speak|silence,detail|Geoffrey Bawa
+Chandrika Kumaratunga|pol|First woman president of Sri Lanka|Emotional appeals for peace|stake,bridge|Chandrika Kumaratunga
+Anuk Arudpragasam|ent|Novelist who wrote A Passage North|Long, meditative sentences|silence,question|Anuk Arudpragasam
+Lester James Peries|ent|Director who founded a national cinema|Quiet realism|detail,compassion|Lester James Peries
+Mahela Jayawardene|spo|Cricketer and coach|Calm strategist|calm,team|Mahela Jayawardene
+Ananda Coomaraswamy|tho|Philosopher and historian of Indian art|Learned bridge between cultures|bridge,teach|Ananda Coomaraswamy
+Radhika Coomaraswamy|act|Lawyer who was a UN advocate for children in war|Measured urgency|evidence,compassion|Radhika Coomaraswamy
+Otara Gunewardene|biz|Founder of the Odel stores and animal welfare advocate|Practical optimism|values,plain|Otara Gunewardene
+Sybil Wettasinghe|ent|Children's author and illustrator|Playful village tales|story,wit|Sybil Wettasinghe
+Jacqueline Fernandez|ent|Actor who was Miss Universe Sri Lanka|Bubbly positivity|wit,compassion|Jacqueline Fernandez
+# NP
+Tenzing Norgay|spo|Climber who first reached Everest's summit with Edmund Hillary|Modest teamwork|humble,team|Tenzing Norgay
+Pasang Lhamu Sherpa|spo|First Nepali woman to climb Everest|Insisted on her right to try|stake,truth|Pasang Lhamu Sherpa
+Anuradha Koirala|act|Founder of Maiti Nepal, which rescues trafficked girls|Asks listeners to think of the girls as daughters|compassion,question|Anuradha Koirala
+Laxmi Prasad Devkota|ent|Poet who wrote Muna Madan|Folk metre, deep feeling|lyric,compassion|Laxmi Prasad Devkota
+Bhanubhakta Acharya|ent|Poet who brought the Ramayana into Nepali|Sacred story in everyday words|plain,story|Bhanubhakta Acharya
+Nirmal Purja|spo|Climber who summited the 14 highest peaks in under seven months|Military drive, big claims delivered|bold,discipline|Nirmal Purja
+Manjushree Thapa|ent|Author of Forget Kathmandu|Candid political essays|truth,detail|Manjushree Thapa
+Samrat Upadhyay|ent|Author of Arresting God in Kathmandu|Quiet domestic tension|detail,silence|Samrat Upadhyay
+Mahabir Pun|edu|Teacher who brought wireless internet to mountain villages|Homespun can-do|plain,teach|Mahabir Pun
+Pushpa Basnet|com|Social worker who cares for children of prisoners|Affectionate and direct|compassion,story|Pushpa Basnet
+Sanduk Ruit|hea|Eye surgeon who made cataract surgery affordable|Joy in one bandage coming off|story,compassion|Sanduk Ruit
+B. P. Koirala|pol|Writer and first elected prime minister|Democratic conviction with literary ease|values,story|B. P. Koirala
+Arniko|ent|Artist who took Nepali style to China|Craft across borders|bridge,detail|Araniko
+Kami Rita Sherpa|spo|Climber with the most Everest ascents|Unassuming|humble,plain|Kami Rita
+Prabal Gurung|biz|Fashion designer|Style with social purpose|identity,values|Prabal Gurung
+Ani Choying Drolma|fai|Buddhist nun and singer who funds girls' schools|Peaceful frankness|calm,lyric|Ani Choying Drolma
+Mira Rai|spo|Trail runner from a remote village|Laughing determination|stake,wit|Mira Rai
+Parijat|ent|Novelist who wrote Blue Mimosa|Bleak honesty|truth,silence|Parijat (writer)
+Narayan Gopal|ent|Singer called the emperor of voice|Aching restraint|lyric,silence|Narayan Gopal
+Bidya Devi Bhandari|pol|First woman president of Nepal|Formal advocacy for women|dignity,values|Bidya Devi Bhandari
+# AF
+Khaled Hosseini|ent|Kabul-born doctor who wrote The Kite Runner|Accessible, heartfelt storytelling|story,compassion|Khaled Hosseini
+Rumi|fai|Thirteenth-century poet believed to have been born in Balkh|Short verses of longing|image,lyric|Rumi
+Malalai Joya|act|Activist who denounced warlords in the 2003 assembly|Ninety seconds of fearless speech|truth,bold|Malalai Joya
+Rashid Khan|spo|Cricketer who captained Afghanistan|Joyful confidence|bold,identity|Rashid Khan
+Shabana Basij-Rasikh|edu|Founder of a girls' boarding school|Childhood stories of secret schools|stake,vision|Shabana Basij-Rasikh
+Ahmad Shah Massoud|pol|Commander known as the Lion of Panjshir|Thoughtful, poetic calm|calm,identity|Ahmad Shah Massoud
+Fawzia Koofi|pol|Politician and women's rights advocate|Survivor's candour at the table|stake,argue|Fawzia Koofi
+Sima Samar|hea|Doctor who led the Afghan human rights commission|Blunt and practical|truth,values|Sima Samar
+Hamid Karzai|pol|President from 2004 to 2014|Courtly, multilingual appeals to unity|bridge,dignity|Hamid Karzai
+Atiq Rahimi|ent|Novelist who won the Prix Goncourt for The Patience Stone|Sparse, whispered confession|silence,truth|Atiq Rahimi
+Nadia Anjuman|ent|Poet from Herat who died in 2005|Trapped song|lyric,stake|Nadia Anjuman
+Niloofar Rahmani|act|First woman fixed-wing pilot in the Afghan air force|Soldier's directness|stake,discipline|Niloofar Rahmani
+Rohullah Nikpai|spo|Taekwondo fighter who won Afghanistan's first Olympic medal|Dedicated it to peace|humble,values|Rohullah Nikpai
+Ahmad Zahir|ent|Singer often compared to Elvis|Romantic charisma|lyric,bold|Ahmad Zahir
+Roya Mahboob|biz|Entrepreneur behind the girls' robotics team|Persistent optimism|vision,rally|Roya Mahboob
+Nadia Hashimi|ent|Paediatrician and novelist of Afghan descent|Women's stories across generations|story,compassion|Nadia Hashimi
+Zarifa Ghafari|pol|One of Afghanistan's first women mayors|Defiant and young|truth,bold|Zarifa Ghafari
+Nadia Nadim|spo|Footballer who fled as a child and became a doctor|Fast, funny, driven|reframe,discipline|Nadia Nadim
+Aryana Sayeed|ent|Singer and women's advocate|Sings where it is forbidden|bold,truth|Aryana Sayeed
+Jamal al-Din al-Afghani|tho|Nineteenth-century reformer|Persuasion from city to city|argue,rally|Jamal al-Din al-Afghani
+# CN
+Confucius|tho|Teacher whose sayings are gathered in the Analects|Short exchanges that make you think|proverb,values|Confucius
+Laozi|tho|Sage linked to the Tao Te Ching|Paradox and stillness|contrast,simple|Laozi
+Sun Tzu|tho|Strategist linked to The Art of War|Compressed, practical rules|simple,argue|Sun Tzu
+Lu Xun|ent|Writer who modernised Chinese fiction|Bitter, brilliant allegory|satire,image|Lu Xun
+Jack Ma|biz|Teacher who founded Alibaba|Jokes about rejection|reframe,wit|Jack Ma
+Yao Ming|spo|Basketball Hall of Famer|Gentle, clever humour|wit,bridge|Yao Ming
+Sun Yat-sen|pol|Doctor who led the 1911 revolution|Three clear principles|simple,vision|Sun Yat-sen
+Tu Youyou|hea|Scientist who won the 2015 Nobel Prize for a malaria drug|Credits the team and old books|humble,evidence|Tu Youyou
+Li Na|spo|Tennis player who won two Grand Slam singles titles|Hilarious victory speeches|wit,plain|Li Na
+Mo Yan|ent|Novelist who won the Nobel Prize in Literature in 2012|A storyteller's memories of his mother|story,character|Mo Yan
+Jackie Chan|ent|Hong Kong actor and stuntman|Physical comedy and tales of broken bones|wit,story|Jackie Chan
+Bruce Lee|ent|Martial artist raised in Hong Kong|Philosophy in one image, water|image,bold|Bruce Lee
+Zhang Yimou|ent|Director of Raise the Red Lantern|Speaks in colour|image,detail|Zhang Yimou
+Lang Lang|ent|Pianist|Boyish passion|bold,stake|Lang Lang
+Liu Cixin|ent|Author of The Three-Body Problem|Cool, immense ideas|curiosity,vision|Liu Cixin
+Li Ka-shing|biz|Hong Kong businessman|Frugal, cautious advice|discipline,plain|Li Ka-shing
+Eileen Chang|ent|Writer of Love in a Fallen City|Glittering disillusion|detail,wit|Eileen Chang
+Qiu Jin|act|Poet and revolutionary who called for women's freedom|Swashbuckling speeches|rally,lyric|Qiu Jin
+Dong Mingzhu|biz|Businesswoman who led Gree|Unyielding directness|bold,discipline|Dong Mingzhu
+Lang Ping|spo|Volleyball player and coach who won Olympic gold as both|Demanding, then motherly|team,discipline|Lang Ping
+# JP
+Hayao Miyazaki|ent|Director of Spirited Away|Grumbling wisdom and wonder|curiosity,truth|Hayao Miyazaki
+Haruki Murakami|ent|Novelist who wrote Norwegian Wood|Plain, dreamlike conversation|image,plain|Haruki Murakami
+Akira Kurosawa|ent|Director of Seven Samurai|Exacting storyteller|detail,story|Akira Kurosawa
+Marie Kondo|biz|Organising consultant who asks what sparks joy|One gentle question|simple,question|Marie Kondo
+Shinzo Abe|pol|Longest-serving prime minister of Japan|Rehearsed, three-part messages|simple,vision|Shinzo Abe
+Naomi Osaka|spo|Tennis player who won four Grand Slam singles titles|Shy, funny, open about mental health|stake,wit|Naomi Osaka
+Shohei Ohtani|spo|Baseball player who both pitches and hits|Polite focus|humble,discipline|Shohei Ohtani
+Akio Morita|biz|Co-founder of Sony|Bridges two business cultures with humour|bridge,story|Akio Morita
+Soichiro Honda|biz|Founder of Honda|Praises failure|reframe,plain|Soichiro Honda
+Yoko Ono|ent|Artist and peace campaigner|Tiny instructions that open the mind|simple,question|Yoko Ono
+Kazuo Inamori|biz|Founder of Kyocera|Moral lessons for managers|values,discipline|Kazuo Inamori
+Kenzaburo Oe|ent|Novelist who won the Nobel Prize in Literature in 1994|Searching, self-critical|question,stake|Kenzaburō Ōe
+Ichiro Suzuki|spo|Baseball player in the Hall of Fame|Dry jokes and deep routine|discipline,wit|Ichiro Suzuki
+Matsuo Basho|ent|Haiku poet|Three lines and a silence|silence,image|Matsuo Bashō
+Yayoi Kusama|ent|Artist known for polka dots and mirror rooms|Obsession turned into invitation|repeat,stake|Yayoi Kusama
+Sadako Ogata|pol|Diplomat who led the UN refugee agency|Calm, practical courage|calm,compassion|Sadako Ogata
+Kiichiro Toyoda|biz|Founder of Toyota Motor|Improvement as habit|discipline,curiosity|Kiichiro Toyoda
+Hideo Kojima|ent|Game designer of Metal Gear Solid|Cinematic enthusiasm|story,curiosity|Hideo Kojima
+Shinya Yamanaka|hea|Doctor who shared the 2012 Nobel Prize for stem cell work|Honest about false starts|reframe,teach|Shinya Yamanaka
+# KR
+RM|ent|Leader of BTS who spoke at the United Nations|Reflective, asks "what is your name?"|question,stake|RM (musician)
+Bong Joon-ho|ent|Director of Parasite|Playful, disarming acceptance speeches|wit,humble|Bong Joon Ho
+Ban Ki-moon|pol|Diplomat who led the United Nations|Careful and tireless|calm,bridge|Ban Ki-moon
+Kim Dae-jung|pol|President who won the 2000 Nobel Peace Prize|Forgiveness and patience|bridge,values|Kim Dae-jung
+King Sejong|edu|Ruler who created the Korean alphabet|Explained why ordinary people must read|teach,compassion|Sejong the Great
+Han Kang|ent|Novelist who won the Nobel Prize in Literature in 2024|Quiet voice on violence|silence,compassion|Han Kang
+Son Heung-min|spo|Footballer who has captained Tottenham and South Korea|Tearful sincerity and smiles|humble,team|Son Heung-min
+Kim Yuna|spo|Figure skater who won Olympic gold in 2010|Cool grace|calm,discipline|Yuna Kim
+Chung Ju-yung|biz|Farmer's son who founded Hyundai|"Have you tried it?"|question,bold|Chung Ju-yung
+Youn Yuh-jung|ent|Actor who won an Academy Award for Minari|Tart, grandmotherly jokes|wit,plain|Youn Yuh-jung
+Park Chan-wook|ent|Director of Oldboy|Dark irony|satire,detail|Park Chan-wook
+Yu Gwan-sun|act|Student who joined the 1919 independence protests|Young defiance|truth,rally|Yu Gwan-sun
+Psy|ent|Singer of Gangnam Style|Laughs at himself first|wit,call|Psy
+Lee Kun-hee|biz|Chairman who transformed Samsung|"Change everything but your family"|bold,vision|Lee Kun-hee
+Faker|spo|League of Legends player Lee Sang-hyeok|Composed modesty|calm,humble|Faker (gamer)
+Hwang Dong-hyuk|ent|Creator of Squid Game|Social anger as a game|satire,story|Hwang Dong-hyuk
+Lee Soo-man|biz|Producer who founded SM Entertainment|Systems and big claims|vision,bold|Lee Soo-man
+Kim Yeon-koung|spo|Volleyball captain|Fierce belief in the team|team,rally|Kim Yeon-koung
+Jo Su-mi|ent|Soprano|Glittering warmth|lyric,wit|Sumi Jo
+Moon Jae-in|pol|Lawyer who was president from 2017 to 2022|Gentle, listening manner|listen,calm|Moon Jae-in
+# TW
+Ang Lee|ent|Director of Crouching Tiger, Hidden Dragon|Soft-spoken humility|humble,bridge|Ang Lee
+Tsai Ing-wen|pol|Law professor who was the first woman president|Measured and resolute|calm,values|Tsai Ing-wen
+Audrey Tang|pol|Programmer who became digital minister|Playful openness|listen,curiosity|Audrey Tang
+Jensen Huang|biz|Tainan-born engineer who co-founded Nvidia|Leather-jacket showmanship and candour about hardship|bold,reframe|Jensen Huang
+Morris Chang|biz|Engineer who founded TSMC|Long-view lessons|teach,discipline|Morris Chang
+Cheng Yen|fai|Buddhist nun who founded the charity Tzu Chi|Short daily teachings|simple,compassion|Cheng Yen
+Teresa Teng|ent|Singer loved across Asia|Tender hush|lyric,silence|Teresa Teng
+Jay Chou|ent|Singer and songwriter|Mumbled cool|lyric,plain|Jay Chou
+Yuan T. Lee|edu|Chemist who shared the 1986 Nobel Prize|Science as citizenship|teach,values|Yuan T. Lee
+Hou Hsiao-hsien|ent|Director of A City of Sadness|Distance and patience|silence,detail|Hou Hsiao-hsien
+Tai Tzu-ying|spo|Badminton player who was long ranked number one|Relaxed honesty|calm,wit|Tai Tzu-ying
+Lin Hwai-min|ent|Choreographer who founded Cloud Gate|Tells how dance reached the fields|story,image|Lin Hwai-min
+Pai Hsien-yung|ent|Author of Taipei People|Elegant loss|detail,compassion|Pai Hsien-yung
+Chen Shu-chu|com|Vegetable seller who gave away her savings|"Money is worth something only when you give it"|simple,humble|Chen Shu-chu
+Tsai Ming-liang|ent|Director of Vive L'Amour|Stillness|silence,question|Tsai Ming-liang
+San Mao|ent|Travel writer who wrote Stories of the Sahara|Chatty adventure|story,curiosity|Sanmao (writer)
+Kuo Hsing-chun|spo|Weightlifter who won Olympic gold in 2020|Helped a rival who injured her|reframe,compassion|Kuo Hsing-chun
+Lung Ying-tai|ent|Essayist and former culture minister|Provokes, then consoles|question,truth|Lung Ying-tai
+Terry Gou|biz|Founder of Foxconn|Commander's maxims|discipline,bold|Terry Gou
+Jimmy Liao|ent|Picture-book author|Few words, much feeling|image,silence|Jimmy Liao
+# ID
+Sukarno|pol|Independence leader and first president|Theatrical oratory that asked the crowd to answer|call,vision|Sukarno
+Pramoedya Ananta Toer|ent|Novelist who composed This Earth of Mankind aloud in prison|Epic memory|story,truth|Pramoedya Ananta Toer
+Kartini|edu|Letter writer who called for girls' education|Longing, reasoned letters|stake,argue|Kartini
+Joko Widodo|pol|Furniture maker who was president from 2014 to 2024|Everyman visits and few words|plain,listen|Joko Widodo
+Abdurrahman Wahid|fai|Muslim scholar who became president|Jokes for tolerance|wit,bridge|Abdurrahman Wahid
+Mohammad Hatta|pol|Independence leader and first vice-president|Sober and economical|argue,values|Mohammad Hatta
+Sri Mulyani Indrawati|pol|Economist and finance minister|Clear, emotional case for reform|data,stake|Sri Mulyani
+Najwa Shihab|med|Journalist and talk show host|Rhymed closings and hard questions|question,lyric|Najwa Shihab
+Susi Pudjiastuti|biz|Seafood entrepreneur who became fisheries minister|Blunt and salty|bold,plain|Susi Pudjiastuti
+Anggun|ent|Singer of Snow on the Sahara|Poised in many languages|bridge,lyric|Anggun
+Butet Manurung|edu|Founder of a school for forest people|Learned before teaching|listen,teach|Butet Manurung
+Taufik Hidayat|spo|Badminton player who won Olympic gold in 2004|Swagger|bold,wit|Taufik Hidayat
+Susi Susanti|spo|Badminton player who won Indonesia's first Olympic gold|Discipline and tears|discipline,identity|Susi Susanti
+Chairil Anwar|ent|Poet who wrote Aku|Raw, short outbursts|bold,simple|Chairil Anwar
+Christine Hakim|ent|Actor known for Tjoet Nja' Dhien|Quiet authority|dignity,character|Christine Hakim
+Joe Taslim|ent|Actor and former judo athlete|Friendly focus|discipline,humble|Joe Taslim
+Eka Kurniawan|ent|Novelist who wrote Beauty Is a Wound|Tall tales with teeth|satire,story|Eka Kurniawan
+Nadiem Makarim|biz|Founder of Gojek who became education minister|Start-up plain talk|vision,plain|Nadiem Makarim
+Iwan Fals|ent|Singer of protest songs|Street-level sympathy|truth,lyric|Iwan Fals
+Rich Brian|ent|Rapper who began online as a teenager|Deadpan|wit,identity|Rich Brian
+# MY
+Mahathir Mohamad|pol|Doctor who was twice prime minister|Mild tone, sharp barbs|argue,satire|Mahathir Mohamad
+P. Ramlee|ent|Actor, director and singer|Comedy with heart|character,wit|P. Ramlee
+Michelle Yeoh|ent|Actor who won an Academy Award for Everything Everywhere All at Once|Gracious encouragement|rally,humble|Michelle Yeoh
+Lee Chong Wei|spo|Badminton player who won three Olympic silvers|Honest about heartbreak|reframe,humble|Lee Chong Wei
+Nicol David|spo|Squash player who won eight world titles|Sunny discipline|discipline,calm|Nicol David
+Tunku Abdul Rahman|pol|Independence leader and first prime minister|Genial, cried "Merdeka" seven times|repeat,bridge|Tunku Abdul Rahman
+Anwar Ibrahim|pol|Former prisoner who became prime minister|Quotes scripture and Shakespeare|rally,argue|Anwar Ibrahim
+Tan Twan Eng|ent|Novelist who wrote The Garden of Evening Mists|Meditative elegance|detail,silence|Tan Twan Eng
+Tony Fernandes|biz|Founder of AirAsia|Cheerful risk-taker|bold,wit|Tony Fernandes
+Ambiga Sreenevasan|act|Lawyer who led the Bersih election movement|Firm, reasoned and calm|argue,calm|Ambiga Sreenevasan
+Yasmin Ahmad|ent|Director of Sepet|Humour across race and faith|compassion,bridge|Yasmin Ahmad
+Lat|ent|Cartoonist of The Kampung Boy|Affectionate teasing|wit,detail|Lat (cartoonist)
+Jimmy Choo|biz|Shoemaker|Respect for teachers and craft|humble,discipline|Jimmy Choo
+Zeti Akhtar Aziz|pol|Economist who led the central bank|Unruffled precision|calm,data|Zeti Akhtar Aziz
+Usman Awang|ent|Poet|Gentle social verse|lyric,compassion|Usman Awang
+Sheikh Muszaphar Shukor|edu|Surgeon who was the first Malaysian in space|Wide-eyed inspiration|curiosity,rally|Sheikh Muszaphar Shukor
+Pandelela Rinong|spo|Diver from Sarawak who won an Olympic medal|Shy and thankful|humble,identity|Pandelela Rinong
+Hannah Yeoh|pol|Lawyer and politician|Friendly directness|plain,values|Hannah Yeoh
+Robert Kuok|biz|Trader who built a sugar and hotel empire|Mother's advice and patience|proverb,values|Robert Kuok
+# SG
+S. Rajaratnam|pol|Journalist who wrote the national pledge|A nation in one paragraph|vision,simple|S. Rajaratnam
+Tharman Shanmugaratnam|pol|Economist elected president in 2023|Images like "a trampoline, not a net"|image,calm|Tharman Shanmugaratnam
+Goh Chok Tong|pol|Prime minister from 1990 to 2004|Consultative and mild|listen,calm|Goh Chok Tong
+Joseph Schooling|spo|Swimmer who won Singapore's first Olympic gold|Relaxed belief|bold,humble|Joseph Schooling
+Tommy Koh|pol|Diplomat who led the talks on the law of the sea|Patient consensus|bridge,teach|Tommy Koh
+Kevin Kwan|ent|Novelist who wrote Crazy Rich Asians|Gossip with footnotes|satire,detail|Kevin Kwan
+JJ Lin|ent|Singer and songwriter|Earnest melody|lyric,humble|JJ Lin
+Stefanie Sun|ent|Singer|Down-to-earth|plain,lyric|Stefanie Sun
+Ho Kwon Ping|biz|Founder of Banyan Tree|Reflective essays on business|values,question|Ho Kwon Ping
+Halimah Yacob|pol|Union lawyer who was the first woman president|Kindly and practical|compassion,plain|Halimah Yacob
+Kishore Mahbubani|tho|Diplomat and writer on Asia's rise|Provocative questions|question,bold|Kishore Mahbubani
+Edwin Thumboo|ent|Poet of Ulysses by the Merlion|Civic myth-making|identity,image|Edwin Thumboo
+Anthony Chen|ent|Director of Ilo Ilo|Small family truths|detail,compassion|Anthony Chen
+Goh Keng Swee|pol|Economist who shaped Singapore's industry|Dry practicality|data,plain|Goh Keng Swee
+Fandi Ahmad|spo|Footballer|Warm humility|humble,team|Fandi Ahmad
+Olivia Lum|biz|Orphan who founded Hyflux|Rags-to-riches drive|stake,discipline|Olivia Lum
+Catherine Lim|ent|Writer of Little Ironies|Polite, pointed satire|satire,question|Catherine Lim
+Ivan Heng|ent|Actor and director who founded Wild Rice|Flamboyant wit|character,wit|Ivan Heng
+Yip Pin Xiu|spo|Swimmer with several Paralympic golds|Bright advocacy|reframe,rally|Yip Pin Xiu
+# PH
+José Rizal|act|Doctor and novelist whose books stirred a nation|Satire with a reformer's heart|satire,values|José Rizal
+Manny Pacquiao|spo|Boxer who won world titles in eight divisions|Smiling faith|humble,stake|Manny Pacquiao
+Corazon Aquino|pol|Widow who led the People Power Revolution|Calm moral simplicity|stake,calm|Corazon Aquino
+Maria Ressa|med|Journalist who shared the 2021 Nobel Peace Prize|Urgent facts, bright energy|evidence,rally|Maria Ressa
+Lea Salonga|ent|Singer who won a Tony Award for Miss Saigon|Clear, disciplined warmth|lyric,discipline|Lea Salonga
+Hidilyn Diaz|spo|Weightlifter who won the first Philippine Olympic gold|Tears and thanks|stake,humble|Hidilyn Diaz
+Carlos P. Romulo|pol|Diplomat who signed the UN Charter|Small man's jokes, grand language|wit,vision|Carlos P. Romulo
+Miriam Defensor Santiago|pol|Judge and senator|Rapid insults and scholarship|wit,bold|Miriam Defensor Santiago
+Carlos Yulo|spo|Gymnast who won two golds in 2024|Quiet joy|calm,discipline|Carlos Yulo
+Pia Wurtzbach|com|Miss Universe 2015 and HIV awareness advocate|Prepared, quick answers|simple,values|Pia Wurtzbach
+Vice Ganda|ent|Comedian and host|Teasing speed|wit,call|Vice Ganda
+Lualhati Bautista|ent|Novelist who wrote Dekada '70|A mother's awakening|stake,truth|Lualhati Bautista
+Jaime Sin|fai|Cardinal who called people to the streets in 1986|A radio appeal and a pun on his name|rally,wit|Jaime Sin
+Efren Reyes|spo|Pool player known as the Magician|Bashful genius|humble,plain|Efren Reyes
+Lino Brocka|ent|Director of Manila in the Claws of Light|Angry compassion|truth,compassion|Lino Brocka
+F. Sionil José|ent|Novelist of the Rosales saga|Moral bluntness|truth,story|F. Sionil José
+Tony Tan Caktiong|biz|Founder of Jollibee|Learns from failure cheerfully|reframe,plain|Tony Tan Caktiong
+Leni Robredo|pol|Lawyer who was vice-president|Listening and quiet resolve|listen,values|Leni Robredo
+Catriona Gray|com|Miss Universe 2018|Poised gratitude|calm,compassion|Catriona Gray
+Nora Aunor|ent|Actor known for Himala|Speaks with her eyes|silence,stake|Nora Aunor
+# TH
+King Bhumibol Adulyadej|pol|King from 1946 to 2016|Quiet parables such as sufficiency|image,values|Bhumibol Adulyadej
+Buakaw Banchamek|spo|Kickboxer|Respect and routine|discipline,humble|Buakaw Banchamek
+Apichatpong Weerasethakul|ent|Director who won the Palme d'Or for Uncle Boonmee|Sleepy wonder|silence,curiosity|Apichatpong Weerasethakul
+Ajahn Chah|fai|Buddhist teacher of the forest tradition|Jokes and jungle images|image,wit|Ajahn Chah
+Buddhadasa Bhikkhu|fai|Monk who explained Buddhism in plain language|Strips away the extra|plain,question|Ajahn Buddhadasa
+Lisa|ent|Rapper of Blackpink|Gleaming confidence|bold,humble|Lisa (rapper)
+Tony Jaa|ent|Martial arts actor of Ong-Bak|Lets movement speak|discipline,silence|Tony Jaa
+Pornthip Rojanasunand|hea|Forensic scientist|Bold evidence|evidence,truth|Porntip Rojanasunan
+Mechai Viravaidya|hea|Campaigner who promoted condoms with humour|Laughter as public health|wit,teach|Mechai Viravaidya
+Panipak Wongpattanakit|spo|Taekwondo fighter who won two Olympic golds|Fun and grit|discipline,wit|Panipak Wongpattanakit
+Ratchanok Intanon|spo|Badminton player who won the world title at 18|Sweet honesty|humble,stake|Ratchanok Intanon
+Pridi Banomyong|pol|Lawyer who helped lead the 1932 revolution|Constitutional idealism|argue,vision|Pridi Banomyong
+Puey Ungphakorn|edu|Economist who wrote on life from womb to tomb|Decency in numbers|values,plain|Puey Ungphakorn
+Khaosai Galaxy|spo|Boxer with a long world title reign|Straightforward|plain,discipline|Khaosai Galaxy
+Kukrit Pramoj|pol|Writer and prime minister|Aristocratic wit|wit,satire|Kukrit Pramoj
+Sulak Sivaraksa|act|Buddhist social critic|Mischievous dissent|truth,wit|Sulak Sivaraksa
+Dhanin Chearavanont|biz|Businessman who leads CP Group|Long-term proverbs|proverb,vision|Dhanin Chearavanont
+Paradorn Srichaphan|spo|Tennis player who bowed to every side of the court|Courtesy as signature|dignity,humble|Paradorn Srichaphan
+Ariya Jutanugarn|spo|Golfer who won two major titles|Smiles before every shot|calm,reframe|Ariya Jutanugarn
+Sunthorn Phu|ent|Poet of Phra Aphai Mani|Adventure in verse|story,lyric|Sunthorn Phu
+# VN
+Thich Nhat Hanh|fai|Monk who taught mindfulness|One breath, one sentence|calm,simple|Thích Nhất Hạnh
+Ho Chi Minh|pol|Revolutionary who declared independence in 1945|Asked the crowd, "Can you hear me?"|plain,question|Ho Chi Minh
+Nguyen Du|ent|Poet of The Tale of Kieu|Sympathy in perfect verse|compassion,lyric|Nguyễn Du
+Vo Nguyen Giap|pol|General and former history teacher|Teacher's explanations of strategy|teach,discipline|Võ Nguyên Giáp
+Trinh Cong Son|ent|Songwriter of anti-war songs|Lullabies for a wounded country|lyric,compassion|Trịnh Công Sơn
+Ngo Bao Chau|edu|Mathematician who won the Fields Medal|Quiet curiosity|curiosity,humble|Ngô Bảo Châu
+Phan Thi Kim Phuc|act|Woman known from a 1972 war photograph|Testimony of forgiveness|stake,reframe|Phan Thi Kim Phuc
+Trung Trac|act|Leader, with her sister, of a revolt in the year 40|Oath before battle|rally,identity|Trưng sisters
+Hoang Xuan Vinh|spo|Shooter who won Vietnam's first Olympic gold|Soldierly calm|calm,discipline|Hoàng Xuân Vinh
+Nguyen Thi Binh|pol|Diplomat who signed the 1973 Paris accords|Soft voice, hard line|calm,argue|Nguyễn Thị Bình
+Le Ly Hayslip|ent|Author of When Heaven and Earth Changed Places|Memoir as peace-making|stake,bridge|Le Ly Hayslip
+Bao Ninh|ent|Novelist who wrote The Sorrow of War|Broken memory|truth,detail|Bảo Ninh
+Pham Nhat Vuong|biz|Founder of Vingroup|National ambition|vision,identity|Phạm Nhật Vượng
+Ho Xuan Huong|ent|Poet famed for double meanings|Naughty wit against men's rules|wit,satire|Hồ Xuân Hương
+H'Hen Niê|com|Ede woman who was a Miss Universe finalist|Bright, humble origin story|identity,stake|H'Hen Niê
+Nguyen Quang Hai|spo|Footballer|Unassuming star|humble,team|Nguyễn Quang Hải (footballer, born 1997)
+Tran Anh Hung|ent|Director of The Scent of Green Papaya|Senses before words|detail,silence|Tran Anh Hung
+Viet Thanh Nguyen|ent|Vietnamese-born novelist who wrote The Sympathizer|Sardonic double vision|satire,argue|Viet Thanh Nguyen
+Duong Thu Huong|ent|Novelist who wrote Paradise of the Blind|Furious honesty|truth,detail|Dương Thu Hương
+Tran Hung Dao|pol|General who called officers to resist the Mongols|A proclamation that shames and inspires|rally,question|Trần Hưng Đạo
+# KH
+Norodom Sihanouk|pol|King and independence leader|High-pitched, playful marathon speeches|character,wit|Norodom Sihanouk
+Loung Ung|act|Author of First They Killed My Father|A child's view of terror|stake,detail|Loung Ung
+Rithy Panh|ent|Director of The Missing Picture|Clay figures for lost memory|image,truth|Rithy Panh
+Vann Nath|ent|Painter who survived S-21 prison|Quiet witness|evidence,silence|Vann Nath
+Haing S. Ngor|ent|Doctor and survivor who won an Academy Award for The Killing Fields|Lived truth|stake,compassion|Haing S. Ngor
+Dith Pran|med|Photojournalist who survived the Khmer Rouge|"One time is too many"|simple,truth|Dith Pran
+Sinn Sisamouth|ent|Singer of the golden age|Velvet melancholy|lyric,calm|Sinn Sisamouth
+Ros Serey Sothea|ent|Singer called the golden voice|Bright longing|lyric,stake|Ros Serey Sothea
+Kem Sokha|pol|Opposition politician and rights advocate|Town-hall patience|listen,values|Kem Sokha
+Mu Sochua|pol|Politician and women's rights advocate|Direct courage|truth,rally|Mu Sochua
+Sorn Seavmey|spo|Taekwondo fighter who won Cambodia's first Asian Games gold|Family pride|humble,discipline|Sorn Seavmey
+Arn Chorn-Pond|act|Musician who revives traditional arts|Tears, flute and laughter|stake,reframe|Arn Chorn-Pond
+Maha Ghosananda|fai|Monk who led peace walks|Step by step|simple,compassion|Preah Maha Ghosananda
+Youk Chhang|edu|Researcher who documents the genocide|Archive as justice|evidence,values|Youk Chhang
+Aki Ra|act|Former child soldier who clears landmines|Unvarnished|plain,reframe|Aki Ra
+Chut Wutty|act|Forest activist killed in 2012|Fearless on the ground|truth,rally|Chut Wutty
+Vannda|ent|Rapper of Time to Rise|Heritage with a beat|identity,bold|VannDa
+Sophiline Cheam Shapiro|ent|Choreographer of Cambodian classical dance|Tradition retold|identity,teach|Sophiline Cheam Shapiro
+Kosal Khiev|ent|Spoken word poet|Prison to poetry|stake,lyric|Kosal Khiev
+# MM
+Aung San Suu Kyi|pol|Leader who won the 1991 Nobel Peace Prize and later faced criticism over the Rohingya|Upright, aphoristic calm|values,dignity|Aung San Suu Kyi
+Aung San|pol|Independence leader|Impatient, plain honesty|plain,rally|Aung San
+U Thant|pol|Teacher who led the United Nations from 1961 to 1971|Buddhist composure|calm,bridge|U Thant
+Zoya Phan|act|Karen activist and author|Refugee's testimony|stake,truth|Zoya Phan
+Cynthia Maung|hea|Doctor who runs a clinic for refugees|Service over speech|humble,compassion|Cynthia Maung
+Aung La Nsang|spo|Mixed martial arts champion|Grounded gratitude|humble,identity|Aung La Nsang
+Zarganar|ent|Dentist turned comedian who was jailed|Punning defiance|satire,wit|Zarganar
+Min Ko Naing|act|Leader of the 1988 student uprising|Steadfast poetry|rally,lyric|Min Ko Naing
+Win Tin|med|Journalist imprisoned for 19 years|Kept wearing his blue shirt|truth,image|Win Tin
+Pascal Khoo Thwe|ent|Author of From the Land of Green Ghosts|Lyrical memoir|story,detail|Pascal Khoo Thwe
+Charles Maung Bo|fai|Cardinal who pleads for peace|Biblical appeals|compassion,rally|Charles Maung Bo
+Thant Myint-U|tho|Historian who wrote The River of Lost Footsteps|History made personal|teach,story|Thant Myint-U
+Ma Thida|ent|Surgeon and writer jailed for her views|Dry resilience|truth,wit|Ma Thida
+Khin Ohmar|act|Democracy activist|Insistent advocacy|argue,rally|Khin Ohmar
+Wai Wai Nu|act|Rohingya lawyer and former prisoner|Bridge-building courage|bridge,stake|Wai Wai Nu
+Khin Myo Chit|ent|Writer in English and Burmese|Gently comic|wit,identity|Khin Myo Chit
+Wa Lone|med|Reuters reporter jailed for exposing a massacre|Thumbs-up optimism|evidence,calm|Wa Lone
+S. N. Goenka|fai|Mandalay-born teacher of Vipassana meditation|Deep, repeated instructions|repeat,calm|S. N. Goenka
+Mingun Sayadaw|fai|Monk who recited scriptures from memory|Stillness and learning|discipline,calm|Mingun Sayadaw
+# IR
+Omar Khayyam|ent|Poet and astronomer|Four lines about time and wine|simple,question|Omar Khayyam
+Hafez|ent|Poet of Shiraz|Teasing love and mockery of hypocrites|wit,lyric|Hafez
+Ferdowsi|ent|Poet of the Shahnameh|Epic pride|story,identity|Ferdowsi
+Avicenna|hea|Physician who wrote The Canon of Medicine|Ordered reasoning|argue,evidence|Avicenna
+Saadi|ent|Poet who wrote that humans are limbs of one body|Moral tales in graceful prose|story,compassion|Saadi Shirazi
+Shirin Ebadi|act|Judge and lawyer who won the 2003 Nobel Peace Prize|Lawful, stubborn calm|argue,values|Shirin Ebadi
+Abbas Kiarostami|ent|Director of Taste of Cherry|Lets viewers finish the film|question,silence|Abbas Kiarostami
+Marjane Satrapi|ent|Author of Persepolis|Punk humour|wit,stake|Marjane Satrapi
+Maryam Mirzakhani|edu|First woman to win the Fields Medal|Slow thinking, modest talk|curiosity,humble|Maryam Mirzakhani
+Asghar Farhadi|ent|Director of A Separation|Everyone has reasons|question,compassion|Asghar Farhadi
+Forugh Farrokhzad|ent|Poet who wrote Another Birth|Naked honesty|stake,image|Forugh Farrokhzad
+Narges Mohammadi|act|Campaigner who won the 2023 Nobel Peace Prize in prison|Letters that refuse silence|truth,rally|Narges Mohammadi
+Mohammad Mosaddegh|pol|Prime minister who nationalised oil|Emotional legal argument|argue,stake|Mohammad Mosaddegh
+Ali Daei|spo|Footballer who long held the world goal record|Outspoken captain|plain,bold|Ali Daei
+Gholamreza Takhti|spo|Wrestler loved for his chivalry|Honour above medals|values,humble|Gholamreza Takhti
+Nasrin Sotoudeh|act|Lawyer for women's rights|Gentle resolve|calm,truth|Nasrin Sotoudeh
+Mohammad Khatami|pol|President who proposed a dialogue among civilisations|Smiling scholarship|bridge,argue|Mohammad Khatami
+Kimia Alizadeh|spo|Taekwondo fighter who won Iran's first woman's Olympic medal|Brave personal letter|stake,truth|Kimia Alizadeh
+Azar Nafisi|ent|Author of Reading Lolita in Tehran|Literature as freedom|story,values|Azar Nafisi
+Golshifteh Farahani|ent|Actor living in exile|Poetic frankness|image,stake|Golshifteh Farahani
+# IQ
+Nadia Murad|act|Yazidi survivor who shared the 2018 Nobel Peace Prize|Steady testimony, clear requests|stake,truth|Nadia Murad
+Zaha Hadid|ent|Architect who won the Pritzker Prize|Impatient, funny certainty|bold,wit|Zaha Hadid
+Al-Mutanabbi|ent|Tenth-century poet|Magnificent boasting|bold,lyric|Al-Mutanabbi
+Badr Shakir al-Sayyab|ent|Poet of Rain Song|Refrain of rain and hope|repeat,image|Badr Shakir al-Sayyab
+Nazik al-Malaika|ent|Poet who pioneered free verse in Arabic|Broke the metre and explained why|argue,lyric|Nazik Al-Malaika
+Kadim Al Sahir|ent|Singer|Courtly romance|lyric,dignity|Kadim Al Sahir
+Younis Mahmoud|spo|Footballer who won the 2007 Asian Cup|Captain for a divided country|team,bridge|Younis Mahmoud
+Ali al-Sistani|fai|Shia cleric in Najaf|Rare, weighty statements|silence,values|Ali al-Sistani
+Rabia of Basra|fai|Mystic poet|Pure love in one prayer|simple,values|Rabia Basri
+Al-Jahiz|ent|Scholar who wrote the Book of Animals|Digressive wit|wit,curiosity|Al-Jahiz
+Hassan Blasim|ent|Author of The Iraqi Christ|Nightmare comedy|satire,truth|Hassan Blasim
+Muhammad Mahdi al-Jawahiri|ent|Poet called the greatest Arab poet|Thunderous verse|rally,lyric|Muhammad Mahdi al-Jawahiri
+Sinan Antoon|ent|Author of The Corpse Washer|Elegiac clarity|compassion,detail|Sinan Antoon
+Rahma Riad|ent|Singer|Cheerful pride|lyric,identity|Rahma Riad
+Hanaa Edwar|act|Founder of a civil society group, Al-Amal|Interrupts power politely|truth,rally|Hanaa Edwar
+Al-Kindi|tho|Philosopher who brought Greek thought into Arabic|Truth from any source|bridge,argue|Al-Kindi
+Hammurabi|pol|King known for his law code|Rules carved for all to read|plain,values|Hammurabi
+Ammo Baba|spo|Footballer and coach|Fatherly passion|team,plain|Ammo Baba
+Dunya Mikhail|ent|Poet of The War Works Hard|Ironic simplicity|satire,simple|Dunya Mikhail
+Naseer Shamma|ent|Oud player|Music as mourning|silence,compassion|Naseer Shamma
+# SA
+Loujain al-Hathloul|act|Campaigner for women's right to drive|Simple act, clear reason|truth,image|Loujain al-Hathloul
+Haifaa al-Mansour|ent|Director of Wadjda|Optimism through a bicycle|story,compassion|Haifaa al-Mansour
+Abdulrahman Munif|ent|Novelist who wrote Cities of Salt|Oil's story from the ground|story,truth|Abdul Rahman Munif
+Raja Alem|ent|Novelist who won the International Prize for Arabic Fiction|Mystic Mecca|image,curiosity|Raja'a Alem
+King Faisal|pol|King from 1964 to 1975|Brief and grave|dignity,silence|Faisal of Saudi Arabia
+Sami Al-Jaber|spo|Footballer who scored at three World Cups|Polished|calm,team|Sami Al-Jaber
+Majed Abdullah|spo|Footballer called the Arabian Jewel|Modest legend|humble,plain|Majed Abdullah
+Ahmad Al-Shugairi|med|Television presenter of Khawatir|Shows better habits by example|teach,rally|Ahmad Al Shugairi
+Rayyanah Barnawi|edu|Scientist who was the first Saudi woman in space|Bright classroom calls|curiosity,rally|Rayyanah Barnawi
+Sultan bin Salman Al Saud|edu|First Arab in space|Unity seen from orbit|bridge,image|Sultan bin Salman Al Saud
+Mohammed Abdu|ent|Singer called the artist of the Arabs|Stately melody|lyric,dignity|Mohammed Abdu
+Lubna Olayan|biz|Businesswoman who opened a 2004 forum in Jeddah|Assured vision|vision,values|Lubna Olayan
+Hayat Sindi|edu|Scientist who works on low-cost diagnostics|Persistence and purpose|stake,vision|Hayat Sindi
+Samia al-Amoudi|hea|Doctor who spoke openly about breast cancer|Broke a silence|stake,compassion|Samia al-Amoudi
+Ghazi al-Gosaibi|pol|Poet and minister|Cheeky verse in office|satire,lyric|Ghazi Abdul Rahman Al Gosaibi
+Salem Al-Dawsari|spo|Footballer who scored the winner against Argentina in 2022|Celebrates big, speaks little|bold,humble|Salem Al-Dawsari
+Manal al-Sharif|act|Activist who filmed herself driving in 2011|Everyday detail as protest|detail,truth|Manal al-Sharif
+Thoraya Obaid|pol|First Saudi to head a UN agency|Culture-sensitive persuasion|bridge,values|Thoraya Obaid
+Hisham Fageeh|ent|Comedian of No Woman, No Drive|A cappella satire|satire,wit|Hisham Fageeh
+Yousef Al-Mohaimeed|ent|Author of Wolves of the Crescent Moon|Outsiders' voices|character,truth|Yousef Al-Mohaimeed
+# AE
+Sheikh Zayed bin Sultan Al Nahyan|pol|Founding president of the United Arab Emirates|Desert proverbs and generosity|proverb,vision|Zayed bin Sultan Al Nahyan
+Mohammed bin Rashid Al Maktoum|pol|Ruler of Dubai and prime minister|Bold goals in simple fables|vision,story|Mohammed bin Rashid Al Maktoum
+Hazza Al Mansouri|edu|First Emirati in space|Shared pride|identity,curiosity|Hazza Al Mansouri
+Sultan Al Neyadi|edu|Astronaut who spent six months in orbit|Friendly demonstrations|teach,humble|Sultan Al Neyadi
+Sarah Al Amiri|edu|Engineer who led the science team of the Mars mission|Clear ambition|vision,teach|Sarah Al Amiri
+Reem Al Hashimy|pol|Minister who led Expo 2020|Polished welcome|bridge,calm|Reem Al Hashimy
+Noura Al Kaabi|pol|Politician who has led culture policy|Cultured diplomacy|values,calm|Noura Al Kaabi
+Omar Al Olama|pol|Minister for artificial intelligence|Eager explainer|curiosity,teach|Omar Al Olama
+Ousha bint Khalifa|ent|Nabati poet known as Fatat Al-Arab|Classic images of the desert|image,identity|Ousha the Poet
+Hussain Al Jassmi|ent|Singer|Big-hearted choruses|lyric,bridge|Hussain Al Jassmi
+Ahlam|ent|Singer and television judge|Outspoken glamour|bold,wit|Ahlam (singer)
+Ali Mabkhout|spo|Footballer who is his country's top scorer|Quiet finisher|humble,plain|Ali Mabkhout
+Omar Abdulrahman|spo|Footballer known as Amoory|Lets skill talk|silence,wit|Omar Abdulrahman
+Ahmed Al Maktoum|spo|Shooter who won the first Emirati Olympic gold in 2004|Reserved focus|calm,discipline|Ahmad bin Mohammad Al Maktoum
+Nayla Al Khaja|ent|Director and producer|Persistent pioneer|stake,bold|Nayla Al Khaja
+Mohamed Alabbar|biz|Founder of Emaar|Salesman's optimism|bold,plain|Mohamed Alabbar
+Raja Al Gurg|biz|Businesswoman and philanthropist|Elegant mentoring|teach,values|Raja Al Gurg
+Zahra Lari|spo|Figure skater who competed in a hijab|Gentle barrier-breaker|identity,calm|Zahra Lari
+# IL
+Golda Meir|pol|First woman prime minister of Israel|Blunt grandmotherly wit|plain,wit|Golda Meir
+Yitzhak Rabin|pol|General who shared the 1994 Nobel Peace Prize|A soldier's gruff "enough"|truth,repeat|Yitzhak Rabin
+Shimon Peres|pol|President who shared the 1994 Nobel Peace Prize|Polished optimism|vision,contrast|Shimon Peres
+Amos Oz|ent|Novelist who wrote A Tale of Love and Darkness|Compromise explained in images|image,argue|Amos Oz
+David Ben-Gurion|pol|Founding prime minister|Terse conviction|vision,bold|David Ben-Gurion
+Daniel Kahneman|tho|Psychologist who won the 2002 Nobel Prize in Economics|Doubts himself first|evidence,humble|Daniel Kahneman
+David Grossman|ent|Novelist who wrote To the End of the Land|Grief and moral appeal|compassion,values|David Grossman
+Gal Gadot|ent|Actor known for Wonder Woman|Warm confidence|bold,stake|Gal Gadot
+Etgar Keret|ent|Short story writer|Absurd and kind|wit,story|Etgar Keret
+Ada Yonath|edu|Chemist who won the 2009 Nobel Prize|Stubborn curiosity|curiosity,reframe|Ada Yonath
+Daniel Barenboim|ent|Pianist raised partly in Israel who co-founded the West-Eastern Divan Orchestra|Listening as politics|listen,bridge|Daniel Barenboim
+Yehuda Amichai|ent|Poet|Household images for history|image,plain|Yehuda Amichai
+Dan Ariely|tho|Behavioural economist and author|Experiments told as jokes|story,wit|Dan Ariely
+Ofra Haza|ent|Singer of Im Nin'alu|Tradition made global|identity,lyric|Ofra Haza
+Lucy Aharish|med|Arab-Israeli news anchor|Emotional straight talk|truth,bridge|Lucy Aharish
+Yossi Vardi|biz|Technology investor|Joking mentor|wit,teach|Yossi Vardi
+Linoy Ashram|spo|Rhythmic gymnast who won Olympic gold|Focused joy|discipline,humble|Linoy Ashram
+Abba Eban|pol|Diplomat famed for his United Nations speeches|Majestic wit|wit,argue|Abba Eban
+# PS
+Mahmoud Darwish|ent|Poet of exile|Homeland in ordinary objects|image,identity|Mahmoud Darwish
+Edward Said|tho|Jerusalem-born scholar who wrote Orientalism|Urbane, sharp critique|argue,truth|Edward Said
+Hanan Ashrawi|pol|Scholar and negotiator|Articulate and unbending|argue,dignity|Hanan Ashrawi
+Ghassan Kanafani|ent|Novelist who wrote Men in the Sun|A question that will not leave|question,story|Ghassan Kanafani
+Yasser Arafat|pol|Leader who shared the 1994 Nobel Peace Prize|Symbols: an olive branch and a gun|image,repeat|Yasser Arafat
+Shireen Abu Akleh|med|Al Jazeera reporter killed in 2022|Close to people, steady voice|evidence,calm|Shireen Abu Akleh
+Izzeldin Abuelaish|hea|Doctor who wrote I Shall Not Hate|Grief turned to appeal|reframe,compassion|Izzeldin Abuelaish
+Rafeef Ziadah|ent|Spoken word poet|"We teach life, sir"|repeat,truth|Rafeef Ziadah
+Refaat Alareer|edu|Professor and poet killed in 2023|Teaches through stories|story,teach|Refaat Alareer
+Elia Suleiman|ent|Director of Divine Intervention|Silent comedy|silence,satire|Elia Suleiman
+Mohammed Assaf|ent|Singer who won Arab Idol|Hope in one voice|lyric,identity|Mohammed Assaf
+Suheir Hammad|ent|Poet of First Writing Since|Rhythm of two cultures|lyric,stake|Suheir Hammad
+Mosab Abu Toha|ent|Poet who won a Pulitzer Prize for commentary|Small domestic details in war|detail,compassion|Mosab Abu Toha
+Raja Shehadeh|act|Lawyer who wrote Palestinian Walks|Patient observation|detail,argue|Raja Shehadeh
+Hanan al-Hroub|edu|Teacher who won the Global Teacher Prize|Play against violence|teach,compassion|Hanan Al Hroub
+Emile Habibi|ent|Author of The Pessoptimist|Tragic clowning|satire,character|Emile Habibi
+Plestia Alaqad|med|Journalist who reported from Gaza|Diary-like immediacy|stake,plain|Plestia Alaqad
+Hany Abu-Assad|ent|Director of Paradise Now|Human dilemmas|question,story|Hany Abu-Assad
+Fadwa Tuqan|ent|Poet of Nablus|Private voice, public cause|stake,lyric|Fadwa Tuqan
+Bisan Owda|med|Film-maker and journalist|"I'm still alive"|repeat,stake|Bisan Owda
+# JO
+Queen Rania|act|Queen who campaigns for education and refugees|Polished arguments with human faces|compassion,argue|Queen Rania of Jordan
+King Hussein|pol|King who made peace with Israel in 1994|Fatherly gravity|dignity,bridge|Hussein of Jordan
+King Abdullah II|pol|King since 1999|Steady, English-inflected clarity|calm,argue|Abdullah II
+Ahmad Abughaush|spo|Taekwondo fighter who won Jordan's first Olympic medal|Youthful poise|calm,humble|Ahmad Abughaush
+Rana Dajani|edu|Biologist who founded We Love Reading|One mother, one mosque, one book|story,rally|Rana Dajani
+Prince Hassan bin Talal|tho|Thinker on interfaith dialogue|Booming erudition|bridge,wit|Prince Hassan bin Talal
+Prince Ali bin Al Hussein|spo|Football official who sought reform|Courteous insistence|values,calm|Prince Ali bin Hussein
+Queen Noor|act|Campaigner against landmines|Composed advocacy|evidence,dignity|Queen Noor of Jordan
+Emad Hajjaj|ent|Cartoonist who created Abu Mahjoob|Everyman mockery|satire,character|Emad Hajjaj
+Fadi Ghandour|biz|Co-founder of Aramex|Mentor's directness|teach,plain|Fadi Ghandour
+Rana Husseini|med|Journalist who exposed so-called honour killings|Persistent reporting|evidence,truth|Rana Husseini
+Diana Karazon|ent|Singer who won the first Super Star|Girl-next-door warmth|lyric,plain|Diana Karazon
+Omar Al-Abdallat|ent|Singer of national songs|Rousing pride|identity,call|Omar Al-Abdallat
+Mousa Al-Tamari|spo|Footballer called the Jordanian Messi|Quiet dedication|humble,discipline|Musa Al-Taamari
+Naji Abu Nowar|ent|Director of Theeb|Listened to Bedouin first|listen,story|Naji Abu Nowar
+Zeid Ra'ad Al Hussein|pol|Former UN human rights chief|Unusually blunt diplomacy|truth,argue|Zeid bin Ra'ad
+Mustafa Wahbi Tal|ent|Poet known as Arar|Rebel charm|satire,lyric|Mustafa Wahbi Tal
+Princess Haya bint Hussein|spo|Olympic rider who led the equestrian federation|Confident modernity|values,bold|Princess Haya bint Hussein
+# LB
+Kahlil Gibran|ent|Poet who wrote The Prophet|Answers in cadenced wisdom|proverb,lyric|Kahlil Gibran
+Fairuz|ent|Singer who is a national symbol|Stillness and voice|silence,lyric|Fairuz
+Amal Clooney|act|Beirut-born human rights lawyer|Structured, elegant advocacy|argue,compassion|Amal Clooney
+Nadine Labaki|ent|Director of Capernaum|Humour and heartbreak|compassion,character|Nadine Labaki
+Nassim Nicholas Taleb|tho|Author of The Black Swan|Combative aphorisms|bold,argue|Nassim Nicholas Taleb
+Amin Maalouf|ent|Novelist who wrote In the Name of Identity|Gentle reason between worlds|bridge,story|Amin Maalouf
+Elie Saab|biz|Fashion designer|Understated confidence|discipline,dignity|Elie Saab
+Gebran Tueni|med|Editor killed in 2005, known for an oath of unity|One oath repeated by thousands|call,rally|Gebran Tueni
+May Chidiac|med|Journalist who survived a car bomb|Defiance with style|reframe,truth|May Chidiac
+Carlos Ghosn|biz|Executive raised in Lebanon who led Renault and Nissan|Targets and accountability|data,bold|Carlos Ghosn
+Charles Malik|pol|Philosopher who helped draft the Universal Declaration of Human Rights|Abstract ideas argued hard|argue,values|Charles Malik
+Etel Adnan|ent|Poet and painter|Meditative clarity|image,question|Etel Adnan
+Hanan al-Shaykh|ent|Author of The Story of Zahra|Women's secrets, frankly told|truth,story|Hanan al-Shaykh
+Ziad Rahbani|ent|Composer and satirist|Sarcasm set to jazz|satire,wit|Ziad Rahbani
+Mikhail Naimy|ent|Author of The Book of Mirdad|Mystic simplicity|simple,question|Mikhail Naimy
+Mika|ent|Beirut-born singer of Grace Kelly|Technicolour enthusiasm|bold,character|Mika (singer)
+Fadi El Khatib|spo|Basketball player|Leader's fire|bold,team|Fadi El Khatib
+Salim al-Hoss|pol|Economist and prime minister|Honest plainness|values,plain|Salim Al-Huss
+Joumana Haddad|act|Writer and activist|Provocative self-definition|bold,truth|Joumana Haddad
+# TR
+Mustafa Kemal Atatürk|pol|Founder and first president of the republic|Taught a new alphabet at a blackboard|teach,vision|Mustafa Kemal Atatürk
+Orhan Pamuk|ent|Novelist who won the Nobel Prize in Literature in 2006|Melancholy, digressive charm|detail,curiosity|Orhan Pamuk
+Elif Shafak|ent|Novelist who wrote The Forty Rules of Love|Warm bridges between stories and politics|bridge,story|Elif Shafak
+Nâzım Hikmet|ent|Poet who spent years in prison|Big-hearted free verse|lyric,vision|Nâzım Hikmet
+Nasreddin Hodja|ent|Folk figure of comic tales|Foolish answers, wise point|wit,proverb|Nasreddin
+Aziz Sancar|edu|Scientist who shared the 2015 Nobel Prize in Chemistry|Hard work and gratitude to teachers|discipline,humble|Aziz Sancar
+Halide Edib Adıvar|act|Novelist who spoke at Sultanahmet in 1919|A crowd swears an oath with her|rally,call|Halide Edib Adıvar
+Yaşar Kemal|ent|Novelist who wrote Memed, My Hawk|Epic of the poor|story,identity|Yaşar Kemal
+Naim Süleymanoğlu|spo|Weightlifter who won three Olympic golds|Small, fearless, brief|plain,discipline|Naim Süleymanoğlu
+Hakan Şükür|spo|Footballer who scored the fastest World Cup goal|Earnest|plain,team|Hakan Şükür
+Fatih Terim|spo|Coach known as the Emperor|Table-thumping passion|rally,bold|Fatih Terim
+Sezen Aksu|ent|Singer and songwriter|Intimate confession|lyric,stake|Sezen Aksu
+Yunus Emre|fai|Medieval folk poet|Love in the simplest Turkish|simple,compassion|Yunus Emre
+Hrant Dink|med|Armenian-Turkish editor murdered in 2007|Dialogue against fear|bridge,truth|Hrant Dink
+Türkan Saylan|hea|Doctor who fought leprosy and funded girls' schooling|Brisk kindness|compassion,values|Türkan Saylan
+Nuri Bilge Ceylan|ent|Director of Winter Sleep|Long looks and longer talks|silence,question|Nuri Bilge Ceylan
+Mimar Sinan|ent|Architect of the Süleymaniye Mosque|Measured his work against time|discipline,detail|Mimar Sinan
+Arda Güler|spo|Young footballer at Real Madrid|Boyish calm|calm,humble|Arda Güler
+Güler Sabancı|biz|Businesswoman who led Sabancı Holding|Relaxed authority|calm,values|Güler Sabancı
+Barış Manço|ent|Rock singer and children's television host|Playful proverbs|proverb,wit|Barış Manço
+# QA
+Sheikha Moza bint Nasser|edu|Co-founder of the Qatar Foundation|Elegant pleas for learning|vision,compassion|Moza bint Nasser
+Mutaz Essa Barshim|spo|High jumper who shared Olympic gold with a rival|"Can we have two golds?"|bridge,wit|Mutaz Barsham
+Nasser Al-Attiyah|spo|Rally driver and Olympic shooter|Cheerful daring|bold,wit|Nasser al-Attiyah
+Hassan Al-Haydos|spo|Footballer who captained Qatar to Asian Cup titles|Dutiful captain|team,humble|Hassan Al-Haydos
+Almoez Ali|spo|Footballer who scored nine goals at the 2019 Asian Cup|Soft-spoken thanks|humble,plain|Almoez Ali
+Akram Afif|spo|Footballer who has been Asia's player of the year|Showman with card tricks|wit,bold|Akram Afif
+Ghanim Al Muftah|act|Entrepreneur born without lower limbs who opened the 2022 World Cup|A dialogue about difference|reframe,bridge|Ghanim Al-Muftah
+Hassan Al Thawadi|pol|Lawyer who led the 2022 World Cup organisers|Firm, detailed defence|argue,calm|Hassan Al-Thawadi
+Lolwah Al-Khater|pol|Diplomat who became education minister|Crisp and informed|evidence,calm|Lolwah al-Khater
+Dana Al Fardan|ent|Composer|Orchestral storytelling|image,lyric|Dana Al Fardan
+Nasser Al-Khelaifi|biz|Tennis player who became president of Paris Saint-Germain|Smooth ambition|vision,calm|Nasser Al-Khelaifi
+Sheikha Al-Mayassa|ent|Head of Qatar Museums|Culture as identity|identity,vision|Al-Mayassa bint Hamad Al Thani
+Mohammed Sulaiman|spo|Runner who won Qatar's first Olympic medal|Humble pioneer|humble,discipline|Mohamed Suleiman
+Amal Al-Malki|edu|Scholar and first dean of a humanities college|Clear thinking on women's images|argue,identity|Amal Al-Malki
+# KZ
+Abai Qunanbaiuly|ent|Poet and thinker who wrote the Book of Words|Scolds because he loves|truth,proverb|Abai Qunanbaiuly
+Gennady Golovkin|spo|Boxer who was long middleweight champion|Smiling politeness, "big drama show"|wit,humble|Gennady Golovkin
+Dimash Qudaibergen|ent|Singer with a vast range|Soaring feeling, humble talk|lyric,humble|Dimash Qudaibergen
+Olzhas Suleimenov|act|Poet who led an anti-nuclear movement|One televised appeal|rally,lyric|Olzhas Suleimenov
+Mukhtar Auezov|ent|Novelist who wrote The Path of Abai|Steppe epic|story,identity|Mukhtar Auezov
+Elena Rybakina|spo|Tennis player who won Wimbledon in 2022|Famously calm|calm,silence|Elena Rybakina
+Nursultan Nazarbayev|pol|First president, in office until 2019|Pragmatic slogans|plain,vision|Nursultan Nazarbayev
+Kanysh Satpayev|edu|Geologist who founded the academy of sciences|Methodical devotion|evidence,discipline|Kanysh Satbayev
+Al-Farabi|tho|Philosopher born near the Syr Darya|The virtuous city, reasoned out|argue,vision|Al-Farabi
+Zhambyl Zhabayev|ent|Folk singer-poet|Improvised verse duels|lyric,wit|Zhambyl Zhabayuly
+Ilya Ilyin|spo|Weightlifter and showman|Crowd-raising confidence|bold,rally|Ilya Ilyin
+Denis Ten|spo|Figure skater who won an Olympic medal|Artistic and thoughtful|lyric,humble|Denis Ten
+Akhmet Baitursynov|edu|Scholar who reformed the Kazakh alphabet|Wake up and read|teach,rally|Ahmet Baitursynuly
+Beibut Shumenov|spo|Boxer who won a world title in his tenth fight|Calculated risk|bold,discipline|Beibut Shumenov
+Alexander Vinokourov|spo|Cyclist who won Olympic gold in 2012|Attacks first, talks later|bold,plain|Alexander Vinokourov
+Roza Rymbayeva|ent|Singer|Stage command with warmth|lyric,call|Roza Rymbayeva
+Toktar Aubakirov|edu|Pilot and first Kazakh cosmonaut|Direct pilot's talk|plain,identity|Toktar Aubakirov
+# GE
+Shota Rustaveli|ent|Poet of The Knight in the Panther's Skin|Friendship in maxims|proverb,values|Shota Rustaveli
+Khvicha Kvaratskhelia|spo|Footballer nicknamed Kvaradona|Boyish, brief|humble,wit|Khvicha Kvaratskhelia
+Ilia Topuria|spo|Mixed martial arts champion of Georgian descent|Announces the win beforehand|bold,vision|Ilia Topuria
+Nino Burjanadze|pol|Lawyer who was twice acting president|Formal appeals for calm|calm,argue|Nino Burjanadze
+Eduard Shevardnadze|pol|Soviet foreign minister and Georgian president|Silver-haired diplomacy|bridge,calm|Eduard Shevardnadze
+Salome Zourabichvili|pol|Diplomat who was the first woman president|Clear, European, defiant|values,truth|Salomé Zourabichvili
+Katie Melua|ent|Kutaisi-born singer|Whispered charm|lyric,plain|Katie Melua
+Nona Gaprindashvili|spo|First woman to earn the chess grandmaster title|Set the record straight|truth,bold|Nona Gaprindashvili
+Ilia Chavchavadze|ent|Writer who led a national revival|Moral satire|satire,identity|Ilia Chavchavadze
+Lasha Talakhadze|spo|Weightlifter with record totals|Gentle giant|humble,discipline|Lasha Talakhadze
+Giya Kancheli|ent|Composer|Loud, then almost nothing|silence,contrast|Giya Kancheli
+Sergei Parajanov|ent|Tbilisi-born director of The Colour of Pomegranates|Living pictures|image,bold|Sergei Parajanov
+Merab Mamardashvili|tho|Philosopher known for spoken lectures|Thinks in front of you|question,argue|Merab Mamardashvili
+Mikheil Saakashvili|pol|Leader of the Rose Revolution|Restless persuasion|bold,rally|Mikheil Saakashvili
+Demna|biz|Fashion designer|Ironic refugee's eye|satire,stake|Demna (designer)
+Khatia Buniatishvili|ent|Pianist|Romantic frankness|lyric,stake|Khatia Buniatishvili
+Vakhtang Kikabidze|ent|Singer and actor of Mimino|Gravelly warmth|story,wit|Vakhtang Kikabidze
+Nino Haratischwili|ent|Novelist who wrote The Eighth Life|A century as family saga|story,detail|Nino Haratischwili
+Kakha Kaladze|pol|Champions League winner who became mayor of Tbilisi|Captain's brevity|team,plain|Kakha Kaladze
+# AM
+Charles Aznavour|ent|French singer of Armenian descent|Mini-dramas about ordinary people|character,lyric|Charles Aznavour
+Mesrop Mashtots|edu|Monk who created the Armenian alphabet|Letters as survival|teach,identity|Mesrop Mashtots
+Henrikh Mkhitaryan|spo|Footballer who captained Armenia|Educated modesty|humble,bridge|Henrikh Mkhitaryan
+Komitas|ent|Priest who collected folk songs|Listened, then preserved|listen,identity|Komitas
+Aram Khachaturian|ent|Composer of the Sabre Dance|Vivid energy|bold,image|Aram Khachaturian
+William Saroyan|ent|American writer of Armenian descent|Exuberant tenderness|story,wit|William Saroyan
+Paruyr Sevak|ent|Poet of The Unsilenceable Belfry|Ringing repetition|repeat,lyric|Paruyr Sevak
+Levon Aronian|spo|Chess player|Bohemian humour|wit,curiosity|Levon Aronian
+Tigran Petrosian|spo|World chess champion|Prevention over attack|calm,discipline|Tigran Petrosian
+Hovhannes Tumanyan|ent|Poet and storyteller|Fables with gentle humour|proverb,story|Hovhannes Tumanyan
+Nikol Pashinyan|pol|Journalist who led a 2018 protest march|Walked the country in a baseball cap|rally,plain|Nikol Pashinyan
+Serj Tankian|ent|Singer of System of a Down|Surreal protest|truth,bold|Serj Tankian
+Marietta Shaginyan|ent|Writer|Curious essays|curiosity,argue|Marietta Shaginyan
+Silva Kaputikyan|ent|Poet who wrote A Word to My Son|Mother tongue as inheritance|identity,compassion|Silva Kaputikyan
+Artur Aleksanyan|spo|Wrestler who won Olympic gold in 2016|White Bear with a soft voice|humble,discipline|Artur Aleksanyan
+Ruben Vardanyan|biz|Investor who founded the Dilijan school|Long-term persuasion|vision,values|Ruben Vardanyan (politician)
+Vartan Gregorian|edu|Scholar who revived the New York Public Library|Joyful fundraising through stories|story,wit|Vartan Gregorian
+Hovhannes Shiraz|ent|Poet of motherhood and homeland|Direct tenderness|lyric,compassion|Hovhannes Shiraz
+# AU
+Germaine Greer|act|Writer of The Female Eunuch|Provocation with learning|bold,argue|Germaine Greer
+Steve Irwin|med|Zookeeper known as the Crocodile Hunter|Whispered danger, shouted joy|curiosity,wit|Steve Irwin
+Cathy Freeman|spo|Runner who won Olympic 400 metres gold in Sydney|Shy pride carrying two flags|identity,humble|Cathy Freeman
+Julia Gillard|pol|First woman prime minister of Australia|Controlled fury in the 2012 misogyny speech|truth,repeat|Julia Gillard
+Hugh Jackman|ent|Actor and singer|Enthusiasm for everyone in the room|wit,humble|Hugh Jackman
+Cate Blanchett|ent|Actor who won two Academy Awards|Sharp, unscripted intelligence|wit,argue|Cate Blanchett
+Paul Keating|pol|Prime minister who gave the 1992 Redfern speech|Savage wit, big history|truth,wit|Paul Keating
+Eddie Mabo|act|Torres Strait Islander who won a landmark land case|Plain claim: this land is ours|identity,truth|Eddie Mabo
+Nick Cave|ent|Singer who answers letters from fans|Tender, searching replies|compassion,lyric|Nick Cave
+Hannah Gadsby|ent|Comedian of Nanette|Withholds the punchline|truth,stake|Hannah Gadsby
+Ash Barty|spo|Tennis player who retired as world number one|"We" instead of "I"|team,humble|Ashleigh Barty
+Nick Vujicic|fai|Speaker born without limbs|Jokes, then hope|reframe,wit|Nick Vujicic
+Elizabeth Blackburn|edu|Biologist who shared the 2009 Nobel Prize|Enthusiastic clarity|teach,curiosity|Elizabeth Blackburn
+Stan Grant|med|Wiradjuri journalist|Grave, personal history|identity,stake|Stan Grant (journalist)
+Grace Tame|act|Advocate for survivors of child sexual abuse|"Hear me now"|truth,rally|Grace Tame
+Adam Goodes|spo|Footballer who called out racism|Calm refusal|dignity,truth|Adam Goodes
+Barry Humphries|ent|Comedian who created Dame Edna|Cruelty in a sequinned smile|character,satire|Barry Humphries
+Fred Hollows|hea|Eye surgeon who restored sight in poor communities|Gruff urgency|plain,compassion|Fred Hollows
+Tim Winton|ent|Novelist who wrote Cloudstreet|Salty lyricism|image,plain|Tim Winton
+Mary MacKillop|fai|Nun who founded schools for the poor|"Never see a need without doing something about it"|simple,compassion|Mary MacKillop
+# NZ
+Jacinda Ardern|pol|Prime minister from 2017 to 2023|"They are us": kindness with resolve|compassion,simple|Jacinda Ardern
+Edmund Hillary|spo|Climber who first reached Everest's summit with Tenzing Norgay|Offhand modesty|humble,wit|Edmund Hillary
+Taika Waititi|ent|Director of Jojo Rabbit|Silly until it hurts|wit,reframe|Taika Waititi
+Peter Jackson|ent|Director of The Lord of the Rings|Fan's enthusiasm|curiosity,detail|Peter Jackson
+Lorde|ent|Singer of Royals|Observant and wry|detail,lyric|Lorde
+Kate Sheppard|act|Leader of the campaign for women's votes|Patient petitions|argue,rally|Kate Sheppard
+Richie McCaw|spo|Rugby captain who won two World Cups|Starts again each time|discipline,team|Richie McCaw
+Witi Ihimaera|ent|Author of The Whale Rider|Myth in modern life|story,identity|Witi Ihimaera Smiler
+Whina Cooper|act|Leader of the 1975 Māori land march|Walked the message to Parliament|rally,identity|Whina Cooper
+Ernest Rutherford|edu|Physicist who discovered the atomic nucleus|Hearty, simple explanations|plain,wit|Ernest Rutherford
+Katherine Mansfield|ent|Short story writer|Moments that change everything|detail,silence|Katherine Mansfield
+David Lange|pol|Prime minister who argued against nuclear weapons at Oxford|Lightning wit|wit,argue|David Lange
+Jane Campion|ent|Director of The Piano|Mystery and candour|image,truth|Jane Campion
+Helen Clark|pol|Prime minister who later led the UN Development Programme|Brisk competence|data,plain|Helen Clark
+Jonah Lomu|spo|Rugby player who changed the game|Gentle voice, giant presence|humble,compassion|Jonah Lomu
+Kiri Te Kanawa|ent|Soprano|Down-to-earth diva|discipline,wit|Kiri Te Kanawa
+Valerie Adams|spo|Shot putter who won two Olympic golds|Warm strength|stake,discipline|Valerie Adams
+Lydia Ko|spo|Golfer who won Olympic gold in 2024|Cheerful reflection|calm,wit|Lydia Ko
+Janet Frame|ent|Author of An Angel at My Table|Inner life made vivid|image,stake|Janet Frame
+Bret McKenzie|ent|Musician of Flight of the Conchords|Bashful comedy|wit,lyric|Bret McKenzie

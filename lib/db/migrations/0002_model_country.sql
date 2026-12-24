@@ -1,0 +1,1 @@
+ALTER TABLE "communicator_profiles" ADD COLUMN "country" text DEFAULT '' NOT NULL;
