@@ -3,6 +3,7 @@ import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api";
+import { isMissingFile } from "@/lib/stale-page";
 
 class Boundary extends Component<{ children: ReactNode; onRetry: () => void }, { error: unknown }> {
   state: { error: unknown } = { error: null };
@@ -20,6 +21,7 @@ class Boundary extends Component<{ children: ReactNode; onRetry: () => void }, {
         <Button
           className="mt-6"
           onClick={() => {
+            if (isMissingFile(this.state.error)) return window.location.reload();
             this.props.onRetry();
             this.setState({ error: null });
           }}
