@@ -16,6 +16,16 @@ export const COLORS = [
 ];
 export const colorHue = (id: string) => (COLORS.find((c) => c.id === id) ?? COLORS[0]).hue;
 
+/** How the starter collections are grouped. Each group has one colour, so its drawers stand together. */
+export const SHELVES = [
+  { id: "essentials", label: "Essentials", hue: colorHue("orange") },
+  { id: "leading", label: "Leading people", hue: colorHue("blue") },
+  { id: "work", label: "At work", hue: colorHue("teal") },
+  { id: "persuading", label: "Winning people over", hue: colorHue("purple") },
+  { id: "hard", label: "Hard conversations", hue: colorHue("yellow") },
+  { id: "stage", label: "On stage and in life", hue: colorHue("pink") },
+];
+
 export const EMOJIS = ["📁", "⚡", "🎯", "💡", "🔥", "🌟", "💬", "🏆", "🛡️", "🎤", "🤝", "🧠", "📊", "🎭", "✨", "💼", "🚀"];
 
 /** An emoji for a collection the AI named. */
