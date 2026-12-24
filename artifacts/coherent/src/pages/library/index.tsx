@@ -171,8 +171,8 @@ export default function Library() {
   return (
     <div className="pb-12">
       <div className="ar-flood overflow-hidden rounded-[2rem] text-[#0D0D0D] [--hue:#2DD4BF]">
-        <div className="grid gap-6 p-6 pb-0 md:p-10 md:pb-0 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-10">
-          <header className="flex flex-col lg:pb-10" style={{ containerType: "inline-size" } as CSSProperties}>
+        <div className="grid gap-6 p-6 pb-0 md:p-10 md:pb-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] xl:gap-10">
+          <header className="flex min-w-0 flex-col xl:pb-10" style={{ containerType: "inline-size" } as CSSProperties}>
             <h1 className="lb-title font-bold">Library</h1>
             <p className="mt-5 max-w-md text-lg font-semibold leading-snug text-pretty">Books, talks and articles to learn from. Read, highlight, and mine them for language you can use.</p>
             {stats && (
@@ -180,16 +180,16 @@ export default function Library() {
                 <span>{stats.total} to learn from</span><span>{stats.inProgress} in progress</span><span>{stats.completed} finished</span>
               </p>
             )}
-            <div className="mt-auto flex flex-col gap-2 pt-7 sm:flex-row">
+            <div className="mt-auto flex max-w-176 gap-2 pt-7">
               <label className="lb-search">
                 <Search className="h-6 w-6 shrink-0" aria-hidden="true" />
-                <input type="search" aria-label="Search the library" placeholder="Search titles, authors, topics" value={query} onChange={(e) => { setQuery(e.target.value); setArchive(false); }} />
+                <input type="search" aria-label="Search the library" placeholder="Title, author or topic" value={query} onChange={(e) => { setQuery(e.target.value); setArchive(false); }} />
                 {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear the search" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-black/10"><X className="h-5 w-5" /></button>}
               </label>
-              <button type="button" onClick={() => setDialog({ kind: "add" })} className="ar-enter sm:w-auto! sm:px-7"><Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" /> Add</button>
+              <button type="button" onClick={() => setDialog({ kind: "add" })} aria-label="Add" className="ar-enter lb-add"><Plus className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" /> <span>Add</span></button>
             </div>
           </header>
-          <Reading className="mx-auto w-full max-w-md self-end lg:max-w-none" />
+          <Reading className="mx-auto w-full max-w-md self-end xl:max-w-none" />
         </div>
       </div>
 
