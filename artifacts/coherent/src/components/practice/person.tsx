@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 import "./practice.css";
 
 export type EmotionState = "neutral" | "engaged" | "skeptical" | "confused" | "impressed" | "bored" | "hostile" | "nodding";
+/** Everything a face can do. The last two are for people being themselves, not reacting to you. */
+export type Expression = EmotionState | "resolute" | "laughing";
 
 const INK = "#0D0D0D";
 
@@ -15,7 +17,7 @@ type Face = {
   mouth: [number, number, number, number];
 };
 
-const FACES: Record<EmotionState, Face> = {
+const FACES: Record<Expression, Face> = {
   neutral: { eye: 4.6, brows: [33, 0, 33, 0], mouth: [59, 59, 59, 59] },
   engaged: { eye: 6, brows: [28, -4, 28, 4], mouth: [57, 57, 63, 63] },
   nodding: { eye: 4.4, brows: [31, -6, 31, 6], mouth: [56, 56, 66, 66] },
@@ -24,6 +26,8 @@ const FACES: Record<EmotionState, Face> = {
   impressed: { eye: 6.6, brows: [26, -8, 26, 8], mouth: [55, 55, 56, 74] },
   bored: { eye: 1.6, brows: [35, 0, 35, 0], mouth: [61, 61, 60, 60] },
   hostile: { eye: 4, brows: [35, 20, 35, -20], mouth: [63, 63, 54, 54] },
+  resolute: { eye: 5, brows: [33, 11, 33, -11], mouth: [58, 58, 60, 60] },
+  laughing: { eye: 1.8, brows: [29, -8, 29, 8], mouth: [54, 54, 57, 78] },
 };
 
 /** The face someone walks in with, read from how the scene describes them. */
@@ -51,7 +55,7 @@ const HEADS = [
  * on any parent turn it. `bust` adds shoulders.
  */
 export function Person({ color, index = 0, emotion = "neutral", bust = false, speaking = false, className, style }: {
-  color: string; index?: number; emotion?: EmotionState; bust?: boolean; speaking?: boolean; className?: string; style?: CSSProperties;
+  color: string; index?: number; emotion?: Expression; bust?: boolean; speaking?: boolean; className?: string; style?: CSSProperties;
 }) {
   const face = FACES[emotion] ?? FACES.neutral;
   const [ly, lr, ry, rr] = face.brows;
