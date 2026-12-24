@@ -8,6 +8,13 @@
       "when": 1798059636661,
       "tag": "0000_next_valkyrie",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798129519059,
+      "tag": "0001_collection_shelves",
+      "breakpoints": true
     }
   ]
 }

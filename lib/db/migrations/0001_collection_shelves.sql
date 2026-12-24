@@ -1,0 +1,1 @@
+ALTER TABLE "vault_collections" ADD COLUMN "shelf" text DEFAULT '' NOT NULL;

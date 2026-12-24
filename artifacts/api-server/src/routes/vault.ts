@@ -121,7 +121,7 @@ router.get("/items", async (req, res): Promise<void> => {
       .from(vaultCollectionItemsTable)
       .innerJoin(vaultItemsTable, eq(vaultCollectionItemsTable.vaultItemId, vaultItemsTable.id))
       .where(eq(vaultCollectionItemsTable.collectionId, colId))
-      .orderBy(vaultCollectionItemsTable.sortOrder);
+      .orderBy(vaultCollectionItemsTable.sortOrder, vaultCollectionItemsTable.id);
     res.json(rows.map(r => r.item));
     return;
   }
@@ -222,21 +222,13 @@ router.delete("/items/:id", async (req, res): Promise<void> => {
 // ─── Collections ──────────────────────────────────────────────────────────────
 
 router.get("/collections", async (req, res): Promise<void> => {
-  const collections = await db.select().from(vaultCollectionsTable).orderBy(
-    desc(vaultCollectionsTable.isPinned), vaultCollectionsTable.createdAt
-  );
-
-  const colIds = collections.map(c => c.id);
-  const itemCounts: Record<number, number> = {};
-  for (const cid of colIds) {
-    const [row] = await db
-      .select({ count: count() })
-      .from(vaultCollectionItemsTable)
-      .where(eq(vaultCollectionItemsTable.collectionId, cid));
-    itemCounts[cid] = Number(row?.count ?? 0);
-  }
-
-  res.json(collections.map(c => ({ ...c, itemCount: itemCounts[c.id] ?? 0 })));
+  const [collections, filed] = await Promise.all([
+    db.select().from(vaultCollectionsTable).orderBy(desc(vaultCollectionsTable.isPinned), vaultCollectionsTable.createdAt, vaultCollectionsTable.id),
+    db.select({ collectionId: vaultCollectionItemsTable.collectionId, itemId: vaultCollectionItemsTable.vaultItemId }).from(vaultCollectionItemsTable),
+  ]);
+  const itemIds = new Map<number, number[]>();
+  for (const f of filed) itemIds.set(f.collectionId, [...(itemIds.get(f.collectionId) ?? []), f.itemId]);
+  res.json(collections.map(c => ({ ...c, itemIds: itemIds.get(c.id) ?? [], itemCount: itemIds.get(c.id)?.length ?? 0 })));
 });
 
 router.post("/collections", async (req, res): Promise<void> => {
@@ -250,7 +242,7 @@ router.post("/collections", async (req, res): Promise<void> => {
     emoji: emoji ?? "📁",
     color: color ?? "orange",
   }).returning();
-  res.json({ ...created, itemCount: 0 });
+  res.json({ ...created, itemIds: [], itemCount: 0 });
 });
 
 router.patch("/collections/:id", async (req, res): Promise<void> => {

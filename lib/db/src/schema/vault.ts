@@ -79,6 +79,8 @@ export const vaultCollectionsTable = pgTable("vault_collections", {
   description: text("description").notNull().default(""),
   emoji: text("emoji").notNull().default("📁"),
   color: text("color").notNull().default("orange"),
+  /** Which group of starter collections it came with. Empty for the ones people make. */
+  shelf: text("shelf").notNull().default(""),
   isPinned: boolean("is_pinned").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

@@ -1,4 +1,4 @@
-import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Kind } from "@/components/practice/kinds";
 import { apiFetch, postJson } from "@/lib/api";
 import { emojiFor } from "./look";
@@ -8,7 +8,7 @@ export type Item = {
   category: string; secondaryTags: string[]; tone: string; isFavorite: boolean; usageCount: number; sourcePerson: string;
   difficulty: string; formality: string; lastReviewedAt: string | null; masteryScore: number;
 };
-export type Collection = { id: number; name: string; description: string; emoji: string; color: string; isPinned: boolean; itemCount: number };
+export type Collection = { id: number; name: string; description: string; emoji: string; color: string; isPinned: boolean; shelf: string; itemIds: number[]; itemCount: number };
 export type Stats = { totalVaultItems: number; favoritesCount: number; collectionsCount: number; neverPracticedCount: number; typeCounts: Record<string, number> };
 export type Discovery = { neverPracticed: Item[]; needsReview: Item[]; mostUsed: Item[]; missingTypes: string[]; randomPick: Item | null; total: number };
 export type Attempt = {
@@ -31,15 +31,6 @@ export const useStats = () => useQuery({ queryKey: ["vault-stats"], queryFn: () 
 export const useCollections = () => useQuery({ queryKey: ["vault-collections"], queryFn: () => get<Collection[]>("collections") });
 export const useDiscovery = () => useQuery({ queryKey: ["vault-discovery"], queryFn: () => get<Discovery>("discovery"), staleTime: 60_000 });
 export const useAttempts = (itemId: number) => useQuery({ queryKey: ["vault-drill-history", itemId], queryFn: () => get<Attempt[]>(`items/${itemId}/drill/history`) });
-
-/** The collections an item is in. The server only tells it the other way round. */
-export function useMembership(itemId: number, collections: Collection[]) {
-  const lists = useQueries({ queries: collections.map((c) => itemsQuery({ collectionId: c.id })) });
-  return {
-    isLoading: lists.some((l) => l.isLoading),
-    in: new Set(collections.filter((_, i) => lists[i].data?.some((item) => item.id === itemId)).map((c) => c.id)),
-  };
-}
 
 export function useRefresh() {
   const client = useQueryClient();
