@@ -1,4 +1,5 @@
 import type { AreaSummary, DashboardSummary } from "@workspace/api-client-react";
+import type { Expression } from "@/components/practice/person";
 import { NAV_GROUPS, type NavItem } from "@/components/layout/nav";
 import type { SceneId } from "./scenes";
 
@@ -7,7 +8,7 @@ export type Room = NavItem & { id: SceneId; hue: string };
 const HUES: Record<SceneId, string> = {
   simulations: "#5AA2FF", arena: "#FF4D2E", missions: "#FFC72C", scenario: "#35D4EE",
   dissector: "#FFFFFF", observatory: "#B98CFF", library: "#2DD4BF", models: "#FF7AB8",
-  vault: "#FFC72C", goals: "#FF8A3D", insights: "#4ADE80", portfolio: "#FF4D2E",
+  vault: "#FFC72C", goals: "#FF8A3D", portfolio: "#FF4D2E",
 };
 
 /** The menu, as a building: every group is a floor, and every screen is a room on it. */
@@ -38,9 +39,18 @@ export function signFor(id: SceneId, area: AreaSummary | undefined, plans: numbe
     case "models": return some(n, "person", "people");
     case "vault": return `${n} kept`;
     case "goals": return of ? `${n} of ${of} done` : "Set one";
-    case "insights": return n ? `${n} overall` : "No score yet";
     case "portfolio": return n ? `${some(n, "pattern")} used` : "No patterns yet";
   }
 }
+
+/** One runner for each skill. */
+export const SKILLS = [
+  { key: "fluencyScore", name: "Fluency", color: "#5AA2FF" },
+  { key: "adaptabilityScore", name: "Adaptability", color: "#FFC72C" },
+  { key: "engagementScore", name: "Engagement", color: "#FF4D2E" },
+  { key: "patternMasteryScore", name: "Patterns", color: "#B98CFF" },
+  { key: "vocabularyScore", name: "Vocabulary", color: "#FFFFFF" },
+] as const;
+export const faceOf = (score: number): Expression => (!score ? "bored" : score >= 80 ? "impressed" : score >= 70 ? "nodding" : score >= 50 ? "neutral" : "confused");
 
 export const isNew = (summary: DashboardSummary) => summary.totalSimulations + summary.totalMissions === 0;

@@ -52,7 +52,6 @@ export const GetDashboardSummaryResponse = zod.object({
           "models",
           "vault",
           "goals",
-          "insights",
           "portfolio",
         ]),
         count: zod.number(),
@@ -80,7 +79,6 @@ export const GetDashboardSummaryResponse = zod.object({
           "models",
           "vault",
           "goals",
-          "insights",
           "portfolio",
         ]),
         title: zod.string(),
@@ -104,7 +102,6 @@ export const GetDashboardSummaryResponse = zod.object({
         "models",
         "vault",
         "goals",
-        "insights",
         "portfolio",
       ]),
       title: zod.string(),
@@ -712,42 +709,3 @@ export const GetPatternMasteryResponseItem = zod.object({
 export const GetPatternMasteryResponse = zod.array(
   GetPatternMasteryResponseItem,
 );
-
-/**
- * @summary Get all communication scores for the user
- */
-export const GetInsightScoresResponse = zod.object({
-  communicationScore: zod.number(),
-  fluencyScore: zod.number(),
-  adaptabilityScore: zod.number(),
-  patternMasteryScore: zod.number(),
-  vocabularyScore: zod.number(),
-  engagementScore: zod.number(),
-  weeklyTrend: zod.number(),
-  monthlyTrend: zod.number(),
-});
-
-/**
- * @summary Get personalized improvement recommendations
- */
-export const GetRecommendationsResponseItem = zod.object({
-  id: zod.number(),
-  type: zod.enum(["simulation", "mission", "pattern", "vocabulary"]),
-  title: zod.string(),
-  reason: zod.string(),
-  priority: zod.enum(["high", "medium", "low"]),
-  resourceId: zod.number().nullish(),
-});
-export const GetRecommendationsResponse = zod.array(
-  GetRecommendationsResponseItem,
-);
-
-/**
- * @summary Get skill strength vs weakness heatmap data
- */
-export const GetSkillHeatmapResponseItem = zod.object({
-  skill: zod.string(),
-  score: zod.number(),
-  category: zod.enum(["strength", "developing", "weakness"]),
-});
-export const GetSkillHeatmapResponse = zod.array(GetSkillHeatmapResponseItem);

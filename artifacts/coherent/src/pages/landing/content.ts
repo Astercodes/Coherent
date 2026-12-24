@@ -160,10 +160,9 @@ export const FEATURES = [
   {
     group: "Grow",
     items: [
-      { name: "Dashboard", href: "/dashboard", text: "Your scores, your streak and what to do next" },
+      { name: "Dashboard", href: "/dashboard", text: "Your six scores, your streak and what to do next" },
       { name: "Vault", href: "/vault", text: "Every pattern and phrase you've kept, ready to drill" },
       { name: "Goal Engine", href: "/goals", text: "Goals from today to this year, with a diagnosis" },
-      { name: "Insights", href: "/insights", text: "Six scores, your balance of skills and advice" },
       { name: "Portfolio", href: "/portfolio", text: "Your progress as a record you can save as a PDF" },
     ],
   },

@@ -20,8 +20,6 @@ tags:
     description: Communication dissector engine
   - name: portfolio
     description: Communication portfolio
-  - name: insights
-    description: Scoring and analytics
   - name: scenario
     description: Scenario search and recommendations
   - name: dashboard
@@ -445,50 +443,6 @@ paths:
                 items:
                   $ref: "#/components/schemas/PatternMasteryNode"
 
-  # ─── INSIGHTS ────────────────────────────────────────────────────────────────
-  /insights/scores:
-    get:
-      operationId: getInsightScores
-      tags: [insights]
-      summary: Get all communication scores for the user
-      responses:
-        "200":
-          description: All scores
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/UserScores"
-
-  /insights/recommendations:
-    get:
-      operationId: getRecommendations
-      tags: [insights]
-      summary: Get personalized improvement recommendations
-      responses:
-        "200":
-          description: Recommendations
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Recommendation"
-
-  /insights/heatmap:
-    get:
-      operationId: getSkillHeatmap
-      tags: [insights]
-      summary: Get skill strength vs weakness heatmap data
-      responses:
-        "200":
-          description: Heatmap data
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/HeatmapEntry"
-
 components:
   schemas:
     HealthStatus:
@@ -592,7 +546,7 @@ components:
 
     Area:
       type: string
-      enum: [simulations, arena, missions, dissector, observatory, library, models, vault, goals, insights, portfolio]
+      enum: [simulations, arena, missions, dissector, observatory, library, models, vault, goals, portfolio]
 
     VaultPick:
       type: object
@@ -1081,65 +1035,3 @@ components:
           items:
             type: integer
       required: [id, name, masteryLevel, category, connectedTo]
-
-    # ─── INSIGHTS ──────────────────────────────────────────────────────────────
-    UserScores:
-      type: object
-      properties:
-        communicationScore:
-          type: integer
-        fluencyScore:
-          type: integer
-        adaptabilityScore:
-          type: integer
-        patternMasteryScore:
-          type: integer
-        vocabularyScore:
-          type: integer
-        engagementScore:
-          type: integer
-        weeklyTrend:
-          type: number
-        monthlyTrend:
-          type: number
-      required:
-        - communicationScore
-        - fluencyScore
-        - adaptabilityScore
-        - patternMasteryScore
-        - vocabularyScore
-        - engagementScore
-        - weeklyTrend
-        - monthlyTrend
-
-    Recommendation:
-      type: object
-      properties:
-        id:
-          type: integer
-        type:
-          type: string
-          enum: [simulation, mission, pattern, vocabulary]
-        title:
-          type: string
-        reason:
-          type: string
-        priority:
-          type: string
-          enum: [high, medium, low]
-        resourceId:
-          type: integer
-          nullable: true
-      required: [id, type, title, reason, priority]
-
-    HeatmapEntry:
-      type: object
-      properties:
-        skill:
-          type: string
-        score:
-          type: integer
-        category:
-          type: string
-          enum: [strength, developing, weakness]
-      required: [skill, score, category]

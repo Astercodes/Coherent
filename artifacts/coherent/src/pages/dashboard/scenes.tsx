@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Person, type Expression } from "@/components/practice/person";
 import { cog } from "@/pages/goals/gears";
 
-export type SceneId = "simulations" | "arena" | "missions" | "scenario" | "dissector" | "observatory" | "library" | "models" | "vault" | "goals" | "insights" | "portfolio";
+export type SceneId = "simulations" | "arena" | "missions" | "scenario" | "dissector" | "observatory" | "library" | "models" | "vault" | "goals" | "portfolio";
 
 /** Someone in a room. `size` is their width, and `x` and `y` are where their shoulders meet the floor. */
 function Someone({ x, y = 120, size, color, index, emotion, talking }: { x: number; y?: number; size: number; color: string; index: number; emotion?: Expression; talking?: boolean }) {
@@ -117,16 +117,6 @@ export const SCENES: Record<SceneId, (lit: boolean) => ReactNode> = {
     <>
       <g transform="translate(94 58) scale(.58)"><path d={cog(16)} className="db-gear" fill="var(--ink)" /><circle r="38" fill="var(--pop)" /></g>
       <g transform="translate(169 78) scale(.58)"><g transform="rotate(12)"><path d={cog(10)} className="db-gear-2" fill="var(--ink)" /></g><circle r="20" fill="var(--pale)" /></g>
-    </>
-  ),
-  insights: (lit) => (
-    <>
-      {([["#5AA2FF", 74, 0], ["#FFC72C", 96, 1], ["#FF4D2E", 62, 2], ["#B98CFF", 86, 3]] as [string, number, number][]).map(([color, tall, index], i) => (
-        <g key={color} className="db-grow" style={at(i)}>
-          <rect x={41 + i * 42} y={176 - tall} width="33.2" height="60" fill={`color-mix(in srgb, ${color} 58%, #0D0D0D)`} />
-          <Someone x={57.6 + i * 42} y={177 - tall} size={36} color={color} index={index} emotion={lit ? (tall > 80 ? "nodding" : "neutral") : "bored"} />
-        </g>
-      ))}
     </>
   ),
   portfolio: (lit) => (

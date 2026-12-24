@@ -39,7 +39,7 @@ export function streak(dates: Date[], now = new Date()): number {
 }
 
 /**
- * Everything the dashboard, insights and portfolio show, worked out from what the
+ * Everything the dashboard and portfolio show, worked out from what the
  * user has actually done. A score of 0 means there is nothing to score yet.
  */
 export async function loadProgress() {
