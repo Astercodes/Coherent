@@ -420,8 +420,8 @@ ${JSON.stringify(itemIndex, null, 0).slice(0, 4000)}
 
 Analyze the user's text. Identify up to 5 weak, generic, or low-impact phrases that could be improved using vault items.
 
-Return ONLY a valid JSON array of objects with this exact shape:
-[
+Return ONLY valid JSON with this exact shape:
+{"swaps": [
   {
     "weakPhrase": "the exact phrase from the user's text",
     "replacement": "the improved version",
@@ -430,25 +430,25 @@ Return ONLY a valid JSON array of objects with this exact shape:
     "type": "phrase|pattern|structure|connector|vocabulary|tone_shift|template",
     "reason": "one sentence explaining why this is stronger"
   }
-]
+]}
 
 Rules:
 - Only suggest replacements that genuinely use or are inspired by vault items
 - weakPhrase must be a verbatim substring of the user's text
-- If no vault items apply, return []
-Return ONLY the JSON array.`;
+- If no vault items apply, return {"swaps": []}`;
 
   try {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 800,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: prompt }],
     });
     const raw = completion.choices[0]?.message?.content ?? "";
-    const match = raw.match(/\[[\s\S]*\]/);
+    const match = raw.match(/\{[\s\S]*\}/);
     if (!match) { res.json({ suggestions: [] }); return; }
-    const suggestions = JSON.parse(match[0]) as unknown[];
-    res.json({ suggestions });
+    const { swaps } = JSON.parse(match[0]) as { swaps?: unknown[] };
+    res.json({ suggestions: swaps ?? [] });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
     req.log.error({ err }, "Swap mode failed");
@@ -496,6 +496,7 @@ Return ONLY valid JSON with this shape:
       const completion = await openai.chat.completions.create({
         model: "gpt-5.1",
         max_completion_tokens: 400,
+        response_format: { type: "json_object" },
         messages: [{ role: "user", content: prompt }],
       });
       const raw = completion.choices[0]?.message?.content ?? "";
@@ -553,6 +554,7 @@ Return ONLY valid JSON:
       const completion = await openai.chat.completions.create({
         model: "gpt-5.1",
         max_completion_tokens: 600,
+        response_format: { type: "json_object" },
         messages: [{ role: "user", content: prompt }],
       });
       const raw = completion.choices[0]?.message?.content ?? "";

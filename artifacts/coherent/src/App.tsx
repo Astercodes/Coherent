@@ -28,8 +28,8 @@ const Goals = lazy(() => import("@/pages/goals"));
 const Arena = lazy(() => import("@/pages/arena"));
 const Observatory = lazy(() => import("@/pages/observatory/index"));
 const ObservatorySession = lazy(() => import("@/pages/observatory/session"));
-const Profiles = lazy(() => import("@/pages/profiles/index"));
-const ProfileDetail = lazy(() => import("@/pages/profiles/profile"));
+const Models = lazy(() => import("@/pages/models"));
+const ModelDetail = lazy(() => import("@/pages/models/profile"));
 const Library = lazy(() => import("@/pages/library/index"));
 
 const statusOf = (error: unknown) =>
@@ -91,8 +91,8 @@ function Workspace() {
             <Route path="/arena" component={Arena} />
             <Route path="/observatory" component={Observatory} />
             <Route path="/observatory/:id" component={ObservatorySession} />
-            <Route path="/models" component={Profiles} />
-            <Route path="/models/:slug" component={ProfileDetail} />
+            <Route path="/models" component={Models} />
+            <Route path="/models/:slug" component={ModelDetail} />
             <Route path="/library" component={Library} />
             <Route component={NotFound} />
           </Switch>

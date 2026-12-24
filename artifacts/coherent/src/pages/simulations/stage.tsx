@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
-import { Person, type EmotionState } from "@/components/practice/person";
+import { Person, type Expression } from "@/components/practice/person";
 import { useWatchPointer } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
 import "./simulations.css";
@@ -9,7 +9,7 @@ const LEAN: Record<string, number> = { beginner: 0.9, intermediate: 1, advanced:
 
 /** The person you're about to talk to, or are talking to. `gaze` overrides where they look. */
 export function Stage({ hue, color, index, emotion, difficulty, speaking = false, gaze, className, children }: {
-  hue: string; color: string; index: number; emotion: EmotionState; difficulty: string;
+  hue: string; color: string; index: number; emotion: Expression; difficulty: string;
   speaking?: boolean; gaze?: [number, number]; className?: string; children?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
