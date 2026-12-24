@@ -3,13 +3,11 @@ import { Link, useLocation } from "wouter";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { useAuth } from "@/lib/auth";
 import { currentItem } from "./nav";
 import { SidebarContent } from "./sidebar";
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
-  const { temporary } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
 
@@ -41,16 +39,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </Sheet>
       </header>
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col print:block">
-        {temporary && (
-          <p className="shrink-0 bg-secondary px-4 py-2 text-center text-sm font-semibold text-background text-balance print:hidden">
-            Open preview: everyone shares this workspace, and it's cleared from time to time.
-          </p>
-        )}
-        <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8 print:overflow-visible print:p-0">
-          <div className="mx-auto h-full w-full max-w-6xl print:h-auto">{children}</div>
-        </main>
-      </div>
+      <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8 print:overflow-visible print:p-0">
+        <div className="mx-auto h-full w-full max-w-6xl print:h-auto">{children}</div>
+      </main>
     </div>
   );
 }
