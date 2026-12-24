@@ -107,26 +107,24 @@ export default function Models() {
   return (
     <div className="pb-12">
       <div className="ar-flood overflow-hidden rounded-[2rem] text-[#0D0D0D] [--hue:#FF7AB8]">
-        <div className="grid gap-8 p-6 pb-0 md:p-10 md:pb-0 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-10">
-          <header className="flex min-w-0 flex-col lg:pb-10" style={{ containerType: "inline-size" } as CSSProperties}>
+        <div className="grid gap-8 p-6 pb-0 md:p-10 md:pb-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:gap-10">
+          <header className="flex min-w-0 flex-col xl:pb-10" style={{ containerType: "inline-size" } as CSSProperties}>
             <h1 className="md-title font-bold">Models</h1>
             <p className="mt-5 max-w-md text-lg font-semibold leading-snug text-pretty">Study how great communicators do it, then copy them until it sounds like you.</p>
-            {models.length > 0 && <p className="mt-4 flex flex-wrap gap-x-5 text-lg font-bold tabular-nums"><span>{models.length} people</span><span>{patterns(models.reduce((n, m) => n + m.patternCount, 0))}</span></p>}
-            <form className="mt-auto flex flex-col gap-2 pt-7 sm:flex-row" onSubmit={(e) => { e.preventDefault(); find(query); }}>
-              <label className="flex min-h-15 min-w-0 flex-1 items-center gap-3 rounded-full bg-white pl-5 pr-2 focus-within:shadow-[0_0_0_4px_#0D0D0D]">
-                <Search className="h-6 w-6 shrink-0" aria-hidden="true" />
-                <input type="search" aria-label="Find someone by name or by what you need" placeholder="A name, or what you need" value={query} onChange={(e) => { setQuery(e.target.value); if (matching) match.reset(); }} className="min-w-0 flex-1 bg-transparent text-lg font-semibold outline-none placeholder:text-black/62" />
-                {query && <button type="button" onClick={clear} aria-label="Clear" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-black/10"><X className="h-5 w-5" /></button>}
-              </label>
-              <button type="submit" disabled={match.isPending || query.trim().length < 5} className="ar-enter bg-[#0D0D0D]! text-white! enabled:hover:bg-white! enabled:hover:text-[#0D0D0D]! disabled:opacity-100! sm:w-auto! sm:px-6">
-                {match.isPending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <Sparkles className="h-5 w-5" aria-hidden="true" />} Match me
+            {models.length > 0 && <p className="mb-7 mt-4 flex flex-wrap gap-x-5 text-lg font-bold tabular-nums"><span>{models.length} people</span><span>{patterns(models.reduce((n, m) => n + m.patternCount, 0))}</span></p>}
+            <form className="md-search" onSubmit={(e) => { e.preventDefault(); find(query); }}>
+              <Search className="h-6 w-6 shrink-0" aria-hidden="true" />
+              <input type="search" aria-label="Find someone by name or by what you need" placeholder="A name, or a skill" value={query} onChange={(e) => { setQuery(e.target.value); if (matching) match.reset(); }} />
+              {query && <button type="button" onClick={clear} aria-label="Clear" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-black/10"><X className="h-5 w-5" /></button>}
+              <button type="submit" aria-label="Match me" disabled={match.isPending || query.trim().length < 5} className="md-match">
+                {match.isPending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <Sparkles className="h-5 w-5" aria-hidden="true" />} <span>Match me</span>
               </button>
             </form>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-              {IDEAS.map((idea) => <li key={idea}><button type="button" onClick={() => find(idea)} className="min-h-9 rounded font-bold underline decoration-2 underline-offset-4 hover:decoration-4">{idea}</button></li>)}
+              {IDEAS.map((idea) => <li key={idea}><button type="button" onClick={() => find(idea)} className="min-h-9 rounded text-left font-bold underline decoration-2 underline-offset-4 hover:decoration-4">{idea}</button></li>)}
             </ul>
           </header>
-          <Copying className="mx-auto w-full max-w-md self-end lg:max-w-none" />
+          <Copying className="mx-auto w-full max-w-md self-end xl:max-w-none" />
         </div>
       </div>
 
