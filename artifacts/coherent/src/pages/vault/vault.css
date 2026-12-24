@@ -61,7 +61,7 @@
 
 /* ── Drawers ── */
 .vt-cabinet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 16rem), 1fr)); gap: 0.75rem; }
-.vt-drawer { position: relative; display: flex; padding-top: 2.75rem; border-radius: 2rem; background: hsl(var(--card)); color: #0d0d0d; content-visibility: auto; contain-intrinsic-size: auto 16rem; }
+.vt-drawer { position: relative; display: flex; padding-top: 2.75rem; border-radius: 2rem; background: hsl(var(--card)); color: #0d0d0d; }
 .vt-front { position: relative; display: flex; width: 100%; min-height: 14rem; flex-direction: column; border-radius: 1.75rem; padding: 1.5rem; background: var(--hue); transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
 .vt-papers i { position: absolute; left: 1.5rem; right: 1.5rem; top: 1.75rem; height: 4rem; border-radius: 1rem 1rem 0 0; background: #fff; transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
 .vt-papers i:nth-child(2) { left: 2.25rem; right: 2.25rem; top: 1.25rem; opacity: 0.75; z-index: 0; }
