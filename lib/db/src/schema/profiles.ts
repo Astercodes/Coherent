@@ -5,6 +5,8 @@ export const communicatorProfilesTable = pgTable("communicator_profiles", {
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   category: text("category").notNull(),
+  /** An ISO 3166 code such as "NG", or empty when nobody said. */
+  country: text("country").notNull().default(""),
   styleSummary: text("style_summary").notNull(),
   strengths: text("strengths").array().notNull().default([]),
   signatureTraits: text("signature_traits").array().notNull().default([]),

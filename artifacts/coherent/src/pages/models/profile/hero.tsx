@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Person } from "@/components/practice/person";
 import { BackButton, useWatchPointer } from "@/components/practice/ui";
-import type { FullModel } from "../data";
+import { countryName, flag } from "../countries";
+import { gallery, type FullModel } from "../data";
 import { ROOMS, patterns, portrait, roomHue, toneFace } from "../look";
 
 /** The person, going through the steps of how they speak. Their face changes with every step. */
@@ -29,10 +30,11 @@ export function Hero({ model }: { model: FullModel }) {
     <header ref={stage} className="ar-flood overflow-hidden rounded-[2rem] text-[#0D0D0D]" style={{ "--hue": roomHue(model.category) } as CSSProperties}>
       <div className="grid md:grid-cols-[1fr_minmax(0,20rem)] lg:grid-cols-[1fr_minmax(0,24rem)]">
         <div className="min-w-0 p-6 pb-0 md:p-10 md:pb-6" style={{ containerType: "inline-size" } as CSSProperties}>
-          <BackButton onClick={() => navigate("/models")} className="-mt-2">All models</BackButton>
+          <BackButton onClick={() => navigate(`/models${gallery.search}`)} className="-mt-2">All models</BackButton>
           <h1 className="md-name mt-5 font-bold">{model.name}</h1>
           <p className="mt-5 max-w-xl text-xl font-semibold leading-snug text-pretty">{model.styleSummary}</p>
           <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-lg font-bold tabular-nums">
+            {model.country && <Link href={`/models?country=${model.country}`} className="rounded underline decoration-2 underline-offset-4 hover:decoration-4"><span aria-hidden="true">{flag(model.country)} </span>{countryName(model.country)}</Link>}
             <span className="capitalize">{room}</span><span>{patterns(model.patternCount)}</span><span>{model.contentCount} {model.contentCount === 1 ? "resource" : "resources"}</span>{model.isCustom && <span>Yours</span>}
           </p>
         </div>

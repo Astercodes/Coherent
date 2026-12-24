@@ -15,6 +15,13 @@
       "when": 1798129519059,
       "tag": "0001_collection_shelves",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798131484537,
+      "tag": "0002_model_country",
+      "breakpoints": true
     }
   ]
 }

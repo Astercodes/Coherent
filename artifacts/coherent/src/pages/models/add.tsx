@@ -5,15 +5,16 @@ import { useLocation } from "wouter";
 import { Labelled } from "@/components/practice/form";
 import { Modal } from "@/components/practice/modal";
 import { postJson } from "@/lib/api";
+import { COUNTRIES, countryName } from "./countries";
 import { modelsKey, type Model } from "./data";
 import { roomHue, type Room } from "./look";
 
 const list = (text: string) => text.split(",").map((s) => s.trim()).filter(Boolean);
 
-export function AddModel({ rooms, room, onClose }: { rooms: Room[]; room?: string; onClose: () => void }) {
+export function AddModel({ rooms, room, country, onClose }: { rooms: Room[]; room?: string; country: string; onClose: () => void }) {
   const [, navigate] = useLocation();
   const client = useQueryClient();
-  const [form, setForm] = useState({ name: "", category: room ?? rooms[0].key, styleSummary: "", overviewText: "", strengths: "", traits: "" });
+  const [form, setForm] = useState({ name: "", category: room ?? rooms[0].key, country, styleSummary: "", overviewText: "", strengths: "", traits: "" });
   const field = (key: keyof typeof form) => ({
     value: form[key],
     onChange: (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value })),
@@ -21,7 +22,7 @@ export function AddModel({ rooms, room, onClose }: { rooms: Room[]; room?: strin
   });
   const create = useMutation({
     mutationFn: async () => (await postJson("/api/models", {
-      name: form.name.trim(), category: form.category, styleSummary: form.styleSummary.trim(), overviewText: form.overviewText.trim(),
+      name: form.name.trim(), category: form.category, country: form.country, styleSummary: form.styleSummary.trim(), overviewText: form.overviewText.trim(),
       strengths: list(form.strengths), signatureTraits: list(form.traits),
     })).json() as Promise<Model>,
     onSuccess: ({ slug }) => { void client.invalidateQueries({ queryKey: modelsKey, exact: true }); navigate(`/models/${slug}`); },
@@ -34,6 +35,9 @@ export function AddModel({ rooms, room, onClose }: { rooms: Room[]; room?: strin
         <Labelled label="Their name"><input required autoComplete="off" placeholder="A speaker, a boss, your aunt" {...field("name")} /></Labelled>
         <Labelled label="Room">
           <select {...field("category")}>{rooms.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</select>
+        </Labelled>
+        <Labelled label="Country" hint="Optional">
+          <select {...field("country")}><option value="">Not saying</option>{COUNTRIES.map((c) => <option key={c} value={c}>{countryName(c)}</option>)}</select>
         </Labelled>
         <Labelled label="How do they communicate?"><textarea required rows={2} placeholder="Says hard things gently, and always with a story" {...field("styleSummary")} /></Labelled>
         <Labelled label="Who they are" hint="Optional"><textarea rows={2} {...field("overviewText")} /></Labelled>

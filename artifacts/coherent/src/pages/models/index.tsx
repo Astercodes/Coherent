@@ -1,14 +1,15 @@
-import { useDeferredValue, useMemo, useState, type CSSProperties, type FormEvent } from "react";
+import { useDeferredValue, useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Plus, Search, Sparkles, Trash2, X } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useSearchParams } from "wouter";
 import { Confirm } from "@/components/practice/confirm";
 import { Person } from "@/components/practice/person";
 import { readStored, store } from "@/lib/stored";
 import { apiFetch, postJson } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { AddModel } from "./add";
-import { modelsKey, useModels, type Match, type Model } from "./data";
+import { CountryFilter, countryName, flag } from "./countries";
+import { gallery, modelsKey, useModels, type Match, type Model } from "./data";
 import { Canvas, Copying, Wire } from "./gallery";
 import { ROOMS, patterns, portrait, roomHue, toneFace, type Room } from "./look";
 import "@/components/practice/practice.css";
@@ -17,8 +18,14 @@ import "./models.css";
 
 const ROOMS_KEY = "coherent:model-categories";
 
+/** How many hang on a wall before you ask for more. */
+const FEW = 8;
+const MANY = 24;
+/** People with a detailed profile come first, and the rest are mixed so that a wall isn't all from one place. */
+const mixed = (a: Model, b: Model) => Number(b.isCustom) - Number(a.isCustom) || Number(b.patternCount > 2) - Number(a.patternCount > 2) || ((a.id * 7919) % 2003) - ((b.id * 7919) % 2003);
+
 function Piece({ model, onDelete, delay }: { model: Match; onDelete: () => void; delay: number }) {
-  const tone = model.toneProfile?.primary;
+  const tone = model.tone ?? undefined;
   return (
     <li className="md-piece ar-rise" style={{ "--i": Math.min(delay, 10) } as CSSProperties}>
       <Link href={`/models/${model.slug}`}>
@@ -26,7 +33,8 @@ function Piece({ model, onDelete, delay }: { model: Match; onDelete: () => void;
           <Wire />
           <Canvas hue={roomHue(model.category)}><Person bust {...portrait(model)} emotion={toneFace(tone)} /></Canvas>
         </span>
-        <span className="mt-4 block text-xl font-bold leading-tight tracking-tight md:text-2xl">{model.name}</span>
+        <span className="mt-4 block break-words text-xl font-bold leading-tight tracking-tight md:text-2xl">{model.name}</span>
+        {model.country && <span className="mt-1 block font-bold leading-snug"><span aria-hidden="true">{flag(model.country)} </span>{countryName(model.country)}</span>}
         <span className="mt-1.5 line-clamp-3 font-medium leading-snug text-white/80">{model.matchReason || model.styleSummary}</span>
         <span className="mt-2 block text-[15px] font-bold" style={{ color: roomHue(model.category) }}>{[tone, patterns(model.patternCount), model.isCustom && "Yours"].filter(Boolean).join(", ")}</span>
       </Link>
@@ -57,12 +65,24 @@ export default function Models() {
   const client = useQueryClient();
   const { data: models = [], isLoading } = useModels();
   const [query, setQuery] = useState("");
-  const [room, setRoom] = useState("all");
+  const [params, setParams] = useSearchParams();
+  const room = params.get("room") ?? "all";
+  const country = params.get("country") ?? "";
+  const [shown, setShown] = useState(MANY);
+  const filter = (next: { room?: string; country?: string }) => {
+    setShown(MANY);
+    setParams((now) => {
+      for (const [key, value] of Object.entries(next)) { if (value && value !== "all") now.set(key, value); else now.delete(key); }
+      return now;
+    }, { replace: true });
+  };
+  const setRoom = (key: string) => filter({ room: key });
+  useEffect(() => { gallery.search = params.size ? `?${params}` : ""; }, [params]);
   const [ownRooms, setOwnRooms] = useState<Room[]>(() => readStored<Room[]>(ROOMS_KEY, []));
   const [adding, setAdding] = useState(false);
   const [deleting, setDeleting] = useState<Model | null>(null);
 
-  const match = useMutation({ mutationFn: async (q: string) => ((await (await postJson("/api/models/search", { query: q })).json()) as { results?: Match[] }).results ?? [] });
+  const match = useMutation({ mutationFn: async (q: string) => ((await (await postJson("/api/models/search", { query: q, country })).json()) as { results?: Match[] }).results ?? [] });
   const remove = useMutation({
     mutationFn: (m: Model) => apiFetch(`/api/models/${m.slug}`, { method: "DELETE" }),
     onSuccess: (_, m) => { client.setQueryData<Model[]>(modelsKey, (all) => all?.filter((x) => x.id !== m.id)); setDeleting(null); },
@@ -81,18 +101,24 @@ export default function Models() {
   const search = useDeferredValue(query.trim().toLowerCase());
   const matching = match.data || match.isPending;
   const walls = useMemo(() => {
-    const shown = models.filter((m) => (room === "all" || (room === "custom" ? m.isCustom : m.category === room))
-      && (!search || m.name.toLowerCase().includes(search) || m.styleSummary.toLowerCase().includes(search)));
+    const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const words = plain(search);
+    const fits = models.filter((m) => (!country || m.country === country) && (room === "all" || (room === "custom" ? m.isCustom : m.category === room))
+      && (!words || plain(`${m.name} ${m.styleSummary} ${countryName(m.country)}`).includes(words))).sort(mixed);
+    // One country, one room or a search is a single wall. Everyone is a wall for each room.
+    if (country || search || room !== "all") return fits.length ? [{ key: "one", label: "", models: fits }] : [];
     const byRoom = new Map<string, Model[]>();
-    for (const m of shown) byRoom.set(m.category, [...(byRoom.get(m.category) ?? []), m]);
+    for (const m of fits) byRoom.set(m.category, [...(byRoom.get(m.category) ?? []), m]);
     // A room you removed can still have people in it.
     const order = [...rooms, ...[...byRoom.keys()].filter((key) => !rooms.some((r) => r.key === key)).map((key) => ({ key, label: key.replace(/_/g, " ") }))];
     return order.filter((r) => byRoom.has(r.key)).map((r) => ({ ...r, models: byRoom.get(r.key)! }));
-  }, [models, room, rooms, search]);
+  }, [models, room, rooms, search, country]);
+  const everywhere = useMemo(() => { const n = new Map<string, number>(); for (const m of models) n.set(m.country, (n.get(m.country) ?? 0) + 1); return n; }, [models]);
+  const nearby = useMemo(() => (country ? models.filter((m) => m.country === country) : models), [models, country]);
 
   const find = (q: string) => { setQuery(q); if (q.trim().length >= 5) match.mutate(q.trim()); };
   const clear = () => { match.reset(); setQuery(""); };
-  const count = (key: string) => models.filter((m) => (key === "custom" ? m.isCustom : m.category === key)).length;
+  const count = (key: string) => nearby.filter((m) => (key === "custom" ? m.isCustom : m.category === key)).length;
   const here = rooms.find((r) => r.key === room);
 
   const chip = (key: string, label: string, n: number, hue: string) => (
@@ -110,7 +136,7 @@ export default function Models() {
           <header className="flex min-w-0 flex-col xl:pb-10" style={{ containerType: "inline-size" } as CSSProperties}>
             <h1 className="md-title font-bold">Models</h1>
             <p className="mt-5 max-w-md text-lg font-semibold leading-snug text-pretty">Study how great communicators do it, then copy them until it sounds like you.</p>
-            {models.length > 0 && <p className="mb-7 mt-4 flex flex-wrap gap-x-5 text-lg font-bold tabular-nums"><span>{models.length} people</span><span>{patterns(models.reduce((n, m) => n + m.patternCount, 0))}</span></p>}
+            {models.length > 0 && <p className="mb-7 mt-4 flex flex-wrap gap-x-5 text-lg font-bold tabular-nums"><span>{models.length.toLocaleString("en")} people</span><span>{[...everywhere.keys()].filter(Boolean).length} countries</span></p>}
             <form className="md-search" onSubmit={(e) => { e.preventDefault(); find(query); }}>
               <Search className="h-6 w-6 shrink-0" aria-hidden="true" />
               <input type="search" aria-label="Find someone by name or by what you need" placeholder="A name, or a skill" value={query} onChange={(e) => { setQuery(e.target.value); if (matching) match.reset(); }} />
@@ -134,9 +160,13 @@ export default function Models() {
         </section>
       ) : (
         <>
-          <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Rooms">
-            {chip("all", "Everyone", models.length, "#FFFFFF")}
-            {ROOMS.map((r) => chip(r.key, r.label, count(r.key), roomHue(r.key)))}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+            <CountryFilter value={country} counts={everywhere} onChange={(code) => filter({ country: code, room: "all" })} />
+            <button type="button" onClick={() => setAdding(true)} className="md-room min-h-13! bg-primary! text-[#0D0D0D] hover:bg-secondary!"><Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" /> Add someone</button>
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="Rooms">
+            {chip("all", "Everyone", nearby.length, "#FFFFFF")}
+            {ROOMS.filter((r) => !country || count(r.key) > 0 || room === r.key).map((r) => chip(r.key, r.label, count(r.key), roomHue(r.key)))}
             {ownRooms.map((r) => (
               <span key={r.key} className="flex items-center">
                 {chip(r.key, r.label, count(r.key), roomHue(r.key))}
@@ -145,26 +175,29 @@ export default function Models() {
             ))}
             {chip("custom", "Mine", count("custom"), "#FFC72C")}
             <NewRoom onAdd={addRoom} />
-            <button type="button" onClick={() => setAdding(true)} className="md-room bg-primary! text-[#0D0D0D] hover:bg-secondary! sm:ml-auto"><Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" /> Add someone</button>
           </div>
 
           <div className="mt-10 space-y-16">
             {isLoading ? ghosts : walls.length ? walls.map((r) => (
               <section key={r.key}>
-                <h2 className="mb-6 text-3xl font-bold capitalize tracking-tight">{r.label}</h2>
-                {wall(r.models)}
+                {r.label
+                  ? <h2 className="mb-6 text-3xl font-bold capitalize tracking-tight">{r.label}</h2>
+                  : <h2 className="mb-6 text-3xl font-bold tracking-tight text-balance">{[here?.label ?? (room === "custom" ? "Yours" : "Everyone"), country && `from ${countryName(country)}`].filter(Boolean).join(" ")}</h2>}
+                {wall(r.models.slice(0, r.label ? FEW : shown))}
+                {r.label && r.models.length > FEW && <button type="button" className="md-room mt-8" onClick={() => { setRoom(r.key); document.querySelector("main")?.scrollTo({ top: 0 }); }}>See all {r.models.length} in {r.label}</button>}
+                {!r.label && r.models.length > shown && <button type="button" className="ar-enter mx-auto mt-10 w-auto! px-8" onClick={() => setShown((n) => n + MANY)}>Show more</button>}
               </section>
             )) : (
               <div className="py-14 text-center">
-                <p className="text-2xl font-bold tracking-tight text-balance">{search ? "Nobody by that name" : room === "custom" ? "You haven't added anyone yet" : `The ${here?.label ?? ""} room is empty`}</p>
-                <button type="button" className={cn("ar-enter mx-auto mt-5 w-auto! px-8", search && "bg-muted! text-white!")} onClick={() => (search ? clear() : setAdding(true))}>{search ? "Show everyone" : "Add the first one"}</button>
+                <p className="text-2xl font-bold tracking-tight text-balance">{search ? "Nobody by that name" : room === "custom" ? "You haven't added anyone yet" : country ? `Nobody here from ${countryName(country)} yet` : `The ${here?.label ?? ""} room is empty`}</p>
+                <button type="button" className={cn("ar-enter mx-auto mt-5 w-auto! px-8", search && "bg-muted! text-white!")} onClick={() => (search ? (clear(), filter({ country: "", room: "all" })) : setAdding(true))}>{search ? "Show everyone" : "Add the first one"}</button>
               </div>
             )}
           </div>
         </>
       )}
 
-      {adding && <AddModel rooms={rooms} room={room === "all" || room === "custom" ? undefined : room} onClose={() => setAdding(false)} />}
+      {adding && <AddModel rooms={rooms} room={room === "all" || room === "custom" ? undefined : room} country={country} onClose={() => setAdding(false)} />}
       {deleting && (
         <Confirm title={`Take down ${deleting.name}?`} action="Delete" busy={remove.isPending} onConfirm={() => remove.mutate(deleting)} onClose={() => setDeleting(null)}>
           Their patterns and resources go too. This can't be undone.

@@ -42,7 +42,7 @@ function PatternNote({ pattern, vault, tags, onDelete, delay }: { pattern: Patte
       {open && (
         <div className="ar-rise mt-5 space-y-5">
           {explanation && <div><h5 className="font-bold">Why it works</h5><p className="mt-1 font-medium leading-snug">{explanation}</p></div>}
-          {examples.length > 0 && <div><h5 className="font-bold">In their words</h5><ul className="mt-2 space-y-2">{examples.map((x) => <li key={x} className="text-lg font-bold leading-snug">“{x}”</li>)}</ul></div>}
+          {examples.length > 0 && <div><h5 className="font-bold">{pattern.tags.includes("practice-lines") ? "Try it like this" : "In their words"}</h5><ul className="mt-2 space-y-2">{examples.map((x) => <li key={x} className="text-lg font-bold leading-snug">{pattern.tags.includes("practice-lines") ? x : `“${x}”`}</li>)}</ul></div>}
           {practicePrompt && (
             <div className="flex items-start gap-2 rounded-2xl bg-[var(--hue)] py-3 pl-4 pr-2">
               <div className="min-w-0 flex-1 py-1"><h5 className="font-bold">Try it</h5><p className="mt-1 font-semibold leading-snug">{practicePrompt}</p></div>

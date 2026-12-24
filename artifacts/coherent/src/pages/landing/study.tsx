@@ -114,7 +114,7 @@ function Models() {
   return (
     <article className="mt-20 md:mt-28">
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-        <h3 className="text-4xl font-bold leading-none tracking-tight md:text-5xl">Models: 30 people worth listening to closely.</h3>
+        <h3 className="text-4xl font-bold leading-none tracking-tight md:text-5xl">Models: great communicators from 100 countries.</h3>
         <div className="space-y-4 text-lg font-medium text-pretty">
           <p>Each profile breaks a style into its strengths, its tone and three patterns, with a formula, examples and an exercise.</p>
           <p>Compare your own writing with theirs, talk with an AI partner that uses their style, shadow a video while you record yourself, or build a model of someone you admire.</p>

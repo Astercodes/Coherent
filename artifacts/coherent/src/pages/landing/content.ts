@@ -154,7 +154,7 @@ export const FEATURES = [
       { name: "Dissector", href: "/dissector", text: "Break any speech, page or recording into usable parts" },
       { name: "Observatory", href: "/observatory", text: "Study one source in depth, with ten labs" },
       { name: "Library", href: "/library", text: "Your videos, audio, books and articles on 20 shelves" },
-      { name: "Models", href: "/models", text: "30 communicators to learn from and practice with" },
+      { name: "Models", href: "/models", text: "Communicators from 100 countries to learn from and practice with" },
     ],
   },
   {

@@ -76,3 +76,12 @@
 @media (prefers-reduced-motion: reduce) {
   [class*="md-"], [class*="md-"]::before, .md-visitor .ar-person { animation: none !important; transition: none !important; }
 }
+
+/* ── Where they are from ── */
+.md-country { display: inline-flex; min-height: 3.25rem; align-items: center; gap: 0.625rem; border-radius: 99px; padding: 0 1.25rem 0 1.375rem; background: #ff7ab8; color: #0d0d0d; font-size: 1.125rem; font-weight: 700; transition: background-color 0.2s; }
+.md-country:hover { background: #fff; }
+.md-country:focus-visible { outline: 3px solid hsl(var(--secondary)); outline-offset: 2px; }
+.md-place { display: flex; min-height: 2.875rem; width: 100%; align-items: center; gap: 0.75rem; border-radius: 1rem; padding: 0 0.75rem; text-align: left; font-weight: 700; transition: background-color 0.15s, color 0.15s; }
+.md-place:hover { background: hsl(var(--muted)); }
+.md-place[aria-pressed="true"] { background: #ff7ab8; color: #0d0d0d; }
+.md-place:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }

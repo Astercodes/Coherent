@@ -17,7 +17,7 @@ const router = Router();
 
 function formatProfile(p: typeof communicatorProfilesTable.$inferSelect) {
   return {
-    id: p.id, name: p.name, slug: p.slug, category: p.category,
+    id: p.id, name: p.name, slug: p.slug, category: p.category, country: p.country,
     styleSummary: p.styleSummary, strengths: p.strengths,
     signatureTraits: p.signatureTraits, overviewText: p.overviewText,
     toneProfile: p.toneProfile, patternCount: p.patternCount,
@@ -25,34 +25,63 @@ function formatProfile(p: typeof communicatorProfilesTable.$inferSelect) {
   };
 }
 
+const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
+const countryName = (code: string) => (/^[A-Z]{2}$/.test(code) ? countryNames.of(code) ?? code : "unknown");
+
+/**
+ * The people worth showing the model for a search: those whose words match, then
+ * one for every strength, so that a search in other words still has a good choice.
+ */
+function shortlist(everyone: (typeof communicatorProfilesTable.$inferSelect)[], query: string, size = 90) {
+  if (everyone.length <= size) return everyone;
+  // Compares the start of words, so "Nigerian storyteller" finds Nigeria and storytelling.
+  const stem = (word: string) => word.slice(0, 5);
+  const words = (text: string) => (text.toLowerCase().match(/\p{L}{4,}/gu) ?? []).map(stem);
+  const wanted = new Set(words(query));
+  const score = (p: (typeof everyone)[number]) => {
+    const has = new Set(words(`${p.name} ${countryName(p.country)} ${p.category} ${p.styleSummary} ${p.overviewText} ${p.strengths.join(" ")} ${p.signatureTraits.join(" ")}`));
+    return [...wanted].filter((w) => has.has(w)).length;
+  };
+  const matching = everyone.map((p) => ({ p, n: score(p) })).filter(({ n }) => n > 0).sort((a, b) => b.n - a.n || b.p.patternCount - a.p.patternCount).slice(0, 50).map(({ p }) => p);
+  const picked = new Set(matching);
+  const strengths = new Set(matching.flatMap((p) => p.strengths));
+  for (const p of [...everyone].sort((a, b) => b.patternCount - a.patternCount)) {
+    if (picked.size >= size) break;
+    if (p.strengths.some((s) => !strengths.has(s))) { picked.add(p); p.strengths.forEach((s) => strengths.add(s)); }
+  }
+  return [...picked];
+}
+
 // ─── List & Search ────────────────────────────────────────────────────────────
 
 router.get("/", async (req, res): Promise<void> => {
-  const { category, q } = req.query as { category?: string; q?: string };
-  let query = db.select().from(communicatorProfilesTable).$dynamic();
-
-  if (category && category !== "all") {
-    query = query.where(eq(communicatorProfilesTable.category, category));
-  }
-  if (q) {
-    query = query.where(
-      or(
-        ilike(communicatorProfilesTable.name, `%${q}%`),
-        ilike(communicatorProfilesTable.styleSummary, `%${q}%`),
-      )
-    );
-  }
-  const profiles = await query.orderBy(communicatorProfilesTable.name);
-  res.json(profiles.map(formatProfile));
+  const { category, country, q } = req.query as { category?: string; country?: string; q?: string };
+  const t = communicatorProfilesTable;
+  // There are thousands of people, so the list leaves out what only a profile shows.
+  const profiles = await db
+    .select({
+      id: t.id, name: t.name, slug: t.slug, category: t.category, country: t.country, styleSummary: t.styleSummary,
+      tone: sql<string>`${t.toneProfile}->>'primary'`, patternCount: t.patternCount, isCustom: t.isCustom,
+    })
+    .from(t)
+    .where(and(
+      category && category !== "all" ? eq(t.category, category) : undefined,
+      country ? eq(t.country, country) : undefined,
+      q ? or(ilike(t.name, `%${q}%`), ilike(t.styleSummary, `%${q}%`)) : undefined,
+    ))
+    .orderBy(t.name);
+  res.json(profiles);
 });
 
 router.post("/search", async (req, res): Promise<void> => {
-  const { query: userQuery } = req.body as { query?: string };
+  const { query: userQuery, country } = req.body as { query?: string; country?: string };
   if (!userQuery?.trim()) { res.status(400).json({ error: "query is required" }); return; }
 
-  const allProfiles = await db.select().from(communicatorProfilesTable).orderBy(communicatorProfilesTable.name);
+  const everyone = await db.select().from(communicatorProfilesTable)
+    .where(country ? eq(communicatorProfilesTable.country, country) : undefined).orderBy(communicatorProfilesTable.name);
+  const allProfiles = shortlist(everyone, userQuery);
   const profileSummaries = allProfiles.map(p =>
-    `id:${p.id} slug:${p.slug} name:${p.name} category:${p.category} style:"${p.styleSummary}" strengths:${p.strengths.join(",")} traits:${p.signatureTraits.join(",")}`
+    `id:${p.id} slug:${p.slug} name:${p.name} category:${p.category} country:${countryName(p.country)} style:"${p.styleSummary}" strengths:${p.strengths.join(",")} traits:${p.signatureTraits.join(",")}`
   ).join("\n");
 
   const prompt = `User wants: "${userQuery}"
@@ -86,7 +115,7 @@ ${profileSummaries}`;
     const ordered = slugs.map(slug => matched.find(p => p.slug === slug)).filter(Boolean);
     const reasons = Object.fromEntries((parsed.results ?? []).map(r => [r.slug, r.reason]));
     res.json({
-      results: ordered.map(p => ({ ...formatProfile(p!), matchReason: reasons[p!.slug] ?? "" }))
+      results: ordered.map(p => ({ ...formatProfile(p!), tone: p!.toneProfile.primary, matchReason: reasons[p!.slug] ?? "" }))
     });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
@@ -420,8 +449,8 @@ Return ONLY the JSON.`;
 // ─── Create Custom Profile ───────────────────────────────────────────────────
 
 router.post("/", async (req, res): Promise<void> => {
-  const { name, category, styleSummary, strengths, signatureTraits, overviewText } = req.body as {
-    name?: string; category?: string; styleSummary?: string;
+  const { name, category, country, styleSummary, strengths, signatureTraits, overviewText } = req.body as {
+    name?: string; category?: string; country?: string; styleSummary?: string;
     strengths?: string[]; signatureTraits?: string[]; overviewText?: string;
   };
   if (!name?.trim()) { res.status(400).json({ error: "name is required" }); return; }
@@ -444,6 +473,7 @@ router.post("/", async (req, res): Promise<void> => {
       name: name.trim(),
       slug,
       category: category.trim(),
+      country: country && /^[A-Z]{2}$/.test(country) ? country : "",
       styleSummary: styleSummary.trim(),
       strengths: Array.isArray(strengths) ? strengths.filter(Boolean) : [],
       signatureTraits: Array.isArray(signatureTraits) ? signatureTraits.filter(Boolean) : [],

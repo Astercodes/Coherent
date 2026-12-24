@@ -1,0 +1,538 @@
+# GB
+William Shakespeare|ent|Playwright who wrote Hamlet and Macbeth|Gives every character their own way of talking|character,image|William Shakespeare
+Emmeline Pankhurst|act|Suffragette leader who fought for votes for women|Militant logic delivered with poise|argue,rally|Emmeline Pankhurst
+J. K. Rowling|ent|Author of the Harry Potter novels|Self-mocking stories about failure|reframe,wit|J. K. Rowling
+Princess Diana|com|Princess of Wales who changed how people saw AIDS and landmines|Said it with a handshake as much as with words|compassion,image|Diana, Princess of Wales
+David Beckham|spo|Footballer who captained England|Polite, soft-spoken and family-minded|humble,calm|David Beckham
+Emma Watson|act|Actor who launched the UN's HeForShe campaign|Nervous sincerity turned into an invitation|stake,rally|Emma Watson
+Stephen Hawking|edu|Physicist who wrote A Brief History of Time|Huge ideas, tiny jokes|wit,curiosity|Stephen Hawking
+Ricky Gervais|ent|Comedian who co-created The Office|Awkward honesty pushed until it is funny|satire,truth|Ricky Gervais
+Virginia Woolf|ent|Novelist who wrote A Room of One's Own|Follows a thought wherever it wanders|question,detail|Virginia Woolf
+George Orwell|ent|Writer of Nineteen Eighty-Four|Plain English as a moral duty|plain,truth|George Orwell
+Mary Beard|edu|Classicist who brings ancient Rome to television|Cheerful scholarship that welcomes argument|teach,wit|Mary Beard
+Lewis Hamilton|spo|Racing driver who won seven Formula One titles|Open about doubt, race and drive|stake,discipline|Lewis Hamilton
+Tim Berners-Lee|edu|Computer scientist who invented the World Wide Web|Fast, modest and idealistic|humble,vision|Tim Berners-Lee
+Stormzy|ent|Rapper who funds scholarships|Blunt gratitude and faith|stake,truth|Stormzy
+Jane Goodall|edu|Scientist who changed how we see chimpanzees|Whispered hope and animal stories|story,compassion|Jane Goodall
+Florence Nightingale|hea|Nurse who reformed hospitals with statistics|Made numbers visible and urgent|data,compassion|Florence Nightingale
+Emma Thompson|ent|Actor and screenwriter|Mischievous intelligence|wit,character|Emma Thompson
+# IE
+Oscar Wilde|ent|Playwright who wrote The Importance of Being Earnest|Paradoxes polished until they shine|wit,contrast|Oscar Wilde
+Mary Robinson|pol|Lawyer who became Ireland's first woman president|Careful, principled and warm|values,argue|Mary Robinson
+Seamus Heaney|ent|Poet who won the Nobel Prize in Literature in 1995|Earthy words, humble manner|image,humble|Seamus Heaney
+Bono|ent|Singer of U2 and campaigner against poverty|Big ideas pitched to every side|bridge,vision|Bono
+James Joyce|ent|Novelist who wrote Ulysses|Lets a mind talk to itself|character,detail|James Joyce
+Brendan O'Carroll|ent|Comedian who created Mrs Brown's Boys|Cheeky family storytelling|character,wit|Brendan O'Carroll
+Katie Taylor|spo|Boxer who won Olympic gold and world titles|Quiet faith and focus|humble,discipline|Katie Taylor
+Michael D. Higgins|pol|Poet who was president from 2011 to 2025|Lyrical speeches about fairness|lyric,values|Michael D. Higgins
+Sinéad O'Connor|ent|Singer known for Nothing Compares 2 U|Unprotected honesty|truth,stake|Sinéad O'Connor
+George Bernard Shaw|ent|Playwright who wrote Pygmalion|Argues for fun and wins|argue,wit|George Bernard Shaw
+John Hume|pol|Politician from Derry who shared the 1998 Nobel Peace Prize|Said the same patient message until it stuck|repeat,bridge|John Hume
+Roy Keane|spo|Footballer who captained Manchester United|Withering candour|truth,plain|Roy Keane
+Dara Ó Briain|ent|Comedian and presenter|Fast, clever and kind to the audience|wit,teach|Dara Ó Briain
+Samuel Beckett|ent|Playwright who wrote Waiting for Godot|Silence as dialogue|silence,simple|Samuel Beckett
+Michael O'Leary|biz|Chief executive who built Ryanair|Provocation as cheap advertising|bold,wit|Michael O'Leary (businessman)
+Edna O'Brien|ent|Novelist who wrote The Country Girls|Elegant defiance|stake,truth|Edna O'Brien
+Brian O'Driscoll|spo|Rugby player who captained Ireland|Calm leadership and dry humour|team,wit|Brian O'Driscoll
+Saoirse Ronan|ent|Actor known for Lady Bird and Brooklyn|Down-to-earth and quick|plain,wit|Saoirse Ronan
+Vicky Phelan|act|Campaigner who exposed a cervical screening scandal|Refused to be silenced and explained why|truth,stake|Vicky Phelan
+Sonia O'Sullivan|spo|Runner who won world titles|Reflective about winning and losing|reframe,discipline|Sonia O'Sullivan
+# FR
+Charles de Gaulle|pol|General who led Free France and founded the Fifth Republic|Grand, stately phrases about the nation|dignity,vision|Charles de Gaulle
+Simone de Beauvoir|tho|Philosopher who wrote The Second Sex|Lucid argument from lived fact|argue,truth|Simone de Beauvoir
+Simone Veil|pol|Auschwitz survivor and minister who legalised abortion|Grave composure in a hostile chamber|dignity,stake|Simone Veil
+Albert Camus|ent|Novelist who wrote The Stranger|Clear prose with a moral pulse|simple,values|Albert Camus
+Victor Hugo|ent|Novelist who wrote Les Misérables|Sweeping contrasts of misery and light|contrast,compassion|Victor Hugo
+Emmanuel Macron|pol|Banker who became president at 39|Long, structured and fond of both sides|argue,vision|Emmanuel Macron
+Coco Chanel|biz|Fashion designer who changed how women dress|Crisp maxims|simple,bold|Coco Chanel
+Voltaire|tho|Enlightenment writer of Candide|Ridicules cruelty and dogma|satire,argue|Voltaire
+Marie Curie|edu|Polish-born physicist who won two Nobel Prizes|Sober devotion to the work|discipline,humble|Marie Curie
+Thierry Henry|spo|Footballer who became Arsenal's record scorer|Analytical and elegant|teach,calm|Thierry Henry
+Kylian Mbappé|spo|Footballer who won the 2018 World Cup as a teenager|Mature, multilingual confidence|calm,bold|Kylian Mbappé
+Édith Piaf|ent|Singer of La Vie en rose|Every word lived through|stake,lyric|Édith Piaf
+Joan of Arc|act|Peasant girl who led French troops|Simple answers that baffled her judges|plain,truth|Joan of Arc
+Thomas Pesquet|edu|Astronaut who shared Earth from orbit|Friendly wonder|curiosity,teach|Thomas Pesquet
+Robert Badinter|pol|Lawyer and minister who abolished the death penalty|Solemn, burning argument|argue,values|Robert Badinter
+Omar Sy|ent|Actor known for The Intouchables and Lupin|Laughter that lowers defences|wit,compassion|Omar Sy
+Christine Lagarde|pol|Lawyer who led the IMF and then the European Central Bank|Clear images for complex finance|image,calm|Christine Lagarde
+Annie Ernaux|ent|Writer who won the Nobel Prize in Literature in 2022|Flat, exact memory|plain,detail|Annie Ernaux
+Jacques Cousteau|med|Ocean explorer and filmmaker|Poetic narration from a new world|curiosity,image|Jacques Cousteau
+# DE
+Albert Einstein|edu|Physicist who developed the theory of relativity|Playful images for hard ideas|image,wit|Albert Einstein
+Willy Brandt|pol|Chancellor who won the 1971 Nobel Peace Prize|Knelt in Warsaw and said more than a speech|image,bridge|Willy Brandt
+Hannah Arendt|tho|Political thinker who wrote The Origins of Totalitarianism|Thinks slowly, in public, without comfort|question,argue|Hannah Arendt
+Martin Luther|fai|Monk who began the Protestant Reformation|Earthy, forceful everyday German|plain,bold|Martin Luther
+Johann Wolfgang von Goethe|ent|Writer of Faust|Wise, balanced sentences|proverb,curiosity|Johann Wolfgang von Goethe
+Bertolt Brecht|ent|Playwright who wrote Mother Courage|Makes the audience think instead of weep|question,satire|Bertolt Brecht
+Jürgen Klopp|spo|Football coach who won the Champions League with Liverpool|Big laughs and total belief|team,wit|Jürgen Klopp
+Dietrich Bonhoeffer|fai|Pastor who resisted the Nazis and was executed|Calm clarity about costly faith|values,truth|Dietrich Bonhoeffer
+Sophie Scholl|act|Student in the White Rose resistance|Composed defiance before the court|truth,dignity|Sophie Scholl
+Karl Marx|tho|Philosopher who wrote Capital|Sharp slogans on top of deep argument|argue,rally|Karl Marx
+Ludwig Erhard|pol|Economist behind the post-war recovery|One promise: prosperity for all|simple,vision|Ludwig Erhard
+Steffi Graf|spo|Tennis player who won 22 Grand Slam singles titles|Reserved and exact|silence,discipline|Steffi Graf
+Helmut Schmidt|pol|Chancellor from 1974 to 1982|Dry, commanding common sense|plain,argue|Helmut Schmidt
+Werner Herzog|ent|Director of Fitzcarraldo|Hypnotic voice and grim wonder|curiosity,story|Werner Herzog
+Toni Kroos|spo|Footballer who won six Champions League titles|Unbothered precision|calm,plain|Toni Kroos
+Özlem Türeci|hea|Doctor who co-founded BioNTech|Calm science in a crisis|calm,evidence|Özlem Türeci
+Friedrich Nietzsche|tho|Philosopher who wrote Thus Spoke Zarathustra|Hammering aphorisms|bold,image|Friedrich Nietzsche
+Käthe Kollwitz|ent|Artist who showed war and poverty|Silent images of grief|compassion,image|Käthe Kollwitz
+Mai Thi Nguyen-Kim|med|Chemist and science presenter|Fast, friendly fact-checking|evidence,teach|Mai Thi Nguyen-Kim
+# IT
+Dante Alighieri|ent|Poet who wrote the Divine Comedy|A journey the reader walks through|story,image|Dante Alighieri
+Leonardo da Vinci|edu|Painter, engineer and keeper of notebooks|Asks why about everything|curiosity,detail|Leonardo da Vinci
+Galileo Galilei|edu|Astronomer who defended a moving Earth|Dialogues that let the reader judge|evidence,question|Galileo Galilei
+Cicero|pol|Roman statesman and orator|Built speeches like buildings|argue,repeat|Cicero
+Marcus Aurelius|tho|Roman emperor who wrote Meditations|Short reminders to himself|simple,discipline|Marcus Aurelius
+Francis of Assisi|fai|Friar who chose poverty and loved creatures|Taught by what he did|image,humble|Francis of Assisi
+Sophia Loren|ent|Actor who won an Academy Award for Two Women|Earthy glamour and good humour|wit,stake|Sophia Loren
+Roberto Benigni|ent|Actor and director of Life Is Beautiful|Unstoppable joy|bold,lyric|Roberto Benigni
+Maria Montessori|edu|Doctor who created the Montessori method|Observes the child, then speaks|listen,teach|Maria Montessori
+Umberto Eco|ent|Novelist who wrote The Name of the Rose|Learned jokes|wit,curiosity|Umberto Eco
+Giorgio Armani|biz|Fashion designer|Restraint as a rule|simple,discipline|Giorgio Armani
+Primo Levi|ent|Chemist who wrote If This Is a Man|Calm witness without hatred|evidence,detail|Primo Levi
+Federica Pellegrini|spo|Swimmer who won Olympic 200 metres freestyle gold|Direct about pressure|stake,discipline|Federica Pellegrini
+Mario Draghi|pol|Economist who led the European Central Bank|Three calm words, "whatever it takes"|simple,calm|Mario Draghi
+Oriana Fallaci|med|Journalist known for fierce interviews|Confronts power face to face|question,truth|Oriana Fallaci
+Giovanni Falcone|act|Judge who fought the Mafia and was killed in 1992|Unheroic, methodical courage|evidence,values|Giovanni Falcone
+Carlo Ancelotti|spo|Coach who has won the Champions League five times|A raised eyebrow and quiet trust|calm,team|Carlo Ancelotti
+Samantha Cristoforetti|edu|Astronaut who commanded the space station|Warm precision in many languages|teach,calm|Samantha Cristoforetti
+Elena Ferrante|ent|Anonymous author of My Brilliant Friend|Ruthless honesty about friendship|truth,detail|Elena Ferrante
+Rita Levi-Montalcini|edu|Scientist who won the 1986 Nobel Prize for nerve growth factor|Elegant encouragement to the young|rally,values|Rita Levi-Montalcini
+# ES
+Miguel de Cervantes|ent|Novelist who wrote Don Quixote|Comedy that loves its fools|satire,compassion|Miguel de Cervantes
+Federico García Lorca|ent|Poet and playwright of Blood Wedding|Dark, musical images|image,lyric|Federico García Lorca
+Pablo Picasso|ent|Painter of Guernica|Provocative one-liners about art|bold,image|Pablo Picasso
+Rafael Nadal|spo|Tennis player who won 22 Grand Slam singles titles|Humble about the next point|humble,discipline|Rafael Nadal
+Penélope Cruz|ent|Actor who won an Academy Award for Vicky Cristina Barcelona|Warm and careful|compassion,bridge|Penélope Cruz
+Pedro Almodóvar|ent|Director of All About My Mother|Colour, melodrama and candour|character,stake|Pedro Almodóvar
+Pau Gasol|spo|Basketball player who won two NBA titles|Thoughtful teammate|team,values|Pau Gasol
+José Andrés|com|Chef who founded World Central Kitchen|Urgent, hands-on and big-hearted|rally,plain|José Andrés
+Antonio Banderas|ent|Actor who built a theatre in Málaga|Relaxed charm|story,wit|Antonio Banderas
+Clara Campoamor|pol|Lawyer who won Spanish women the vote|Stood alone and out-argued the chamber|argue,truth|Clara Campoamor
+Adolfo Suárez|pol|Prime minister who led the return to democracy|Reassuring television talk|calm,bridge|Adolfo Suárez
+Andrés Iniesta|spo|Footballer who scored the winning goal in the 2010 World Cup final|Gentle and honest about depression|humble,reframe|Andrés Iniesta
+Miguel de Unamuno|tho|Philosopher who defied Franco's supporters at Salamanca|Paradox and moral force|contrast,truth|Miguel de Unamuno
+Teresa of Ávila|fai|Nun and mystic who reformed her order|Homely comparisons for the inner life|image,wit|Teresa of Ávila
+Alexia Putellas|spo|Footballer who won two Ballons d'Or|Composed and forthright|team,stake|Alexia Putellas
+Ferran Adrià|biz|Chef of elBulli|Rapid-fire questions about creativity|question,curiosity|Ferran Adrià
+Rosalía|ent|Singer who mixes flamenco and pop|Playful precision|lyric,bold|Rosalía
+Vicente Ferrer|com|Aid worker who spent his life in rural India|Quiet insistence on action|compassion,simple|Vicente Ferrer Moncho
+Santiago Ramón y Cajal|edu|Scientist who showed how nerve cells are arranged|Advice to young researchers, full of images|teach,image|Santiago Ramón y Cajal
+Dolores Ibárruri|pol|Communist leader known as La Pasionaria|Slogans that filled the airwaves|rally,repeat|Dolores Ibárruri
+# PT
+Fernando Pessoa|ent|Poet who wrote as several invented authors|Many selves, one precise pen|character,question|Fernando Pessoa
+José Saramago|ent|Novelist who won the Nobel Prize in Literature in 1998|Long, murmuring sentences with moral bite|satire,values|José Saramago
+Cristiano Ronaldo|spo|Footballer with a record number of international goals|Total self-belief stated plainly|bold,discipline|Cristiano Ronaldo
+António Guterres|pol|Former prime minister who became head of the United Nations|Stark warnings in formal phrases|image,truth|António Guterres
+Amália Rodrigues|ent|Singer called the queen of fado|Sorrow held with pride|lyric,dignity|Amália Rodrigues
+José Mourinho|spo|Football coach who won the Champions League with two clubs|Mind games and memorable labels|bold,wit|José Mourinho
+Eusébio|spo|Footballer born in Mozambique who was top scorer at the 1966 World Cup|Gracious in defeat|humble,compassion|Eusébio
+Mário Soares|pol|Lawyer who led Portugal into democracy|Combative and jovial|argue,wit|Mário Soares
+Luís de Camões|ent|Poet who wrote The Lusiads|A nation told as a voyage|story,vision|Luís de Camões
+Paula Rego|ent|Painter who drew on folk tales and women's anger|Tells dangerous stories calmly|story,truth|Paula Rego
+Rosa Mota|spo|Marathon runner who won Olympic gold in 1988|Smiling modesty|humble,discipline|Rosa Mota
+Marcelo Rebelo de Sousa|pol|Law professor and commentator who became president|Accessible and affectionate|compassion,teach|Marcelo Rebelo de Sousa
+António Damásio|edu|Neuroscientist who studies emotion and mind|Elegant explanations of feeling|teach,curiosity|Antonio Damasio
+Sophia de Mello Breyner Andresen|ent|Poet and children's writer|Clean light in every line|simple,values|Sophia de Mello Breyner Andresen
+Carlos do Carmo|ent|Fado singer|Storyteller of Lisbon|story,lyric|Carlos do Carmo
+Luís Figo|spo|Footballer who won the 2000 Ballon d'Or|Cool and businesslike|calm,plain|Luís Figo
+Mariza|ent|Fado singer born in Mozambique|Regal and warm|lyric,identity|Mariza
+Aristides de Sousa Mendes|act|Consul who issued visas to thousands of refugees in 1940|Followed conscience and said so|values,truth|Aristides de Sousa Mendes
+Salgueiro Maia|act|Captain who helped lead the 1974 Carnation Revolution|Persuaded soldiers with one wry speech|wit,rally|Salgueiro Maia
+Manoel de Oliveira|ent|Director who worked past the age of 100|Unhurried reflection|silence,question|Manoel de Oliveira
+# NL
+Anne Frank|ent|Diarist who hid from the Nazis in Amsterdam|Candid, funny and hopeful on paper|detail,compassion|Anne Frank
+Johan Cruyff|spo|Footballer and coach who shaped the modern game|Paradoxes that sound obvious|simple,wit|Johan Cruyff
+Vincent van Gogh|ent|Painter whose letters explain his work|Pours out effort and feeling|detail,stake|Vincent van Gogh
+Erasmus|tho|Scholar who wrote In Praise of Folly|Gentle mockery for the sake of reform|satire,bridge|Erasmus
+Baruch Spinoza|tho|Philosopher who wrote the Ethics|Step-by-step reasoning|argue,calm|Baruch Spinoza
+Rutger Bregman|tho|Historian who wrote Utopia for Realists|Cheerful provocation with evidence|evidence,reframe|Rutger Bregman
+Rem Koolhaas|ent|Architect who founded OMA|Dry provocations|question,bold|Rem Koolhaas
+Aletta Jacobs|hea|Doctor and campaigner for votes for women|Practical, persistent logic|argue,rally|Aletta Jacobs
+Sifan Hassan|spo|Ethiopian-born runner who won the 2024 Olympic marathon|Giggling honesty about fear|stake,wit|Sifan Hassan
+Max Verstappen|spo|Racing driver who has won several Formula One titles|Blunt and unembellished|plain,discipline|Max Verstappen
+Corrie ten Boom|fai|Watchmaker who hid Jews and wrote The Hiding Place|Forgiveness told through one meeting|story,compassion|Corrie ten Boom
+Frans Timmermans|pol|Diplomat and politician|Emotional, multilingual speeches|bridge,stake|Frans Timmermans
+Paul Verhoeven|ent|Director of RoboCop|Gleeful irony|satire,bold|Paul Verhoeven
+Marlene Dumas|ent|Painter born in South Africa|Witty, uneasy remarks on images|question,wit|Marlene Dumas
+Dick Bruna|ent|Creator of Miffy|Says everything with a few lines|simple,silence|Dick Bruna
+Frans de Waal|edu|Biologist who studied apes and empathy|Funny animal stories with a serious point|story,evidence|Frans de Waal
+Linda de Mol|med|Television presenter|Friendly and polished|calm,listen|Linda de Mol
+Vivianne Miedema|spo|Footballer who is the Netherlands' top scorer|Dry and outspoken|truth,wit|Vivianne Miedema
+Boyan Slat|act|Inventor who founded The Ocean Cleanup|Problem, machine, target|vision,data|Boyan Slat
+Harry Mulisch|ent|Novelist who wrote The Assault|Self-assured storyteller|story,bold|Harry Mulisch
+# BE
+Jacques Brel|ent|Singer who wrote Ne me quitte pas|Sweating, total performance|character,lyric|Jacques Brel
+Hergé|ent|Cartoonist who created Tintin|Clear lines, clear story|simple,story|Hergé
+Stromae|ent|Singer who wrote Papaoutai|Dance music that asks painful questions|question,lyric|Stromae
+Georges Simenon|ent|Novelist who created Inspector Maigret|Plain words, deep moods|plain,detail|Georges Simenon
+Eddy Merckx|spo|Cyclist who won the Tour de France five times|Modest facts|humble,discipline|Eddy Merckx
+Paul-Henri Spaak|pol|Statesman and a founder of European unity|Fiery and frank|bridge,bold|Paul-Henri Spaak
+René Magritte|ent|Painter of The Treachery of Images|A joke that makes you doubt your eyes|question,image|René Magritte
+Kim Clijsters|spo|Tennis player who won the US Open as a mother|Cheerful and natural|humble,reframe|Kim Clijsters
+Father Damien|fai|Priest who cared for people with leprosy in Hawaii|Shared the life he spoke about|compassion,stake|Father Damien
+Audrey Hepburn|com|Brussels-born actor who worked for UNICEF|Soft voice for children in crisis|compassion,dignity|Audrey Hepburn
+Angèle|ent|Singer who wrote Balance ton quoi|Light tune, sharp point|wit,truth|Angèle (singer)
+Kevin De Bruyne|spo|Footballer who won many titles with Manchester City|Direct and unshowy|plain,team|Kevin De Bruyne
+Agnès Varda|ent|Brussels-born director of Cléo from 5 to 7|Curious about everyone she meets|curiosity,listen|Agnès Varda
+Vincent Kompany|spo|Footballer who captained Manchester City and became a coach|Articulate and thoughtful|team,argue|Vincent Kompany
+Herman Van Rompuy|pol|First full-time president of the European Council and haiku poet|Understated consensus|calm,simple|Herman Van Rompuy
+Dries Van Noten|biz|Fashion designer from Antwerp|Quiet craft|detail,silence|Dries van Noten
+Nafissatou Thiam|spo|Heptathlete who won three Olympic golds|Calm and studious|calm,discipline|Nafissatou Thiam
+Marc Van Ranst|hea|Virologist who explained the pandemic|Dry clarity|evidence,wit|Marc Van Ranst
+Amélie Nothomb|ent|Novelist who wrote Fear and Trembling|Deadpan and theatrical|wit,character|Amélie Nothomb
+Jacques Rogge|spo|Surgeon who led the International Olympic Committee|Sober, orderly statements|dignity,values|Jacques Rogge
+# CH
+Roger Federer|spo|Tennis player who won 20 Grand Slam singles titles|Effortless charm and generosity to rivals|humble,wit|Roger Federer
+Carl Jung|tho|Psychiatrist who wrote on archetypes and dreams|Stories and symbols|image,curiosity|Carl Jung
+Jean-Jacques Rousseau|tho|Geneva-born philosopher who wrote The Social Contract|Opens with a line that stops you|bold,argue|Jean-Jacques Rousseau
+Le Corbusier|ent|Architect and writer|Manifestos in short commands|bold,simple|Le Corbusier
+Friedrich Dürrenmatt|ent|Playwright who wrote The Visit|Comic nightmares about justice|satire,question|Friedrich Dürrenmatt
+Max Frisch|ent|Novelist who wrote Homo Faber|Questionnaires that unsettle|question,truth|Max Frisch
+Henry Dunant|act|Founder of the Red Cross and joint winner of the first Nobel Peace Prize|An eyewitness account that led to a movement|stake,compassion|Henry Dunant
+Jean Piaget|edu|Psychologist who studied how children think|Listens to children's wrong answers|listen,teach|Jean Piaget
+Bertrand Piccard|act|Doctor who circled the world in a solar aircraft|Adventure as an argument|vision,story|Bertrand Piccard
+Alain de Botton|tho|Zurich-born writer who founded The School of Life|Kind, dry advice from philosophy|teach,wit|Alain de Botton
+Lara Gut-Behrami|spo|Skier who won Olympic gold in 2022|Independent and frank|truth,discipline|Lara Gut-Behrami
+Paracelsus|hea|Renaissance doctor who challenged old medicine|Swaggering common sense|bold,evidence|Paracelsus
+Ruth Dreifuss|pol|Trade unionist who became Switzerland's first woman president|Patient social reform|values,bridge|Ruth Dreifuss
+Dominique Gisin|spo|Skier who won Olympic gold in 2014 after many injuries|Tearful, thoughtful gratitude|reframe,humble|Dominique Gisin
+Jean Ziegler|act|Sociologist and UN expert on the right to food|Accuses with figures|data,truth|Jean Ziegler
+Xherdan Shaqiri|spo|Kosovo-born footballer known for spectacular goals|Cheeky confidence|bold,wit|Xherdan Shaqiri
+Alberto Giacometti|ent|Sculptor of walking figures|Always doubted, always began again|question,discipline|Alberto Giacometti
+Daniel Koch|hea|Doctor who explained the pandemic to the Swiss public|Bone-dry calm|calm,plain|Daniel Koch (physician)
+Elisabeth Kübler-Ross|hea|Psychiatrist who wrote On Death and Dying|Sat with patients and listened|listen,compassion|Elisabeth Kübler-Ross
+# AT
+Sigmund Freud|hea|Neurologist who founded psychoanalysis|Leads doubters step by step to a strange idea|argue,story|Sigmund Freud
+Viktor Frankl|tho|Psychiatrist who wrote Man's Search for Meaning|Meaning drawn from the worst of times|reframe,stake|Viktor Frankl
+Arnold Schwarzenegger|ent|Bodybuilder, actor and governor of California|Catchphrases and simple rules|simple,wit|Arnold Schwarzenegger
+Wolfgang Amadeus Mozart|ent|Composer whose letters are full of play|Mischief next to perfection|wit,lyric|Wolfgang Amadeus Mozart
+Ludwig Wittgenstein|tho|Philosopher who wrote the Tractatus|Numbered sentences and thought experiments|simple,question|Ludwig Wittgenstein
+Niki Lauda|spo|Racing driver who won three Formula One titles|No sentiment, just facts|plain,discipline|Niki Lauda
+Stefan Zweig|ent|Writer of The World of Yesterday|Elegant suspense and nostalgia|story,detail|Stefan Zweig
+Bertha von Suttner|act|Novelist who won the 1905 Nobel Peace Prize|A blunt title and a clear plea|simple,values|Bertha von Suttner
+Bruno Kreisky|pol|Chancellor from 1970 to 1983|Drawling wit with journalists|wit,plain|Bruno Kreisky
+Elfriede Jelinek|ent|Writer who won the Nobel Prize in Literature in 2004|Relentless wordplay|satire,truth|Elfriede Jelinek
+Lise Meitner|edu|Physicist who helped explain nuclear fission|Modest and morally clear|humble,values|Lise Meitner
+Christoph Waltz|ent|Actor who won two Academy Awards|Polite menace, exact diction|character,silence|Christoph Waltz
+Falco|ent|Singer of Rock Me Amadeus|Ironic swagger|wit,bold|Falco (musician)
+Alma Zadić|pol|Bosnian-born lawyer who became justice minister|Composed under attack|calm,values|Alma Zadić
+David Alaba|spo|Footballer who has captained Austria|Jokes, faith and humility|wit,humble|David Alaba
+Michael Haneke|ent|Director of Amour|Refuses to explain|question,silence|Michael Haneke
+Conchita Wurst|ent|Singer who won Eurovision in 2014|Graceful defiance|identity,dignity|Conchita Wurst
+Peter Drucker|biz|Vienna-born management thinker|Asks simple questions about purpose|question,simple|Peter Drucker
+Anton Zeilinger|edu|Physicist who shared the 2022 Nobel Prize|Playful curiosity about the quantum world|curiosity,wit|Anton Zeilinger
+Marcel Hirscher|spo|Skier who won eight straight overall World Cups|Intense self-analysis|discipline,detail|Marcel Hirscher
+# SE
+Astrid Lindgren|ent|Author of Pippi Longstocking|Took the child's side with humour|character,truth|Astrid Lindgren
+Olof Palme|pol|Prime minister who spoke out on world injustice|Sharp, restless rhetoric|truth,argue|Olof Palme
+Alfred Nobel|biz|Inventor who founded the Nobel Prizes|One will that said it all|vision,simple|Alfred Nobel
+Dag Hammarskjöld|pol|Diplomat who led the United Nations|Inward, disciplined language|dignity,silence|Dag Hammarskjöld
+Ingmar Bergman|ent|Director of The Seventh Seal|Faces, silence and hard questions|question,silence|Ingmar Bergman
+Zlatan Ibrahimović|spo|Footballer who is Sweden's top scorer|Outrageous boasts with a wink|bold,wit|Zlatan Ibrahimović
+Hans Rosling|edu|Doctor who co-founded Gapminder|Turned statistics into theatre|data,wit|Hans Rosling
+Björn Borg|spo|Tennis player who won five straight Wimbledons|Icy calm|silence,calm|Björn Borg
+Robyn|ent|Singer of Dancing On My Own|Vulnerable and precise|lyric,stake|Robyn
+Ingvar Kamprad|biz|Founder of IKEA|Folksy thrift as philosophy|plain,values|Ingvar Kamprad
+Annika Sörenstam|spo|Golfer who won ten major titles|Methodical and gracious|discipline,calm|Annika Sörenstam
+Selma Lagerlöf|ent|First woman to win the Nobel Prize in Literature, in 1909|Tells legends by the fire|story,compassion|Selma Lagerlöf
+August Strindberg|ent|Playwright who wrote Miss Julie|Volcanic and combative|bold,truth|August Strindberg
+Ingrid Bergman|ent|Actor known for Casablanca|Natural and unguarded|plain,stake|Ingrid Bergman
+Avicii|ent|Producer of Wake Me Up|Shy, searching interviews|lyric,question|Avicii
+Alva Myrdal|pol|Diplomat who shared the 1982 Nobel Peace Prize for work on disarmament|Rational, impatient reform|argue,evidence|Alva Myrdal
+Pia Sundhage|spo|Football coach who won Olympic gold with the United States|Sings to her team|team,lyric|Pia Sundhage
+Carl Linnaeus|edu|Botanist who named species in two words|Order with enthusiasm|simple,curiosity|Carl Linnaeus
+Stellan Skarsgård|ent|Actor known for Good Will Hunting and Dune|Relaxed irreverence|wit,truth|Stellan Skarsgård
+# NO
+Henrik Ibsen|ent|Playwright who wrote A Doll's House|Asks questions and lets the audience answer|question,truth|Henrik Ibsen
+Fridtjof Nansen|act|Polar explorer who won the 1922 Nobel Peace Prize for helping refugees|Adventurer's authority, humanitarian's plea|stake,compassion|Fridtjof Nansen
+Gro Harlem Brundtland|pol|Doctor and prime minister who defined sustainable development|Firm, clinical clarity|evidence,vision|Gro Harlem Brundtland
+Jens Stoltenberg|pol|Prime minister who later led NATO|Steady repetition of one message|repeat,calm|Jens Stoltenberg
+Magnus Carlsen|spo|Chess player who won five world titles|Laconic and self-critical|plain,wit|Magnus Carlsen
+Roald Amundsen|act|Explorer who first reached the South Pole|Preparation over drama|discipline,plain|Roald Amundsen
+Erling Haaland|spo|Footballer who has been top scorer in England|One-word answers with a grin|wit,simple|Erling Haaland
+Karl Ove Knausgård|ent|Author of My Struggle|Tells everything, even the dull parts|detail,stake|Karl Ove Knausgård
+Edvard Munch|ent|Painter of The Scream|Feeling made visible|image,stake|Edvard Munch
+Jostein Gaarder|ent|Author of Sophie's World|Philosophy as a mystery letter|question,teach|Jostein Gaarder
+Liv Ullmann|ent|Actor and director|Thoughtful tenderness|compassion,silence|Liv Ullmann
+Marit Bjørgen|spo|Skier who won 15 Olympic medals|Grounded and hard-working|discipline,humble|Marit Bjørgen
+Thor Heyerdahl|act|Explorer who crossed the Pacific on the Kon-Tiki|Tests an idea by sailing it|story,bold|Thor Heyerdahl
+Aurora|ent|Singer of Runaway|Whimsical care for nature|curiosity,compassion|Aurora (singer)
+Arne Næss|tho|Philosopher who founded deep ecology|Playful seriousness|question,values|Arne Næss
+King Harald V|pol|King who gave a much-shared 2016 speech on who Norwegians are|Kindly, inclusive simplicity|bridge,wit|Harald V
+Ada Hegerberg|spo|Footballer who won the first women's Ballon d'Or|Stands firm for equality|truth,discipline|Ada Hegerberg
+Jo Nesbø|ent|Crime writer who created Harry Hole|Tight plots, dry talk|story,wit|Jo Nesbø
+Sigrid Undset|ent|Novelist who won the Nobel Prize in Literature in 1928|Unsentimental human drama|detail,values|Sigrid Undset
+Jon Fosse|ent|Writer who won the Nobel Prize in Literature in 2023|Repetition and pause|silence,repeat|Jon Fosse
+# DK
+Hans Christian Andersen|ent|Author of The Little Mermaid and The Ugly Duckling|Speaks to children and winks at adults|story,character|Hans Christian Andersen
+Søren Kierkegaard|tho|Philosopher who wrote Either/Or|Irony that sends you back to yourself|question,satire|Søren Kierkegaard
+Niels Bohr|edu|Physicist who explained the structure of the atom|Mumbled, circling, endlessly curious|curiosity,question|Niels Bohr
+Karen Blixen|ent|Author of Out of Africa|Aristocratic, spellbinding tales|story,dignity|Karen Blixen
+Margrethe Vestager|pol|Politician who led European competition policy|Crisp, human explanations of rules|plain,values|Margrethe Vestager
+Mette Frederiksen|pol|Prime minister who took office at 41|Direct, serious address|plain,calm|Mette Frederiksen
+Lars von Trier|ent|Director of Breaking the Waves|Provokes to see what happens|bold,question|Lars von Trier
+Mads Mikkelsen|ent|Actor known for The Hunt and Another Round|Relaxed and dry|wit,silence|Mads Mikkelsen
+Caroline Wozniacki|spo|Tennis player who won the 2018 Australian Open|Friendly and composed|calm,discipline|Caroline Wozniacki
+Michael Laudrup|spo|Footballer who won five straight Spanish titles|Elegant understatement|calm,simple|Michael Laudrup
+Christian Eriksen|spo|Footballer who returned after a cardiac arrest at Euro 2020|Thankful and matter-of-fact|humble,reframe|Christian Eriksen
+Peter Schmeichel|spo|Goalkeeper who won Euro 1992 and the treble|Loud command|bold,team|Peter Schmeichel
+Queen Margrethe II|pol|Queen from 1972 to 2024|New Year speeches with gentle scolding|dignity,values|Margrethe II
+N. F. S. Grundtvig|edu|Pastor who inspired folk high schools|Living word over dead letter|teach,lyric|N. F. S. Grundtvig
+René Redzepi|biz|Chef who founded Noma|Restless questions about place and food|curiosity,bold|René Redzepi
+Lukas Graham|ent|Band known for 7 Years|Autobiography as singalong|story,lyric|Lukas Graham
+Tove Ditlevsen|ent|Writer of The Copenhagen Trilogy|Merciless and simple|plain,detail|Tove Ditlevsen
+Connie Hedegaard|pol|Politician and European climate commissioner|Brisk persuasion|argue,data|Connie Hedegaard
+Susanne Bier|ent|Director of In a Better World|Moral dilemmas at close range|question,compassion|Susanne Bier
+Ole Kirk Christiansen|biz|Carpenter who founded LEGO|One rule: only the best is good enough|simple,values|Ole Kirk Christiansen
+# FI
+Linus Torvalds|edu|Engineer who created Linux and Git|Blunt, funny and technical|plain,wit|Linus Torvalds
+Tove Jansson|ent|Author and artist who created the Moomins|Gentle fables about fear and freedom|story,compassion|Tove Jansson
+Jean Sibelius|ent|Composer of Finlandia|A nation's mood without words|silence,identity|Jean Sibelius
+Martti Ahtisaari|pol|President and mediator who won the 2008 Nobel Peace Prize|Patient, unsentimental mediation|bridge,plain|Martti Ahtisaari
+Kimi Räikkönen|spo|Racing driver who won the 2007 Formula One title|Famous for saying almost nothing|silence,plain|Kimi Räikkönen
+Sanna Marin|pol|Politician who became prime minister at 34|Even and unapologetic|calm,plain|Sanna Marin
+Tarja Halonen|pol|Lawyer who became Finland's first woman president|Relatable and rights-minded|values,plain|Tarja Halonen
+Paavo Nurmi|spo|Runner who won nine Olympic golds|Ran with a stopwatch and spoke little|discipline,silence|Paavo Nurmi
+Teemu Selänne|spo|Hockey player known as the Finnish Flash|Sunny storyteller|wit,humble|Teemu Selänne
+Aki Kaurismäki|ent|Director of The Man Without a Past|Deadpan kindness|silence,wit|Aki Kaurismäki
+Alvar Aalto|ent|Architect and designer|Human scale in simple words|simple,values|Alvar Aalto
+Arto Paasilinna|ent|Novelist who wrote The Year of the Hare|Tall tales about escape|story,satire|Arto Paasilinna
+Sofi Oksanen|ent|Novelist who wrote Purge|Forceful, researched and theatrical|truth,evidence|Sofi Oksanen
+Tarja Turunen|ent|Singer who fronted Nightwish|Operatic poise|lyric,dignity|Tarja Turunen
+Jari Litmanen|spo|Footballer who won the Champions League with Ajax|Quiet class|humble,calm|Jari Litmanen
+Lasse Virén|spo|Runner who won 10,000 metres gold after falling|Got up and explained nothing|reframe,silence|Lasse Virén
+Urho Kekkonen|pol|President for a quarter of a century|Sauna diplomacy and sharp letters|wit,bridge|Urho Kekkonen
+Minna Canth|ent|Playwright and campaigner for women|Put social wrongs on stage|truth,argue|Minna Canth
+Eliel Saarinen|ent|Architect who taught in America|Design from chair to city|teach,vision|Eliel Saarinen
+Pasi Sahlberg|edu|Teacher and scholar of school reform|Busts myths with good humour|evidence,reframe|Pasi Sahlberg
+# IS
+Björk|ent|Singer and producer|Childlike images for complex ideas|curiosity,image|Björk
+Vigdís Finnbogadóttir|pol|First woman in the world elected president by popular vote|Cultured warmth|dignity,identity|Vigdís Finnbogadóttir
+Halldór Laxness|ent|Novelist who won the Nobel Prize in Literature in 1955|Irony with tenderness|satire,compassion|Halldór Laxness
+Eiður Guðjohnsen|spo|Footballer who won titles with Chelsea and Barcelona|Droll and relaxed|wit,calm|Eiður Guðjohnsen
+Heimir Hallgrímsson|spo|Dentist who coached Iceland to its first World Cup|Honest preparation, shared with fans|team,plain|Heimir Hallgrímsson
+Andri Snær Magnason|ent|Writer of On Time and Water|Makes climate change a family story|story,vision|Andri Snær Magnason
+Guðni Th. Jóhannesson|pol|Historian who was president from 2016 to 2024|Unpretentious and light|humble,wit|Guðni Th. Jóhannesson
+Jóhanna Sigurðardóttir|pol|Politician who became Iceland's first woman prime minister|Stubborn plainness|plain,values|Jóhanna Sigurðardóttir
+Katrín Jakobsdóttir|pol|Politician who was prime minister from 2017 to 2024|Reasonable and friendly|calm,bridge|Katrín Jakobsdóttir
+Jón Gnarr|ent|Comedian who became mayor of Reykjavík|Absurd promises that made a point|satire,wit|Jón Gnarr
+Hafþór Júlíus Björnsson|spo|Strongman who played the Mountain in Game of Thrones|Big presence, simple talk|bold,plain|Hafþór Júlíus Björnsson
+Jónsi|ent|Singer of Sigur Rós|Feeling without dictionary words|lyric,silence|Jónsi
+Laufey|ent|Singer who brings jazz to young listeners|Charming and explanatory|teach,lyric|Laufey (singer)
+Arnaldur Indriðason|ent|Crime writer who wrote Jar City|Melancholy restraint|silence,detail|Arnaldur Indriðason
+Hildur Guðnadóttir|ent|Composer who won an Academy Award for Joker|Speaks up for women in few words|rally,simple|Hildur Guðnadóttir
+Annie Mist Thorisdottir|spo|Two-time CrossFit Games champion|Encouraging grit|reframe,discipline|Anníe Mist Þórisdóttir
+Snorri Sturluson|ent|Medieval author of the Prose Edda|Spare sagas|story,silence|Snorri Sturluson
+Ragnar Kjartansson|ent|Artist who made The Visitors|One line repeated until it changes|repeat,wit|Ragnar Kjartansson (performance artist)
+Halla Tómasdóttir|pol|Businesswoman elected president in 2024|Values first, then business|values,question|Halla Tómasdóttir
+Baltasar Kormákur|ent|Director of Everest|Straight-talking adventurer|plain,story|Baltasar Kormákur
+# PL
+Pope John Paul II|fai|First Polish pope, elected in 1978|Actor's voice and a short refrain, "Be not afraid"|repeat,vision|Pope John Paul II
+Lech Wałęsa|pol|Electrician who led Solidarity and won the 1983 Nobel Peace Prize|Shop-floor wit against officials|plain,wit|Lech Wałęsa
+Wisława Szymborska|ent|Poet who won the Nobel Prize in Literature in 1996|Light, ironic questions|question,wit|Wisława Szymborska
+Olga Tokarczuk|ent|Novelist who won the 2018 Nobel Prize in Literature|Tender, many-sided stories|compassion,curiosity|Olga Tokarczuk
+Robert Lewandowski|spo|Footballer who is Poland's top scorer|Professional and measured|discipline,calm|Robert Lewandowski
+Iga Świątek|spo|Tennis player who has won several French Opens|Thoughtful and bookish|calm,truth|Iga Świątek
+Czesław Miłosz|ent|Poet who won the Nobel Prize in Literature in 1980|Witness in clear lines|truth,values|Czesław Miłosz
+Irena Sendler|act|Social worker who smuggled children out of the Warsaw ghetto|Said she could have done more|humble,compassion|Irena Sendler
+Donald Tusk|pol|Politician who led the European Council|Dry barbs and history|wit,contrast|Donald Tusk
+Ryszard Kapuściński|med|Reporter who wrote The Emperor|Lets small voices describe power|listen,detail|Ryszard Kapuściński
+Nicolaus Copernicus|edu|Astronomer who put the Sun at the centre|Offered a bold idea carefully|evidence,reframe|Nicolaus Copernicus
+Andrzej Wajda|ent|Director of Ashes and Diamonds|National history as drama|image,identity|Andrzej Wajda
+Krzysztof Kieślowski|ent|Director of Three Colours|Quiet moral puzzles|question,silence|Krzysztof Kieślowski
+Janusz Korczak|edu|Doctor who stayed with his orphans to the end|Respect for children in every sentence|listen,values|Janusz Korczak
+Stanisław Lem|ent|Science fiction writer who wrote Solaris|Sardonic thought experiments|curiosity,satire|Stanisław Lem
+Adam Małysz|spo|Ski jumper who won the World Cup four times|Two good jumps and no fuss|plain,humble|Adam Małysz
+Józef Piłsudski|pol|Leader of Poland's return to independence|Gruff, memorable sayings|bold,proverb|Józef Piłsudski
+Adam Bodnar|act|Lawyer and human rights ombudsman|Calm legal explanations|argue,calm|Adam Bodnar
+Władysław Bartoszewski|pol|Auschwitz survivor and foreign minister|Rapid, humorous and upright|values,wit|Władysław Bartoszewski
+Joanna Jędrzejczyk|spo|Fighter who was UFC strawweight champion|Fierce confidence|bold,discipline|Joanna Jędrzejczyk
+# CZ
+Václav Havel|pol|Playwright and dissident who became president|Shy delivery, unshakable words|truth,humble|Václav Havel
+Franz Kafka|ent|Prague writer of The Metamorphosis|Calm reports of impossible things|plain,question|Franz Kafka
+Milan Kundera|ent|Novelist who wrote The Unbearable Lightness of Being|Essays hidden in love stories|question,argue|Milan Kundera
+Martina Navratilova|spo|Tennis player who won Wimbledon singles nine times|Outspoken and fair|truth,stake|Martina Navratilova
+Emil Zátopek|spo|Runner who won three golds at the 1952 Olympics|Jokes about pain|wit,discipline|Emil Zátopek
+Jan Hus|fai|Preacher burned in 1415 for his beliefs|Truth above safety|truth,values|Jan Hus
+Tomáš Garrigue Masaryk|pol|Philosopher and founding president|Professor's moral calm|values,argue|Tomáš Masaryk
+Karel Čapek|ent|Writer who introduced the word robot|Friendly warnings|satire,compassion|Karel Čapek
+Miloš Forman|ent|Director of Amadeus|Growling storyteller|story,wit|Miloš Forman
+Jaromír Jágr|spo|Hockey player with a career of more than three decades|Playful wisdom|wit,discipline|Jaromír Jágr
+Madeleine Albright|pol|Prague-born diplomat who was the first woman US secretary of state|Blunt lines and telling brooches|wit,plain|Madeleine Albright
+Jan Amos Comenius|edu|Teacher who wrote the first picture textbook|Shows before he tells|teach,image|John Amos Comenius
+Tomáš Baťa|biz|Shoemaker who built a global company|Short slogans for workers|simple,discipline|Tomáš Baťa
+Petr Čech|spo|Goalkeeper who won the Champions League with Chelsea|Articulate and orderly|calm,discipline|Petr Čech
+Barbora Krejčíková|spo|Tennis player who won the French Open and Wimbledon|Tearful tributes to her mentor|humble,stake|Barbora Krejčíková
+Bohumil Hrabal|ent|Novelist who wrote Closely Watched Trains|Pub talk without a full stop|story,wit|Bohumil Hrabal
+Věra Čáslavská|spo|Gymnast who won seven Olympic golds|A silent protest on the podium|image,dignity|Věra Čáslavská
+Petr Pavel|pol|General elected president in 2023|Level-headed reassurance|calm,plain|Petr Pavel
+Zdeněk Svěrák|ent|Writer and actor of Kolya|Kindly humour|wit,compassion|Zdeněk Svěrák
+Ester Ledecká|spo|Athlete who won gold in skiing and snowboarding at the same Games|Surprise and delight|wit,bold|Ester Ledecká
+# HU
+Ferenc Puskás|spo|Footballer who starred for Hungary and Real Madrid|Jovial leader|wit,team|Ferenc Puskás
+Imre Kertész|ent|Novelist who won the Nobel Prize in Literature in 2002|Disturbing calm|truth,detail|Imre Kertész
+Franz Liszt|ent|Composer and pianist|Invented the star recital|bold,character|Franz Liszt
+Katalin Karikó|hea|Biochemist who shared the 2023 Nobel Prize for work on mRNA|Joy in the lab, no bitterness|reframe,discipline|Katalin Karikó
+Ernő Rubik|edu|Inventor of the Rubik's Cube|Modest musings on puzzles|curiosity,humble|Ernő Rubik
+Lajos Kossuth|pol|Leader of the 1848 revolution who toured as an orator|Learned English from Shakespeare and thrilled crowds|rally,vision|Lajos Kossuth
+Judit Polgár|spo|Chess player who beat world champions|Bold in play, gracious in talk|bold,teach|Judit Polgár
+Katinka Hosszú|spo|Swimmer who won three golds in 2016|Iron self-belief|discipline,stake|Katinka Hosszú
+George Soros|biz|Budapest-born investor who founded the Open Society Foundations|Admits mistakes as method|argue,values|George Soros
+Sándor Petőfi|ent|Poet of the 1848 revolution|A poem that starts a march|rally,lyric|Sándor Petőfi
+László Krasznahorkai|ent|Novelist who won the Nobel Prize in Literature in 2025|One breathless sentence|image,silence|László Krasznahorkai
+Béla Bartók|ent|Composer who collected folk songs|Listened to villagers first|listen,identity|Béla Bartók
+Magda Szabó|ent|Novelist who wrote The Door|Guilt told without excuses|stake,detail|Magda Szabó
+Imre Nagy|pol|Prime minister during the 1956 uprising|A last radio appeal at dawn|truth,dignity|Imre Nagy
+Mihaly Csikszentmihalyi|tho|Psychologist who described flow|Gentle science of happiness|teach,curiosity|Mihaly Csikszentmihalyi
+Krisztina Egerszegi|spo|Swimmer who won five individual Olympic golds|Shy smile|humble,discipline|Krisztina Egerszegi
+Béla Tarr|ent|Director of Sátántangó|Patience as principle|silence,image|Béla Tarr
+Dominik Szoboszlai|spo|Footballer who captains Hungary|Confident and tidy|bold,team|Dominik Szoboszlai
+Ágnes Heller|tho|Philosopher who survived the Holocaust|Lively, fearless thinking|argue,truth|Ágnes Heller
+Albert Szent-Györgyi|edu|Scientist who won the Nobel Prize for work on vitamin C|Aphorisms about discovery|curiosity,wit|Albert Szent-Györgyi
+# RO
+Nadia Comăneci|spo|Gymnast who scored the first perfect 10 at the Olympics|Understated about perfection|humble,discipline|Nadia Comăneci
+Simona Halep|spo|Tennis player who won Wimbledon and the French Open|Nervy honesty|stake,discipline|Simona Halep
+Gheorghe Hagi|spo|Footballer who led Romania to the 1994 quarter-finals|Passionate and proud|bold,identity|Gheorghe Hagi
+Mircea Eliade|tho|Historian of religion|Finds the sacred in the ordinary|curiosity,argue|Mircea Eliade
+Emil Cioran|tho|Philosopher of pessimism|Bleak one-liners|wit,truth|Emil Cioran
+Elie Wiesel|act|Sighet-born survivor and writer of Night who won the 1986 Nobel Peace Prize|Near-whisper against indifference|stake,question|Elie Wiesel
+Eugène Ionesco|ent|Playwright who wrote Rhinoceros|Nonsense that makes sense|satire,question|Eugène Ionesco
+Constantin Brâncuși|ent|Sculptor of Bird in Space|Peasant wisdom and pure forms|simple,image|Constantin Brâncuși
+Mihai Eminescu|ent|National poet|Melancholy music|lyric,image|Mihai Eminescu
+Cristian Mungiu|ent|Director of 4 Months, 3 Weeks and 2 Days|Plain staging, moral pressure|truth,silence|Cristian Mungiu
+Herta Müller|ent|Novelist who won the Nobel Prize in Literature in 2009|Strange images for fear|image,truth|Herta Müller
+Laura Codruța Kövesi|act|Prosecutor who was the first European Chief Prosecutor|Short, factual and unafraid|evidence,plain|Laura Codruța Kövesi
+Mircea Cărtărescu|ent|Novelist who wrote Solenoid|Dream logic|image,curiosity|Mircea Cărtărescu
+Ion Luca Caragiale|ent|Playwright who mocked politicians|Overheard folly|satire,character|Ion Luca Caragiale
+Ilie Năstase|spo|Tennis player and first official world number one|Clowning and temper|wit,bold|Ilie Năstase
+Ana Aslan|hea|Doctor who studied ageing|Persuasive optimism|vision,evidence|Ana Aslan
+Angela Gheorghiu|ent|Soprano|Diva's certainty|bold,lyric|Angela Gheorghiu
+David Popovici|spo|Swimmer who won Olympic gold in 2024|Philosophical teenager's calm|calm,reframe|David Popovici
+Nicolae Steinhardt|fai|Writer and monk who wrote The Happiness Diary|Joy found in prison|reframe,values|Nicolae Steinhardt
+Klaus Iohannis|pol|Teacher who was president from 2014 to 2025|Slow, few words|silence,calm|Klaus Iohannis
+# BG
+Hristo Stoichkov|spo|Footballer who won the 1994 Ballon d'Or|Volcanic honesty|bold,truth|Hristo Stoichkov
+Vasil Levski|act|Revolutionary who organised the fight for freedom|Pure, brief principles|values,simple|Vasil Levski
+Georgi Gospodinov|ent|Novelist who won the International Booker Prize for Time Shelter|Wistful wit|curiosity,wit|Georgi Gospodinov
+Elias Canetti|ent|Ruse-born writer who won the Nobel Prize in Literature in 1981|Listens to how people really talk|listen,detail|Elias Canetti
+Kristalina Georgieva|pol|Economist who leads the International Monetary Fund|Folk sayings and warmth in finance|proverb,data|Kristalina Georgieva
+Hristo Botev|ent|Poet and revolutionary|Fire and rhythm|rally,lyric|Hristo Botev
+Ivan Vazov|ent|Novelist who wrote Under the Yoke|Patriotic storytelling|story,identity|Ivan Vazov
+Grigor Dimitrov|spo|Tennis player who won the 2017 ATP Finals|Courteous and reflective|calm,humble|Grigor Dimitrov
+Stefka Kostadinova|spo|High jumper who held the world record for 37 years|Assured|bold,discipline|Stefka Kostadinova
+Dimitar Berbatov|spo|Footballer who was top scorer in England|Languid charm|wit,calm|Dimitar Berbatov
+Valya Balkanska|ent|Folk singer whose voice was sent into space|Ancient song, plain woman|identity,silence|Valya Balkanska
+Christo|ent|Artist who wrapped the Reichstag with Jeanne-Claude|Talked cities into the impossible|vision,bold|Christo and Jeanne-Claude
+Georgi Markov|med|Writer and broadcaster murdered in London in 1978|Quiet, devastating radio essays|truth,detail|Georgi Markov
+Dimitar Peshev|act|Politician who helped stop the deportation of Bulgaria's Jews|One letter of conscience|values,truth|Dimitar Peshev
+Blaga Dimitrova|ent|Poet and vice-president|Verse as conscience|lyric,values|Blaga Dimitrova
+Kubrat Pulev|spo|Heavyweight boxer|Heritage and humour|identity,wit|Kubrat Pulev
+Maria Bakalova|ent|Actor known for Borat Subsequent Moviefilm|Fearless improviser|character,bold|Maria Bakalova
+Julia Kristeva|tho|Philosopher and psychoanalyst|Dense and daring|argue,question|Julia Kristeva
+Assen Jordanoff|edu|Engineer who wrote flying manuals|Teaches through cartoons|teach,image|Assen Jordanoff
+Baba Vanga|fai|Blind mystic|Brief riddling answers|simple,listen|Baba Vanga
+# GR
+Socrates|tho|Philosopher who taught by asking|Pretends not to know, then asks again|question,humble|Socrates
+Aristotle|tho|Philosopher who wrote the Rhetoric|Sorts everything into clear parts|argue,teach|Aristotle
+Demosthenes|pol|Athenian orator who overcame a speech problem|Urgent warnings, rehearsed hard|rally,discipline|Demosthenes
+Pericles|pol|Statesman who gave the Funeral Oration|Praises the city to inspire the living|vision,dignity|Pericles
+Homer|ent|Poet of the Iliad and the Odyssey|Repeating phrases and vivid comparisons|story,image|Homer
+Aesop|ent|Teller of fables|A tale, then one line|story,simple|Aesop
+Melina Mercouri|pol|Actor who became culture minister|Passionate campaign for the Parthenon marbles|bold,identity|Melina Mercouri
+Nikos Kazantzakis|ent|Novelist who wrote Zorba the Greek|Hungry for life and God|question,bold|Nikos Kazantzakis
+Giannis Antetokounmpo|spo|Basketball player who won the 2021 NBA title|Dad jokes and deep humility|humble,wit|Giannis Antetokounmpo
+C. P. Cavafy|ent|Poet who wrote Ithaka|Dry, intimate history|detail,reframe|Constantine P. Cavafy
+Yanis Varoufakis|pol|Economist and former finance minister|Provocative teaching|teach,bold|Yanis Varoufakis
+Maria Callas|ent|Soprano|Drama in every syllable|character,discipline|Maria Callas
+Alexis Tsipras|pol|Politician who was prime minister from 2015 to 2019|Youthful, combative appeals|rally,plain|Alexis Tsipras
+Yorgos Lanthimos|ent|Director of Poor Things|Deadpan strangeness|satire,silence|Yorgos Lanthimos
+Stefanos Tsitsipas|spo|Tennis player who has reached two Grand Slam finals|Musing and earnest|curiosity,calm|Stefanos Tsitsipas
+Eleftherios Venizelos|pol|Statesman who modernised Greece|Persuasive reason|argue,vision|Eleftherios Venizelos
+Mikis Theodorakis|ent|Composer of Zorba the Greek|Songs as resistance|lyric,rally|Mikis Theodorakis
+Nana Mouskouri|ent|Singer who recorded in many languages|Gentle modesty|humble,bridge|Nana Mouskouri
+Hippocrates|hea|Doctor linked to the medical oath|Observes, then advises briefly|simple,evidence|Hippocrates
+Katerina Stefanidi|spo|Pole vaulter who won Olympic gold in 2016|Analytical and cheerful|teach,discipline|Katerina Stefanidi
+# RS
+Novak Djokovic|spo|Tennis player who has won 24 Grand Slam singles titles|Emotional, multilingual and reflective|reframe,bridge|Novak Djokovic
+Nikola Tesla|edu|Inventor who developed alternating current|Showman of invisible forces|vision,bold|Nikola Tesla
+Ivo Andrić|ent|Novelist who won the Nobel Prize in Literature in 1961|History told by a bridge|story,image|Ivo Andrić
+Nikola Jokić|spo|Basketball player who led Denver to the 2023 NBA title|Shrugs off praise|humble,wit|Nikola Jokić
+Emir Kusturica|ent|Director of Underground|Chaotic exuberance|bold,satire|Emir Kusturica
+Marina Abramović|ent|Performance artist|Slow, fearless presence|silence,stake|Marina Abramović
+Vuk Karadžić|edu|Scholar who reformed Serbian writing|Write as you speak|simple,plain|Vuk Karadžić
+Mihajlo Pupin|edu|Physicist who wrote From Immigrant to Inventor|Gratitude in anecdotes|story,humble|Mihajlo Pupin
+Milutin Milanković|edu|Scientist who linked ice ages to Earth's orbit|Explains the cosmos in letters|teach,curiosity|Milutin Milanković
+Zoran Đinđić|pol|Philosopher and reforming prime minister killed in 2003|Quick, modern metaphors|image,vision|Zoran Đinđić
+Danilo Kiš|ent|Novelist who wrote A Tomb for Boris Davidovich|Ironic precision about terror|detail,truth|Danilo Kiš
+Ana Ivanovic|spo|Tennis player who won the 2008 French Open|Friendly and composed|calm,humble|Ana Ivanovic
+Vlade Divac|spo|Basketball player who became an executive|Joker and peacemaker|wit,bridge|Vlade Divac
+Desanka Maksimović|ent|Poet of A Bloody Fairy Tale|Simple grief|compassion,lyric|Desanka Maksimović
+Patriarch Pavle|fai|Head of the Serbian Orthodox Church known for modest living|Tiny lessons in humility|humble,proverb|Pavle, Serbian Patriarch
+Sonja Biserko|act|Founder of the Helsinki Committee in Serbia|Unpopular truths, steadily|truth,evidence|Sonja Biserko
+Ivana Španović|spo|Long jumper who won the 2023 world title|Persistent and lively|discipline,reframe|Ivana Španović
+Đorđe Balašević|ent|Singer and storyteller|Long, wistful introductions|story,wit|Đorđe Balašević
+Milorad Pavić|ent|Novelist who wrote Dictionary of the Khazars|Puzzles for the reader|curiosity,question|Milorad Pavić
+# HR
+Luka Modrić|spo|Footballer who won the 2018 Ballon d'Or|Shy strength|humble,discipline|Luka Modrić
+Slavenka Drakulić|med|Journalist who wrote How We Survived Communism and Even Laughed|Big history in small objects|detail,truth|Slavenka Drakulić
+Goran Ivanišević|spo|Tennis player who won Wimbledon as a wildcard|Hilarious about his own nerves|wit,reframe|Goran Ivanišević
+Janica Kostelić|spo|Skier who won four Olympic golds|Gruff humour through injury|plain,discipline|Janica Kostelić
+Miroslav Krleža|ent|Novelist who wrote The Return of Philip Latinowicz|Thunderous criticism|argue,satire|Miroslav Krleža
+Dubravka Ugrešić|ent|Writer of The Museum of Unconditional Surrender|Irony in exile|satire,truth|Dubravka Ugrešić
+Zlatko Dalić|spo|Coach who led Croatia to the 2018 World Cup final|Faith and togetherness|team,humble|Zlatko Dalić
+Blanka Vlašić|spo|High jumper who won two outdoor world titles|Expressive, then spiritual|stake,bold|Blanka Vlašić
+Kolinda Grabar-Kitarović|pol|Politician who was Croatia's first woman president|Public warmth|compassion,identity|Kolinda Grabar-Kitarović
+Marin Čilić|spo|Tennis player who won the 2014 US Open|Mild and gracious|calm,humble|Marin Čilić
+Rade Šerbedžija|ent|Actor and poet|Husky, romantic storytelling|story,lyric|Rade Šerbedžija
+Oliver Dragojević|ent|Singer from Dalmatia|Sang the sea simply|lyric,plain|Oliver Dragojević
+Davor Šuker|spo|Footballer who was top scorer at the 1998 World Cup|Charming certainty|bold,wit|Davor Šuker
+Ruđer Bošković|edu|Eighteenth-century scientist and diplomat|Reason across borders|argue,bridge|Roger Joseph Boscovich
+Dražen Petrović|spo|Basketball Hall of Famer|Obsessive work, burning belief|discipline,bold|Dražen Petrović
+Ivan Meštrović|ent|Sculptor|Monumental feeling|image,identity|Ivan Meštrović
+Ivana Brlić-Mažuranić|ent|Author of Croatian Tales of Long Ago|Kind fairy-tale wisdom|story,compassion|Ivana Brlić-Mažuranić
+Mate Rimac|biz|Engineer who founded an electric supercar company|Garage story, engineer's detail|stake,detail|Mate Rimac
+Vesna Pusić|pol|Sociologist and former foreign minister|Dry, liberal reasoning|argue,wit|Vesna Pusić
+Sandra Perković|spo|Discus thrower who won two Olympic golds|Roaring confidence|bold,discipline|Sandra Elkasević
+# UA
+Volodymyr Zelenskyy|pol|Comic actor who became wartime president|Short videos that speak to each audience's own history|plain,rally|Volodymyr Zelenskyy
+Taras Shevchenko|ent|Poet and painter born a serf|A people's voice in verse|identity,lyric|Taras Shevchenko
+Lesya Ukrainka|ent|Poet who wrote The Forest Song|Hope against all hope|contrast,lyric|Lesya Ukrainka
+Oleksandr Usyk|spo|Boxer who became undisputed heavyweight champion|Playful, then deeply serious|wit,identity|Oleksandr Usyk
+Andriy Shevchenko|spo|Footballer who won the 2004 Ballon d'Or|Dignified and careful|dignity,humble|Andriy Shevchenko
+Oleksandra Matviichuk|act|Lawyer who leads the Center for Civil Liberties, joint winner of the 2022 Nobel Peace Prize|Turns case files into a plea for justice|evidence,compassion|Oleksandra Matviichuk
+Vitali Klitschko|pol|Boxer who became mayor of Kyiv|Blunt, tangled and human|plain,stake|Vitali Klitschko
+Wladimir Klitschko|spo|Long-reigning heavyweight champion|Measured, managerial talk|discipline,teach|Wladimir Klitschko
+Serhiy Zhadan|ent|Poet and novelist who wrote The Orphanage|Street poetry with tenderness|lyric,truth|Serhiy Zhadan
+Oksana Zabuzhko|ent|Novelist and essayist|Intense, encyclopaedic argument|argue,identity|Oksana Zabuzhko
+Serhiy Bubka|spo|Pole vaulter who broke the world record 35 times|One centimetre at a time|discipline,bold|Sergey Bubka
+Jamala|ent|Singer who won Eurovision in 2016 with 1944|A grandmother's story in a song|story,lyric|Jamala
+Elina Svitolina|spo|Tennis player who won Olympic bronze|Plays for something larger|stake,discipline|Elina Svitolina
+Mykhailo Hrushevsky|pol|Historian who led the Central Rada|History as statehood|evidence,identity|Mykhailo Hrushevsky
+Ivan Franko|ent|Writer who wrote Moses|Reform through literature|rally,argue|Ivan Franko
+Andrey Kurkov|ent|Novelist who wrote Death and the Penguin|Absurd humour, gentle warning|satire,story|Andrey Kurkov
+Olena Zelenska|act|First lady and screenwriter who speaks on mental health|Quiet facts about families|compassion,detail|Olena Zelenska
+Lyubomyr Huzar|fai|Cardinal who led the Ukrainian Greek Catholic Church|Kindly wisdom in short sayings|proverb,values|Liubomyr Huzar
+Yaroslava Mahuchikh|spo|High jumper who won Olympic gold in 2024|Bright composure|calm,identity|Yaroslava Mahuchikh
+Lina Kostenko|ent|Poet who refused to write to order|Unbending aphorisms|truth,simple|Lina Kostenko
+# RU
+Leo Tolstoy|ent|Novelist who wrote War and Peace|Sees everyone from inside|detail,values|Leo Tolstoy
+Fyodor Dostoevsky|ent|Novelist who wrote Crime and Punishment|Arguments between souls|character,question|Fyodor Dostoevsky
+Mikhail Gorbachev|pol|Last Soviet leader and winner of the 1990 Nobel Peace Prize|Talkative, open and searching|bridge,vision|Mikhail Gorbachev
+Alexei Navalny|act|Opposition politician who died in prison in 2024|Jokes at the powerful, even from court|satire,truth|Alexei Navalny
+Anna Politkovskaya|med|Journalist who reported on Chechnya and was murdered in 2006|Names, dates, victims|evidence,truth|Anna Politkovskaya
+Anton Chekhov|ent|Doctor and playwright who wrote The Cherry Orchard|Says little, suggests much|silence,compassion|Anton Chekhov
+Alexander Solzhenitsyn|ent|Author of The Gulag Archipelago|Prophetic severity|truth,evidence|Aleksandr Solzhenitsyn
+Andrei Sakharov|act|Physicist who won the 1975 Nobel Peace Prize|Halting voice, immovable conscience|values,calm|Andrei Sakharov
+Yuri Gagarin|edu|First human in space|One cheerful word, "Poyekhali!"|simple,wit|Yuri Gagarin
+Anna Akhmatova|ent|Poet who wrote Requiem|Restraint that holds a nation's grief|silence,compassion|Anna Akhmatova
+Alexander Pushkin|ent|Poet who wrote Eugene Onegin|Light, conversational brilliance|lyric,wit|Alexander Pushkin
+Dmitry Muratov|med|Editor who shared the 2021 Nobel Peace Prize|Gruff humour in dark times|wit,truth|Dmitry Muratov
+Garry Kasparov|spo|Chess player who was world champion for 15 years|Combative analysis|argue,bold|Garry Kasparov
+Maria Sharapova|spo|Tennis player who won five Grand Slam singles titles|Cool and businesslike|discipline,calm|Maria Sharapova
+Joseph Brodsky|ent|Poet who won the Nobel Prize in Literature in 1987|Incantatory readings, sly essays|lyric,argue|Joseph Brodsky
+Andrei Tarkovsky|ent|Director of Stalker|Time, image and faith|image,silence|Andrei Tarkovsky
+Mikhail Bulgakov|ent|Novelist who wrote The Master and Margarita|Devilish comedy|satire,story|Mikhail Bulgakov
+Konstantin Stanislavski|ent|Director who created a system for actors|Asks the actor "what if?"|question,teach|Konstantin Stanislavski
+Fedor Emelianenko|spo|Heavyweight mixed martial artist|Expressionless humility|silence,humble|Fedor Emelianenko
+Valentina Tereshkova|edu|First woman in space|Plain pride|bold,plain|Valentina Tereshkova
