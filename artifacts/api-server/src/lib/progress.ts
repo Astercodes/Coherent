@@ -118,13 +118,21 @@ export async function loadProgress() {
     };
   });
 
+  const practicedAt = [...attempts.map((a) => a.at), ...drills.map((d) => d.at)];
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const date = dayOf(new Date(Date.now() - (6 - i) * DAY_MS));
+    return { date, count: practicedAt.filter((at) => dayOf(at) === date).length };
+  });
+
   return {
     scores,
     weeklyTrend: trend(7),
     monthlyTrend: trend(30),
     timeline,
-    streakDays: streak([...attempts.map((a) => a.at), ...drills.map((d) => d.at)]),
+    streakDays: streak(practicedAt),
+    week,
     attempts: attempts.length,
+    drills: drills.length,
     totalSimulations: simulations.length,
     totalMissions: missions.length,
     practicedCategories: categories,

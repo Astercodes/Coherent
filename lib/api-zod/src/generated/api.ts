@@ -23,19 +23,110 @@ export const GetDashboardSummaryResponse = zod.object({
   adaptabilityScore: zod.number(),
   engagementScore: zod.number(),
   patternMasteryScore: zod.number(),
+  vocabularyScore: zod.number(),
+  weeklyTrend: zod.number(),
   streakDays: zod.number(),
+  week: zod
+    .array(
+      zod.object({
+        date: zod.string(),
+        count: zod.number(),
+      }),
+    )
+    .describe(
+      "The last seven days, today last, with how many times you practiced on each",
+    ),
   totalSimulations: zod.number(),
   totalMissions: zod.number(),
   totalPatternsLearned: zod.number(),
+  areas: zod
+    .array(
+      zod.object({
+        area: zod.enum([
+          "simulations",
+          "arena",
+          "missions",
+          "dissector",
+          "observatory",
+          "library",
+          "models",
+          "vault",
+          "goals",
+          "insights",
+          "portfolio",
+        ]),
+        count: zod.number(),
+        total: zod
+          .number()
+          .optional()
+          .describe("What the count is out of, where there is a limit"),
+        used: zod
+          .boolean()
+          .describe("Whether you have done anything there yet"),
+      }),
+    )
+    .describe("Every screen in the app, and what is in it"),
+  unfinished: zod
+    .array(
+      zod.object({
+        id: zod.number(),
+        area: zod.enum([
+          "simulations",
+          "arena",
+          "missions",
+          "dissector",
+          "observatory",
+          "library",
+          "models",
+          "vault",
+          "goals",
+          "insights",
+          "portfolio",
+        ]),
+        title: zod.string(),
+        description: zod.string(),
+        href: zod.string().describe("Where in the app to open it"),
+        score: zod.number().optional(),
+        createdAt: zod.coerce.date(),
+      }),
+    )
+    .describe("Things you started and can go back to, newest first"),
   recentActivity: zod.array(
     zod.object({
       id: zod.number(),
-      type: zod.enum(["simulation", "mission", "dissector", "vault"]),
+      area: zod.enum([
+        "simulations",
+        "arena",
+        "missions",
+        "dissector",
+        "observatory",
+        "library",
+        "models",
+        "vault",
+        "goals",
+        "insights",
+        "portfolio",
+      ]),
       title: zod.string(),
       description: zod.string(),
+      href: zod.string().describe("Where in the app to open it"),
+      score: zod.number().optional(),
       createdAt: zod.coerce.date(),
     }),
   ),
+  vaultPick: zod
+    .object({
+      id: zod.number(),
+      type: zod.string(),
+      name: zod.string(),
+      content: zod.string(),
+      sourcePerson: zod.string(),
+      usageCount: zod.number(),
+    })
+    .optional()
+    .describe(
+      "The saved item that has waited longest for a drill, favorites first",
+    ),
   recommendedMission: zod
     .object({
       id: zod.number(),

@@ -6,8 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { ActivityItem } from "./activityItem";
+import type { AreaSummary } from "./areaSummary";
 import type { Mission } from "./mission";
+import type { PracticeDay } from "./practiceDay";
 import type { Simulation } from "./simulation";
+import type { VaultPick } from "./vaultPick";
 
 export interface DashboardSummary {
   communicationScore: number;
@@ -15,11 +18,20 @@ export interface DashboardSummary {
   adaptabilityScore: number;
   engagementScore: number;
   patternMasteryScore: number;
+  vocabularyScore: number;
+  weeklyTrend: number;
   streakDays: number;
+  /** The last seven days, today last, with how many times you practiced on each */
+  week: PracticeDay[];
   totalSimulations: number;
   totalMissions: number;
   totalPatternsLearned: number;
+  /** Every screen in the app, and what is in it */
+  areas: AreaSummary[];
+  /** Things you started and can go back to, newest first */
+  unfinished: ActivityItem[];
   recentActivity: ActivityItem[];
+  vaultPick?: VaultPick;
   recommendedMission?: Mission;
   recommendedSimulation?: Simulation;
 }

@@ -6,9 +6,10 @@ import { KINDS, type Kind } from "@/components/practice/kinds";
 import { Labelled } from "@/components/practice/form";
 import { Modal } from "@/components/practice/modal";
 import { Do, Field, useBusy } from "@/components/practice/workbench";
+import { readStored, store } from "@/lib/stored";
 import { apiFetch, postJson } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { readStored, store, useModelUpdate, useVault, type FullModel, type Pattern, type VaultLink } from "../data";
+import { useModelUpdate, useVault, type FullModel, type Pattern, type VaultLink } from "../data";
 import { ASSETS, type AssetKind } from "./kinds";
 import { MaterialIcon } from "./media";
 

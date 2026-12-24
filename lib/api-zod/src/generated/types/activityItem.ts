@@ -5,12 +5,15 @@
  * COHERENT Communication Intelligence Platform API
  * OpenAPI spec version: 0.1.0
  */
-import type { ActivityItemType } from "./activityItemType";
+import type { Area } from "./area";
 
 export interface ActivityItem {
   id: number;
-  type: ActivityItemType;
+  area: Area;
   title: string;
   description: string;
+  /** Where in the app to open it */
+  href: string;
+  score?: number;
   createdAt: Date;
 }

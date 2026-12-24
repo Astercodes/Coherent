@@ -1,14 +1,16 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { useSearchScenario } from "@workspace/api-client-react";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { readStored, store } from "@/lib/stored";
 import { Bridge } from "./bridge";
 import { Plan } from "./plan";
+import { PLANS_KEY } from "./plans";
 import "./scenario.css";
 
 export default function ScenarioSearch() {
   const [situation, setSituation] = useState("");
   const [typing, setTyping] = useState(false);
-  const search = useSearchScenario();
+  const search = useSearchScenario({ mutation: { onSuccess: () => store(PLANS_KEY, readStored(PLANS_KEY, 0) + 1) } });
   const planning = search.isPending;
 
   useEffect(() => {

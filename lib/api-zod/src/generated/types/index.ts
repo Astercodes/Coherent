@@ -7,7 +7,8 @@
  */
 
 export * from "./activityItem";
-export * from "./activityItemType";
+export * from "./area";
+export * from "./areaSummary";
 export * from "./contentAnalysisInput";
 export * from "./contentAnalysisInputSource";
 export * from "./dashboardSummary";
@@ -34,6 +35,7 @@ export * from "./patternContext";
 export * from "./patternDifficulty";
 export * from "./patternMasteryNode";
 export * from "./portfolio";
+export * from "./practiceDay";
 export * from "./recommendation";
 export * from "./recommendationPriority";
 export * from "./recommendationType";
@@ -51,6 +53,7 @@ export * from "./simulationMessageRole";
 export * from "./simulationSession";
 export * from "./simulationSessionStatus";
 export * from "./userScores";
+export * from "./vaultPick";
 export * from "./vaultStats";
 export * from "./vocabularyEntry";
 export * from "./vocabularyEntryType";
