@@ -16,7 +16,6 @@ import "@/components/practice/workbench.css";
 import "./models.css";
 
 const ROOMS_KEY = "coherent:model-categories";
-const IDEAS = ["Emotional persuasion", "Calm authority under pressure", "Making complex ideas simple"];
 
 function Piece({ model, onDelete, delay }: { model: Match; onDelete: () => void; delay: number }) {
   const tone = model.toneProfile?.primary;
@@ -120,9 +119,6 @@ export default function Models() {
                 {match.isPending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <Sparkles className="h-5 w-5" aria-hidden="true" />} <span>Match me</span>
               </button>
             </form>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-              {IDEAS.map((idea) => <li key={idea}><button type="button" onClick={() => find(idea)} className="min-h-9 rounded text-left font-bold underline decoration-2 underline-offset-4 hover:decoration-4">{idea}</button></li>)}
-            </ul>
           </header>
           <Copying className="mx-auto w-full max-w-md self-end xl:max-w-none" />
         </div>
