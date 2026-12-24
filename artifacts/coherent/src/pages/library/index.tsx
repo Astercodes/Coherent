@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState, type CSSProperties } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Archive, ArrowRight, ChevronDown, LayoutGrid, List, Pencil, Plus, Search, X } from "lucide-react";
 import { useLocation } from "wouter";
@@ -151,6 +151,14 @@ export default function Library() {
     setReading(r);
     act.mutate({ id: r.id, body: { progressStatus: r.progressStatus === "not_started" ? "in_progress" : r.progressStatus } });
   };
+  // The book in the address, when you came here to carry on with one.
+  const linked = useRef(Number(new URLSearchParams(window.location.search).get("open")));
+  useEffect(() => {
+    const book = resources.find((r) => r.id === linked.current);
+    if (!book) return;
+    linked.current = 0;
+    read(book);
+  });
   const onAction = (r: Resource, action: CardAction) => {
     if (action === "edit" || action === "move" || action === "delete") return setDialog({ kind: action, id: r.id });
     act.mutate({ id: r.id, action });

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { readStored, store } from "@/lib/stored";
 import { hush, speak } from "@/lib/speech";
 import { postJson } from "@/lib/api";
 import { Briefcase, Compass, Globe, Handshake, MessageSquareWarning, Mic, Rocket, Zap, type LucideIcon } from "lucide-react";
-import { readStored, store, type FullModel } from "../data";
+import type { FullModel } from "../data";
 
 export type Scene = { id: string; label: string; emoji: string; icon: LucideIcon; desc: string; teaser: string };
 /** `desc` is what the AI is told, and `teaser` is what you read. */

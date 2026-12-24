@@ -27,9 +27,13 @@ export default function Vault() {
   const [filter, setFilter] = useState<Filter>({ kind: "all", favorites: false });
   const [opened, setOpened] = useState<Item | null>(null);
   const [deleting, setDeleting] = useState<Item | null>(null);
+  /** The item in the address, when you came here to open one. */
+  const [linked, setLinked] = useState(() => Number(new URLSearchParams(window.location.search).get("item")));
   const { data: all = [] } = useItems();
+  const showing = opened ? (all.find((i) => i.id === opened.id) ?? opened) : all.find((i) => i.id === linked);
+  const close = () => { setOpened(null); setLinked(0); };
   const favorite = useFavorite();
-  const remove = useDeleteItem(() => { setDeleting(null); setOpened(null); });
+  const remove = useDeleteItem(() => { setDeleting(null); close(); });
   const onFavorite = (id: number) => favorite.mutate(id);
   const actions = { onOpen: setOpened, onFavorite, onDelete: setDeleting };
 
@@ -43,7 +47,7 @@ export default function Vault() {
         {tab === "swap" && <Swap />}
         {tab === "scenario" && <Scenario />}
       </div>
-      {opened && <Detail key={opened.id} item={all.find((i) => i.id === opened.id) ?? opened} onClose={() => setOpened(null)} onFavorite={onFavorite} onDelete={setDeleting} />}
+      {showing && <Detail key={showing.id} item={showing} onClose={close} onFavorite={onFavorite} onDelete={setDeleting} />}
       {deleting && (
         <Confirm title={`Delete ${deleting.name}?`} action="Delete" busy={remove.isPending} onConfirm={() => remove.mutate(deleting.id)} onClose={() => setDeleting(null)}>
           Your tries at it go too. This can't be undone.

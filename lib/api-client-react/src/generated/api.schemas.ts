@@ -9,22 +9,57 @@ export interface HealthStatus {
   status: string;
 }
 
-export type ActivityItemType =
-  (typeof ActivityItemType)[keyof typeof ActivityItemType];
+export interface PracticeDay {
+  date: string;
+  count: number;
+}
 
-export const ActivityItemType = {
-  simulation: "simulation",
-  mission: "mission",
+export type Area = (typeof Area)[keyof typeof Area];
+
+export const Area = {
+  simulations: "simulations",
+  arena: "arena",
+  missions: "missions",
   dissector: "dissector",
+  observatory: "observatory",
+  library: "library",
+  models: "models",
   vault: "vault",
+  goals: "goals",
+  insights: "insights",
+  portfolio: "portfolio",
 } as const;
+
+export interface AreaSummary {
+  area: Area;
+  count: number;
+  /** What the count is out of, where there is a limit */
+  total?: number;
+  /** Whether you have done anything there yet */
+  used: boolean;
+}
 
 export interface ActivityItem {
   id: number;
-  type: ActivityItemType;
+  area: Area;
   title: string;
   description: string;
+  /** Where in the app to open it */
+  href: string;
+  score?: number;
   createdAt: string;
+}
+
+/**
+ * The saved item that has waited longest for a drill, favorites first
+ */
+export interface VaultPick {
+  id: number;
+  type: string;
+  name: string;
+  content: string;
+  sourcePerson: string;
+  usageCount: number;
 }
 
 export type MissionCategory =
@@ -103,11 +138,20 @@ export interface DashboardSummary {
   adaptabilityScore: number;
   engagementScore: number;
   patternMasteryScore: number;
+  vocabularyScore: number;
+  weeklyTrend: number;
   streakDays: number;
+  /** The last seven days, today last, with how many times you practiced on each */
+  week: PracticeDay[];
   totalSimulations: number;
   totalMissions: number;
   totalPatternsLearned: number;
+  /** Every screen in the app, and what is in it */
+  areas: AreaSummary[];
+  /** Things you started and can go back to, newest first */
+  unfinished: ActivityItem[];
   recentActivity: ActivityItem[];
+  vaultPick?: VaultPick;
   recommendedMission?: Mission;
   recommendedSimulation?: Simulation;
 }

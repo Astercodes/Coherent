@@ -512,18 +512,39 @@ components:
           type: integer
         patternMasteryScore:
           type: integer
+        vocabularyScore:
+          type: integer
+        weeklyTrend:
+          type: integer
         streakDays:
           type: integer
+        week:
+          type: array
+          description: The last seven days, today last, with how many times you practiced on each
+          items:
+            $ref: "#/components/schemas/PracticeDay"
         totalSimulations:
           type: integer
         totalMissions:
           type: integer
         totalPatternsLearned:
           type: integer
+        areas:
+          type: array
+          description: Every screen in the app, and what is in it
+          items:
+            $ref: "#/components/schemas/AreaSummary"
+        unfinished:
+          type: array
+          description: Things you started and can go back to, newest first
+          items:
+            $ref: "#/components/schemas/ActivityItem"
         recentActivity:
           type: array
           items:
             $ref: "#/components/schemas/ActivityItem"
+        vaultPick:
+          $ref: "#/components/schemas/VaultPick"
         recommendedMission:
           $ref: "#/components/schemas/Mission"
         recommendedSimulation:
@@ -534,28 +555,83 @@ components:
         - adaptabilityScore
         - engagementScore
         - patternMasteryScore
+        - vocabularyScore
+        - weeklyTrend
         - streakDays
+        - week
         - totalSimulations
         - totalMissions
         - totalPatternsLearned
+        - areas
+        - unfinished
         - recentActivity
+
+    PracticeDay:
+      type: object
+      properties:
+        date:
+          type: string
+        count:
+          type: integer
+      required: [date, count]
+
+    AreaSummary:
+      type: object
+      properties:
+        area:
+          $ref: "#/components/schemas/Area"
+        count:
+          type: integer
+        total:
+          type: integer
+          description: What the count is out of, where there is a limit
+        used:
+          type: boolean
+          description: Whether you have done anything there yet
+      required: [area, count, used]
+
+    Area:
+      type: string
+      enum: [simulations, arena, missions, dissector, observatory, library, models, vault, goals, insights, portfolio]
+
+    VaultPick:
+      type: object
+      description: The saved item that has waited longest for a drill, favorites first
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        name:
+          type: string
+        content:
+          type: string
+        sourcePerson:
+          type: string
+        usageCount:
+          type: integer
+      required: [id, type, name, content, sourcePerson, usageCount]
 
     ActivityItem:
       type: object
       properties:
         id:
           type: integer
-        type:
-          type: string
-          enum: [simulation, mission, dissector, vault]
+        area:
+          $ref: "#/components/schemas/Area"
         title:
           type: string
         description:
           type: string
+        href:
+          type: string
+          description: Where in the app to open it
+        score:
+          type: integer
         createdAt:
           type: string
           format: date-time
-      required: [id, type, title, description, createdAt]
+      required: [id, area, title, description, href, createdAt]
 
     # ─── SIMULATIONS ───────────────────────────────────────────────────────────
     Simulation:

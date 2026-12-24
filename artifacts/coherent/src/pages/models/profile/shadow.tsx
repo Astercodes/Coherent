@@ -3,8 +3,9 @@ import { Camera, Download, Plus, RotateCcw, Square, Trash2, X } from "lucide-rea
 import { kindLook } from "@/components/practice/kinds";
 import { Person } from "@/components/practice/person";
 import { clock } from "@/components/practice/workbench";
+import { readStored, store } from "@/lib/stored";
 import { cn } from "@/lib/utils";
-import { readStored, store, type FullModel } from "../data";
+import type { FullModel } from "../data";
 import { portrait, roomHue, toneFace } from "../look";
 import { canShadow, youTubeId } from "./media";
 
