@@ -329,6 +329,7 @@ ${!hasText ? `\nNote: Use your expert knowledge of ${profile.name}'s documented 
 
 Task: Extract 4–6 authentic examples of "${cat.label}" — specifically: ${cat.promptDesc}.
 Make each example distinct, high-quality, and true to ${profile.name}'s documented style.
+Keep each one under 60 words. Never return an empty list: if you can't recall exact words, paraphrase how they do it.
 
 Return ONLY this JSON (no explanation, no markdown):
 {
@@ -336,23 +337,24 @@ Return ONLY this JSON (no explanation, no markdown):
 }`;
 
   try {
-    const completion = await openai.chat.completions.create({
-      model: "gpt-5.1",
-      max_completion_tokens: 1500,
-      response_format: { type: "json_object" },
-      messages: [{ role: "user", content: prompt }],
-    });
-    const raw = (completion.choices[0]?.message?.content ?? "")
-      .replace(/```json\s*/gi, "").replace(/```\s*/g, "").trim();
-    const match = raw.match(/\{[\s\S]*\}/);
-    if (!match) { res.json({ suggestions: [] }); return; }
-    const parsed = JSON.parse(match[0]) as { suggestions?: Array<{ content?: string; context?: string }> };
-    res.json({
-      suggestions: (parsed.suggestions ?? []).slice(0, 6).map(s => ({
-        content: s.content ?? "",
-        context: s.context ?? "",
-      })),
-    });
+    // The model sometimes answers with an empty list or broken JSON, and a second go usually works.
+    let suggestions: Array<{ content?: string; context?: string }> = [];
+    for (let attempt = 0; attempt < 2 && !suggestions.length; attempt++) {
+      const completion = await openai.chat.completions.create({
+        model: "gpt-5.1",
+        max_completion_tokens: 3000,
+        response_format: { type: "json_object" },
+        messages: [{ role: "user", content: prompt }],
+      });
+      const raw = completion.choices[0]?.message?.content ?? "";
+      try {
+        const parsed = JSON.parse(raw.match(/\{[\s\S]*\}/)?.[0] ?? "{}") as { suggestions?: typeof suggestions };
+        suggestions = parsed.suggestions ?? [];
+      } catch (err) {
+        if (attempt) throw err;
+      }
+    }
+    res.json({ suggestions: suggestions.slice(0, 6).map(s => ({ content: s.content ?? "", context: s.context ?? "" })) });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
     req.log.error({ err }, "Asset extraction failed");
