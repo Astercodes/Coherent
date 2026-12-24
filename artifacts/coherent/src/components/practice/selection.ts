@@ -7,7 +7,7 @@ export type Spot = { x: number; y: number };
  * Reports text selected inside `ref`, and an empty string once it is cleared there. With a mouse it
  * waits for the button to come up. On touch screens it follows the selection handles.
  */
-export function useTextSelection(ref: RefObject<HTMLElement | null>, onSelect: (text: string, spot: Spot | null) => void) {
+export function useTextSelection(ref: RefObject<HTMLElement | null>, onSelect: (text: string, spot: Spot | null) => void, min = 6) {
   const report = useRef(onSelect);
   report.current = onSelect;
 
@@ -18,7 +18,7 @@ export function useTextSelection(ref: RefObject<HTMLElement | null>, onSelect: (
     const read = () => {
       const selection = window.getSelection();
       const text = selection?.toString().trim() ?? "";
-      if (!selection?.rangeCount || text.length <= 5) return report.current("", null);
+      if (!selection?.rangeCount || text.length < min) return report.current("", null);
       const range = selection.getRangeAt(0);
       if (!ref.current?.contains(range.commonAncestorContainer)) return;
       const box = range.getBoundingClientRect();
@@ -42,7 +42,7 @@ export function useTextSelection(ref: RefObject<HTMLElement | null>, onSelect: (
       window.removeEventListener("pointerup", up);
       document.removeEventListener("selectionchange", change);
     };
-  }, [ref]);
+  }, [ref, min]);
 }
 
 /** Keeps a floating bar of about `width` by `height` inside the window, below the selection if there's no room above. */

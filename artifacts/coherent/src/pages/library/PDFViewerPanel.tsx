@@ -1,173 +1,71 @@
-import { useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Loader2, ZoomIn, ZoomOut } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
-import {
-  ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Loader2, FileX, RotateCcw,
-} from "lucide-react";
-// Vite ?url tells it to copy the worker to the build output and return its public URL
+// Vite ?url copies the worker to the build output and returns its public URL
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
-interface PDFViewerPanelProps {
-  url: string;
-}
+const ROUND = "flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:enabled:bg-black/[0.07] disabled:opacity-35";
 
-export function PDFViewerPanel({ url }: PDFViewerPanelProps) {
-  const [numPages, setNumPages] = useState(0);
+/** One page of a PDF at a time. At 100% a page is as wide as the sheet. */
+export function PDFViewerPanel({ url }: { url: string }) {
+  const [pages, setPages] = useState(0);
   const [page, setPage] = useState(1);
-  const [scale, setScale] = useState(1.1);
-  const [pageInput, setPageInput] = useState("1");
-  const [loaded, setLoaded] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [typed, setTyped] = useState("1");
+  const [zoom, setZoom] = useState(1);
+  const [failed, setFailed] = useState(false);
+  const [width, setWidth] = useState(0);
+  const desk = useRef<HTMLDivElement>(null);
 
-  const onDocLoadSuccess = useCallback(({ numPages: n }: { numPages: number }) => {
-    setNumPages(n);
-    setLoaded(true);
+  useEffect(() => {
+    const el = desk.current;
+    if (!el) return;
+    const watch = new ResizeObserver(() => setWidth(Math.min(860, el.clientWidth - 24)));
+    watch.observe(el);
+    return () => watch.disconnect();
   }, []);
 
-  const onDocLoadError = useCallback((err: Error) => {
-    setError(err.message || "Failed to load PDF");
-    setLoaded(true);
-  }, []);
-
-  function goTo(p: number) {
-    const clamped = Math.max(1, Math.min(numPages || 1, p));
-    setPage(clamped);
-    setPageInput(String(clamped));
-  }
-
-  function handlePageInputBlur() {
-    const n = parseInt(pageInput, 10);
-    goTo(isNaN(n) ? page : n);
-  }
-
-  function zoom(delta: number) {
-    setScale(s => {
-      const next = Math.round((s + delta) * 10) / 10;
-      return Math.max(0.5, Math.min(3.0, next));
-    });
-  }
+  const goTo = (n: number) => {
+    const next = Math.max(1, Math.min(pages || 1, Number.isFinite(n) ? n : page));
+    setPage(next);
+    setTyped(String(next));
+    desk.current?.scrollTo(0, 0);
+  };
+  const zoomBy = (delta: number) => setZoom((z) => Math.max(0.5, Math.min(3, Math.round((z + delta) * 10) / 10)));
 
   return (
-    <div className="flex flex-col h-full" style={{ background: "#F5F5F5" }}>
-
-      {/* ── Toolbar ── */}
-      <div
-        className="flex items-center gap-2 px-4 py-2 shrink-0 select-none"
-        style={{ background: "#FFFFFF", borderBottom: "1px solid #E5E7EB" }}
-      >
-        {/* Page navigation */}
+    <div className="flex h-full min-h-0 flex-col text-[#0D0D0D]">
+      <div className="flex shrink-0 select-none items-center justify-between gap-2 border-b-2 border-black/[0.07] p-2 font-bold">
         <div className="flex items-center gap-1">
-          <button
-            onClick={() => goTo(page - 1)}
-            disabled={!loaded || page <= 1}
-            className="h-7 w-7 flex items-center justify-center rounded-lg transition-colors disabled:opacity-35 hover:bg-gray-100"
-          >
-            <ChevronLeft className="w-4 h-4 text-gray-600" />
-          </button>
-
-          <div className="flex items-center gap-1.5">
-            <input
-              value={pageInput}
-              onChange={e => setPageInput(e.target.value)}
-              onBlur={handlePageInputBlur}
-              onKeyDown={e => { if (e.key === "Enter") handlePageInputBlur(); }}
-              disabled={!loaded || !!error}
-              className="w-10 text-center border border-gray-300 rounded-lg py-0.5 text-xs bg-white focus:outline-none focus:border-[#FF4D2E] disabled:opacity-50"
-              style={{ color: "#1F2937" }}
-            />
-            <span className="text-xs text-gray-400">/ {numPages || "—"}</span>
-          </div>
-
-          <button
-            onClick={() => goTo(page + 1)}
-            disabled={!loaded || page >= numPages}
-            className="h-7 w-7 flex items-center justify-center rounded-lg transition-colors disabled:opacity-35 hover:bg-gray-100"
-          >
-            <ChevronRight className="w-4 h-4 text-gray-600" />
-          </button>
+          <button type="button" className={ROUND} aria-label="Previous page" disabled={page <= 1} onClick={() => goTo(page - 1)}><ChevronLeft className="h-6 w-6" /></button>
+          <input
+            aria-label="Page" inputMode="numeric" value={typed} disabled={!pages}
+            onChange={(e) => setTyped(e.target.value)} onBlur={() => goTo(parseInt(typed, 10))} onKeyDown={(e) => { if (e.key === "Enter") goTo(parseInt(typed, 10)); }}
+            className="h-11 w-14 rounded-xl bg-black/[0.07] text-center tabular-nums outline-none focus-visible:ring-[3px] focus-visible:ring-black"
+          />
+          <span className="whitespace-nowrap px-1 tabular-nums">{pages > 0 && `of ${pages}`}</span>
+          <button type="button" className={ROUND} aria-label="Next page" disabled={page >= pages} onClick={() => goTo(page + 1)}><ChevronRight className="h-6 w-6" /></button>
         </div>
-
-        <div className="h-4 w-px bg-gray-200 mx-1" />
-
-        {/* Zoom controls */}
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => zoom(-0.1)}
-            disabled={scale <= 0.5}
-            className="h-7 w-7 flex items-center justify-center rounded-lg transition-colors disabled:opacity-35 hover:bg-gray-100"
-          >
-            <ZoomOut className="w-3.5 h-3.5 text-gray-600" />
-          </button>
-
-          <span className="text-xs font-mono text-gray-500 min-w-[42px] text-center">
-            {Math.round(scale * 100)}%
-          </span>
-
-          <button
-            onClick={() => zoom(0.1)}
-            disabled={scale >= 3.0}
-            className="h-7 w-7 flex items-center justify-center rounded-lg transition-colors disabled:opacity-35 hover:bg-gray-100"
-          >
-            <ZoomIn className="w-3.5 h-3.5 text-gray-600" />
-          </button>
-
-          <button
-            onClick={() => setScale(1.1)}
-            title="Reset zoom"
-            className="h-7 w-7 flex items-center justify-center rounded-lg transition-colors hover:bg-gray-100"
-          >
-            <RotateCcw className="w-3 h-3 text-gray-400" />
-          </button>
+        <div className="flex items-center">
+          <button type="button" className={ROUND} aria-label="Zoom out" disabled={zoom <= 0.5} onClick={() => zoomBy(-0.1)}><ZoomOut className="h-5 w-5" /></button>
+          <button type="button" className="h-11 w-16 rounded-full tabular-nums transition-colors hover:bg-black/[0.07]" title="Fit the page" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+          <button type="button" className={ROUND} aria-label="Zoom in" disabled={zoom >= 3} onClick={() => zoomBy(0.1)}><ZoomIn className="h-5 w-5" /></button>
         </div>
-
-        <div className="flex-1" />
-
-        {/* Page count badge */}
-        {numPages > 0 && (
-          <span className="text-[11px] font-semibold text-gray-400">
-            {numPages} {numPages === 1 ? "page" : "pages"}
-          </span>
-        )}
       </div>
 
-      {/* ── PDF Content ── */}
-      <div
-        className="flex-1 overflow-auto flex flex-col items-center py-6 gap-4"
-        style={{ background: "#E8E8E8" }}
-      >
-        {error ? (
-          <div className="flex flex-col items-center gap-4 py-20 text-center px-8">
-            <div className="h-16 w-16 rounded-2xl flex items-center justify-center bg-red-50 border border-red-100">
-              <FileX className="w-8 h-8 text-red-400" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-gray-700">Could not load PDF</p>
-              <p className="text-xs text-gray-500 mt-1 max-w-xs">{error}</p>
-            </div>
-          </div>
+      <div ref={desk} className="min-h-0 flex-1 overflow-auto bg-[#DDE3EB]">
+        {failed ? (
+          <div className="px-8 py-20 text-center"><p className="text-2xl font-bold tracking-tight">This PDF won't open</p><p className="mt-2 font-medium">The file may be damaged or protected.</p></div>
         ) : (
           <Document
             file={url}
-            onLoadSuccess={onDocLoadSuccess}
-            onLoadError={onDocLoadError}
-            loading={
-              <div className="flex flex-col items-center gap-3 py-20">
-                <Loader2 className="w-8 h-8 text-[#FF4D2E] animate-spin" />
-                <p className="text-sm text-gray-500">Loading PDF…</p>
-              </div>
-            }
+            onLoadSuccess={({ numPages }) => setPages(numPages)}
+            onLoadError={() => setFailed(true)}
+            loading={<p role="status" className="flex items-center justify-center gap-3 py-24 text-lg font-bold"><Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" /> Opening the PDF…</p>}
           >
-            {loaded && !error && (
-              <Page
-                pageNumber={page}
-                scale={scale}
-                renderTextLayer={true}
-                renderAnnotationLayer={true}
-                className="shadow-xl"
-              />
-            )}
+            {pages > 0 && width > 0 && <Page pageNumber={page} width={width * zoom} className="mx-auto my-3 w-fit" />}
           </Document>
         )}
       </div>

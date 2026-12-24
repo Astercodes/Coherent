@@ -692,6 +692,7 @@ Return ONLY valid JSON:
       const completion = await openai.chat.completions.create({
         model: "gpt-5.1",
         max_completion_tokens: 300,
+        response_format: { type: "json_object" },
         messages: [{ role: "user", content: prompt }],
       });
       const raw = completion.choices[0]?.message?.content ?? "";
@@ -738,6 +739,7 @@ naturalness must be exactly one of: "natural" | "forced" | "missing"`;
       const completion = await openai.chat.completions.create({
         model: "gpt-5.1",
         max_completion_tokens: 250,
+        response_format: { type: "json_object" },
         messages: [{ role: "user", content: prompt }],
       });
       const raw = completion.choices[0]?.message?.content ?? "";

@@ -3,8 +3,8 @@ import { ArrowRight, Check, Trash2, X } from "lucide-react";
 import { Link } from "wouter";
 import { kindLook } from "@/components/practice/kinds";
 import { Modal } from "@/components/practice/modal";
-import { clock, type Highlight } from "./content";
-import { Do, Field } from "./kit";
+import { clock, Do, Field } from "@/components/practice/workbench";
+import type { Highlight } from "./content";
 
 export type MinedItem = {
   id: number; sessionId: number; type: string; name: string; content: string; explanation: string; formula: string;

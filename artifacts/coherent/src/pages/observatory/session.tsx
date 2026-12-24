@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Check, Loader2, X } from "lucide-react";
 import { Link, useLocation, useParams } from "wouter";
+import { AudioPlayer } from "@/components/practice/audio-player";
 import { floatAt, useTextSelection, type Spot } from "@/components/practice/selection";
 import { BackButton } from "@/components/practice/ui";
 import { apiFetch, postJson } from "@/lib/api";
 import { PDFViewerPanel } from "@/pages/library/PDFViewerPanel";
-import { AudioPlayer, LAYERS, VideoPlayer, Words, type Highlight, type Layer } from "./content";
+import { LAYERS, VideoPlayer, Words, type Highlight, type Layer } from "./content";
 import { Glyph } from "./glyph";
 import { LabScreen } from "./labs";
 import { LABS, type LabId, type SessionSummary } from "./look";
@@ -186,8 +187,8 @@ export default function ObservatorySession() {
         <aside aria-label="Labs" className="flex min-h-0 flex-col gap-2">
           <nav aria-label="Labs" className="grid shrink-0 grid-cols-6 gap-0.5 rounded-3xl bg-card p-1.5">
             {TABS.map((t) => (
-              <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => openTab(t.id)} className="ob-tab" style={{ "--hue": t.hue } as CSSProperties}>
-                <span className="ob-tab-disc"><Glyph id={t.id} className="h-6 w-6" /></span>
+              <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => openTab(t.id)} className="wb-tab" style={{ "--hue": t.hue } as CSSProperties}>
+                <span className="wb-tab-disc"><Glyph id={t.id} className="h-6 w-6" /></span>
                 {t.label}
               </button>
             ))}
@@ -209,7 +210,7 @@ export default function ObservatorySession() {
       </div>
 
       {selection.text && selection.spot && (
-        <div className="ob-pop fixed z-50 flex w-52 items-center gap-1 rounded-full bg-primary p-1 text-[#0D0D0D] shadow-2xl" style={floatAt(selection.spot, 208, 52)}>
+        <div className="wb-pop fixed z-50 flex w-52 items-center gap-1 rounded-full bg-primary p-1 text-[#0D0D0D] shadow-2xl" style={floatAt(selection.spot, 208, 52)}>
           <button type="button" onClick={() => mine.mutate(selection.text)} disabled={mine.isPending} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full font-bold transition-colors hover:enabled:bg-black/10">
             {mine.isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {mine.isPending ? "Mining…" : "Mine this"}
@@ -218,7 +219,7 @@ export default function ObservatorySession() {
         </div>
       )}
       {justMined > 0 && (
-        <p role="status" className="ob-pop fixed inset-x-0 bottom-6 z-50 mx-auto flex w-fit items-center gap-2 rounded-full bg-[#4ADE80] px-6 py-3.5 font-bold text-[#0D0D0D] shadow-2xl">
+        <p role="status" className="wb-pop fixed inset-x-0 bottom-6 z-50 mx-auto flex w-fit items-center gap-2 rounded-full bg-[#4ADE80] px-6 py-3.5 font-bold text-[#0D0D0D] shadow-2xl">
           <Check className="h-5 w-5" strokeWidth={3} aria-hidden="true" /> {justMined} saved to your Vault
         </p>
       )}

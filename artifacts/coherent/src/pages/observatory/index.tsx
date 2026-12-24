@@ -9,6 +9,7 @@ import { LABS, METRICS, SOURCES, shortDate, type Metrics, type SessionSummary, t
 import { NewSession } from "./new-session";
 import { Sky } from "./sky";
 import "@/components/practice/practice.css";
+import "@/components/practice/workbench.css";
 import "./observatory.css";
 
 function useList<T>(key: string, path: string) {
@@ -40,7 +41,7 @@ function Sessions({ sessions }: { sessions: SessionSummary[] }) {
         <h2 className="text-2xl font-bold tracking-tight">Your sessions</h2>
         <div className="flex gap-1 rounded-full bg-muted p-1" role="group" aria-label="Which sessions">
           {(["active", "completed"] as const).map((t) => (
-            <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)} className="ob-toggle capitalize">
+            <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)} className="wb-toggle capitalize">
               {t} <span className="tabular-nums">{groups[t].length}</span>
             </button>
           ))}

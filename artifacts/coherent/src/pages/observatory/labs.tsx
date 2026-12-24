@@ -3,7 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpenText, ChevronDown, Link2, Shapes, Workflow } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { Do, Field, Lab, Less, Point, Saved, Score, postLab, useBusy, type LabProps } from "./kit";
+import { Do, Field, Less, Point, Saved, Score, useBusy } from "@/components/practice/workbench";
+import { Lab, postLab, type LabProps } from "./kit";
 import { shortDate, type LabId, type Wisdom } from "./look";
 
 const passage = (context?: string) => (context ? { context } : {});
@@ -168,7 +169,7 @@ function Concept({ sessionId, context, onClearContext }: LabProps) {
       <ul className="space-y-2">
         {concepts.map((c) => (
           <li key={c.id} className="ar-rise">
-            <button type="button" className="ob-pick flex items-center justify-between gap-3" aria-expanded={open === c.id} onClick={() => setOpen(open === c.id ? null : c.id)}>
+            <button type="button" className="wb-pick flex items-center justify-between gap-3" aria-expanded={open === c.id} onClick={() => setOpen(open === c.id ? null : c.id)}>
               <span className="text-lg font-bold leading-tight">{c.name}</span>
               <ChevronDown className={cn("h-5 w-5 shrink-0 transition-transform duration-300", open === c.id && "rotate-180")} aria-hidden="true" />
             </button>
@@ -229,7 +230,7 @@ function Challenge({ sessionId, context, onClearContext }: LabProps) {
           <ul className="space-y-2">
             {challenges.map((c, i) => (
               <li key={i}>
-                <button type="button" className="ob-pick" aria-pressed={selected === i} onClick={() => pick(i)}>
+                <button type="button" className="wb-pick" aria-pressed={selected === i} onClick={() => pick(i)}>
                   <span className="flex items-center gap-2 text-[15px] font-bold capitalize">
                     <svg viewBox="0 0 44 14" className="h-3.5 w-11" aria-hidden="true">{[0, 1, 2].map((n) => <path key={n} d={`M${n * 15} 14l7-13 7 13z`} fill="#0D0D0D" opacity={n < (PEAKS[c.level] ?? 2) ? 1 : 0.2} />)}</svg>
                     {c.level}
@@ -378,7 +379,7 @@ function Creation({ sessionId, context, onClearContext }: LabProps) {
       </div>
       <div className="grid grid-cols-2 gap-2" role="group" aria-label="What to create">
         {CREATIONS.map(({ id, label, icon: Icon }) => (
-          <button key={id} type="button" aria-pressed={type === id} disabled={making} onClick={() => choose(id)} className="ob-pick flex min-h-14 items-center gap-2.5 font-bold"><Icon className="h-5 w-5" aria-hidden="true" /> {label}</button>
+          <button key={id} type="button" aria-pressed={type === id} disabled={making} onClick={() => choose(id)} className="wb-pick flex min-h-14 items-center gap-2.5 font-bold"><Icon className="h-5 w-5" aria-hidden="true" /> {label}</button>
         ))}
       </div>
       {making && <p role="status" className="text-center font-bold">{mode === "ai" ? "Creating it…" : "Getting your brief…"}</p>}

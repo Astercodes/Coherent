@@ -1,5 +1,4 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { kindLook } from "@/components/practice/kinds";
 import { useTextSelection, type Spot } from "@/components/practice/selection";
 import type { MinedItem } from "./mine";
@@ -14,8 +13,6 @@ export const LAYERS: { id: Layer; label: string; shows: string[] }[] = [
   { id: "structures", label: "Structure", shows: ["structure"] },
   { id: "tone", label: "Tone", shows: ["tone_shift"] },
 ];
-
-export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /** The text on its sheet, with what was mined or spotted marked in the colour of its kind. */
 export function Words({ text, highlights, layer, mined, onSelect }: {
@@ -44,12 +41,12 @@ export function Words({ text, highlights, layer, mined, onSelect }: {
   for (const m of marks) {
     if (m.start < at) continue; // Two finds can overlap. The first one keeps the words.
     pieces.push(text.slice(at, m.start));
-    pieces.push(<mark key={m.start} title={m.label} className="ob-mark" style={{ "--hue": kindLook(m.type).hue, "--i": pieces.length / 2 } as CSSProperties}>{text.slice(m.start, m.end)}</mark>);
+    pieces.push(<mark key={m.start} title={m.label} className="wb-mark" style={{ "--hue": kindLook(m.type).hue, "--i": pieces.length / 2 } as CSSProperties}>{text.slice(m.start, m.end)}</mark>);
     at = m.end;
   }
   pieces.push(text.slice(at));
 
-  return <div ref={ref} className="ob-paper max-w-[62ch] cursor-text select-text whitespace-pre-wrap break-words text-lg font-medium leading-[1.7]">{pieces}</div>;
+  return <div ref={ref} className="wb-paper max-w-[62ch] cursor-text select-text whitespace-pre-wrap break-words text-lg font-medium leading-[1.7]">{pieces}</div>;
 }
 
 const youtubeId = (url: string) => url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/)?.[1];
@@ -68,40 +65,4 @@ export function VideoPlayer({ url, onTime }: { url: string; onTime: (t: number) 
     );
   }
   return <video className="w-full rounded-3xl bg-black" controls onTimeUpdate={(e) => onTime(e.currentTarget.currentTime)} src={url} />;
-}
-
-export function AudioPlayer({ url, onTime }: { url: string; onTime: (t: number) => void }) {
-  const ref = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [now, setNow] = useState(0);
-  const [length, setLength] = useState(0);
-  const seek = (t: number) => { if (ref.current) ref.current.currentTime = t; setNow(t); };
-  const toggle = () => { if (playing) ref.current?.pause(); else void ref.current?.play().catch(() => {}); };
-
-  return (
-    <div className="rounded-3xl bg-[#FFC72C] p-5">
-      <audio
-        ref={ref} src={url}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
-        onTimeUpdate={(e) => { setNow(e.currentTarget.currentTime); onTime(e.currentTarget.currentTime); }}
-        onDurationChange={(e) => setLength(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
-      />
-      <div className="flex items-center gap-4">
-        <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#0D0D0D] text-white transition-transform hover:scale-105">
-          {playing ? <Pause className="h-7 w-7" fill="currentColor" /> : <Play className="ml-1 h-7 w-7" fill="currentColor" />}
-        </button>
-        <div className="min-w-0 flex-1">
-          <input type="range" aria-label="Position" min={0} max={length || 100} step="0.1" value={now} onChange={(e) => seek(parseFloat(e.target.value))} className="h-6 w-full cursor-pointer accent-[#0D0D0D]" />
-          <div className="flex items-center justify-between font-bold tabular-nums">
-            <span>{clock(now)}</span>
-            <span className="flex gap-1">
-              <button type="button" className="ob-less" onClick={() => seek(Math.max(0, now - 10))}>Back 10 s</button>
-              <button type="button" className="ob-less" onClick={() => seek(Math.min(length, now + 10))}>On 10 s</button>
-            </span>
-            <span>{clock(length)}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 }

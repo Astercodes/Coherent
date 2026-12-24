@@ -19,7 +19,7 @@ export function FileDrop({ accept, what, file, busy, onPick }: {
       onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f && !busy) onPick(f); }}
     >
       <input type="file" accept={accept} disabled={!!busy} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) onPick(f); }} />
-      {busy ?? (file ? (
+      {busy || (file ? (
         <>
           <Check className="ar-rise h-10 w-10 rounded-full bg-[#0D0D0D] p-2 text-white" strokeWidth={3} aria-hidden="true" />
           <span className="mt-3 max-w-full break-words text-lg font-bold leading-tight">{file.name}</span>
