@@ -50,6 +50,7 @@ Return ONLY the JSON object, no other text.`;
   const completion = await openai.chat.completions.create({
     model: "gpt-5.1",
     max_completion_tokens: 600,
+    response_format: { type: "json_object" },
     messages: [{ role: "user", content: prompt }],
   });
   const json = completion.choices[0]?.message?.content?.match(/\{[\s\S]*\}/)?.[0];

@@ -1,4 +1,4 @@
-/* What the practice screens (Arena, Simulations, Missions) share: people, entrances and controls. */
+/* What the practice screens and Dissector share: people, entrances and controls. */
 
 /* ── Entrances ── */
 .ar-rise { animation: ar-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
@@ -45,6 +45,10 @@
 .ar-say { animation: ar-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 .ar-say-me { transform-origin: 100% 100%; animation: ar-say-me 0.4s cubic-bezier(0.34, 1.4, 0.64, 1); }
 @keyframes ar-say-me { from { opacity: 0; transform: scale(0.7); } }
+
+/* ── Patterns in order ── */
+.ar-link { --tip: 0.8rem; display: flex; min-height: 2.5rem; align-items: center; margin-right: calc(var(--tip) * -1 + 4px); padding: 0.25rem calc(var(--tip) + 0.75rem); background: #0d0d0d; color: #fff; font-size: 0.9375rem; font-weight: 700; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%); }
+.ar-link:first-child { padding-left: 1rem; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); }
 
 @media (prefers-reduced-motion: reduce) {
   [class*="ar-"], [class*="ar-"]::before { animation: none !important; transition: none !important; }
