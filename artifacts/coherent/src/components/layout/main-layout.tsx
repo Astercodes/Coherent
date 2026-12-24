@@ -18,7 +18,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   }, [location]);
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground lg:flex-row print:block print:h-auto print:overflow-visible">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground lg:flex-row print:block print:h-auto print:overflow-visible print:bg-white">
       <aside className="hidden w-64 shrink-0 border-r border-border bg-card lg:block print:hidden">
         <SidebarContent />
       </aside>

@@ -1,0 +1,83 @@
+/* Portfolio. Your pass on a lanyard, the hill you've climbed, and the medals you've earned. */
+
+.pf-title { font-size: clamp(4.25rem, 25cqw, 9rem); line-height: 0.84; letter-spacing: -0.06em; margin-left: -0.04em; }
+.pf-save { display: inline-flex; min-height: 3.5rem; align-items: center; gap: 0.625rem; border-radius: 99px; padding: 0 1.75rem; background: #0d0d0d; color: #fff; font-size: 1.125rem; font-weight: 700; transition: background-color 0.25s, color 0.25s, transform 0.2s; }
+.pf-save:hover { background: #ffc72c; color: #0d0d0d; }
+.pf-save:active { transform: scale(0.97); }
+.pf-save:focus-visible { outline: 3px solid #0d0d0d; outline-offset: 3px; }
+
+/* ── The pass ── */
+.pf-hang { display: flex; justify-content: center; padding: 0 1.5rem 2.5rem; }
+.pf-swing { position: relative; width: min(100%, 19rem); padding-top: 7rem; --drop: 0px; transform-origin: 50% 0.75rem; transform: rotate(calc(var(--px, 0) * -3.5deg)); transition: transform 0.9s cubic-bezier(0.3, 1.8, 0.5, 1); animation: pf-swing 2.4s cubic-bezier(0.36, 0, 0.3, 1); }
+@keyframes pf-swing { 0% { transform: translateY(var(--drop)) rotate(16deg); } 30% { transform: translateY(0) rotate(-9deg); } 52% { transform: rotate(5deg); } 72% { transform: rotate(-2.5deg); } 88% { transform: rotate(1deg); } }
+.pf-lanyard { position: absolute; left: 50%; bottom: calc(100% - 8.6rem); width: 10rem; margin-left: -5rem; overflow: visible; }
+.pf-lanyard path { fill: none; stroke: #0d0d0d; stroke-width: 15; }
+.pf-long { display: none; }
+.pf-lanyard .pf-over { stroke: #ffc72c; }
+.pf-lanyard rect { fill: #0d0d0d; }
+.pf-lanyard .pf-clip { fill: #d9d9d9; }
+.pf-pass { position: relative; border-radius: 2rem; padding: 2.5rem 1rem 1rem; background: #fff; }
+.pf-slot { position: absolute; left: 50%; top: 0.9375rem; width: 4rem; height: 0.75rem; margin-left: -2rem; border-radius: 99px; background: #ff4d2e; }
+.pf-photo { position: relative; display: flex; height: 13.5rem; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 1.25rem; background: #ffc72c; }
+.pf-me { width: 9.5rem; }
+@media (min-width: 64rem) {
+  .pf-hero { display: grid; grid-template-columns: 6fr 5fr; }
+  .pf-hang { padding-bottom: 3rem; }
+  .pf-long { display: inline; }
+  .pf-short { display: none; }
+  .pf-swing { --drop: -110%; width: 21rem; padding-top: 8.5rem; transform-origin: 50% -9rem; }
+  .pf-lanyard { bottom: calc(100% - 10.1rem); }
+  .pf-photo { height: 16rem; }
+  .pf-me { width: 11.5rem; }
+}
+
+/* ── The climb ── */
+.pf-climb { position: relative; overflow: hidden; }
+.pf-grid { stroke: rgb(13 13 13 / 0.2); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.pf-axis { fill: rgb(13 13 13 / 0.7); font-size: 14px; font-weight: 700; }
+.pf-hill { transform-origin: 50% 100%; animation: pf-hill 1s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pf-hill { from { transform: scaleY(0); } }
+.pf-now { stroke: #0d0d0d; stroke-width: 3; transition: x1 0.3s, x2 0.3s, y1 0.3s; }
+.pf-day { fill: #0d0d0d; transition: r 0.25s; }
+.pf-date { font-size: 14px; font-weight: 700; }
+.pf-walker { position: absolute; left: 0; top: 0; width: 0; transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.5, 1); pointer-events: none; }
+.pf-hiker { position: absolute; left: -1.75rem; bottom: 0; width: 3.5rem; height: 4.48rem; overflow: hidden; }
+.pf-tip { position: absolute; left: 0; bottom: 5rem; transform: translateX(var(--lean)); border-radius: 99px; padding: 0.25rem 0.875rem; background: #0d0d0d; color: #fff; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.pf-tip b { font-size: 1.125rem; }
+.pf-scrub { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.pf-climb:has(:focus-visible) { box-shadow: inset 0 0 0 4px #0d0d0d; border-radius: 0 0 2rem 2rem; }
+.pf-foot { position: relative; min-height: 25rem; }
+.pf-foot::before { content: ""; position: absolute; inset: auto 0 0; height: 13rem; background: #ffc72c; clip-path: polygon(0 100%, 55% 78%, 78% 40%, 90% 40%, 100% 22%, 100% 100%); }
+@media (min-width: 48rem) { .pf-foot { min-height: 17rem; } }
+.pf-waiting { position: absolute; right: 11%; bottom: 7.75rem; width: 4rem; height: 5.12rem; overflow: hidden; }
+
+/* ── Medals ── */
+.pf-award { animation: ar-rise 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; animation-delay: calc(var(--i) * 90ms); }
+.pf-medal { width: 6.5rem; overflow: visible; }
+.pf-medal > path, .pf-medal > .lucide { transform-origin: 50px 46px; transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.pf-award:hover .pf-medal > path { transform: rotate(67.5deg) scale(1.06); }
+.pf-ribbon { transform-origin: 50px 46px; transition: transform 0.5s cubic-bezier(0.34, 1.8, 0.64, 1); }
+.pf-award:hover .pf-ribbon { transform: rotate(-7deg); }
+
+/* ── Recent simulations ── */
+.pf-row { display: flex; align-items: center; gap: 1.125rem; border-radius: 1.75rem; padding: 1rem 1.25rem 1rem 1rem; background: hsl(var(--card)); transition: background-color 0.25s, color 0.25s; }
+.pf-face { width: 3.5rem; height: 3.5rem; flex-shrink: 0; transition: transform 0.45s cubic-bezier(0.34, 1.6, 0.64, 1); }
+.pf-state { display: inline-flex; min-height: 2.75rem; min-width: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 99px; padding: 0 0.75rem; background: #ffc72c; color: #0d0d0d; font-weight: 700; }
+.pf-state[data-finished] { background: hsl(var(--muted)); color: #4ade80; }
+@media (hover: hover) {
+  .pf-row:hover { background: #fff; color: #0d0d0d; }
+  .pf-row:hover .pf-face { transform: scale(1.12) rotate(-5deg); }
+}
+.pf-row:focus-visible { outline: 3px solid hsl(var(--secondary)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="pf-"], .pf-medal > path { animation: none !important; transition: none !important; }
+}
+@media print {
+  .pf-page, .pf-page * { print-color-adjust: exact; -webkit-print-color-adjust: exact; animation: none !important; }
+  .pf-page > section:last-child > :is(h2, p) { color: #0d0d0d; }
+  .pf-save { display: none; }
+  .pf-swing { transform: none; }
+  /* The hill was drawn for the screen, so it shrinks to the paper. */
+  .pf-climb { zoom: min(1, calc(718 / var(--w))); width: calc(var(--w) * 1px); }
+}
