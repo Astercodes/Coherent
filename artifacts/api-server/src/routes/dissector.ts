@@ -98,6 +98,7 @@ Return ONLY the JSON object, no other text.`;
   const completion = await openai.chat.completions.create({
     model: "gpt-5.1",
     max_completion_tokens: 1500,
+    response_format: { type: "json_object" },
     messages: [{ role: "user", content: prompt }],
   });
   const raw = completion.choices[0]?.message?.content ?? "";
@@ -336,6 +337,7 @@ Return ONLY the JSON object, no markdown, no extra text.`;
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
       max_completion_tokens: 6000,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: prompt }],
     });
     const raw = (completion.choices[0]?.message?.content ?? "")

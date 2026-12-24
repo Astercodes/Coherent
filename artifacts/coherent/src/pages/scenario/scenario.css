@@ -1,0 +1,36 @@
+/* Scenario Search. A gap between you and them, and a plan that bridges it. */
+
+.sc-title { font-size: clamp(3.5rem, 23cqw, 7.25rem); line-height: 0.86; letter-spacing: -0.055em; margin-left: -0.04em; }
+
+/* ── What you say about it ── */
+.sc-bubble { position: relative; display: flex; flex-direction: column; border-radius: 1.75rem; background: #fff; }
+.sc-bubble::after { content: ""; position: absolute; left: 2.5rem; bottom: -1.4rem; width: 2.25rem; height: 1.5rem; background: #fff; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.sc-field { display: block; width: 100%; min-height: 10rem; flex: 1; resize: none; padding: 0.5rem 1.5rem 1rem; background: transparent; font-size: 1.25rem; font-weight: 600; line-height: 1.4; outline: none; }
+.sc-field::placeholder { color: rgb(13 13 13 / 0.62); }
+.sc-bubble:has(.sc-field:focus-visible) { box-shadow: 0 0 0 4px #0d0d0d; }
+
+/* ── The bridge ── */
+.sc-scene { overflow: hidden; }
+.sc-stone { animation: sc-drop 0.6s cubic-bezier(0.5, 0, 0.3, 1.35) backwards; animation-delay: calc(var(--i) * 130ms); }
+@keyframes sc-drop { from { transform: translateY(-260px); } }
+.sc-building .sc-stone { animation: sc-build 2.6s infinite both; animation-delay: calc(var(--i) * 180ms); }
+@keyframes sc-build {
+  0% { transform: translateY(-300px); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1.3); }
+  24%, 66% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6); }
+  90%, 100% { transform: translateY(260px); }
+}
+.sc-walker { offset-rotate: 0deg; pointer-events: none; transition: offset-distance 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
+.sc-hop { animation: sc-hop 0.27s ease-in-out 3; }
+@keyframes sc-hop { 50% { transform: translateY(-16px) rotate(3deg); } }
+
+/* ── The steps ── */
+.sc-step { position: relative; isolation: isolate; display: flex; flex: 1 1 auto; align-items: center; gap: 1rem; border-radius: 1.5rem; padding: 0.875rem 1rem; overflow: hidden; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; transition: color 0.25s; }
+.sc-step::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hue); clip-path: circle(0% at 2.25rem 50%); transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.sc-step[data-on] { color: #0d0d0d; font-weight: 600; }
+.sc-step[data-on]::before { clip-path: circle(150% at 2.25rem 50%); }
+.sc-number { display: flex; width: 2.5rem; height: 2.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 0.75rem; background: var(--hue); color: #0d0d0d; font-size: 1.25rem; font-weight: 800; transition: background-color 0.25s, color 0.25s; }
+.sc-step[data-on] .sc-number { background: #0d0d0d; color: var(--hue); }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="sc-"], [class*="sc-"]::before { animation: none !important; transition: none !important; }
+}
