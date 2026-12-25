@@ -25,17 +25,27 @@ function ShelfPicker({ shelves, counts, value, onChange, onRename, onAdd }: {
   shelves: Shelf[]; counts: Map<number, number>; value: number | null; onChange: (id: number | null) => void; onRename: (shelf: Shelf) => void; onAdd: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [find, setFind] = useState("");
+  const wanted = find.trim().toLowerCase();
+  const listed = byGroup(wanted ? shelves.filter((s) => `${s.name} ${s.groupName}`.toLowerCase().includes(wanted)) : shelves);
   const current = shelves.find((s) => s.id === value);
-  const pick = (id: number | null) => { onChange(id); setOpen(false); };
+  const pick = (id: number | null) => { onChange(id); setOpen(false); setFind(""); };
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={(next) => { setOpen(next); setFind(""); }}>
       <PopoverTrigger className="lb-chip justify-between bg-card data-[state=open]:bg-muted">
         <span className="truncate">{current ? `${current.icon} ${current.name}` : "All shelves"}</span>
         <ChevronDown className={cn("h-5 w-5 shrink-0 transition-transform duration-300", open && "rotate-180")} aria-hidden="true" />
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={8} collisionPadding={12} className="max-h-[min(34rem,70dvh)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-3xl border-0 bg-white p-2 text-[#0D0D0D]">
+      <PopoverContent
+        align="start" sideOffset={8} collisionPadding={12}
+        // A phone would open its keyboard over the list.
+        onOpenAutoFocus={(e) => { if (window.matchMedia("(pointer: coarse)").matches) e.preventDefault(); }}
+        className="max-h-[min(34rem,70dvh)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-3xl border-0 bg-white p-2 text-[#0D0D0D]"
+      >
+        <input type="search" aria-label="Find a shelf" placeholder="Find a shelf" value={find} onChange={(e) => setFind(e.target.value)} className="ar-field mb-1" />
         <button type="button" aria-pressed={value === null} onClick={() => pick(null)} className="lb-row">All shelves</button>
-        {byGroup(shelves).map(([group, list]) => (
+        {!listed.length && <p className="px-4 py-3 font-semibold">No shelf has that name.</p>}
+        {listed.map(([group, list]) => (
           <section key={group} className="mt-3">
             <h3 className="px-4 pb-1 text-[15px] font-semibold text-black/65">{group}</h3>
             {list.map((s) => (
@@ -54,10 +64,33 @@ function ShelfPicker({ shelves, counts, value, onChange, onRename, onAdd }: {
   );
 }
 
+const SIGNS = ["#5AA2FF", "#B98CFF", "#FF6A4A", "#FFC72C", "#4ADE80", "#35D4EE", "#FF7AB8", "#FF8A3D"];
+
+/** The signs that hang over each section of the library. Picking one keeps you in that section. */
+function Sections({ shelves, counts, value, onChange }: { shelves: Shelf[]; counts: Map<number, number>; value: string | null; onChange: (group: string | null) => void }) {
+  return (
+    <ul className="lb-signs" aria-label="Sections">
+      {byGroup(shelves).map(([group, list], i) => {
+        const books = list.reduce((n, s) => n + (counts.get(s.id) ?? 0), 0);
+        return (
+          <li key={group} className="ar-rise" style={{ "--i": i } as CSSProperties}>
+            <button type="button" aria-pressed={value === group} onClick={() => onChange(value === group ? null : group)} className="lb-sign" style={{ "--hue": SIGNS[i % SIGNS.length] } as CSSProperties}>
+              <span className="text-lg font-bold leading-tight tracking-tight md:text-xl">{group}</span>
+              <span className="flex flex-wrap gap-x-3 font-semibold tabular-nums">
+                <span>{list.length} {list.length === 1 ? "shelf" : "shelves"}</span><span>{books} {books === 1 ? "book" : "books"}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function ShelfRow({ shelf, books, onOpen }: { shelf: Shelf; books: Resource[]; onOpen: (r: Resource) => void }) {
   const [open, setOpen] = useState(true);
   return (
-    <section>
+    <section className="lb-shelf-row">
       <h3>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="group flex min-h-11 items-center gap-3 rounded-xl pr-3 text-left">
           <span className="text-2xl" aria-hidden="true">{shelf.icon}</span>
@@ -110,6 +143,7 @@ export default function Library() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<ResourceType | "all">("all");
   const [shelfId, setShelfId] = useState<number | null>(null);
+  const [group, setGroup] = useState<string | null>(null);
   const [view, setView] = useState<"shelf" | "list">("shelf");
   const [archive, setArchive] = useState(false);
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -137,8 +171,12 @@ export default function Library() {
       counts.set(key, (counts.get(key) ?? 0) + 1);
       onShelf.set(key, [...(onShelf.get(key) ?? []), r]);
     }
-    return { counts, onShelf, found: shelfId === null ? matches : matches.filter((r) => r.categoryId === shelfId) };
-  }, [resources, shelves, search, type, shelfId]);
+    const inGroup = new Set(shelves.filter((s) => s.groupName === group).map((s) => s.id));
+    const found = shelfId !== null ? matches.filter((r) => r.categoryId === shelfId)
+      : group ? matches.filter((r) => r.categoryId !== null && inGroup.has(r.categoryId))
+        : matches;
+    return { counts, onShelf, found };
+  }, [resources, shelves, search, type, shelfId, group]);
 
   const shelfName = (id: number | null) => shelves.find((s) => s.id === id)?.name ?? LOOSE.name;
   const card = (r: Resource) => setDialog({ kind: "card", id: r.id });
@@ -164,9 +202,9 @@ export default function Library() {
     act.mutate({ id: r.id, action });
     close();
   };
-  const clear = () => { setQuery(""); setType("all"); setShelfId(null); };
+  const clear = () => { setQuery(""); setType("all"); setShelfId(null); setGroup(null); };
 
-  const rows = (list: Shelf[]) => list.filter((s) => (shelfId === null || s.id === shelfId) && onShelf.has(s.id));
+  const rows = (list: Shelf[]) => list.filter((s) => (shelfId !== null ? s.id === shelfId : !group || s.groupName === group) && onShelf.has(s.id));
 
   return (
     <div className="pb-12">
@@ -216,7 +254,7 @@ export default function Library() {
           </>
         ) : (
           <>
-            <ShelfPicker shelves={shelves} counts={counts} value={shelfId} onChange={setShelfId} onRename={(shelf) => setDialog({ kind: "rename", shelf })} onAdd={() => setDialog({ kind: "shelf" })} />
+            <ShelfPicker shelves={shelves} counts={counts} value={shelfId} onChange={(id) => { setShelfId(id); setGroup(null); }} onRename={(shelf) => setDialog({ kind: "rename", shelf })} onAdd={() => setDialog({ kind: "shelf" })} />
             <div className="flex w-full rounded-full bg-card p-1 max-sm:[&>button]:flex-auto max-sm:[&>button]:px-2! sm:w-auto" role="group" aria-label="Kind of resource">
               <button type="button" className="wb-toggle" aria-pressed={type === "all"} onClick={() => setType("all")}>All</button>
               {TYPE_OPTIONS.map((t) => <button key={t.id} type="button" className="wb-toggle" aria-pressed={type === t.id} onClick={() => setType(t.id)}>{t.label}</button>)}
@@ -233,6 +271,10 @@ export default function Library() {
         )}
       </div>
 
+      {!archive && !isLoading && resources.length > 0 && (
+        <Sections shelves={shelves} counts={counts} value={group} onChange={(next) => { setGroup(next); setShelfId(null); }} />
+      )}
+
       <div className="mt-4 rounded-[2rem] bg-card p-5 md:p-8">
         {archive ? (
           archiveLoading ? <div className="h-40" aria-busy="true" />
@@ -248,12 +290,12 @@ export default function Library() {
           <BookList books={found} shelfName={shelfName} onCard={card} onRead={read} />
         ) : (
           <div className="space-y-12">
-            {[...byGroup(shelves), ["", [LOOSE]] as [string, Shelf[]]].map(([group, list]) => {
+            {[...byGroup(shelves), ["", [LOOSE]] as [string, Shelf[]]].map(([name, list]) => {
               const shown = rows(list);
               if (!shown.length) return null;
               return (
-                <section key={group} className="space-y-7">
-                  {group && shelfId === null && <h2 className="font-semibold text-white/75">{group}</h2>}
+                <section key={name} className="space-y-7">
+                  {name && shelfId === null && <h2 className="font-semibold text-white/75">{name}</h2>}
                   {shown.map((s) => <ShelfRow key={s.id} shelf={s} books={onShelf.get(s.id)!} onOpen={card} />)}
                 </section>
               );

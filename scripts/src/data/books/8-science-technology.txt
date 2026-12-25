@@ -1,0 +1,41 @@
+# science
+A Brief History of Time|Stephen Hawking|universe, physics, time|Black holes and the big bang for everyone.
+Cosmos|Carl Sagan|space, wonder, history|A love letter to the universe and to curiosity.
+A Short History of Nearly Everything|Bill Bryson|science, humor, history|A curious man asks how we know what we know.
+The Selfish Gene|Richard Dawkins|evolution, genes, behavior|Evolution from the gene's point of view.
+On the Origin of Species|Charles Darwin|evolution, evidence, argument|One long argument, built patiently from evidence.
+Surely You're Joking, Mr. Feynman!|Richard P. Feynman & Ralph Leighton|physics, curiosity, humor|A physicist picks locks, plays drums and asks why.
+The Structure of Scientific Revolutions|Thomas S. Kuhn|change, paradigms, history|How science changes its mind.
+The Demon-Haunted World|Carl Sagan|skepticism, evidence, reason|A kit for spotting nonsense.
+Astrophysics for People in a Hurry|Neil deGrasse Tyson|space, short reads, wonder|The universe in small helpings.
+Lab Girl|Hope Jahren|plants, friendship, memoir|A botanist on seeds, soil and a lifelong lab partner.
+The Double Helix|James D. Watson|DNA, competition, discovery|A cocky, one-sided account of finding DNA's shape.
+Seven Brief Lessons on Physics|Carlo Rovelli|physics, beauty, time|Modern physics in a slim, lovely book.
+
+# technology
+Life 3.0|Max Tegmark|artificial intelligence, future, ethics|What do we want a world with AI to be?
+Superintelligence|Nick Bostrom|artificial intelligence, risk, control|What happens if machines pass us.
+Weapons of Math Destruction|Cathy O'Neil|algorithms, fairness, data|When a formula decides your future and nobody can explain it.
+The Age of Surveillance Capitalism|Shoshana Zuboff|privacy, power, data|How your behavior became someone's raw material.
+The Alignment Problem|Brian Christian|machine learning, values, safety|Teaching machines what we actually mean.
+AI Superpowers|Kai-Fu Lee|China, artificial intelligence, work|China, Silicon Valley and the race between them.
+The Coming Wave|Mustafa Suleyman & Michael Bhaskar|artificial intelligence, biology, control|A founder of DeepMind on technology that is hard to contain.
+Alone Together|Sherry Turkle|phones, loneliness, robots|Why we expect more from technology and less from each other.
+Reclaiming Conversation|Sherry Turkle|phones, talk, empathy|What we lose when we text instead of talk.
+Digital Minimalism|Cal Newport|phones, attention, choice|Use less technology, on purpose.
+The Shallows|Nicholas Carr|internet, attention, reading|What the internet is doing to our brains.
+The Pragmatic Programmer|Andrew Hunt & David Thomas|software, craft, habits|Good habits for people who write software.
+
+# medicine
+Complications|Atul Gawande|surgery, mistakes, learning|A young surgeon on how doctors learn, and err.
+The Checklist Manifesto|Atul Gawande|checklists, teams, safety|A simple list that saves lives.
+The Emperor of All Maladies|Siddhartha Mukherjee|cancer, history, research|A biography of cancer.
+The Gene|Siddhartha Mukherjee|genetics, family, ethics|The story of heredity, and one family's illness.
+Do No Harm|Henry Marsh|brain surgery, honesty, regret|A brain surgeon's candid account of his successes and failures.
+How Doctors Think|Jerome Groopman|diagnosis, bias, listening|Why doctors get it wrong, and how patients can help.
+Mountains Beyond Mountains|Tracy Kidder|Haiti, global health, devotion|Paul Farmer's fight to treat the poor like anyone else.
+This Is Going to Hurt|Adam Kay|hospital, humor, exhaustion|The secret diaries of a junior doctor.
+In Shock|Rana Awdish|patients, empathy, hospital|A doctor nearly dies and hears how doctors talk.
+Attending|Ronald Epstein|mindfulness, attention, care|A doctor on paying attention to the person in the bed.
+The House of God|Samuel Shem|interns, satire, burnout|A dark, funny novel about medical training.
+What Patients Say, What Doctors Hear|Danielle Ofri|listening, patients, conversation|The gap between the story told and the story heard.

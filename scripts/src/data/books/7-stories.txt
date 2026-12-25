@@ -1,0 +1,83 @@
+# memoir
+Educated|Tara Westover|family, learning, courage|A girl who never went to school ends up at Cambridge.
+Night|Elie Wiesel|Holocaust, faith, witness|A boy in Auschwitz, in a hundred pages.
+Persepolis|Marjane Satrapi|Iran, childhood, graphic memoir|Growing up in the Iranian revolution, in black and white drawings.
+Angela's Ashes|Frank McCourt|Ireland, poverty, humor|A hungry childhood in Limerick, told with jokes.
+Open|Andre Agassi|tennis, honesty, identity|A champion who hated tennis tells the truth.
+I Am Malala|Malala Yousafzai & Christina Lamb|education, Pakistan, courage|The girl who spoke up for school and was shot for it.
+Crying in H Mart|Michelle Zauner|grief, food, mothers|A daughter cooks her way back to her Korean mother.
+The Color of Water|James McBride|family, race, mothers|A Black man's tribute to his white mother.
+Just Kids|Patti Smith|art, friendship, New York|Two young artists look after each other in New York.
+A Long Way Gone|Ishmael Beah|war, childhood, recovery|A boy soldier in Sierra Leone finds a way back.
+Infidel|Ayaan Hirsi Ali|Somalia, religion, freedom|A woman leaves the life that was planned for her.
+Finding Me|Viola Davis|acting, poverty, healing|An actor goes back for the little girl she was.
+
+# biography
+Steve Jobs|Walter Isaacson|Apple, design, temperament|The brilliant, difficult man behind Apple.
+Alexander Hamilton|Ron Chernow|founders, ambition, America|The immigrant who wrote like he was running out of time.
+Leonardo da Vinci|Walter Isaacson|curiosity, art, science|What endless curiosity looks like.
+Einstein: His Life and Universe|Walter Isaacson|science, imagination, independence|The rebel who imagined riding a beam of light.
+The Power Broker|Robert A. Caro|power, cities, New York|How one unelected man shaped New York.
+The Immortal Life of Henrietta Lacks|Rebecca Skloot|medicine, race, family|Her cells changed medicine, and nobody asked her.
+John Adams|David McCullough|founders, marriage, duty|A stubborn, honest founder and his remarkable wife.
+Frida|Hayden Herrera|art, pain, Mexico|The life behind Frida Kahlo's paintings.
+Cleopatra: A Life|Stacy Schiff|Egypt, power, myth|The queen behind the legend.
+Shoe Dog|Phil Knight|Nike, risk, founders|The founder of Nike on nearly going broke, for years.
+The Wright Brothers|David McCullough|flight, persistence, brothers|Two bicycle makers teach the world to fly.
+Titan|Ron Chernow|Rockefeller, oil, wealth|John D. Rockefeller, ruthless and devout.
+
+# classic-novels
+Pride and Prejudice|Jane Austen|love, wit, class|Two clever people misjudge each other.
+To Kill a Mockingbird|Harper Lee|justice, childhood, empathy|A girl watches her father defend an innocent man.
+The Great Gatsby|F. Scott Fitzgerald|wealth, longing, America|Parties, a green light and a man who invented himself.
+Jane Eyre|Charlotte Brontë|independence, love, conscience|A governess who will not be made small.
+Crime and Punishment|Fyodor Dostoevsky|guilt, conscience, Russia|A student commits a murder and argues with himself.
+Great Expectations|Charles Dickens|class, ambition, shame|An orphan comes into money and forgets who loved him.
+Middlemarch|George Eliot|marriage, ambition, community|A whole town, understood from the inside.
+Don Quixote|Miguel de Cervantes|adventure, delusion, friendship|An old man reads too many romances and rides out.
+One Hundred Years of Solitude|Gabriel García Márquez|family, memory, magic|Seven generations in a town called Macondo.
+Frankenstein|Mary Shelley|science, loneliness, responsibility|A maker abandons what he made.
+Invisible Man|Ralph Ellison|race, identity, America|A man nobody will see tells his story from underground.
+War and Peace|Leo Tolstoy|Russia, war, meaning|Five families live through Napoleon's invasion.
+
+# modern-novels
+Beloved|Toni Morrison|slavery, motherhood, memory|A mother is haunted by what she did to keep her child free.
+The Kite Runner|Khaled Hosseini|Afghanistan, friendship, guilt|A boy betrays his friend and spends years trying to make it right.
+Half of a Yellow Sun|Chimamanda Ngozi Adichie|Biafra, love, war|Lives upended by Nigeria's civil war.
+The Handmaid's Tale|Margaret Atwood|power, women, resistance|A woman remembers when she had a name.
+The Remains of the Day|Kazuo Ishiguro|duty, regret, silence|A butler realizes too late what he never said.
+Life of Pi|Yann Martel|survival, faith, storytelling|A boy, a lifeboat and a tiger, and which story you prefer.
+The Book Thief|Markus Zusak|words, war, childhood|Death tells of a girl who steals books in Nazi Germany.
+White Teeth|Zadie Smith|London, immigration, family|Two families in London, and everything they brought with them.
+The God of Small Things|Arundhati Roy|India, caste, childhood|Twins in Kerala, and the day that changed them.
+A Man Called Ove|Fredrik Backman|grief, neighbors, kindness|A grumpy man is saved by the people next door.
+Lincoln in the Bardo|George Saunders|grief, voices, history|A chorus of ghosts watches a president mourn his son.
+Station Eleven|Emily St. John Mandel|survival, art, memory|After the collapse, a troupe of actors keeps performing.
+
+# poetry
+Milk and Honey|Rupi Kaur|love, healing, short poems|Short poems on hurt, love and mending.
+Leaves of Grass|Walt Whitman|America, body, freedom|A poet who contains multitudes.
+Ariel|Sylvia Plath|fierceness, loss, voice|Poems written at white heat.
+And Still I Rise|Maya Angelou|pride, strength, joy|Poems made to be said out loud.
+Devotions|Mary Oliver|nature, attention, wonder|Poems that ask what you'll do with your one life.
+Selected Poems|Langston Hughes|Harlem, dreams, music|The voice of the Harlem Renaissance.
+The Essential Rumi|Rumi|love, longing, spirit|A thirteenth-century mystic, still read at weddings.
+Gitanjali|Rabindranath Tagore|devotion, India, song|Song offerings that won a Nobel Prize.
+The Odyssey|Homer|journey, home, cunning|Ten years trying to get home.
+Citizen: An American Lyric|Claudia Rankine|race, everyday life, prose poems|Small insults, set down one by one.
+Twenty Love Poems and a Song of Despair|Pablo Neruda|love, longing, Chile|Love poems by a nineteen-year-old that the world learned by heart.
+Call Us What We Carry|Amanda Gorman|history, hope, pandemic|Poems from the young woman who spoke at an inauguration.
+
+# speeches-letters
+A Testament of Hope|Martin Luther King Jr.|speeches, civil rights, nonviolence|His essential speeches, sermons and writings.
+Lend Me Your Ears|William Safire|speeches, history, collection|Great speeches from ancient Greece onward, with notes on why they work.
+Letters of Note|Shaun Usher|letters, history, collection|Remarkable letters, from presidents to children.
+Speeches of Note|Shaun Usher|speeches, history, collection|Speeches that deserve a second hearing.
+Never Give In!|Winston S. Churchill|speeches, war, courage|Churchill's best speeches, chosen by his grandson.
+This Is Water|David Foster Wallace|commencement, attention, kindness|A commencement talk about choosing what you notice.
+Make Good Art|Neil Gaiman|commencement, art, mistakes|A commencement talk about making things anyway.
+Congratulations, by the Way|George Saunders|commencement, kindness, regret|What he regrets most are failures of kindness.
+Sister Outsider|Audre Lorde|speeches, essays, difference|Essays and speeches, including why silence won't protect you.
+My Own Words|Ruth Bader Ginsburg|law, equality, speeches|A justice's speeches and writings.
+No One Is Too Small to Make a Difference|Greta Thunberg|climate, speeches, youth|Speeches from a teenager who told leaders to panic.
+Dear Ijeawele|Chimamanda Ngozi Adichie|feminism, letters, raising children|A letter to a friend in fifteen suggestions.

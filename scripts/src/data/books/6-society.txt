@@ -1,0 +1,83 @@
+# history
+Sapiens|Yuval Noah Harari|humanity, stories, power|How shared stories let one kind of ape take over the world.
+Guns, Germs, and Steel|Jared Diamond|geography, power, civilizations|Why some societies conquered others, starting with their land.
+A People's History of the United States|Howard Zinn|America, workers, protest|American history from the side of those it was done to.
+The Guns of August|Barbara W. Tuchman|First World War, leaders, mistakes|The first month of a war nobody could stop.
+Things Fall Apart|Chinua Achebe|Nigeria, colonialism, change|A proud man and his village meet the empire.
+Team of Rivals|Doris Kearns Goodwin|Lincoln, politics, leadership|Lincoln puts the men who ran against him in his cabinet.
+SPQR|Mary Beard|Rome, power, citizenship|A fresh look at how a small town came to rule the world.
+King Leopold's Ghost|Adam Hochschild|Congo, colonialism, activism|A king's crimes, and the people who exposed them.
+The Silk Roads|Peter Frankopan|trade, Asia, empires|World history with Persia and Central Asia in the middle.
+The Making of the Atomic Bomb|Richard Rhodes|science, war, ethics|The people and choices behind the bomb.
+1491|Charles C. Mann|Americas, Indigenous peoples, archaeology|The Americas before Columbus were fuller and older than we were told.
+The Diary of a Young Girl|Anne Frank|Holocaust, youth, hope|Two years in hiding, in a girl's own clear voice.
+
+# justice
+Just Mercy|Bryan Stevenson|law, prison, mercy|A lawyer defends people on death row in Alabama.
+The New Jim Crow|Michelle Alexander|prison, race, law|How mass imprisonment became a new caste system.
+Why We Can't Wait|Martin Luther King Jr.|civil rights, nonviolence, Birmingham|Birmingham in 1963, with the letter he wrote from its jail.
+The Autobiography of Malcolm X|Malcolm X & Alex Haley|race, change, voice|A life remade more than once, told without flinching.
+Long Walk to Freedom|Nelson Mandela|South Africa, prison, forgiveness|From a village to prison to the presidency.
+The Fire Next Time|James Baldwin|race, religion, letters|Two letters that still burn.
+I Know Why the Caged Bird Sings|Maya Angelou|childhood, race, voice|A girl loses her voice, and finds it again.
+How to Be an Antiracist|Ibram X. Kendi|race, policy, self-examination|Racism described as policy, and what to do about it.
+So You Want to Talk About Race|Ijeoma Oluo|race, conversation, questions|Straight answers to the questions people are afraid to ask.
+Women, Race & Class|Angela Y. Davis|feminism, labor, history|How the struggles for women, workers and Black Americans crossed.
+No Future Without Forgiveness|Desmond Tutu|South Africa, truth, reconciliation|The archbishop on the commission that chose truth over revenge.
+Pedagogy of the Oppressed|Paulo Freire|education, dialogue, freedom|Teaching as a conversation between equals.
+
+# democracy
+On Tyranny|Timothy Snyder|democracy, history, citizenship|Twenty short lessons from the twentieth century.
+How Democracies Die|Steven Levitsky & Daniel Ziblatt|democracy, norms, parties|Most now die at the hands of elected leaders.
+The Prince|Niccolò Machiavelli|power, politics, realism|Cold advice for rulers, still argued about.
+The Federalist Papers|Alexander Hamilton, James Madison & John Jay|constitution, argument, America|Newspaper essays that sold a constitution.
+Democracy in America|Alexis de Tocqueville|America, equality, observation|A French visitor in the 1830s sees a great deal.
+The Origins of Totalitarianism|Hannah Arendt|power, terror, history|How loneliness and lies made room for terror.
+Common Sense|Thomas Paine|revolution, argument, plain language|The pamphlet that made independence sound obvious.
+On Liberty|John Stuart Mill|freedom, speech, society|Why we need the opinions we hate.
+Why Nations Fail|Daron Acemoglu & James A. Robinson|institutions, wealth, power|Some countries are rich because their institutions share power.
+Dreams from My Father|Barack Obama|identity, community, memoir|A young organizer looks for his father and himself.
+1984|George Orwell|surveillance, language, novel|A state that rewrites words so nobody can object.
+What It Takes|Richard Ben Cramer|campaigns, character, America|The 1988 race for president, from inside the candidates' heads.
+
+# across-cultures
+The Culture Map|Erin Meyer|culture, work, feedback|Eight scales that explain why global teams misunderstand each other.
+Cultures and Organizations|Geert Hofstede, Gert Jan Hofstede & Michael Minkov|culture, research, values|The research behind how nations differ at work.
+When Cultures Collide|Richard D. Lewis|culture, business, manners|A guide to how different countries talk and decide.
+Kiss, Bow, or Shake Hands|Terri Morrison & Wayne A. Conaway|etiquette, travel, business|Manners for doing business in many countries.
+The Spirit Catches You and You Fall Down|Anne Fadiman|medicine, Hmong, misunderstanding|A sick child, two loving sides and no shared language.
+Orientalism|Edward W. Said|power, representation, West and East|How the West invented an East to rule.
+Riding the Waves of Culture|Fons Trompenaars & Charles Hampden-Turner|culture, dilemmas, business|The same rule means different things in different places.
+Watching the English|Kate Fox|England, manners, humor|An anthropologist studies her own people and their weather talk.
+The Geography of Thought|Richard E. Nisbett|Asia, West, thinking|Do people in different places think differently?
+Third Culture Kids|David C. Pollock, Ruth E. Van Reken & Michael V. Pollock|childhood, belonging, moving|Growing up between worlds.
+The Art of Travel|Alain de Botton|travel, attention, curiosity|Why we go, and what we fail to notice.
+Beyond Culture|Edward T. Hall|context, culture, communication|Why some cultures say it and others expect you to know.
+
+# economics
+Freakonomics|Steven D. Levitt & Stephen J. Dubner|incentives, data, curiosity|An economist asks odd questions and follows the incentives.
+The Wealth of Nations|Adam Smith|markets, labor, trade|The 1776 book that started economics.
+Capital in the Twenty-First Century|Thomas Piketty|inequality, wealth, history|Three centuries of data on who owns what.
+Poor Economics|Abhijit V. Banerjee & Esther Duflo|poverty, experiments, policy|What actually helps, tested in the field.
+Doughnut Economics|Kate Raworth|environment, society, limits|An economy that meets everyone's needs within the planet's limits.
+The Undercover Economist|Tim Harford|prices, markets, everyday life|What the price of your coffee is telling you.
+Naked Economics|Charles Wheelan|basics, markets, policy|The ideas without the charts.
+Misbehaving|Richard H. Thaler|behavior, history, bias|How economics learned that people are human.
+Development as Freedom|Amartya Sen|poverty, freedom, capability|Development means what people are able to do and be.
+The Worldly Philosophers|Robert L. Heilbroner|economists, history, ideas|The lives behind the ideas that run the world.
+Small Is Beautiful|E. F. Schumacher|scale, work, environment|Economics as if people mattered.
+The Big Short|Michael Lewis|finance, crisis, outsiders|The few who saw the crash coming.
+
+# environment
+Silent Spring|Rachel Carson|pesticides, nature, activism|The book that launched the environmental movement.
+Braiding Sweetgrass|Robin Wall Kimmerer|plants, Indigenous wisdom, gratitude|A botanist and Potawatomi writer on giving back to the land.
+The Sixth Extinction|Elizabeth Kolbert|species, science, loss|The great dying we are causing.
+This Changes Everything|Naomi Klein|climate, capitalism, activism|Climate change as a fight about the economy.
+The Uninhabitable Earth|David Wallace-Wells|climate, risk, urgency|What warming could do, told without comfort.
+Drawdown|Paul Hawken|climate, solutions, research|A ranked list of what would work.
+A Sand County Almanac|Aldo Leopold|land, ethics, seasons|A year on a worn-out farm, and a new ethic for land.
+Unbowed|Wangari Maathai|Kenya, trees, courage|The woman who planted a movement with trees.
+The Hidden Life of Trees|Peter Wohlleben|forests, science, wonder|A forester on how trees look after each other.
+The Overstory|Richard Powers|trees, novel, activism|Nine strangers are drawn together by trees.
+Walden|Henry David Thoreau|simplicity, nature, solitude|Two years in a cabin, to live on purpose.
+All We Can Save|Ayana Elizabeth Johnson & Katharine K. Wilkinson|climate, women, essays|Women leading on climate, in essays and poems.

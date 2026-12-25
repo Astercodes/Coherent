@@ -1,0 +1,109 @@
+# career
+What Color Is Your Parachute?|Richard N. Bolles|job search, self-knowledge, change|The job hunter's manual, revised for decades.
+Working Identity|Herminia Ibarra|career change, experiments, identity|You find a new career by trying it, not by thinking about it.
+The Squiggly Career|Helen Tupper & Sarah Ellis|career, strengths, growth|Careers don't go in straight lines any more.
+Lean In|Sheryl Sandberg & Nell Scovell|women, ambition, work|A call for women to take a seat at the table.
+Never Eat Alone|Keith Ferrazzi & Tahl Raz|networking, generosity, relationships|Build relationships before you need them.
+Give and Take|Adam Grant|generosity, success, networks|Why givers finish both last and first.
+The First 90 Days|Michael D. Watkins|new job, transitions, planning|What to do when you start a new role.
+Mastery|Robert Greene|skill, apprenticeship, patience|The long road from apprentice to master.
+The Start-Up of You|Reid Hoffman & Ben Casnocha|networks, adaptability, career|Run your career the way founders run a company.
+Pivot|Jenny Blake|career change, planning, strengths|Start from what already works.
+Linchpin|Seth Godin|initiative, art, work|Become the person others can't do without.
+
+# finance-business
+The Psychology of Money|Morgan Housel|money, behavior, patience|Doing well with money is mostly about how you behave.
+The Intelligent Investor|Benjamin Graham|investing, value, patience|The classic on buying with a margin of safety.
+I Will Teach You to Be Rich|Ramit Sethi|personal finance, automation, spending|Automate the boring parts and spend on what you love.
+The Millionaire Next Door|Thomas J. Stanley & William D. Danko|wealth, thrift, habits|Many wealthy people live quietly below their means.
+The Personal MBA|Josh Kaufman|business, basics, learning|The core ideas of business without the degree.
+The Richest Man in Babylon|George S. Clason|saving, parables, discipline|Old Babylonian parables about paying yourself first.
+
+# teams
+The Five Dysfunctions of a Team|Patrick Lencioni|trust, conflict, results|A fable about a team that can't be honest with itself.
+Team of Teams|Stanley McChrystal, Tantum Collins, David Silverman & Chris Fussell|adaptability, trust, military|How a rigid army learned to move like a network.
+The Making of a Manager|Julie Zhuo|new managers, feedback, meetings|What to do when everyone looks to you.
+Turn the Ship Around!|L. David Marquet|ownership, language, submarines|A captain stops giving orders, and his crew starts leading.
+Peopleware|Tom DeMarco & Timothy Lister|teams, software, workplaces|The real problems at work are about people.
+The Coaching Habit|Michael Bungay Stanier|questions, coaching, managers|Say less, ask more, with seven questions.
+An Everyone Culture|Robert Kegan & Lisa Laskow Lahey|growth, culture, honesty|Companies that make everyone's growth part of the job.
+Powerful|Patty McCord|culture, honesty, Netflix|Netflix's former head of talent on treating people as adults.
+No Rules Rules|Reed Hastings & Erin Meyer|freedom, candor, Netflix|How Netflix runs with few rules and a lot of candor.
+Death by Meeting|Patrick Lencioni|meetings, conflict, fable|Why meetings are dull, and how to fix them.
+Extreme Ownership|Jocko Willink & Leif Babin|responsibility, leadership, military|Two Navy SEALs on owning everything in your world.
+The Ideal Team Player|Patrick Lencioni|hiring, humility, teamwork|Look for people who are humble, hungry and smart.
+
+# sales
+SPIN Selling|Neil Rackham|questions, research, large sales|What thousands of sales calls showed about good questions.
+To Sell Is Human|Daniel H. Pink|influence, work, persuasion|Like it or not, we all sell now.
+The Challenger Sale|Matthew Dixon & Brent Adamson|teaching, insight, customers|The best sellers teach customers something new.
+Gap Selling|Keenan|problems, discovery, value|Sell the distance between now and what they want.
+Fanatical Prospecting|Jeb Blount|prospecting, discipline, calls|Keep the pipeline full, every day.
+The Little Red Book of Selling|Jeffrey Gitomer|sales, attitude, relationships|People don't like to be sold, but they love to buy.
+Pitch Anything|Oren Klaff|pitching, framing, attention|Hold attention by controlling the frame.
+The Psychology of Selling|Brian Tracy|sales, mindset, practice|How sellers think, and how that changes results.
+Secrets of Closing the Sale|Zig Ziglar|closing, stories, persuasion|Stories and closes from a famous salesman.
+Way of the Wolf|Jordan Belfort|tone, sales, persuasion|A sales system from a man whose own story is a warning.
+The Transparency Sale|Todd Caponi|honesty, trust, buyers|Telling buyers your flaws helps you sell.
+The Greatest Salesman in the World|Og Mandino|habits, parable, persistence|A parable built around ten scrolls.
+
+# marketing
+This Is Marketing|Seth Godin|audience, empathy, change|Find the smallest group you can serve, and serve them well.
+Purple Cow|Seth Godin|remarkable, products, attention|Be worth talking about.
+Positioning|Al Ries & Jack Trout|brand, mind, competition|The battle happens in the customer's mind.
+Ogilvy on Advertising|David Ogilvy|advertising, headlines, research|An advertising legend shows what sells.
+Hooked|Nir Eyal & Ryan Hoover|habits, products, triggers|How some products become habits.
+Crossing the Chasm|Geoffrey A. Moore|technology, adoption, growth|The hard jump from early fans to everyone else.
+Blue Ocean Strategy|W. Chan Kim & Renée Mauborgne|new markets, value, strategy|Stop fighting in crowded water.
+Alchemy|Rory Sutherland|behavior, ideas, value|The surprising power of ideas that don't make sense.
+How Brands Grow|Byron Sharp|brands, evidence, reach|What the data says, against what marketers believe.
+The Brand Gap|Marty Neumeier|brand, design, strategy|A quick bridge between strategy and design.
+Obviously Awesome|April Dunford|positioning, startups, clarity|How to explain what your product is for.
+Permission Marketing|Seth Godin|trust, email, attention|Earn the right to talk to people.
+
+# strategy
+The Art of War|Sun Tzu|strategy, conflict, classics|The best victory is the one you don't have to fight for.
+Competitive Strategy|Michael E. Porter|industry, competition, analysis|Five forces that shape every industry.
+Good to Great|Jim Collins|companies, discipline, research|What separated good companies from lasting ones.
+Built to Last|Jim Collins & Jerry I. Porras|companies, purpose, endurance|Habits of companies that lasted.
+The Innovator's Dilemma|Clayton M. Christensen|disruption, technology, failure|Why great companies fail by doing everything right.
+Only the Paranoid Survive|Andy Grove|change, Intel, courage|Intel's leader on spotting the moment everything changes.
+7 Powers|Hamilton Helmer|advantage, business, durability|Seven ways a business stays ahead.
+The Art of Strategy|Avinash K. Dixit & Barry J. Nalebuff|game theory, choices, rivals|Game theory for work and life.
+Thinking Strategically|Avinash K. Dixit & Barry J. Nalebuff|game theory, moves, commitment|Look ahead and reason back.
+On War|Carl von Clausewitz|war, uncertainty, politics|The Prussian classic on friction, fog and purpose.
+Strategy: A History|Lawrence Freedman|history, war, business|From the Bible to boardrooms, how people plan to win.
+Seeing Around Corners|Rita McGrath|change, signals, business|How to notice a turning point early.
+
+# innovation
+The Design of Everyday Things|Don Norman|design, usability, people|If you push a door that says pull, it isn't your fault.
+Sprint|Jake Knapp, John Zeratsky & Braden Kowitz|prototypes, testing, teams|Five days from question to tested idea.
+Change by Design|Tim Brown|design thinking, IDEO, collaboration|How design thinking moves beyond products.
+Don't Make Me Think|Steve Krug|usability, web, clarity|Common sense about making things easy to use.
+Inspired|Marty Cagan|products, teams, discovery|How good technology products get made.
+Hackers & Painters|Paul Graham|programming, startups, essays|Essays on making things and thinking for yourself.
+Loonshots|Safi Bahcall|bold ideas, teams, history|How to nurse the crazy ideas that change the world.
+The Innovators|Walter Isaacson|computing, collaboration, history|The digital age was built by teams, not lone geniuses.
+Continuous Discovery Habits|Teresa Torres|products, customers, habits|Talk to customers every week.
+Competing Against Luck|Clayton M. Christensen, Taddy Hall, Karen Dillon & David S. Duncan|customers, jobs, products|People hire a product to do a job.
+Lateral Thinking|Edward de Bono|new ideas, exercises, patterns|Exercises for getting out of a rut.
+The Medici Effect|Frans Johansson|diversity, ideas, intersections|Breakthroughs happen where fields meet.
+
+# women-at-work
+Nice Girls Don't Get the Corner Office|Lois P. Frankel|habits, confidence, promotion|Small habits that hold women back at work.
+That's What She Said|Joanne Lipman|men and women, fairness, work|What men and women need to know to work together.
+Brotopia|Emily Chang|technology, power, culture|How Silicon Valley shut women out.
+Invisible Women|Caroline Criado Perez|data, design, bias|A world built on data that forgot half the people.
+We Should All Be Feminists|Chimamanda Ngozi Adichie|feminism, essay, Nigeria|A short, warm argument that started as a talk.
+Becoming|Michelle Obama|memoir, voice, ambition|From the South Side of Chicago to the White House.
+Playing Big|Tara Mohr|confidence, inner critic, voice|Quiet the inner critic and speak up.
+How Women Rise|Sally Helgesen & Marshall Goldsmith|habits, promotion, credit|Twelve habits that stop helping at the next level.
+The Confidence Code|Katty Kay & Claire Shipman|confidence, science, action|Confidence comes from acting, not from waiting to feel ready.
+Feminist Fight Club|Jessica Bennett|sexism, office, humor|A funny field guide to everyday sexism at work.
+Hidden Figures|Margot Lee Shetterly|NASA, mathematics, history|The Black women whose mathematics sent people to space.
+What Works|Iris Bohnet|bias, design, equality|Change the process, because changing minds is harder.
+
+# entrepreneurship
+The E-Myth Revisited|Michael E. Gerber|small business, systems, owners|Why being good at the work isn't the same as running a business that does it.
+Founders at Work|Jessica Livingston|startups, interviews, beginnings|Founders describe the early days, before anyone knew it would work.
+The $100 Startup|Chris Guillebeau|small business, freedom, side projects|People who built a living from a small idea and very little money.

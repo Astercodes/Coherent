@@ -94,7 +94,7 @@ function Library() {
       <div>
         <h3 className="text-4xl font-bold leading-none tracking-tight md:text-5xl">Library: everything you mean to learn from, on a shelf.</h3>
         <p className="mt-5 text-lg font-medium text-pretty">
-          147 books are already in. Add your own videos, audio, PDFs, articles and links, with notes and highlights. Everything remembers your progress, and any of it opens as a study session.
+          790 books are already in, on 60 shelves. Add your own videos, audio, PDFs, articles and links, with notes and highlights. Everything remembers your progress, and any of it opens as a study session.
         </p>
         <p className="mt-6"><FeatureLink href="/library">Open the Library</FeatureLink></p>
       </div>
