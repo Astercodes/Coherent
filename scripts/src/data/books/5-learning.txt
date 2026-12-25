@@ -1,0 +1,46 @@
+# youth-mentoring
+The Read-Aloud Handbook|Jim Trelease|reading, children, families|Why reading aloud is worth more than most lessons.
+Lost at School|Ross W. Greene|behavior, problem solving, schools|Kids do well if they can.
+Untangled|Lisa Damour|teenage girls, parents, growth|Seven transitions girls go through on the way to adulthood.
+Raising Cain|Dan Kindlon & Michael Thompson|boys, emotions, schools|Helping boys find words for what they feel.
+The Freedom Writers Diary|The Freedom Writers & Erin Gruwell|writing, teenagers, hope|Students in Long Beach write their way out.
+Brainstorm|Daniel J. Siegel|teenagers, brain, relationships|The teenage years as a strength and not a sickness.
+Tattoos on the Heart|Gregory Boyle|gangs, compassion, stories|A priest in Los Angeles on kinship with young people in gangs.
+
+# community
+Bowling Alone|Robert D. Putnam|belonging, society, decline|What happens when people stop joining things.
+Palaces for the People|Eric Klinenberg|public space, libraries, connection|Libraries, parks and playgrounds hold a society together.
+The Great Good Place|Ray Oldenburg|cafes, neighborhoods, belonging|In praise of the places that are neither home nor work.
+Rules for Radicals|Saul D. Alinsky|organizing, power, tactics|A blunt handbook for community organizers.
+Tribe|Sebastian Junger|belonging, veterans, hardship|Why people sometimes miss the hard times.
+The Death and Life of Great American Cities|Jane Jacobs|cities, streets, neighborhoods|A neighborhood activist shows why busy sidewalks work.
+Emergent Strategy|adrienne maree brown|organizing, change, nature|Lessons from flocks and fungi for people making change.
+The Abundant Community|John McKnight & Peter Block|neighbors, gifts, care|What neighbors can do that institutions can't.
+
+# learning-memory
+Moonwalking with Einstein|Joshua Foer|memory, competition, journalism|A reporter trains his memory and wins a championship.
+A Mind for Numbers|Barbara Oakley|mathematics, study, focus|How to learn hard things, by someone who once failed maths.
+Ultralearning|Scott H. Young|self-teaching, projects, intensity|How to teach yourself something hard, fast.
+The Art of Learning|Josh Waitzkin|chess, martial arts, mastery|A chess prodigy becomes a tai chi champion.
+Fluent Forever|Gabriel Wyner|languages, pronunciation, memory|An opera singer's way to learn a language and keep it.
+How to Read a Book|Mortimer J. Adler & Charles Van Doren|reading, analysis, questions|Four levels of reading, and how to argue with a page.
+Brain Rules|John Medina|brain, attention, sleep|Twelve principles for school, work and home.
+The First 20 Hours|Josh Kaufman|skills, practice, beginnings|How to get past the awful first stage of anything.
+Why We Forget and How to Remember Better|Andrew E. Budson & Elizabeth A. Kensinger|memory, science, tips|Two memory scientists explain how it works.
+The Memory Book|Harry Lorayne & Jerry Lucas|memory, names, techniques|The classic on names, faces and lists.
+How to Take Smart Notes|Sönke Ahrens|notes, writing, thinking|Notes that talk to each other and turn into writing.
+Unlimited Memory|Kevin Horsley|memory, images, technique|Pictures and places as a filing system.
+
+# coaching
+Co-Active Coaching|Henry Kimsey-House, Karen Kimsey-House, Phillip Sandahl & Laura Whitworth|coaching, listening, skills|A standard text that treats the client as whole and capable.
+Trillion Dollar Coach|Eric Schmidt, Jonathan Rosenberg & Alan Eagle|coaching, trust, Silicon Valley|Lessons from Bill Campbell, who coached the people who built Silicon Valley.
+What Got You Here Won't Get You There|Marshall Goldsmith & Mark Reiter|habits, feedback, success|Twenty habits that hold successful people back.
+Triggers|Marshall Goldsmith & Mark Reiter|behavior, questions, change|Daily questions that make change stick.
+Helping|Edgar H. Schein|help, trust, status|How to offer help so that it can be accepted.
+The Inner Game of Tennis|W. Timothy Gallwey|focus, performance, self-talk|Quiet the voice that keeps telling you how to hit the ball.
+Wooden on Leadership|John Wooden & Steve Jamison|basketball, character, preparation|A great basketball coach on preparing people.
+Eleven Rings|Phil Jackson & Hugh Delehanty|basketball, teams, mindfulness|How a coach won eleven titles by letting go.
+Challenging Coaching|John Blakey & Ian Day|coaching, challenge, courage|Coaching with more stretch than comfort.
+Motivational Interviewing|William R. Miller & Stephen Rollnick|change, questions, empathy|Helping people talk themselves into change.
+Immunity to Change|Robert Kegan & Lisa Laskow Lahey|change, assumptions, growth|The hidden commitment that keeps you where you are.
+The Advice Trap|Michael Bungay Stanier|advice, curiosity, questions|Tame the part of you that always has the answer.

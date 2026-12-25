@@ -1,5 +1,7 @@
-import { db } from "@workspace/db";
-import { libraryCategoriesTable, libraryResourcesTable } from "@workspace/db";
+import { readFile, readdir } from "node:fs/promises";
+import { sql } from "drizzle-orm";
+import { db, libraryCategoriesTable, libraryResourcesTable } from "@workspace/db";
+import { DEFAULT_SHELVES } from "./data/shelves";
 
 // ─── Book Data ────────────────────────────────────────────────────────────────
 
@@ -208,42 +210,48 @@ const BOOKS: BookEntry[] = [
 
 // ─── Seed Function ────────────────────────────────────────────────────────────
 
-const DEFAULT_CATEGORIES = [
-  { name: "Faith / Spirituality",    slug: "faith-spirituality",     groupName: "Personal & Life",         icon: "✝️",  sortOrder: 1 },
-  { name: "Personal Growth",         slug: "personal-growth",         groupName: "Personal & Life",         icon: "🌱",  sortOrder: 2 },
-  { name: "Relationships",           slug: "relationships",           groupName: "Personal & Life",         icon: "🤝",  sortOrder: 3 },
-  { name: "Family",                  slug: "family",                  groupName: "Personal & Life",         icon: "🏡",  sortOrder: 4 },
-  { name: "Motherhood / Parenting",  slug: "motherhood-parenting",    groupName: "Personal & Life",         icon: "👨‍👩‍👧",  sortOrder: 5 },
-  { name: "Mental Health",           slug: "mental-health",           groupName: "Personal & Life",         icon: "🧠",  sortOrder: 6 },
-  { name: "Identity",                slug: "identity",                groupName: "Personal & Life",         icon: "🪞",  sortOrder: 7 },
-  { name: "Grief & Resilience",      slug: "grief-resilience",        groupName: "Personal & Life",         icon: "🌊",  sortOrder: 8 },
-  { name: "Career",                  slug: "career",                  groupName: "Career & Professional",   icon: "💼",  sortOrder: 9 },
-  { name: "Leadership",              slug: "leadership",              groupName: "Career & Professional",   icon: "🎯",  sortOrder: 10 },
-  { name: "Entrepreneurship",        slug: "entrepreneurship",        groupName: "Career & Professional",   icon: "🚀",  sortOrder: 11 },
-  { name: "Finance & Business",      slug: "finance-business",        groupName: "Career & Professional",   icon: "📈",  sortOrder: 12 },
-  { name: "Education",               slug: "education",               groupName: "Education & Learning",    icon: "🎓",  sortOrder: 13 },
-  { name: "Youth & Mentoring",       slug: "youth-mentoring",         groupName: "Education & Learning",    icon: "⭐",  sortOrder: 14 },
-  { name: "Community",               slug: "community",               groupName: "Education & Learning",    icon: "🌍",  sortOrder: 15 },
-  { name: "Public Speaking",         slug: "public-speaking",         groupName: "Communication",           icon: "🎤",  sortOrder: 16 },
-  { name: "Storytelling",            slug: "storytelling",            groupName: "Communication",           icon: "📖",  sortOrder: 17 },
-  { name: "Negotiation",             slug: "negotiation",             groupName: "Communication",           icon: "⚖️",  sortOrder: 18 },
-  { name: "Conflict Resolution",     slug: "conflict-resolution",     groupName: "Communication",           icon: "🕊️",  sortOrder: 19 },
-  { name: "Social Communication",    slug: "social-communication",    groupName: "Communication",           icon: "💬",  sortOrder: 20 },
-];
+const FOLDER = new URL("./data/books/", import.meta.url);
 
-export async function seedLibrary() {
-  if ((await db.$count(libraryCategoriesTable)) === 0) {
-    await db.insert(libraryCategoriesTable).values(DEFAULT_CATEGORIES.map((c) => ({ ...c, isDefault: true })));
+/** Reads the book files, and stops the build on a line that doesn't make sense. */
+async function readBooks(): Promise<BookEntry[]> {
+  const slugs = new Set(DEFAULT_SHELVES.map((s) => s.slug));
+  const books: BookEntry[] = [];
+  for (const file of (await readdir(FOLDER)).filter((f) => f.endsWith(".txt")).sort()) {
+    let categorySlug = "";
+    for (const line of (await readFile(new URL(file, FOLDER), "utf8")).split("\n")) {
+      if (!line.trim()) continue;
+      if (line.startsWith("# ")) { categorySlug = line.slice(2).trim(); continue; }
+      const [title, author, tags, description] = line.split("|");
+      if (!slugs.has(categorySlug) || !title || !author || !tags || !description) throw new Error(`${file}: can't read "${line}"`);
+      books.push({ title, author, categorySlug, tags: tags.split(",").map((t) => t.trim()), description });
+    }
   }
-  if ((await db.$count(libraryResourcesTable)) > 0) return "library: already filled";
+  const titles = new Set(BOOKS.map((b) => b.title));
+  for (const { title } of books) { if (titles.has(title)) throw new Error(`"${title}" is on the shelves twice`); titles.add(title); }
+  return books;
+}
 
-  const categories = await db.select().from(libraryCategoriesTable);
-  const idBySlug = new Map(categories.map((c) => [c.slug, c.id]));
+/**
+ * Fills an empty library. One that is already in use gets the shelves it doesn't have yet, with
+ * their books, and nothing on its own shelves changes.
+ */
+export async function seedLibrary() {
+  const books = [...BOOKS, ...(await readBooks())];
+  const known = new Set((await db.select({ slug: libraryCategoriesTable.slug }).from(libraryCategoriesTable)).map((c) => c.slug));
+  const empty = (await db.$count(libraryResourcesTable)) === 0;
 
-  await db.insert(libraryResourcesTable).values(
-    BOOKS.map((book) => {
+  return db.transaction(async (tx) => {
+    const shelves = await tx.insert(libraryCategoriesTable)
+      .values(DEFAULT_SHELVES.map((s) => ({ ...s, isDefault: true })))
+      .onConflictDoUpdate({ target: libraryCategoriesTable.slug, set: { sortOrder: sql`excluded.sort_order` } })
+      .returning({ id: libraryCategoriesTable.id, slug: libraryCategoriesTable.slug });
+    const idBySlug = new Map(shelves.map((s) => [s.slug, s.id]));
+
+    const adding = books.filter((b) => empty || !known.has(b.categorySlug));
+    if (!adding.length) return "library: already filled";
+    await tx.insert(libraryResourcesTable).values(adding.map((book) => {
       const categoryId = idBySlug.get(book.categorySlug);
-      if (!categoryId) throw new Error(`"${book.title}" points at a missing category: ${book.categorySlug}`);
+      if (!categoryId) throw new Error(`"${book.title}" points at a missing shelf: ${book.categorySlug}`);
       return {
         title: book.title,
         type: "document" as const,
@@ -253,7 +261,7 @@ export async function seedLibrary() {
         description: book.description ?? "",
         notes: book.author ? `Author: ${book.author}` : "",
       };
-    }),
-  );
-  return `library: added ${BOOKS.length} books`;
+    }));
+    return `library: added ${adding.length} books on ${DEFAULT_SHELVES.length} shelves`;
+  });
 }

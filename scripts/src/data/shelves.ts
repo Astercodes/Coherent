@@ -1,0 +1,83 @@
+/** The starter shelves, in the order the Library shows them: slug, name, picture. */
+const SHELVES: Record<string, [slug: string, name: string, icon: string][]> = {
+  "Personal & Life": [
+    ["faith-spirituality", "Faith / Spirituality", "✝️"],
+    ["personal-growth", "Personal Growth", "🌱"],
+    ["habits", "Habits & Productivity", "✅"],
+    ["happiness", "Happiness & Meaning", "😊"],
+    ["health-energy", "Health & Energy", "💪"],
+    ["relationships", "Relationships", "🤝"],
+    ["love-marriage", "Love & Marriage", "💍"],
+    ["family", "Family", "🏡"],
+    ["motherhood-parenting", "Motherhood / Parenting", "👨‍👩‍👧"],
+    ["mental-health", "Mental Health", "🧠"],
+    ["identity", "Identity", "🪞"],
+    ["grief-resilience", "Grief & Resilience", "🌊"],
+  ],
+  "Mind & Thinking": [
+    ["decision-making", "Decision Making", "🎲"],
+    ["creativity", "Creativity", "🎨"],
+    ["psychology", "Psychology", "🧩"],
+    ["philosophy", "Philosophy", "🏛️"],
+    ["emotional-intelligence", "Emotional Intelligence", "❤️"],
+  ],
+  "Communication": [
+    ["public-speaking", "Public Speaking", "🎤"],
+    ["storytelling", "Storytelling", "📖"],
+    ["persuasion", "Persuasion & Influence", "🧲"],
+    ["negotiation", "Negotiation", "⚖️"],
+    ["conflict-resolution", "Conflict Resolution", "🕊️"],
+    ["social-communication", "Social Communication", "💬"],
+    ["listening", "Listening", "👂"],
+    ["writing", "Writing", "✍️"],
+    ["presence", "Body Language & Presence", "🕺"],
+    ["rhetoric", "Rhetoric & Debate", "🗣️"],
+    ["language", "Language & Words", "🔤"],
+    ["boundaries", "Boundaries & Assertiveness", "✋"],
+    ["humor", "Humor", "😂"],
+  ],
+  "Career & Professional": [
+    ["career", "Career", "💼"],
+    ["leadership", "Leadership", "🎯"],
+    ["teams", "Teams & Management", "👥"],
+    ["entrepreneurship", "Entrepreneurship", "🚀"],
+    ["finance-business", "Finance & Business", "📈"],
+    ["sales", "Sales", "🛒"],
+    ["marketing", "Marketing & Brand", "📣"],
+    ["strategy", "Strategy", "♟️"],
+    ["innovation", "Innovation & Design", "💡"],
+    ["women-at-work", "Women at Work", "👩‍💼"],
+  ],
+  "Education & Learning": [
+    ["education", "Education", "🎓"],
+    ["learning-memory", "Learning & Memory", "🗝️"],
+    ["coaching", "Coaching", "🧭"],
+    ["youth-mentoring", "Youth & Mentoring", "⭐"],
+    ["community", "Community", "🌍"],
+  ],
+  "Society & Culture": [
+    ["history", "History", "🏺"],
+    ["justice", "Justice & Civil Rights", "✊"],
+    ["democracy", "Politics & Democracy", "🗳️"],
+    ["across-cultures", "Across Cultures", "🌐"],
+    ["economics", "Economics", "🪙"],
+    ["environment", "Environment", "🌿"],
+  ],
+  "Lives & Stories": [
+    ["memoir", "Memoir", "📔"],
+    ["biography", "Biography", "👤"],
+    ["classic-novels", "Classic Novels", "📜"],
+    ["modern-novels", "Modern Novels", "📚"],
+    ["poetry", "Poetry", "🪶"],
+    ["speeches-letters", "Speeches & Letters", "✉️"],
+  ],
+  "Science & Technology": [
+    ["science", "Science", "🔭"],
+    ["technology", "Technology & AI", "🤖"],
+    ["medicine", "Medicine", "🩺"],
+  ],
+};
+
+export const DEFAULT_SHELVES = Object.entries(SHELVES)
+  .flatMap(([groupName, shelves]) => shelves.map(([slug, name, icon]) => ({ slug, name, icon, groupName })))
+  .map((shelf, i) => ({ ...shelf, sortOrder: i + 1 }));

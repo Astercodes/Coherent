@@ -1,0 +1,69 @@
+# decision-making
+Nudge|Richard H. Thaler & Cass R. Sunstein|choices, defaults, policy|How small changes in the way choices are set out change what people pick.
+Predictably Irrational|Dan Ariely|bias, experiments, behavior|Everyday experiments on the mistakes we make in the same way each time.
+Noise|Daniel Kahneman, Olivier Sibony & Cass R. Sunstein|judgment, variation, errors|Why two experts given the same case so often disagree.
+Superforecasting|Philip E. Tetlock & Dan Gardner|prediction, humility, evidence|Ordinary people who predict better than experts, and how they think.
+Decisive|Chip Heath & Dan Heath|decisions, options, process|Four habits that beat gut feeling and lists of pros and cons.
+The Paradox of Choice|Barry Schwartz|choice, regret, satisfaction|Why more options can leave us less happy.
+Blink|Malcolm Gladwell|intuition, first impressions, judgment|When a snap judgment is right, and when it misleads.
+How to Decide|Annie Duke|decisions, tools, luck|Exercises for judging a decision by more than how it turned out.
+The Black Swan|Nassim Nicholas Taleb|uncertainty, risk, prediction|The rare events nobody expects shape most of history.
+Sources of Power|Gary Klein|intuition, experience, pressure|How firefighters and nurses decide when there's no time to compare options.
+Algorithms to Live By|Brian Christian & Tom Griffiths|decisions, computing, everyday life|What computer science says about when to stop looking and commit.
+The Scout Mindset|Julia Galef|reasoning, curiosity, honesty|Wanting to see what is there, not what you hope is there.
+
+# creativity
+Big Magic|Elizabeth Gilbert|creativity, fear, permission|Make things because you're curious, and let fear ride in the back seat.
+The Artist's Way|Julia Cameron|creativity, practice, writing|Twelve weeks of morning pages to get unstuck.
+Steal Like an Artist|Austin Kleon|creativity, influence, sharing|Ten short lessons about building on what you love.
+Creativity, Inc.|Ed Catmull & Amy Wallace|creativity, teams, Pixar|How Pixar protects early ideas, which are always bad at first.
+The Creative Act|Rick Rubin|creativity, attention, art|A music producer on noticing what wants to be made.
+The Creative Habit|Twyla Tharp|routine, discipline, dance|A choreographer shows that creativity comes from routine.
+Bird by Bird|Anne Lamott|writing, drafts, humor|Terrible first drafts, short assignments and mercy for yourself.
+Originals|Adam Grant|new ideas, courage, persuasion|How people with new ideas get others to listen.
+Where Good Ideas Come From|Steven Johnson|innovation, networks, history|Good ideas grow slowly, in busy places.
+Creative Confidence|Tom Kelley & David Kelley|design, confidence, making|Two brothers from IDEO argue that everyone is creative.
+Range|David Epstein|breadth, skills, learning|Why people who try many things often win in the end.
+Letters to a Young Poet|Rainer Maria Rilke|art, patience, solitude|Ten letters telling a young writer to live the questions.
+
+# psychology
+The Lucifer Effect|Philip Zimbardo|power, situations, ethics|How ordinary people come to do terrible things.
+Obedience to Authority|Stanley Milgram|authority, conscience, experiments|The famous experiment, in the words of the man who ran it.
+The Righteous Mind|Jonathan Haidt|morality, politics, reason|Why good people disagree so fiercely about right and wrong.
+The Man Who Mistook His Wife for a Hat|Oliver Sacks|brain, stories, compassion|A neurologist's gentle portraits of unusual minds.
+The Social Animal|Elliot Aronson|social psychology, conformity, attraction|A classic introduction to why people do what they do together.
+Strangers to Ourselves|Timothy D. Wilson|unconscious, self-knowledge, behavior|How little of our own minds we can see.
+The Psychopath Test|Jon Ronson|psychiatry, labels, humor|A journalist learns to spot psychopaths, then doubts what he learned.
+Mistakes Were Made (But Not by Me)|Carol Tavris & Elliot Aronson|self-justification, memory, blame|Why it is so hard to say we were wrong.
+The Invisible Gorilla|Christopher Chabris & Daniel Simons|attention, memory, illusions|We miss far more than we think we do.
+Games People Play|Eric Berne|relationships, patterns, roles|The hidden scripts in everyday conversation.
+Behave|Robert M. Sapolsky|biology, behavior, context|What happened a second, a day and a million years before you acted.
+Man and His Symbols|Carl G. Jung|dreams, symbols, unconscious|Jung explains his ideas for general readers.
+
+# philosophy
+Meditations|Marcus Aurelius|Stoicism, duty, self-control|A Roman emperor's private notes on staying decent.
+Letters from a Stoic|Seneca|Stoicism, friendship, time|Letters of advice on fear, money, friendship and wasted time.
+The Republic|Plato|justice, dialogue, society|What is justice? Socrates asks, and keeps asking.
+Nicomachean Ethics|Aristotle|virtue, happiness, habit|Good character comes from practice.
+The Daily Stoic|Ryan Holiday & Stephen Hanselman|Stoicism, reflection, daily practice|One short passage from the Stoics for each day.
+Sophie's World|Jostein Gaarder|philosophy, story, questions|A girl finds a letter that asks who she is, and gets a course in philosophy.
+Justice: What's the Right Thing to Do?|Michael J. Sandel|ethics, debate, politics|Hard cases that make you say what you believe and why.
+The Consolations of Philosophy|Alain de Botton|philosophy, everyday life, comfort|Six philosophers for six everyday troubles.
+The Myth of Sisyphus|Albert Camus|absurdity, meaning, freedom|If life has no given meaning, how should we live?
+Tao Te Ching|Laozi|Taoism, balance, leadership|Eighty-one short chapters on leading and living without force.
+The Analects|Confucius|respect, learning, conduct|Sayings on how to treat people, handed down by students.
+At the Existentialist Café|Sarah Bakewell|existentialism, freedom, biography|Sartre, Beauvoir and friends argue over what it means to be free.
+
+# emotional-intelligence
+Emotional Intelligence 2.0|Travis Bradberry & Jean Greaves|self-awareness, skills, practice|Short strategies for four emotional skills.
+Permission to Feel|Marc Brackett|emotions, naming, schools|A Yale researcher on naming feelings so they can help you.
+Emotional Agility|Susan David|emotions, values, flexibility|How to face a hard feeling without being run by it.
+Atlas of the Heart|Brené Brown|emotions, language, connection|Eighty-seven emotions and experiences, with the words to tell them apart.
+How Emotions Are Made|Lisa Feldman Barrett|emotions, brain, science|A scientist argues that the brain builds emotions, and can build them differently.
+Chatter|Ethan Kross|self-talk, calm, perspective|What to do when the voice in your head turns on you.
+Working with Emotional Intelligence|Daniel Goleman|work, empathy, self-control|Why emotional skill marks out the best performers.
+Emotions Revealed|Paul Ekman|faces, expression, reading people|How to recognize feelings in a face.
+The Language of Emotions|Karla McLaren|emotions, meaning, practice|What each emotion is trying to tell you.
+No Hard Feelings|Liz Fosslien & Mollie West Duffy|work, feelings, humor|A drawn guide to having feelings at work.
+Rising Strong|Brené Brown|failure, courage, stories|What to do with the story you tell yourself after a fall.
+Search Inside Yourself|Chade-Meng Tan|mindfulness, work, attention|The mindfulness course that began at Google.
