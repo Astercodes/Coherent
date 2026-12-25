@@ -5,7 +5,7 @@
 /* ── The road ── */
 .ms-road { stroke-dasharray: 1; animation: ms-road 1.5s cubic-bezier(0.65, 0, 0.35, 1); }
 @keyframes ms-road { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.ms-stop { transition: transform 0.4s cubic-bezier(0.34, 1.6, 0.64, 1), opacity 0.3s; animation: ms-pop 0.5s cubic-bezier(0.34, 1.6, 0.64, 1) backwards; animation-delay: calc(150ms + var(--i) * 28ms); }
+.ms-stop { transition: transform 0.4s cubic-bezier(0.34, 1.6, 0.64, 1), opacity 0.3s; animation: ms-pop 0.5s cubic-bezier(0.34, 1.6, 0.64, 1) backwards; animation-delay: calc(150ms + var(--i) * 14ms); }
 .ms-stop circle { transition: fill 0.3s; }
 .ms-stop-off { transform: scale(0.45); opacity: 0.6; }
 g:hover > .ms-stop { transform: scale(1.2); }
