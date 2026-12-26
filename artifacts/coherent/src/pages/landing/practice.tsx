@@ -93,7 +93,7 @@ export function Practice() {
           </article>
           <article className="flex flex-col rounded-3xl bg-secondary p-6 text-background md:p-10">
             <h3 className="text-3xl font-bold tracking-tight">Missions</h3>
-            <p className="mt-3 text-lg font-medium text-pretty">Then leave the app. 100 missions send you to try one small thing with a real person and write down what you said.</p>
+            <p className="mt-3 text-lg font-medium text-pretty">Then leave the app. 200 missions, from work and family to dating and health, send you to try one small thing with a real person and write down what you said.</p>
             <ul className="mb-8 mt-8 divide-y divide-background/20 border-y border-background/20 text-lg font-bold">
               {["Say no to extra work", "Listen without fixing", "Ask for a better price", "Introduce yourself in 30 seconds"].map((mission) => (
                 <li key={mission} className="py-2.5">{mission}</li>

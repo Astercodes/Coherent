@@ -33,7 +33,7 @@ pnpm dev               # http://localhost:5173
 1. **Storage**: add a Postgres database, such as Neon, and connect it to the project. This sets `DATABASE_URL`. Until then the site runs on a temporary built-in database: everything works, but what people add is lost whenever Vercel restarts the server.
 2. Sign-in is off for now, so anyone with the address can use the workspace. To turn it on, add `APP_PASSWORD` and `REQUIRE_SIGN_IN=true` in **Settings > Environment Variables**.
 3. Add `OPENAI_API_KEY` for voice. Without it, text features use Vercel's AI Gateway and its credits.
-4. **Redeploy**. Each production deployment updates the tables, and fills in starter content where a table is empty.
+4. **Redeploy**. Each production deployment updates the tables, fills in starter content where a table is empty, and adds any new missions.
 
 ## Good to know
 

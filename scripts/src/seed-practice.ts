@@ -12,9 +12,12 @@ export async function seedPractice() {
     await db.insert(simulationsTable).values(SIMULATIONS);
     added.push(`${SIMULATIONS.length} simulations`);
   }
-  if ((await db.$count(missionsTable)) === 0) {
-    await db.insert(missionsTable).values(MISSIONS);
-    added.push(`${MISSIONS.length} missions`);
+  // Missions are matched by title, so new ones also reach a database already in use.
+  const known = new Set((await db.select({ title: missionsTable.title }).from(missionsTable)).map((m) => m.title));
+  const missions = MISSIONS.filter((m) => !known.has(m.title));
+  if (missions.length) {
+    await db.insert(missionsTable).values(missions);
+    added.push(`${missions.length} missions`);
   }
   if ((await db.$count(vocabularyTable)) === 0) {
     await db.insert(vocabularyTable).values(VOCABULARY);

@@ -22,6 +22,13 @@
       "when": 1798131484537,
       "tag": "0002_model_country",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798303960731,
+      "tag": "0003_mission_areas",
+      "breakpoints": true
     }
   ]
 }
