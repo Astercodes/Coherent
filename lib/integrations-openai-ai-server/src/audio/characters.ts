@@ -27,6 +27,9 @@ const CAST: Record<string, { standIn: Voice; styles: readonly SpeechStyle[] }> =
   "en-IN-Dhruv": { standIn: "alloy", styles: PLAIN },
 };
 
+/** They share the same voices, so a character sounds the same whichever one answers. */
+const VOICE_MODELS = ["microsoft/mai-voice-2.1-flash", "microsoft/mai-voice-2.1", "microsoft/mai-voice-2-flash"];
+
 /** Speaks one character's line. Falls back to OpenAI's voices when the first choice isn't available. */
 export async function characterSpeech(text: string, voice: string, style?: string): Promise<{ audio: Buffer; mimeType: string }> {
   const name = voice in CAST ? voice : "en-US-Harper";
@@ -34,7 +37,7 @@ export async function characterSpeech(text: string, voice: string, style?: strin
   if (hasGateway()) {
     try {
       const azure = styles.includes(style as SpeechStyle) && style !== "neutral" ? { style } : undefined;
-      const { audio } = await gatewayAudio<{ audio: string }>("speech", "microsoft/mai-voice-2.1-flash", {
+      const { audio } = await gatewayAudio<{ audio: string }>("speech", VOICE_MODELS, {
         text, voice: name, outputFormat: "mp3", ...(azure && { providerOptions: { azure } }),
       }, 12_000);
       if (audio) return { audio: Buffer.from(audio, "base64"), mimeType: "audio/mpeg" };

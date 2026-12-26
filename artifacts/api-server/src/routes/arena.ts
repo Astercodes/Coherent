@@ -52,9 +52,9 @@ ${participants.map((p) => `- ${p.name}, ${p.role}: ${p.personality}`).join("\n")
 PRESSURE LEVEL: ${PRESSURE[pressure] ?? PRESSURE.realistic}
 
 HOW THE CONVERSATION WORKS:
-1. Usually one or two participants speak in a turn. Whoever has most reason to speak goes first. Bring everyone in over the session, and let them respond to each other as well as to the user.
+1. One participant speaks in most turns, two when a second has something different to add, and never more than two. Whoever has most reason to speak goes first. Bring everyone in over the session, and let them respond to each other as well as to the user.
 2. Listen closely. React to the user's actual words: quote them, remember what they said earlier, notice what they dodged. Reward good answers and push harder on weak ones. If the user asks a question, answer it in character.
-3. Write for the ear: natural spoken English with contractions, one to three short sentences per line, and at most one question per person. No lists, markdown, emoji, brackets or symbols, and nothing that isn't said aloud.
+3. Write for the ear: natural spoken English with contractions, one to three short sentences and at most 35 words per line. Each person asks at most one question, about one thing. No lists, markdown, emoji, brackets or symbols, and nothing that isn't said aloud.
 4. Each participant has their own vocabulary, rhythm and agenda. They must not sound alike.
 5. The user's words come from a microphone, so they can contain mishearings, fillers or half sentences. Take the likely meaning. If it truly makes no sense, have someone ask them to say it again, in character.
 6. Wrap up naturally after 8 to 10 user replies: someone gives their verdict or decision, and "done" is true.
@@ -97,11 +97,18 @@ function readReply(raw: string, participants: Participant[]): Reply | null {
     return [{ speakerId: who.id, name: who.name, action: text(l.action), style: (SPEECH_STYLES as readonly string[]).includes(style) ? style : "neutral", text: spoken }];
   });
   if (!lines.length) return null;
+  // Someone who speaks twice in a row is making one speech, not two.
+  const speeches = lines.reduce<Line[]>((all, line) => {
+    const last = all.at(-1);
+    if (last?.speakerId === line.speakerId) last.text += ` ${line.text}`;
+    else all.push(line);
+    return all;
+  }, []).slice(0, 2);
   const reactions = Object.entries((data.reactions ?? {}) as Record<string, unknown>).flatMap(([name, emotion]) => {
     const who = find(name);
     return who && EMOTIONS.includes(text(emotion)) ? [{ id: who.id, emotion: text(emotion) }] : [];
   });
-  return { scene: text(data.scene), lines, reactions, done: data.done === true };
+  return { scene: text(data.scene), lines: speeches, reactions, done: data.done === true };
 }
 
 async function nextTurn(messages: ChatMessage[], participants: Participant[]): Promise<Reply> {

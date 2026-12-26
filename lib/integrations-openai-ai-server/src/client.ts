@@ -40,8 +40,29 @@ export const hasGateway = () => Boolean(gatewayToken());
 
 const notConfigured = () => new AiNotConfiguredError("AI is not set up yet. Add an OPENAI_API_KEY to the server's environment.");
 
-/** Calls a speech or transcription model on the gateway. */
-export async function gatewayAudio<T>(kind: "speech" | "transcription", model: string, body: unknown, timeoutMs: number): Promise<T> {
+/** Models that asked for a pause, and until when. */
+const resting = new Map<string, number>();
+
+/**
+ * Calls a speech or transcription model on the gateway. The gateway limits how often each
+ * model can be used (five times a minute on its free tier), so `models` lists equals, best
+ * first, and the next one answers when the one before it is busy or fails.
+ */
+export async function gatewayAudio<T>(kind: "speech" | "transcription", models: string[], body: unknown, timeoutMs: number): Promise<T> {
+  const ready = models.filter((m) => (resting.get(m) ?? 0) < Date.now());
+  let failure: unknown;
+  for (const model of ready.length ? ready : models) {
+    try {
+      return await askGateway<T>(kind, model, body, timeoutMs);
+    } catch (error) {
+      if (error instanceof AiNotConfiguredError) throw error;
+      failure = error;
+    }
+  }
+  throw failure;
+}
+
+async function askGateway<T>(kind: "speech" | "transcription", model: string, body: unknown, timeoutMs: number): Promise<T> {
   const token = gatewayToken();
   if (!token) throw notConfigured();
   const response = await fetch(`${GATEWAY_AUDIO_URL}/${kind}-model`, {
@@ -56,6 +77,10 @@ export async function gatewayAudio<T>(kind: "speech" | "transcription", model: s
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(timeoutMs),
   });
+  if (response.status === 429) {
+    const seconds = Number(response.headers.get("retry-after"));
+    resting.set(model, Date.now() + (seconds > 0 ? Math.min(seconds, 60) : 15) * 1000);
+  }
   if (!response.ok) throw new Error(`${model} answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
   return (await response.json()) as T;
 }

@@ -30,15 +30,18 @@ function formatOf(audio: Buffer): AudioFormat {
 
 type GatewayTranscript = { text: string; segments?: { text: string; startSecond: number; endSecond: number }[] };
 
-const transcribeOnGateway = (model: string, audio: Buffer) =>
-  gatewayAudio<GatewayTranscript>("transcription", model, {
+/** Equals for turning speech into text. Only whisper-1 also gives timings. */
+const TRANSCRIBERS = ["openai/gpt-4o-mini-transcribe", "openai/gpt-transcribe", "openai/whisper-1"];
+
+const transcribeOnGateway = (models: string[], audio: Buffer) =>
+  gatewayAudio<GatewayTranscript>("transcription", models, {
     audio: audio.toString("base64"),
     mediaType: MEDIA_TYPES[formatOf(audio)],
   }, 240_000);
 
 export async function speechToText(audio: Buffer): Promise<string> {
   const direct = directOpenAi();
-  if (!direct) return (await transcribeOnGateway("openai/gpt-4o-mini-transcribe", audio)).text;
+  if (!direct) return (await transcribeOnGateway(TRANSCRIBERS, audio)).text;
   // The API picks its decoder from the file name, and accepts all of these as they are.
   const file = await toFile(audio, `audio.${formatOf(audio)}`);
   return (await direct.audio.transcriptions.create({ file, model: "gpt-4o-mini-transcribe" })).text;
@@ -50,7 +53,7 @@ export async function transcribeWithTimestamps(
   // whisper-1 is the transcription model that returns segment timings.
   const direct = directOpenAi();
   if (!direct) {
-    const { text, segments = [] } = await transcribeOnGateway("openai/whisper-1", audio);
+    const { text, segments = [] } = await transcribeOnGateway(["openai/whisper-1"], audio);
     return { text, segments: segments.map((s) => ({ text: s.text.trim(), start: s.startSecond, end: s.endSecond })) };
   }
   const response = await direct.audio.transcriptions.create({
@@ -72,7 +75,7 @@ export async function textToSpeech(text: string, voice: Voice = "alloy", format:
     const response = await direct.audio.speech.create({ model: "gpt-4o-mini-tts", voice, input: text, response_format: format });
     return Buffer.from(await response.arrayBuffer());
   }
-  const { audio } = await gatewayAudio<{ audio: string }>("speech", "openai/tts-1", { text, voice, outputFormat: format }, 60_000);
+  const { audio } = await gatewayAudio<{ audio: string }>("speech", ["openai/tts-1"], { text, voice, outputFormat: format }, 60_000);
   return Buffer.from(audio, "base64");
 }
 

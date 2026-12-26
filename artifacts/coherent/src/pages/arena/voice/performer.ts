@@ -19,7 +19,8 @@ export class Performer {
   private offset = 0;
   private startedAt = 0;
   private finish: (() => void) | null = null;
-  /** After two failures in a row, the browser's voices take over. */
+  /** After two failures in a row, the browser's voices take over until this time. */
+  private browserUntil = 0;
   private failures = 0;
 
   constructor(private cast: Casting) {}
@@ -76,7 +77,7 @@ export class Performer {
   }
 
   private async record(line: Line, signal: AbortSignal): Promise<AudioBuffer | null> {
-    if (this.failures >= 2) return null;
+    if (Date.now() < this.browserUntil) return null;
     const giveUp = new AbortController();
     const cancel = () => giveUp.abort();
     const timer = setTimeout(cancel, PATIENCE);
@@ -95,7 +96,7 @@ export class Performer {
       this.failures = 0;
       return buffer;
     } catch {
-      if (!signal.aborted) this.failures++;
+      if (!signal.aborted && ++this.failures >= 2) this.browserUntil = Date.now() + 30_000;
       return null;
     } finally {
       clearTimeout(timer);
