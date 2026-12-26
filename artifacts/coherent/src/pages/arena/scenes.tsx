@@ -76,7 +76,7 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
         participants={sub.participants}
         thinking={starting}
         names
-        className={cn("ar-open h-[300px] rounded-[2rem] md:h-[420px]", starting && "ar-starting")}
+        className={cn("ar-open h-[240px] rounded-[2rem] md:h-[300px]", starting && "ar-starting")}
       />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
@@ -89,12 +89,12 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{scene.label}</span>
             <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-4 w-4" />6-dimension scoring</span>
           </div>
-          <ModePicker value={choices} onChange={onChoose} className="mt-8" />
-          <button type="button" onClick={onStart} disabled={starting} className="ar-enter group sticky bottom-4 z-10 mt-6 shadow-[0_0_0_0.5rem_hsl(var(--background))]">
+          <button type="button" onClick={onStart} disabled={starting} className="ar-enter group mt-8">
             {starting
               ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>
               : <>Enter Arena <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" /></>}
           </button>
+          <ModePicker value={choices} onChange={onChoose} className="mt-10" />
         </div>
 
         <div>
