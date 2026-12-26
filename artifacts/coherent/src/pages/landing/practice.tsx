@@ -46,7 +46,7 @@ function Arena() {
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <h3 className="text-4xl font-bold leading-none tracking-tight md:text-5xl">Arena: walk into a room that won't go easy on you.</h3>
           <p className="text-lg font-medium text-pretty">
-            Several people at once, each with a name, a job and an agenda. They interrupt, react to how you're doing and answer out loud. Pick one of 24 rooms with four scenes each, or describe your own and the AI builds it.
+            Several people at once, each with a name, a job and an agenda. You talk to them out loud, and each answers in their own voice, reacts to how you're doing and lets you cut in. Pick one of 24 rooms with four scenes each, or describe your own and the AI builds it.
           </p>
         </div>
         <Choices

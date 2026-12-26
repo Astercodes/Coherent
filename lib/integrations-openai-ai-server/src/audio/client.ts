@@ -1,8 +1,12 @@
 import { toFile } from "openai";
-import { audioClient } from "../client";
+import { directOpenAi, gatewayAudio } from "../client";
 
 export type AudioFormat = "wav" | "mp3" | "webm" | "mp4" | "ogg" | "flac";
 export type Voice = "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
+
+const MEDIA_TYPES: Record<AudioFormat, string> = {
+  wav: "audio/wav", mp3: "audio/mpeg", webm: "audio/webm", mp4: "audio/mp4", ogg: "audio/ogg", flac: "audio/flac",
+};
 
 /** Detect the audio container from its magic bytes. Returns null when unrecognised. */
 export function detectAudioFormat(buffer: Buffer): AudioFormat | null {
@@ -18,27 +22,39 @@ export function detectAudioFormat(buffer: Buffer): AudioFormat | null {
   return null;
 }
 
-async function toAudioFile(audio: Buffer) {
+function formatOf(audio: Buffer): AudioFormat {
   const format = detectAudioFormat(audio);
   if (!format) throw new Error("Unrecognised audio format. Use MP3, WAV, M4A, OGG, FLAC or WebM.");
-  // The API picks its decoder from the file name, and accepts all of these as they are.
-  return toFile(audio, `audio.${format}`);
+  return format;
 }
 
+type GatewayTranscript = { text: string; segments?: { text: string; startSecond: number; endSecond: number }[] };
+
+const transcribeOnGateway = (model: string, audio: Buffer) =>
+  gatewayAudio<GatewayTranscript>("transcription", model, {
+    audio: audio.toString("base64"),
+    mediaType: MEDIA_TYPES[formatOf(audio)],
+  }, 240_000);
+
 export async function speechToText(audio: Buffer): Promise<string> {
-  const response = await audioClient().audio.transcriptions.create({
-    file: await toAudioFile(audio),
-    model: "gpt-4o-mini-transcribe",
-  });
-  return response.text;
+  const direct = directOpenAi();
+  if (!direct) return (await transcribeOnGateway("openai/gpt-4o-mini-transcribe", audio)).text;
+  // The API picks its decoder from the file name, and accepts all of these as they are.
+  const file = await toFile(audio, `audio.${formatOf(audio)}`);
+  return (await direct.audio.transcriptions.create({ file, model: "gpt-4o-mini-transcribe" })).text;
 }
 
 export async function transcribeWithTimestamps(
   audio: Buffer,
 ): Promise<{ text: string; segments: { text: string; start: number; end: number }[] }> {
   // whisper-1 is the transcription model that returns segment timings.
-  const response = await audioClient().audio.transcriptions.create({
-    file: await toAudioFile(audio),
+  const direct = directOpenAi();
+  if (!direct) {
+    const { text, segments = [] } = await transcribeOnGateway("openai/whisper-1", audio);
+    return { text, segments: segments.map((s) => ({ text: s.text.trim(), start: s.startSecond, end: s.endSecond })) };
+  }
+  const response = await direct.audio.transcriptions.create({
+    file: await toFile(audio, `audio.${formatOf(audio)}`),
     model: "whisper-1",
     response_format: "verbose_json",
     timestamp_granularities: ["segment"],
@@ -49,35 +65,18 @@ export async function transcribeWithTimestamps(
   };
 }
 
-const ttsMessages = (text: string) => [
-  { role: "system" as const, content: "You are an assistant that performs text-to-speech." },
-  { role: "user" as const, content: `Repeat the following text verbatim: ${text}` },
-];
-
-export async function textToSpeech(text: string, voice: Voice = "alloy"): Promise<Buffer> {
-  const response = await audioClient().chat.completions.create({
-    model: "gpt-audio",
-    modalities: ["text", "audio"],
-    audio: { voice, format: "wav" },
-    messages: ttsMessages(text),
-  });
-  const data = response.choices[0]?.message.audio?.data;
-  if (!data) throw new Error("The speech model returned no audio.");
-  return Buffer.from(data, "base64");
+/** Speaks a text with one of OpenAI's voices. */
+export async function textToSpeech(text: string, voice: Voice = "alloy", format: "wav" | "pcm" = "wav"): Promise<Buffer> {
+  const direct = directOpenAi();
+  if (direct) {
+    const response = await direct.audio.speech.create({ model: "gpt-4o-mini-tts", voice, input: text, response_format: format });
+    return Buffer.from(await response.arrayBuffer());
+  }
+  const { audio } = await gatewayAudio<{ audio: string }>("speech", "openai/tts-1", { text, voice, outputFormat: format }, 60_000);
+  return Buffer.from(audio, "base64");
 }
 
-/** Yields base64 PCM16 chunks as they are generated. */
+/** Yields base64 PCM16 chunks at 24 kHz: as they are generated with a direct key, or all at once through the gateway. */
 export async function* textToSpeechStream(text: string, voice: Voice = "alloy"): AsyncGenerator<string> {
-  const stream = await audioClient().chat.completions.create({
-    model: "gpt-audio",
-    modalities: ["text", "audio"],
-    audio: { voice, format: "pcm16" },
-    messages: ttsMessages(text),
-    stream: true,
-  });
-  for await (const chunk of stream) {
-    // The SDK's streaming delta type does not include audio yet.
-    const delta = chunk.choices[0]?.delta as { audio?: { data?: string } } | undefined;
-    if (delta?.audio?.data) yield delta.audio.data;
-  }
+  yield (await textToSpeech(text, voice, "pcm")).toString("base64");
 }

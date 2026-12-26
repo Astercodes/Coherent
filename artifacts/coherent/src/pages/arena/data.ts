@@ -20,6 +20,8 @@ export type Participant = {
   personality: string;
   initials: string;
   color: string;
+  /** Set for characters the AI makes up. The others are cast by name. */
+  voice?: "feminine" | "masculine";
 };
 
 export type SubScenario = {

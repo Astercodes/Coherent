@@ -57,6 +57,26 @@
 @keyframes ar-won { from { fill: #0d0d0d; opacity: 0.25; transform: scale(0.5); } }
 .ar-dot-lost { opacity: 0.25; transform: scale(0.7); }
 
+/* ── Talking ── */
+.ar-way { position: relative; display: flex; align-items: flex-start; gap: 0.875rem; padding: 1rem; border-radius: 1.25rem; background: hsl(var(--muted)); cursor: pointer; transition: background-color 0.25s, color 0.25s, transform 0.3s; }
+.ar-way:hover { background: #343434; }
+.ar-way:active { transform: scale(0.98); }
+.ar-way:has(:checked) { background: var(--on); color: #0d0d0d; }
+.ar-way:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+
+.ar-modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; border-radius: 99px; padding: 0.25rem; background: hsl(var(--background)); }
+.ar-modes button { display: flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.375rem; border-radius: 99px; font-size: 0.875rem; font-weight: 700; transition: background-color 0.2s, color 0.2s; }
+.ar-modes button:hover { background: hsl(var(--muted)); }
+.ar-modes button[aria-checked="true"] { background: #fff; color: #0d0d0d; }
+.ar-modes button:focus-visible { outline: 3px solid hsl(var(--secondary)); outline-offset: 2px; }
+
+/* Your voice, as a row of bars that rise with it. */
+.ar-voice-area { --level: 0; }
+.ar-voice-area .ar-mic-on { box-shadow: 0 0 0 calc(4px + var(--level) * 6px) hsl(var(--primary)); }
+.ar-voice-area .ar-mic-off { background: hsl(var(--muted)); color: #fff; }
+.ar-voice { display: flex; height: 2.5rem; align-items: center; justify-content: center; gap: 0.3125rem; }
+.ar-voice i { width: 0.375rem; height: 100%; border-radius: 99px; background: currentColor; transform: scaleY(max(0.11, min(1, calc(var(--level) * var(--lift))))); transition: transform 0.09s linear; }
+
 /* ── Tiles ── */
 .ar-tile { position: relative; isolation: isolate; overflow: hidden; transition: color 0.3s, translate 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .ar-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hue); clip-path: circle(0% at 32px 32px); transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1); }

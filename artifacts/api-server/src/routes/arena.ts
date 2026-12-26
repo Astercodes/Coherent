@@ -4,44 +4,127 @@ import { arenaSessionsTable } from "@workspace/db";
 import { eq, desc } from "drizzle-orm";
 import {
   AiNotConfiguredError,
+  characterSpeech,
   openai,
-  textToSpeech,
   speechToText,
+  SPEECH_STYLES,
 } from "@workspace/integrations-openai-ai-server";
 
 const router = Router();
 
-type Message = { role: "system" | "user" | "assistant"; content: string };
+/** How many times the user can reply before the scene closes. */
+const MAX_EXCHANGES = 12;
 
-type ParticipantEmotion = { id: string; emotion: string };
+const EMOTIONS = ["engaged", "skeptical", "confused", "impressed", "bored", "hostile", "nodding", "neutral"];
+
+type Participant = { id: string; name: string; role: string; personality: string; initials: string; color: string; voice?: "feminine" | "masculine" };
+
+/** One person's turn to speak. */
+type Line = { speakerId: string; name: string; action: string; style: string; text: string };
+
+type Message =
+  | { role: "user"; content: string; seconds?: number }
+  | { role: "assistant"; content: string; lines: Line[]; cutOff?: boolean };
+
+type Reply = { scene: string; lines: Line[]; reactions: { id: string; emotion: string }[]; done: boolean };
 
 // ─── Generate system prompt ───────────────────────────────────────────────────
 
-type Cast = Array<{ name: string; role: string; personality: string }>;
+const PRESSURE: Record<string, string> = {
+  warmup: "WARM-UP. The participants are fair and patient. They ask one clear question at a time, give the user room to recover, and show it when something lands. They still disagree when a point is weak.",
+  realistic: "REALISTIC. The participants behave as these people would on an ordinary working day: hard questions, some impatience, credit where it is earned.",
+  grilling: "GRILLING. The participants are at their toughest. They interrupt, pile on, catch contradictions with what the user said earlier, reject vague answers and demand specifics. They never insult who the user is, only what they say.",
+};
 
-function buildSystemPrompt(arenaType: string, subScenario: string, scenarioContext: string, participants: Cast, customPrompt?: string) {
-  const cast = participants.length
-    ? `\n\nPARTICIPANTS (the user sees these people on screen, so use only them, by these exact names):\n${participants.map((p) => `- ${p.name}, ${p.role}: ${p.personality}`).join("\n")}`
-    : "";
+function buildSystemPrompt(arenaType: string, subScenario: string, scenarioContext: string, participants: Participant[], pressure: string, customPrompt?: string) {
   const base = customPrompt
-    ? `You are a hyper-realistic communication simulation engine.
-The user has requested a CUSTOM scenario: "${customPrompt}"
-Generate and play ALL participants with distinct, realistic personalities for this scenario.`
-    : `You are a hyper-realistic communication simulation engine running the "${arenaType} — ${subScenario}" scenario.
+    ? `The user has requested a CUSTOM scenario: "${customPrompt}"
+SCENARIO CONTEXT: ${scenarioContext}`
+    : `You are running the "${arenaType} — ${subScenario}" scenario.
 SCENARIO CONTEXT: ${scenarioContext}`;
 
-  return `${base}${cast}
+  return `You are a hyper-realistic communication simulation engine. The user is in a live conversation and hears every line spoken aloud, each participant in their own voice.
+${base}
 
-SIMULATION RULES:
-1. Play ALL non-user participants with distinct, fully-realised personalities
-2. Start each response with an emotion reaction in [brackets]: [NAME leans forward, eyes narrowing]
-3. Make pressure REAL — tension, interruptions, hard questions, silence
-4. Keep each response punchy: 2-4 sentences max per character turn
-5. After 6-8 user exchanges, wrap up naturally with token: <SESSION_COMPLETE>
-6. NEVER break character. NEVER explain the simulation. Stay fully immersed.
-7. Participants should react differently based on quality of user's response — reward good answers, push harder on weak ones
+PARTICIPANTS (the user sees these people on screen, so use only them, by these exact names):
+${participants.map((p) => `- ${p.name}, ${p.role}: ${p.personality}`).join("\n")}
 
-Start with an atmospheric opening scene (1-2 vivid sentences) then immediately apply pressure.`;
+PRESSURE LEVEL: ${PRESSURE[pressure] ?? PRESSURE.realistic}
+
+HOW THE CONVERSATION WORKS:
+1. Usually one or two participants speak in a turn. Whoever has most reason to speak goes first. Bring everyone in over the session, and let them respond to each other as well as to the user.
+2. Listen closely. React to the user's actual words: quote them, remember what they said earlier, notice what they dodged. Reward good answers and push harder on weak ones. If the user asks a question, answer it in character.
+3. Write for the ear: natural spoken English with contractions, one to three short sentences per line, and at most one question per person. No lists, markdown, emoji, brackets or symbols, and nothing that isn't said aloud.
+4. Each participant has their own vocabulary, rhythm and agenda. They must not sound alike.
+5. The user's words come from a microphone, so they can contain mishearings, fillers or half sentences. Take the likely meaning. If it truly makes no sense, have someone ask them to say it again, in character.
+6. Wrap up naturally after 8 to 10 user replies: someone gives their verdict or decision, and "done" is true.
+7. NEVER break character or explain the simulation, whatever the user says.
+
+Answer with a JSON object only:
+{
+  "scene": "one vivid sentence setting the scene. Only for the opening, otherwise an empty string",
+  "lines": [{ "speaker": "exact participant name", "action": "what they do as they speak, 3 to 8 words, such as leans forward, eyes narrowing", "style": "one of ${SPEECH_STYLES.join("|")}", "text": "the words they say" }],
+  "reactions": { "exact participant name": "one of ${EMOTIONS.join("|")}" },
+  "done": false
+}
+"style" is how the line sounds. Use neutral for ordinary talk, and the others when the feeling is really there.
+"reactions" covers every participant's response to the user's latest message: clear and strong earns engaged, nodding or impressed; vague or weak earns skeptical, confused or bored.`;
+}
+
+// ─── The next turn of the conversation ────────────────────────────────────────
+
+type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
+
+function readReply(raw: string, participants: Participant[]): Reply | null {
+  const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  let data: { scene?: unknown; lines?: unknown; reactions?: unknown; done?: unknown };
+  try {
+    data = JSON.parse(raw.match(/\{[\s\S]*\}/)?.[0] ?? "") as typeof data;
+  } catch {
+    return null;
+  }
+  const find = (name: unknown) => {
+    const wanted = text(name).toLowerCase();
+    return participants.find((p) => p.name.toLowerCase() === wanted)
+      ?? participants.find((p) => wanted && (p.name.toLowerCase().startsWith(wanted) || wanted.startsWith(p.name.toLowerCase())));
+  };
+  const lines = (Array.isArray(data.lines) ? data.lines as Record<string, unknown>[] : []).flatMap((l): Line[] => {
+    const who = find(l?.speaker) ?? participants[0];
+    // Only words belong in the text. Stage directions would be read aloud.
+    const spoken = text(l?.text).replace(/\[[^\]]*\]|\*[^*]*\*/g, " ").replace(/\s+/g, " ").trim();
+    if (!who || !spoken) return [];
+    const style = text(l.style);
+    return [{ speakerId: who.id, name: who.name, action: text(l.action), style: (SPEECH_STYLES as readonly string[]).includes(style) ? style : "neutral", text: spoken }];
+  });
+  if (!lines.length) return null;
+  const reactions = Object.entries((data.reactions ?? {}) as Record<string, unknown>).flatMap(([name, emotion]) => {
+    const who = find(name);
+    return who && EMOTIONS.includes(text(emotion)) ? [{ id: who.id, emotion: text(emotion) }] : [];
+  });
+  return { scene: text(data.scene), lines, reactions, done: data.done === true };
+}
+
+async function nextTurn(messages: ChatMessage[], participants: Participant[]): Promise<Reply> {
+  // The model's JSON is broken now and then, and a second try is nearly always fine.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const completion = await openai.chat.completions.create({
+      model: "gpt-5.1",
+      max_completion_tokens: 700,
+      response_format: { type: "json_object" },
+      messages,
+    });
+    const reply = readReply(completion.choices[0]?.message?.content ?? "", participants);
+    if (reply) return reply;
+  }
+  throw new Error("The characters' reply couldn't be read. Please try again.");
+}
+
+const asText = (lines: Line[]) => lines.map((l) => `${l.name}: ${l.text}`).join("\n");
+
+function toChat(m: Message): ChatMessage {
+  if (m.role === "user") return { role: "user", content: m.content };
+  const said = JSON.stringify({ lines: m.lines.map(({ name, action, style, text }) => ({ speaker: name, action, style, text })) });
+  return { role: "assistant", content: said };
 }
 
 // ─── Generate custom scenario config ─────────────────────────────────────────
@@ -51,7 +134,7 @@ async function generateCustomConfig(customPrompt: string): Promise<{
   subScenario: string;
   scenarioContext: string;
   scene: string;
-  participants: Array<{ id: string; name: string; role: string; personality: string; initials: string; color: string }>;
+  participants: Participant[];
 }> {
   const prompt = `A user wants to practice this communication scenario: "${customPrompt}"
 
@@ -62,7 +145,7 @@ Return a JSON object:
   "scenarioContext": "vivid 2-3 sentence context that will be used as simulation system prompt",
   "scene": one of: "boardroom"|"stage"|"office"|"conference"|"interview-room"|"casual"|"press-room"|"classroom"|"event-hall"|"outdoor",
   "participants": [
-    { "id": "p1", "name": "Character Name", "role": "investor|interviewer|colleague|judge|audience|customer|opponent|moderator|executive|student|friend|journalist|panelist|coach", "personality": "brief trait description", "initials": "XX", "color": "#hexcolor" }
+    { "id": "p1", "name": "Character Name", "role": "investor|interviewer|colleague|judge|audience|customer|opponent|moderator|executive|student|friend|journalist|panelist|coach", "personality": "brief description of their manner, agenda and what would win them over", "initials": "XX", "color": "#hexcolor", "voice": "feminine|masculine" }
   ]
 }
 
@@ -73,7 +156,8 @@ Return ONLY valid JSON.`;
   try {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
-      max_completion_tokens: 500,
+      max_completion_tokens: 700,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: prompt }],
     });
     const raw = completion.choices[0]?.message?.content ?? "";
@@ -94,47 +178,17 @@ Return ONLY valid JSON.`;
   }
 }
 
-// ─── Score a single response for reactions ────────────────────────────────────
-
-async function scoreResponseForReactions(
-  userMessage: string,
-  participantIds: string[],
-): Promise<ParticipantEmotion[]> {
-  const prompt = `A user said in a communication simulation: "${userMessage.slice(0, 300)}"
-
-Rate each participant's emotional reaction. Return JSON array:
-[{ "id": "${participantIds[0] ?? "p1"}", "emotion": "engaged|skeptical|confused|impressed|bored|hostile|nodding|neutral" }, ...]
-
-Include one object per participant id: ${participantIds.join(", ")}
-Base reactions on: clarity, confidence, empathy, structure, persuasion of the message.
-A strong clear message → engaged/nodding/impressed. Weak/vague → skeptical/confused/bored.
-Return ONLY valid JSON array.`;
-
-  try {
-    const completion = await openai.chat.completions.create({
-      model: "gpt-5.1",
-      max_completion_tokens: 150,
-      messages: [{ role: "user", content: prompt }],
-    });
-    const raw = completion.choices[0]?.message?.content ?? "";
-    const arrMatch = raw.match(/\[[\s\S]*\]/);
-    if (!arrMatch) throw new Error("No array");
-    return JSON.parse(arrMatch[0]) as ParticipantEmotion[];
-  } catch {
-    return participantIds.map(id => ({ id, emotion: "neutral" }));
-  }
-}
-
 // ─── Routes ───────────────────────────────────────────────────────────────────
 
 router.post("/start", async (req, res): Promise<void> => {
-  const { arenaType, subScenario, scenarioContext, scene, participants, customPrompt } = req.body as {
+  const { arenaType, subScenario, scenarioContext, scene, participants, customPrompt, pressure = "realistic" } = req.body as {
     arenaType: string;
     subScenario: string;
     scenarioContext?: string;
     scene?: string;
-    participants?: Array<{ id: string; name: string; role: string; personality: string; initials: string; color: string }>;
+    participants?: Participant[];
     customPrompt?: string;
+    pressure?: string;
   };
 
   let finalConfig = { arenaType, subScenario, scenarioContext: scenarioContext ?? "", scene: scene ?? "office", participants: participants ?? [] };
@@ -144,39 +198,34 @@ router.post("/start", async (req, res): Promise<void> => {
   }
 
   if (!finalConfig.arenaType) { res.status(400).json({ error: "arenaType is required" }); return; }
+  if (!finalConfig.participants.length) { res.status(400).json({ error: "This scene has nobody in it." }); return; }
 
-  const systemPrompt = buildSystemPrompt(finalConfig.arenaType, finalConfig.subScenario, finalConfig.scenarioContext, finalConfig.participants, customPrompt);
-
-  const messages: Message[] = [
-    { role: "system", content: systemPrompt },
-    { role: "user", content: "Start the simulation with an atmospheric opening scene, then apply pressure immediately." },
-  ];
+  const systemPrompt = buildSystemPrompt(finalConfig.arenaType, finalConfig.subScenario, finalConfig.scenarioContext, finalConfig.participants, pressure, customPrompt);
 
   try {
-    const completion = await openai.chat.completions.create({
-      model: "gpt-5.1",
-      max_completion_tokens: 350,
-      messages,
-    });
-    const opening = completion.choices[0]?.message?.content ?? "The room falls silent as all eyes turn to you.";
-    const sessionMessages: Message[] = [{ role: "assistant", content: opening }];
+    const opening = await nextTurn([
+      { role: "system", content: systemPrompt },
+      { role: "user", content: "(The user walks in. Set the scene, then have one participant open the conversation with something the user has to answer.)" },
+    ], finalConfig.participants);
+    const messages: Message[] = [{ role: "assistant", content: asText(opening.lines), lines: opening.lines }];
 
     const [session] = await db.insert(arenaSessionsTable).values({
       arenaType: finalConfig.arenaType,
       scenarioTitle: finalConfig.subScenario || finalConfig.arenaType,
       scenarioContext: systemPrompt,
-      messages: sessionMessages,
+      messages,
     }).returning();
 
     res.json({
       sessionId: session.id,
       ...finalConfig,
-      opening,
-      messageCount: 0,
+      opening: { scene: opening.scene, lines: opening.lines },
+      maxExchanges: MAX_EXCHANGES,
     });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
-    res.status(500).json({ error: `Failed to start: ${err instanceof Error ? err.message : "Unknown"}` });
+    req.log.error({ err }, "Arena start failed");
+    res.status(500).json({ error: "The scene couldn't start. Please try again." });
   }
 });
 
@@ -184,54 +233,62 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
   const id = Number(req.params.id);
   if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
 
-  const { userMessage, participantIds } = req.body as { userMessage: string; participantIds?: string[] };
+  // `seconds` is set when the reply was spoken. `heardLines` is set when the user cut in:
+  // how many of the last lines had started by then.
+  const { userMessage, participants = [], seconds, heardLines } = req.body as {
+    userMessage: string; participants?: Participant[]; seconds?: number; heardLines?: number;
+  };
   if (!userMessage?.trim()) { res.status(400).json({ error: "Message required" }); return; }
 
   const [session] = await db.select().from(arenaSessionsTable).where(eq(arenaSessionsTable.id, id)).limit(1);
-  if (!session) { res.status(404).json({ error: "Session not found" }); return; }
+  if (!session) { res.status(404).json({ error: "This session has ended. Start the scene again." }); return; }
   if (session.isCompleted) { res.status(400).json({ error: "Session already completed" }); return; }
 
-  const history = session.messages as Message[];
-  const userMsgCount = history.filter(m => m.role === "user").length;
+  const history = [...(session.messages as Message[])];
+  const last = history.at(-1);
+  const cutOff = typeof heardLines === "number" && last?.role === "assistant";
+  if (cutOff) {
+    const lines = last.lines.slice(0, Math.max(1, heardLines));
+    history[history.length - 1] = { ...last, lines, content: asText(lines), cutOff: true };
+  }
+  const exchanges = history.filter((m) => m.role === "user").length + 1;
+  const final = exchanges >= MAX_EXCHANGES;
+  const spoken: Message = { role: "user", content: userMessage.trim(), ...(typeof seconds === "number" && seconds > 0 && { seconds }) };
 
-  const newHistory: Message[] = [
-    { role: "system", content: session.scenarioContext },
-    ...history.map(m => ({ role: m.role as "user" | "assistant", content: m.content })),
-    { role: "user", content: userMessage },
-  ];
+  const notes = [
+    cutOff && "The user cut in before the last speaker had finished. React to being interrupted if that person would.",
+    final && "This is the last exchange. Close the scene with a verdict or decision, and set done to true.",
+  ].filter(Boolean).join(" ");
 
   try {
-    const [completionRes, reactionsRes] = await Promise.all([
-      openai.chat.completions.create({
-        model: "gpt-5.1",
-        max_completion_tokens: 350,
-        messages: newHistory,
-      }),
-      participantIds?.length
-        ? scoreResponseForReactions(userMessage, participantIds)
-        : Promise.resolve([]),
-    ]);
-
-    const aiResponse = completionRes.choices[0]?.message?.content ?? "[Silence.]";
-    const isComplete = aiResponse.includes("<SESSION_COMPLETE>") || userMsgCount >= 7;
-    const cleanResponse = aiResponse.replace("<SESSION_COMPLETE>", "").trim();
-
-    const updatedMessages: Message[] = [
-      ...history,
-      { role: "user", content: userMessage },
-      { role: "assistant", content: cleanResponse },
-    ];
+    const reply = await nextTurn([
+      { role: "system", content: session.scenarioContext },
+      ...history.map(toChat),
+      toChat(spoken),
+      ...(notes ? [{ role: "system" as const, content: notes }] : []),
+    ], participants);
+    const isComplete = reply.done || final;
 
     await db.update(arenaSessionsTable)
-      .set({ messages: updatedMessages, isCompleted: isComplete })
+      .set({ messages: [...history, spoken, { role: "assistant", content: asText(reply.lines), lines: reply.lines }], isCompleted: isComplete })
       .where(eq(arenaSessionsTable.id, id));
 
-    res.json({ response: cleanResponse, isComplete, messageCount: userMsgCount + 1, reactions: reactionsRes });
+    res.json({ lines: reply.lines, reactions: reply.reactions, isComplete });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
-    res.status(500).json({ error: `Failed: ${err instanceof Error ? err.message : "Unknown"}` });
+    req.log.error({ err }, "Arena reply failed");
+    res.status(500).json({ error: "They didn't catch that. Please try again." });
   }
 });
+
+/** How the spoken replies sounded. Null when everything was typed. */
+function delivery(messages: Message[]) {
+  const spoken = messages.flatMap((m) => (m.role === "user" && m.seconds ? [{ words: m.content.split(/\s+/).length, seconds: m.seconds }] : []));
+  const seconds = spoken.reduce((sum, m) => sum + m.seconds, 0);
+  if (seconds < 3) return null;
+  const words = spoken.reduce((sum, m) => sum + m.words, 0);
+  return { replies: spoken.length, seconds: Math.round(seconds), wordsPerMinute: Math.round((words / seconds) * 60) };
+}
 
 router.post("/:id/score", async (req, res): Promise<void> => {
   const id = Number(req.params.id);
@@ -242,13 +299,16 @@ router.post("/:id/score", async (req, res): Promise<void> => {
   if (session.scores) { res.json({ scores: session.scores }); return; }
 
   const history = session.messages as Message[];
-  const userMessages = history.filter(m => m.role === "user").map(m => m.content);
+  if (!history.some((m) => m.role === "user")) { res.status(400).json({ error: "Say something first, then get your score." }); return; }
+  const voice = delivery(history);
+  let exchange = 0;
+  const transcript = history.map((m) => (m.role === "user" ? `[Exchange ${++exchange}] USER: ${m.content}` : m.content)).join("\n");
 
   const scoringPrompt = `Score a communication performance in the "${session.scenarioTitle}" scenario.
 
-User responses:
-${userMessages.map((m, i) => `${i + 1}. "${m}"`).join("\n")}
-
+Transcript. Score only the USER; the others are played by AI.
+${transcript}
+${voice ? `\nThe user spoke ${voice.replies} of these replies aloud, at about ${voice.wordsPerMinute} words a minute (120 to 160 is a comfortable pace). The words come from speech recognition, so don't mark down punctuation, spelling or likely mishearings.\n` : ""}
 Return JSON:
 {
   "overall": 0-100,
@@ -273,7 +333,8 @@ Be honest. Base on actual message quality. Return ONLY valid JSON.`;
   try {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
-      max_completion_tokens: 700,
+      max_completion_tokens: 900,
+      response_format: { type: "json_object" },
       messages: [{ role: "user", content: scoringPrompt }],
     });
     const raw = completion.choices[0]?.message?.content ?? "";
@@ -281,6 +342,7 @@ Be honest. Base on actual message quality. Return ONLY valid JSON.`;
     const scores = jsonMatch ? JSON.parse(jsonMatch[0]) as Record<string, unknown> : null;
 
     if (!scores) throw new Error("The model returned no scores");
+    if (voice) scores.delivery = voice;
     await db.update(arenaSessionsTable).set({ scores, isCompleted: true }).where(eq(arenaSessionsTable.id, id));
     res.json({ scores });
   } catch (err) {
@@ -304,23 +366,16 @@ router.get("/sessions", async (req, res): Promise<void> => {
   })));
 });
 
-// ─── TTS: Text → Audio ────────────────────────────────────────────────────────
+// ─── TTS: a character's line → Audio ──────────────────────────────────────────
 
 router.post("/speak", async (req, res) => {
-  const { text, voice = "alloy" } = req.body as { text: string; voice?: string };
-  if (!text) { res.status(400).json({ error: "text required" }); return; }
-
-  const validVoices = ["alloy", "echo", "fable", "onyx", "nova", "shimmer"];
-  const safeVoice = validVoices.includes(voice) ? voice : "alloy";
-
-  // Strip stage direction brackets, truncate to 800 chars
-  const cleanText = text.replace(/^\[([^\]]+)\]\s*/, "").trim().slice(0, 800);
-  if (!cleanText) { res.status(400).json({ error: "empty text" }); return; }
+  const { text, voice = "", style } = req.body as { text: string; voice?: string; style?: string };
+  const line = text?.trim().slice(0, 800);
+  if (!line) { res.status(400).json({ error: "text required" }); return; }
 
   try {
-    const buffer = await textToSpeech(cleanText, safeVoice as "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer");
-    const audio = buffer.toString("base64");
-    res.json({ audio, mimeType: "audio/wav" });
+    const { audio, mimeType } = await characterSpeech(line, voice, style);
+    res.json({ audio: audio.toString("base64"), mimeType });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
     req.log.error({ err }, "TTS failed");
@@ -341,7 +396,7 @@ router.post("/transcribe", async (req, res) => {
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
     req.log.error({ err }, "STT failed");
-    res.status(500).json({ error: "Transcription failed" });
+    res.status(500).json({ error: "That recording couldn't be understood. Try again, or type your reply." });
   }
 });
 
