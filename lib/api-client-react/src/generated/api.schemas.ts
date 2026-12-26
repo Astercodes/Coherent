@@ -70,6 +70,11 @@ export const MissionCategory = {
   leadership: "leadership",
   negotiation: "negotiation",
   networking: "networking",
+  family: "family",
+  dating: "dating",
+  speaking: "speaking",
+  health: "health",
+  learning: "learning",
 } as const;
 
 export type MissionDifficulty =

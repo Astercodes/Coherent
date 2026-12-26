@@ -754,7 +754,7 @@ components:
           type: string
         category:
           type: string
-          enum: [career, social, leadership, negotiation, networking]
+          enum: [career, social, leadership, negotiation, networking, family, dating, speaking, health, learning]
         difficulty:
           type: string
           enum: [beginner, intermediate, advanced]

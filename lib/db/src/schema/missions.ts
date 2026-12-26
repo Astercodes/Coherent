@@ -3,7 +3,7 @@ import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
 export const missionCategoryEnum = pgEnum("mission_category", [
-  "career", "social", "leadership", "negotiation", "networking"
+  "career", "social", "leadership", "negotiation", "networking", "family", "dating", "speaking", "health", "learning"
 ]);
 
 export const missionDifficultyEnum = pgEnum("mission_difficulty", [

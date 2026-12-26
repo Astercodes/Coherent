@@ -1,6 +1,6 @@
 import type { EmotionState } from "@/components/practice/person";
 
-export const CATEGORIES = ["career", "social", "leadership", "negotiation", "networking"] as const;
+export const CATEGORIES = ["career", "social", "leadership", "negotiation", "networking", "family", "dating", "speaking", "health", "learning"] as const;
 
 const HUES: Record<string, string> = {
   career: "#FF8A3D",
@@ -8,6 +8,11 @@ const HUES: Record<string, string> = {
   leadership: "#B98CFF",
   negotiation: "#4ADE80",
   networking: "#35D4EE",
+  family: "#FF6B57",
+  dating: "#F27BFF",
+  speaking: "#6FA8FF",
+  health: "#C6F24E",
+  learning: "#FFE14D",
 };
 
 export const missionHue = (category: string) => HUES[category] ?? "#FFC72C";
