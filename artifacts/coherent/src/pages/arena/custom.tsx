@@ -3,7 +3,9 @@ import { ArrowRight } from "lucide-react";
 import type { EmotionState } from "./data";
 import { Person } from "@/components/practice/person";
 import { BackButton } from "@/components/practice/ui";
+import { ModePicker } from "./modes-picker";
 import type { SessionConfig } from "./types";
+import type { Choices } from "./voice/modes";
 
 const EXAMPLES = [
   "I want to practice a keynote speech at a major tech conference",
@@ -38,10 +40,12 @@ function Casting() {
   );
 }
 
-export function CustomScenarioBuilder({ onStart, onBack, starting }: {
+export function CustomScenarioBuilder({ onStart, onBack, starting, choices, onChoose }: {
   onStart: (config: Partial<SessionConfig> & { customPrompt: string }) => void;
   onBack: () => void;
   starting: boolean;
+  choices: Choices;
+  onChoose: (choices: Choices) => void;
 }) {
   const [prompt, setPrompt] = useState("");
 
@@ -74,6 +78,10 @@ export function CustomScenarioBuilder({ onStart, onBack, starting }: {
             </button>
           </div>
         </div>
+      </section>
+
+      <section className="rounded-3xl bg-card p-5 md:p-8">
+        <ModePicker value={choices} onChange={onChoose} className="lg:grid lg:grid-cols-2 lg:gap-10 lg:space-y-0" />
       </section>
 
       <section className="rounded-3xl bg-card p-5 md:p-8">

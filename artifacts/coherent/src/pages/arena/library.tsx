@@ -68,7 +68,7 @@ function Hero({ search, onSearch, onOpen }: {
           <h1 className="ar-title font-bold tracking-tight">Arena</h1>
           <div className="mt-5 xl:mt-10">
             <p className="max-w-md text-lg font-semibold leading-snug text-pretty">
-              25 rooms with people who push back: panels, courtrooms, investor pitches. Stay in character and get scored on six skills.
+              25 rooms with people who push back: panels, courtrooms, investor pitches. Talk to them out loud, hear them answer, and get scored on six skills.
             </p>
             <div className="relative mt-6 max-w-md">
               <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2" aria-hidden="true" />

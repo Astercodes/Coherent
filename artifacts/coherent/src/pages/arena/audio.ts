@@ -1,31 +1,3 @@
-import { apiFetch } from "@/lib/api";
-// ─── Voice assignments ────────────────────────────────────────────────────────
-
-export type OpenAIVoice = "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
-
-const ROLE_VOICES: Record<string, OpenAIVoice> = {
-  investor:    "onyx",
-  executive:   "fable",
-  interviewer: "echo",
-  judge:       "onyx",
-  opponent:    "nova",
-  colleague:   "alloy",
-  customer:    "shimmer",
-  friend:      "shimmer",
-  journalist:  "nova",
-  moderator:   "alloy",
-  panelist:    "echo",
-  coach:       "fable",
-  student:     "shimmer",
-  audience:    "alloy",
-};
-
-const VOICE_POOL: OpenAIVoice[] = ["onyx", "nova", "shimmer", "alloy", "echo", "fable"];
-
-export function getParticipantVoice(role: string, index: number): OpenAIVoice {
-  return ROLE_VOICES[role] ?? VOICE_POOL[index % VOICE_POOL.length];
-}
-
 // ─── Ambient sound config ─────────────────────────────────────────────────────
 
 type AmbientConfig = {
@@ -54,7 +26,8 @@ const SCENE_AMBIENT: Record<string, AmbientConfig> = {
 export type AmbientHandle = {
   start: () => void;
   stop: () => void;
-  setVolume: (v: number) => void;
+  /** Fades out and lets go of the sound for good. */
+  close: () => void;
 };
 
 export function createAmbientSound(ctx: AudioContext, scene: string): AmbientHandle {
@@ -118,102 +91,12 @@ export function createAmbientSound(ctx: AudioContext, scene: string): AmbientHan
     stop() {
       masterGain.gain.setTargetAtTime(0, ctx.currentTime, 0.5);
     },
-    setVolume(v: number) {
-      masterGain.gain.setTargetAtTime(cfg.noiseGain * v, ctx.currentTime, 0.3);
+    close() {
+      masterGain.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
+      setTimeout(() => {
+        if (started) for (const node of [noiseSource, osc, lfo]) node.stop();
+        masterGain.disconnect();
+      }, 1500);
     },
   };
-}
-
-// ─── TTS helper ───────────────────────────────────────────────────────────────
-
-let currentAudio: HTMLAudioElement | null = null;
-
-export function cancelCurrentAudio() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.src = "";
-    currentAudio = null;
-  }
-}
-
-export async function speakText(
-  text: string,
-  voice: OpenAIVoice,
-  onStart?: () => void,
-  onEnd?: () => void,
-): Promise<void> {
-  // Cancel any currently playing audio
-  cancelCurrentAudio();
-
-  const cleanText = text.replace(/^\[([^\]]+)\]\s*/, "").slice(0, 800).trim();
-  if (!cleanText) return;
-
-  try {
-    const r = await apiFetch("/api/arena/speak", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: cleanText, voice }),
-      quiet: true,
-    });
-    if (!r.ok) return;
-
-    const { audio } = await r.json() as { audio: string; mimeType: string };
-    if (!audio) return;
-
-    // Decode base64 → blob → object URL
-    const bytes = Uint8Array.from(atob(audio), c => c.charCodeAt(0));
-    const blob = new Blob([bytes], { type: "audio/wav" });
-    const url = URL.createObjectURL(blob);
-
-    const audioEl = new Audio(url);
-    currentAudio = audioEl;
-
-    onStart?.();
-    audioEl.play().catch(() => {});
-
-    await new Promise<void>(resolve => {
-      audioEl.onended = () => { URL.revokeObjectURL(url); resolve(); };
-      audioEl.onerror = () => { URL.revokeObjectURL(url); resolve(); };
-    });
-  } catch {
-    // Silently fail — TTS is enhancement, not critical
-  } finally {
-    currentAudio = null;
-    onEnd?.();
-  }
-}
-
-// ─── Audio level analyser ─────────────────────────────────────────────────────
-
-export function createLevelAnalyser(stream: MediaStream, audioCtx: AudioContext): {
-  getLevel: () => number;
-  disconnect: () => void;
-} {
-  const source = audioCtx.createMediaStreamSource(stream);
-  const analyser = audioCtx.createAnalyser();
-  analyser.fftSize = 256;
-  source.connect(analyser);
-  const data = new Uint8Array(analyser.frequencyBinCount);
-
-  return {
-    getLevel() {
-      analyser.getByteFrequencyData(data);
-      const avg = data.reduce((a, b) => a + b, 0) / data.length;
-      return Math.min(100, Math.round((avg / 128) * 100));
-    },
-    disconnect() { source.disconnect(); },
-  };
-}
-
-// ─── Preferred MIME type ──────────────────────────────────────────────────────
-
-export function getPreferredMimeType(): string {
-  const types = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
-  return types.find(t => MediaRecorder.isTypeSupported(t)) ?? "audio/webm";
-}
-
-export function mimeToExt(mime: string): string {
-  if (mime.includes("mp4")) return "mp4";
-  if (mime.includes("ogg")) return "ogg";
-  return "webm";
 }

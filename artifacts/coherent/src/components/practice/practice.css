@@ -35,7 +35,7 @@
 .ar-mic:hover:not(:disabled) { transform: scale(1.06); }
 .ar-mic:disabled { opacity: 0.4; }
 .ar-mic-on { background: #fff; box-shadow: 0 0 0 calc(4px + var(--level) * 14px) hsl(var(--primary)); }
-.ar-choice { display: flex; flex-direction: column; align-items: center; padding: 0.875rem 0.375rem 0.75rem; border-radius: 1.25rem; background: hsl(var(--muted)); text-align: center; cursor: pointer; transition: background-color 0.25s, color 0.25s, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.ar-choice { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0.875rem 0.375rem 0.75rem; border-radius: 1.25rem; background: hsl(var(--muted)); text-align: center; cursor: pointer; transition: background-color 0.25s, color 0.25s, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1); }
 .ar-choice:hover { background: #343434; }
 .ar-choice:active { transform: scale(0.96); }
 .ar-choice:has(:checked) { background: #fff; color: #0d0d0d; }

@@ -9,7 +9,10 @@ import { ArenaLibrary, RecentSessions } from "./library";
 import { BriefingScreen, SubScenarioPanel } from "./scenes";
 import { ScorePanel } from "./score";
 import { ArenaSession } from "./session";
-import type { PastSession, Phase, ScoreBreakdown, SessionConfig } from "./types";
+import type { Opening, PastSession, Phase, ScoreBreakdown, SessionConfig } from "./types";
+import { unlockAudio } from "./voice/context";
+import { closeMic, openMic } from "./voice/mic";
+import { saveChoices, savedChoices, type Choices } from "./voice/modes";
 
 export default function Arena() {
   const [phase, setPhase] = useState<Phase>("library");
@@ -17,7 +20,9 @@ export default function Arena() {
   const [selectedSub, setSelectedSub] = useState<SubScenario | null>(null);
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [sessionConfig, setSessionConfig] = useState<SessionConfig | null>(null);
-  const [opening, setOpening] = useState("");
+  const [opening, setOpening] = useState<Opening | null>(null);
+  const [maxExchanges, setMaxExchanges] = useState(12);
+  const [choices, setChoices] = useState<Choices>(savedChoices);
   const [scores, setScores] = useState<ScoreBreakdown | null>(null);
   const [starting, setStarting] = useState(false);
   const qc = useQueryClient();
@@ -27,8 +32,15 @@ export default function Arena() {
     queryFn: async () => { const r = await apiFetch("/api/arena/sessions"); return r.json() as Promise<PastSession[]>; },
   });
 
-  const startSession = async (config: SessionConfig) => {
+  const choose = (next: Choices) => { setChoices(next); saveChoices(next); };
+
+  const startSession = async (scene: Omit<SessionConfig, keyof Choices>) => {
+    const config: SessionConfig = { ...scene, ...choices };
+    // Sound and the microphone need the tap that brought you here. A refusal is handled inside.
+    unlockAudio();
+    if (choices.talk === "live") openMic().catch(() => {});
     setStarting(true);
+    let entered = false;
     try {
       const body: Record<string, unknown> = {
         arenaType: config.arenaType,
@@ -36,6 +48,7 @@ export default function Arena() {
         scenarioContext: config.scenarioContext,
         scene: config.scene,
         participants: config.participants,
+        pressure: config.pressure,
       };
       if (config.customPrompt) body.customPrompt = config.customPrompt;
 
@@ -45,7 +58,7 @@ export default function Arena() {
         body: JSON.stringify(body),
       });
       if (r.ok) {
-        const data = await r.json() as { sessionId: number; opening: string; scene?: string; participants?: Participant[] };
+        const data = await r.json() as { sessionId: number; opening: Opening; maxExchanges: number; scene?: string; participants?: Participant[] };
         setSessionId(data.sessionId);
         const finalConfig: SessionConfig = {
           ...config,
@@ -54,10 +67,15 @@ export default function Arena() {
         };
         setSessionConfig(finalConfig);
         setOpening(data.opening);
+        setMaxExchanges(data.maxExchanges);
+        entered = true;
         setPhase("session");
         void qc.invalidateQueries({ queryKey: ["arena-sessions"] });
       }
-    } finally { setStarting(false); }
+    } finally {
+      setStarting(false);
+      if (!entered) closeMic();
+    }
   };
 
   const reset = () => {
@@ -66,7 +84,7 @@ export default function Arena() {
     setSelectedSub(null);
     setSessionId(null);
     setSessionConfig(null);
-    setOpening("");
+    setOpening(null);
     setScores(null);
   };
 
@@ -87,7 +105,7 @@ export default function Arena() {
   }, [phase]);
 
   const step = () => {
-    if (phase === "session" && sessionId && sessionConfig) {
+    if (phase === "session" && sessionId && sessionConfig && opening) {
       return (
         <>
           <header className="mb-3 flex items-center justify-between gap-4 md:mb-4">
@@ -103,6 +121,7 @@ export default function Arena() {
             sessionId={sessionId}
             config={sessionConfig}
             opening={opening}
+            maxExchanges={maxExchanges}
             onComplete={s => { setScores(s); setPhase("score"); }}
           />
         </>
@@ -119,6 +138,8 @@ export default function Arena() {
           sub={selectedSub}
           category={selectedCategory}
           starting={starting}
+          choices={choices}
+          onChoose={choose}
           onBack={() => setPhase("subscenario")}
           onStart={() => void startSession({
             arenaType: selectedCategory.label,
@@ -145,6 +166,8 @@ export default function Arena() {
       return (
         <CustomScenarioBuilder
           starting={starting}
+          choices={choices}
+          onChoose={choose}
           onBack={() => setPhase("library")}
           onStart={cfg => void startSession({
             arenaType: cfg.arenaType ?? "Custom",

@@ -4,8 +4,11 @@ import { Person, restingFace } from "@/components/practice/person";
 import { BackButton, DifficultyMeter } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
 import type { ArenaCategory, SubScenario } from "./data";
+import { ModePicker } from "./modes-picker";
 import { roomLook } from "./look";
 import { Room, sceneConfig } from "./room";
+import type { Choices } from "./voice/modes";
+import { VoiceSample } from "./voice/sample";
 
 // ─── Sub-scenario panel ───────────────────────────────────────────────────────
 
@@ -57,9 +60,10 @@ export function SubScenarioPanel({ category, onSelect, onBack }: {
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
+  choices: Choices; onChoose: (choices: Choices) => void;
 }) {
   const { hue } = roomLook(category.id);
   const scene = sceneConfig(sub.scene);
@@ -85,7 +89,8 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting }: {
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{scene.label}</span>
             <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-4 w-4" />6-dimension scoring</span>
           </div>
-          <button type="button" onClick={onStart} disabled={starting} className="ar-enter group mt-8">
+          <ModePicker value={choices} onChange={onChoose} className="mt-8" />
+          <button type="button" onClick={onStart} disabled={starting} className="ar-enter group sticky bottom-4 z-10 mt-6 shadow-[0_0_0_0.5rem_hsl(var(--background))]">
             {starting
               ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>
               : <>Enter Arena <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" /></>}
@@ -102,6 +107,7 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting }: {
                   <p className="text-lg font-bold leading-tight">{p.name} <span className="ml-1 text-sm font-semibold capitalize text-muted-foreground">{p.role}</span></p>
                   <p className="mt-0.5 text-[15px] text-muted-foreground first-letter:uppercase">{p.personality}</p>
                 </div>
+                <VoiceSample participants={sub.participants} person={p} />
               </li>
             ))}
           </ul>

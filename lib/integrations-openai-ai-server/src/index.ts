@@ -6,3 +6,4 @@ export {
   textToSpeechStream,
   type Voice,
 } from "./audio/client";
+export { characterSpeech, SPEECH_STYLES, type SpeechStyle } from "./audio/characters";
