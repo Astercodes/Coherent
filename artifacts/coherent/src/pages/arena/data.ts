@@ -1,6 +1,7 @@
 import type { EmotionState } from "@/components/practice/person";
+import { MORE_ROOMS } from "./more-rooms";
 
-// ─── 25 Arena Categories with Sub-scenarios ─────────────────────────────────
+// ─── Arena categories with sub-scenarios ─────────────────────────────────────
 
 export type Difficulty = "beginner" | "intermediate" | "advanced" | "expert";
 export type SceneType =
@@ -39,10 +40,6 @@ export type ArenaCategory = {
   id: string;
   label: string;
   description: string;
-  icon: string;
-  color: string;
-  bgColor: string;
-  borderColor: string;
   subScenarios: SubScenario[];
 };
 
@@ -51,17 +48,13 @@ export type ArenaCategory = {
 const makeP = (id: string, name: string, role: ParticipantRole, personality: string, initials: string, color: string): Participant =>
   ({ id, name, role, personality, initials, color });
 
-// ─── 25 Arena Categories ──────────────────────────────────────────────────────
+// ─── The first rooms. The others are in more-rooms.ts ─────────────────────────
 
 export const ARENA_CATEGORIES: ArenaCategory[] = [
   {
     id: "pitch",
     label: "Pitch Presentation",
     description: "Face investors and stakeholders. Win them over with story, data, and conviction.",
-    icon: "🎤",
-    color: "text-orange-400",
-    bgColor: "bg-orange-500/10",
-    borderColor: "border-orange-500/30",
     subScenarios: [
       {
         id: "pitch-startup",
@@ -125,10 +118,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "meeting",
     label: "Meeting Facilitation",
     description: "Run meetings that actually move things forward. Handle conflict, alignment, and decisions.",
-    icon: "👥",
-    color: "text-blue-400",
-    bgColor: "bg-blue-500/10",
-    borderColor: "border-blue-500/30",
     subScenarios: [
       {
         id: "meeting-team",
@@ -193,10 +182,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "interview",
     label: "Interview Performance",
     description: "Land the role. Handle behavioral questions, technical depth, and panel pressure.",
-    icon: "💼",
-    color: "text-purple-400",
-    bgColor: "bg-purple-500/10",
-    borderColor: "border-purple-500/30",
     subScenarios: [
       {
         id: "interview-behavioral",
@@ -259,10 +244,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "negotiation",
     label: "Negotiation",
     description: "Protect your interests. Find the zone of agreement. Don't leave value on the table.",
-    icon: "🤝",
-    color: "text-yellow-400",
-    bgColor: "bg-yellow-500/10",
-    borderColor: "border-yellow-500/30",
     subScenarios: [
       {
         id: "neg-salary",
@@ -322,10 +303,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "conflict",
     label: "Conflict Resolution",
     description: "Navigate tension without escalating. Hear all sides. Reach resolution.",
-    icon: "🔥",
-    color: "text-red-400",
-    bgColor: "bg-red-500/10",
-    borderColor: "border-red-500/30",
     subScenarios: [
       {
         id: "conflict-workplace",
@@ -382,10 +359,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "leadership",
     label: "Leadership Communication",
     description: "Inspire, direct, and develop your team through communication that lands.",
-    icon: "⚡",
-    color: "text-amber-400",
-    bgColor: "bg-amber-500/10",
-    borderColor: "border-amber-500/30",
     subScenarios: [
       {
         id: "lead-vision",
@@ -448,10 +421,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "speaking",
     label: "Public Speaking",
     description: "Command the stage. Hold attention. Make every word land.",
-    icon: "🎯",
-    color: "text-pink-400",
-    bgColor: "bg-pink-500/10",
-    borderColor: "border-pink-500/30",
     subScenarios: [
       {
         id: "speak-conference",
@@ -515,10 +484,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "networking",
     label: "Networking",
     description: "Make meaningful connections. Turn awkward into memorable.",
-    icon: "🌐",
-    color: "text-cyan-400",
-    bgColor: "bg-cyan-500/10",
-    borderColor: "border-cyan-500/30",
     subScenarios: [
       { id: "net-event", label: "Networking Event", description: "A room of strangers and 45 minutes to make 3 real connections.", difficulty: "intermediate", duration: "5–8 min", scene: "event-hall", systemPromptHint: "a professional networking event where you must make authentic connections with strangers", participants: [makeP("p1", "Founder Dana", "friend", "friendly but guarded, tests for authenticity", "FD", "#10B981"), makeP("p2", "Recruiter Alex", "colleague", "fast-talking, used to surface conversations", "RA", "#3B82F6")] },
       { id: "net-cold", label: "Cold Introduction", description: "You're meeting the person whose work you admire. You have 90 seconds.", difficulty: "intermediate", duration: "3–5 min", scene: "event-hall", systemPromptHint: "a cold introduction to a prominent person who is politely trying to exit the conversation", participants: [makeP("p1", "Prominent Speaker", "judge", "polite, slightly disengaged, warming up slowly", "PS", "#F59E0B")] },
@@ -530,10 +495,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "sales",
     label: "Sales & Persuasion",
     description: "Handle objections, build trust, and close — without being pushy.",
-    icon: "💡",
-    color: "text-green-400",
-    bgColor: "bg-green-500/10",
-    borderColor: "border-green-500/30",
     subScenarios: [
       { id: "sales-pitch", label: "Sales Pitch", description: "You have 15 minutes with a decision-maker who can say yes today.", difficulty: "advanced", duration: "6–10 min", scene: "office", systemPromptHint: "a sales pitch to a skeptical decision-maker who has 15 minutes and is evaluating 3 competitors", participants: [makeP("p1", "Decision Maker", "customer", "direct, no-nonsense, busy", "DM", "#10B981"), makeP("p2", "Technical Eval", "customer", "probes under the hood", "TE", "#3B82F6")] },
       { id: "sales-objection", label: "Objection Handling", description: "Every objection is on the table. Price, trust, timing — handle them all.", difficulty: "advanced", duration: "6–10 min", scene: "office", systemPromptHint: "a sales call where a client raises price, trust, timing and competitor comparison objections", participants: [makeP("p1", "Objecting Client", "customer", "systematic objector, tests every angle", "OC", "#EF4444")] },
@@ -545,10 +506,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "customer",
     label: "Customer Interaction",
     description: "Retain, delight, and de-escalate. Every customer is a test of composure.",
-    icon: "🎧",
-    color: "text-teal-400",
-    bgColor: "bg-teal-500/10",
-    borderColor: "border-teal-500/30",
     subScenarios: [
       { id: "cust-support", label: "Support Conversation", description: "Angry customer, broken product, and a 5-star review on the line.", difficulty: "intermediate", duration: "5–8 min", scene: "office", systemPromptHint: "an angry customer support call where the product failed during a critical moment for the customer", participants: [makeP("p1", "Frustrated Customer", "customer", "venting, wants to be heard before solutions", "FC", "#EF4444")] },
       { id: "cust-complaint", label: "Complaint Handling", description: "VIP customer with a formal complaint. Legal is watching.", difficulty: "advanced", duration: "6–9 min", scene: "office", systemPromptHint: "a VIP customer formal complaint call where the situation has legal implications", participants: [makeP("p1", "VIP Client", "customer", "composed but firm, weighing legal options", "VC", "#8B5CF6")] },
@@ -560,10 +517,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "casual",
     label: "Casual Conversation",
     description: "Master the art of natural connection — small talk, banter, storytelling.",
-    icon: "☕",
-    color: "text-amber-300",
-    bgColor: "bg-amber-400/10",
-    borderColor: "border-amber-400/30",
     subScenarios: [
       { id: "cas-smalltalk", label: "Small Talk", description: "New colleague, coffee machine, awkward silence. Go.", difficulty: "beginner", duration: "3–5 min", scene: "casual", systemPromptHint: "small talk with a new colleague at the coffee machine, topic transitions are the test", participants: [makeP("p1", "New Colleague", "friend", "pleasant but slightly reserved", "NC", "#10B981")] },
       { id: "cas-group", label: "Group Hangout", description: "A friend group you don't know well. Find your place without trying too hard.", difficulty: "intermediate", duration: "5–7 min", scene: "casual", systemPromptHint: "joining a group of friends where you don't know most people and inside jokes abound", participants: [makeP("p1", "Social Butterfly", "friend", "loud, inclusive but tests newcomers", "SB", "#EC4899"), makeP("p2", "Quiet Observer", "friend", "doesn't speak unless impressed", "QO", "#8B5CF6"), makeP("p3", "Your Contact", "friend", "tries to include you but gets pulled away", "YC", "#10B981")] },
@@ -575,10 +528,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "pressure",
     label: "High-Stakes Pressure",
     description: "When the room is against you and every second counts.",
-    icon: "🚨",
-    color: "text-red-500",
-    bgColor: "bg-red-500/10",
-    borderColor: "border-red-600/30",
     subScenarios: [
       { id: "pres-crisis", label: "Crisis Response", description: "Breaking news: your product caused harm. Face the room.", difficulty: "expert", duration: "8–12 min", scene: "press-room", systemPromptHint: "a crisis response where your product caused a data breach and press and staff demand answers", participants: [makeP("p1", "Journalist Maya", "journalist", "aggressive, won't accept PR speak", "JM", "#EF4444"), makeP("p2", "Concerned Staff", "colleague", "scared about job security", "CS", "#F97316")] },
       { id: "pres-media", label: "Media Questioning", description: "Live press conference. Every question is a trap.", difficulty: "expert", duration: "8–12 min", scene: "press-room", systemPromptHint: "a live press conference where journalists are probing a controversial business decision", participants: [makeP("p1", "Senior Reporter", "journalist", "prepared, has inside info", "SR", "#EF4444"), makeP("p2", "Blogger Critic", "journalist", "provokes for reaction", "BC", "#F97316"), makeP("p3", "Friendly Press", "journalist", "one ally in the room, uses it sparingly", "FP", "#10B981")] },
@@ -590,10 +539,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "presentation",
     label: "Presentation Delivery",
     description: "Slides, no slides, data, briefings — every format demands a different skill.",
-    icon: "📊",
-    color: "text-violet-400",
-    bgColor: "bg-violet-500/10",
-    borderColor: "border-violet-500/30",
     subScenarios: [
       { id: "pres-data", label: "Data Presentation", description: "Complex data, non-technical audience. Make it simple and compelling.", difficulty: "intermediate", duration: "6–10 min", scene: "conference", systemPromptHint: "presenting complex data analysis to a non-technical leadership team who make the budget decision", participants: [makeP("p1", "CEO Non-Tech", "executive", "big picture only, gets lost in numbers", "CN", "#F59E0B"), makeP("p2", "CFO Numbers", "executive", "probes accuracy and assumptions", "CF", "#3B82F6")] },
       { id: "pres-exec", label: "Executive Briefing", description: "10 minutes. C-suite. Get to the point or lose them.", difficulty: "advanced", duration: "5–8 min", scene: "boardroom", systemPromptHint: "a concise executive briefing where attention span is limited and every word must earn its place", participants: [makeP("p1", "COO Sharp", "executive", "fast processor, cuts to implications", "CO", "#8B5CF6"), makeP("p2", "CMO", "executive", "cares about customer impact and brand", "CM", "#EC4899")] },
@@ -605,10 +550,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "panel",
     label: "Panel Discussion",
     description: "Hold your own on stage — as panelist, moderator, or debate participant.",
-    icon: "🎙️",
-    color: "text-indigo-400",
-    bgColor: "bg-indigo-500/10",
-    borderColor: "border-indigo-500/30",
     subScenarios: [
       { id: "panel-list", label: "Panelist Role", description: "Share your perspective without rambling or being steamrolled.", difficulty: "advanced", duration: "8–12 min", scene: "stage", systemPromptHint: "a panel discussion where a dominant panelist keeps interrupting and moderator is weak", participants: [makeP("p1", "Dominant Panelist", "panelist", "loud, interrupts, takes all airtime", "DP", "#EF4444"), makeP("p2", "Moderator Drew", "moderator", "well-meaning but struggles to control", "MD", "#10B981"), makeP("p3", "Fellow Panelist", "panelist", "thoughtful, respectful", "FP", "#8B5CF6")] },
       { id: "panel-mod", label: "Moderator Role", description: "You run the panel. Keep order, draw out the best, manage time.", difficulty: "advanced", duration: "8–12 min", scene: "stage", systemPromptHint: "moderating a panel where panelists disagree sharply and audience questions are pointed", participants: [makeP("p1", "Opinionated Expert A", "panelist", "dominant, strong views", "OA", "#EF4444"), makeP("p2", "Contrasting Expert B", "panelist", "challenges A on every point", "OB", "#3B82F6"), makeP("p3", "Audience Member", "audience", "confrontational question", "AM", "#F97316")] },
@@ -620,10 +561,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "teaching",
     label: "Teaching & Explanation",
     description: "Make the complex simple. Know your audience. Don't lose anyone.",
-    icon: "📚",
-    color: "text-lime-400",
-    bgColor: "bg-lime-500/10",
-    borderColor: "border-lime-500/30",
     subScenarios: [
       { id: "teach-complex", label: "Explaining Complex Ideas", description: "Explain machine learning to a room of non-technical executives.", difficulty: "advanced", duration: "6–9 min", scene: "conference", systemPromptHint: "explaining a complex technical concept to executives who must make a budget decision based on understanding", participants: [makeP("p1", "Confused CFO", "executive", "nodding but not following, too proud to admit it", "CC", "#F97316"), makeP("p2", "Engaged CTO", "executive", "gets it, watching if others do", "EC", "#3B82F6")] },
       { id: "teach-tutor", label: "Tutoring Session", description: "One student, one gap in understanding. Don't give up on them.", difficulty: "beginner", duration: "5–7 min", scene: "classroom", systemPromptHint: "a tutoring session with a student who has tried to understand this concept multiple times and failed", participants: [makeP("p1", "Struggling Student", "student", "frustrated, embarrassed, needs different angle", "SS", "#8B5CF6")] },
@@ -635,10 +572,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "feedback",
     label: "Feedback & Performance",
     description: "Give it. Receive it. Handle the emotional charge of both.",
-    icon: "📋",
-    color: "text-rose-400",
-    bgColor: "bg-rose-500/10",
-    borderColor: "border-rose-500/30",
     subScenarios: [
       { id: "feed-give", label: "Giving Feedback", description: "Critical feedback to a high-performer who doesn't take it well.", difficulty: "advanced", duration: "5–8 min", scene: "office", systemPromptHint: "delivering critical developmental feedback to a top performer who has never received negative feedback", participants: [makeP("p1", "High Performer Alex", "colleague", "defensive, surprised, needs a minute to hear it", "HP", "#EF4444")] },
       { id: "feed-receive", label: "Receiving Criticism", description: "Your manager gives harsh feedback publicly. How you respond defines you.", difficulty: "intermediate", duration: "4–6 min", scene: "conference", systemPromptHint: "receiving unexpectedly harsh public criticism from your manager in front of peers", participants: [makeP("p1", "Critical Manager", "executive", "doesn't soften, watches how you handle it", "CM", "#8B5CF6"), makeP("p2", "Watching Peer", "colleague", "awkward, observing reaction", "WP", "#6366F1")] },
@@ -650,10 +583,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "collaboration",
     label: "Team Collaboration",
     description: "Build alignment, not consensus. Ideas into action.",
-    icon: "🧩",
-    color: "text-sky-400",
-    bgColor: "bg-sky-500/10",
-    borderColor: "border-sky-500/30",
     subScenarios: [
       { id: "collab-brainstorm", label: "Brainstorming Session", description: "Facilitate a brainstorm where the loudest person kills everyone else's ideas.", difficulty: "intermediate", duration: "6–9 min", scene: "conference", systemPromptHint: "facilitating a brainstorm with a dominant voice and quieter participants who have better ideas", participants: [makeP("p1", "Loud Ideator", "colleague", "full of ideas, bulldozes others", "LI", "#EF4444"), makeP("p2", "Quiet Thinker", "colleague", "has the best idea, won't say it without encouragement", "QT", "#3B82F6"), makeP("p3", "Pragmatic One", "colleague", "shoots down everything as 'not realistic'", "PO", "#F97316")] },
       { id: "collab-pitch", label: "Idea Pitching", description: "Your idea versus three others. Convince the team without it becoming a competition.", difficulty: "intermediate", duration: "5–8 min", scene: "conference", systemPromptHint: "pitching your idea to a team where 3 people have competing ideas and consensus is needed", participants: [makeP("p1", "Competing Pitcher", "colleague", "confident their idea is better", "CP", "#EF4444"), makeP("p2", "Undecided Member", "colleague", "genuinely open, influenced by logic and emotion equally", "UM", "#10B981")] },
@@ -665,10 +594,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "authority",
     label: "Authority Communication",
     description: "Speak truth to power. Present upward. Challenge leadership with confidence.",
-    icon: "🏛️",
-    color: "text-slate-400",
-    bgColor: "bg-slate-500/10",
-    borderColor: "border-slate-500/30",
     subScenarios: [
       { id: "auth-exec", label: "Speaking to Executives", description: "You have 5 minutes with the CEO. Make it count.", difficulty: "advanced", duration: "4–6 min", scene: "office", systemPromptHint: "a brief unplanned corridor conversation with the CEO where you must communicate your project's value quickly", participants: [makeP("p1", "CEO Blake", "executive", "fast, strategic, no patience for rambling", "CB", "#F59E0B")] },
       { id: "auth-report", label: "Reporting to Leadership", description: "Monthly board report. One board member keeps misunderstanding your team's work.", difficulty: "intermediate", duration: "6–9 min", scene: "boardroom", systemPromptHint: "reporting to a board where one member consistently misunderstands and mischaracterises your team's work", participants: [makeP("p1", "Board Member", "executive", "influential but has wrong mental model", "BM", "#8B5CF6"), makeP("p2", "Supportive Chair", "executive", "on your side but can't speak for you", "SC", "#10B981")] },
@@ -680,10 +605,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "influence",
     label: "Social Influence",
     description: "Lead without authority. Persuade without pressure. Change minds gently.",
-    icon: "✨",
-    color: "text-fuchsia-400",
-    bgColor: "bg-fuchsia-500/10",
-    borderColor: "border-fuchsia-500/30",
     subScenarios: [
       { id: "inf-friends", label: "Convincing Friends", description: "Persuade your friend group to change a long-standing plan. Without being that person.", difficulty: "beginner", duration: "4–6 min", scene: "casual", systemPromptHint: "convincing a friend group to change plans they've been excited about for weeks", participants: [makeP("p1", "Most Resistant Friend", "friend", "dug in, first to object", "RF", "#EF4444"), makeP("p2", "Open Friend", "friend", "might switch if one other does", "OF", "#10B981")] },
       { id: "inf-group", label: "Influencing Group Decisions", description: "No formal authority. But you need the group to go your way.", difficulty: "intermediate", duration: "5–8 min", scene: "conference", systemPromptHint: "influencing a group decision without formal authority, using only logic and social dynamics", participants: [makeP("p1", "Opinion Leader", "colleague", "others follow them, not convinced yet", "OL", "#F59E0B"), makeP("p2", "Fence Sitter", "colleague", "could go either way", "FS", "#8B5CF6"), makeP("p3", "Counterpart", "colleague", "is pushing a different direction", "CO", "#EF4444")] },
@@ -695,10 +616,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "crisis",
     label: "Crisis Communication",
     description: "Stay calm when everything is on fire. Control the narrative. Protect trust.",
-    icon: "⚠️",
-    color: "text-orange-500",
-    bgColor: "bg-orange-600/10",
-    borderColor: "border-orange-600/30",
     subScenarios: [
       { id: "crisis-internal", label: "Internal Crisis", description: "A security breach is confirmed. Your team is panicking. Media is calling.", difficulty: "expert", duration: "8–12 min", scene: "office", systemPromptHint: "managing an internal team during a live security breach while external pressure mounts", participants: [makeP("p1", "Panicking Dev", "colleague", "overwhelmed, needs direction", "PD", "#EF4444"), makeP("p2", "Legal Counsel", "colleague", "cautious, risk-averse language", "LC", "#8B5CF6"), makeP("p3", "PR Manager", "colleague", "wants to get ahead of the story", "PM", "#F97316")] },
       { id: "crisis-pr", label: "External PR Issue", description: "A tweet went viral for the wrong reasons. You're the spokesperson.", difficulty: "expert", duration: "8–12 min", scene: "press-room", systemPromptHint: "managing an external PR crisis where a viral tweet has caused brand damage and media is at the door", participants: [makeP("p1", "Senior Journalist", "journalist", "has more detail than you thought", "SJ", "#EF4444"), makeP("p2", "Social Media Manager", "colleague", "in crisis mode, needs your direction", "SM", "#F97316")] },
@@ -710,10 +627,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "branding",
     label: "Personal Branding",
     description: "Own your narrative. Make introductions memorable. Tell your story with purpose.",
-    icon: "🌟",
-    color: "text-yellow-300",
-    bgColor: "bg-yellow-400/10",
-    borderColor: "border-yellow-400/30",
     subScenarios: [
       { id: "brand-intro", label: "Self-Introduction", description: "New team, first day. Your intro sets the tone for everything that follows.", difficulty: "beginner", duration: "3–5 min", scene: "conference", systemPromptHint: "a first-day self-introduction to a new team where first impressions determine early relationships", participants: [makeP("p1", "Friendly Colleague", "colleague", "warm, makes you feel welcome", "FC", "#10B981"), makeP("p2", "Sceptical Senior", "colleague", "has seen many new hires, wait-and-see", "SS", "#8B5CF6"), makeP("p3", "Curious Peer", "colleague", "asks follow-up questions immediately", "CP", "#3B82F6")] },
       { id: "brand-elevator", label: "Elevator Pitch", description: "You step into the lift with the CEO. You have 90 seconds.", difficulty: "intermediate", duration: "2–4 min", scene: "office", systemPromptHint: "an unplanned elevator encounter with the CEO where you must introduce yourself and your value memorably", participants: [makeP("p1", "CEO Busy", "executive", "distracted, on phone, half-listening then suddenly interested", "CB", "#F59E0B")] },
@@ -725,10 +638,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "debate",
     label: "Debate",
     description: "Defend a position under fire. Logic, rhetoric, and composure — all tested.",
-    icon: "⚔️",
-    color: "text-red-300",
-    bgColor: "bg-red-400/10",
-    borderColor: "border-red-400/30",
     subScenarios: [
       { id: "deb-formal", label: "Formal Debate", description: "Oxford-style debate. Motion assigned. You defend it. Opponent is prepared.", difficulty: "expert", duration: "10–15 min", scene: "stage", systemPromptHint: "a formal Oxford-style debate with strict format, a prepared opponent and a voting audience", participants: [makeP("p1", "Prepared Opponent", "opponent", "uses logic, emotion, and audience dynamics masterfully", "PO", "#EF4444"), makeP("p2", "Debate Chair", "judge", "keeps format strict, neutral", "DC", "#8B5CF6"), makeP("p3", "Live Audience", "audience", "votes at end, reacts visibly to strong arguments", "LA", "#6366F1")] },
       { id: "deb-defense", label: "Argument Defense", description: "Your public argument is under attack from multiple angles simultaneously.", difficulty: "advanced", duration: "6–10 min", scene: "stage", systemPromptHint: "defending a public position against multiple challengers using different attack angles", participants: [makeP("p1", "Emotional Challenger", "opponent", "appeals to feeling and values", "EC", "#EF4444"), makeP("p2", "Logical Challenger", "opponent", "attacks premises, not conclusions", "LC", "#3B82F6")] },
@@ -740,10 +649,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "crosscultural",
     label: "Cross-Cultural Communication",
     description: "Navigate cultural context, assumption, and style across global teams.",
-    icon: "🌍",
-    color: "text-emerald-400",
-    bgColor: "bg-emerald-500/10",
-    borderColor: "border-emerald-500/30",
     subScenarios: [
       { id: "cc-global", label: "Global Team Meeting", description: "8 time zones. 6 cultures. Misunderstandings before the agenda item is read.", difficulty: "advanced", duration: "8–12 min", scene: "conference", systemPromptHint: "a global team meeting where cultural communication differences are causing subtle misunderstandings", participants: [makeP("p1", "Japanese Colleague", "colleague", "indirect communication, dislikes open conflict", "JC", "#3B82F6"), makeP("p2", "German Colleague", "colleague", "direct, efficiency-focused, dislikes vagueness", "GC", "#F97316"), makeP("p3", "Brazilian Colleague", "colleague", "warm, relationship-first, off-agenda topics", "BC", "#10B981")] },
       { id: "cc-misunder", label: "Cultural Misunderstanding", description: "Something was said. It landed badly. Context is everything.", difficulty: "intermediate", duration: "5–8 min", scene: "office", systemPromptHint: "navigating the aftermath of a cultural misunderstanding that has caused offense unintentionally", participants: [makeP("p1", "Offended Colleague", "colleague", "needs acknowledgment before problem solving", "OC", "#EF4444"), makeP("p2", "HR Liaison", "coach", "observing, mediating if needed", "HL", "#8B5CF6")] },
@@ -755,10 +660,6 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
     id: "eq",
     label: "Relationship & EQ",
     description: "Apologise well. Express empathy. Build trust through the hardest conversations.",
-    icon: "💛",
-    color: "text-yellow-400",
-    bgColor: "bg-yellow-500/10",
-    borderColor: "border-yellow-500/30",
     subScenarios: [
       { id: "eq-apology", label: "Apology Conversation", description: "You were wrong. A meaningful apology — not a defensive one — is needed.", difficulty: "intermediate", duration: "5–8 min", scene: "office", systemPromptHint: "delivering a genuine, accountable apology to someone who was hurt by your actions", participants: [makeP("p1", "Hurt Colleague", "colleague", "needs to feel heard before they can forgive", "HC", "#EF4444")] },
       { id: "eq-emotional", label: "Difficult Emotional Talk", description: "Breaking difficult personal news. Your words matter enormously.", difficulty: "advanced", duration: "6–9 min", scene: "casual", systemPromptHint: "a sensitive emotional conversation where you must share difficult personal news with care and presence", participants: [makeP("p1", "Emotional Recipient", "friend", "tries to stay composed, deeply affected", "ER", "#8B5CF6")] },
@@ -766,16 +667,26 @@ export const ARENA_CATEGORIES: ArenaCategory[] = [
       { id: "eq-trust", label: "Trust Building", description: "A new team relationship with a rocky start. Repair it deliberately.", difficulty: "advanced", duration: "6–9 min", scene: "office", systemPromptHint: "rebuilding a professional relationship that started badly due to miscommunication and assumptions", participants: [makeP("p1", "Guarded Colleague", "colleague", "has reason to distrust, opens up if trust is earned", "GC", "#3B82F6")] },
     ],
   },
+  ...MORE_ROOMS,
   {
     id: "custom",
     label: "Custom Scenario",
     description: "Describe any scenario. The Arena generates a matching environment, characters, and pressure.",
-    icon: "🔮",
-    color: "text-primary",
-    bgColor: "bg-primary/10",
-    borderColor: "border-primary/30",
     subScenarios: [],
   },
+];
+
+/** The rooms you can walk into. The custom one is built on the spot, so it isn't among them. */
+export const ROOM_COUNT = ARENA_CATEGORIES.filter((c) => c.subScenarios.length).length;
+
+/** How the rooms are sorted on the Arena's front page. */
+export const ROOM_GROUPS: { id: string; label: string; rooms: string[] }[] = [
+  { id: "work", label: "Work", rooms: ["meeting", "interview", "leadership", "feedback", "collaboration", "authority", "conflict", "newjob", "mentoring", "hiring"] },
+  { id: "money", label: "Money and deals", rooms: ["pitch", "negotiation", "sales", "customer", "fundraising", "money", "partnerships", "property"] },
+  { id: "stage", label: "Stage and media", rooms: ["speaking", "presentation", "panel", "debate", "branding", "media", "ceremony", "openmic", "hosting"] },
+  { id: "public", label: "Law and public life", rooms: ["pressure", "crisis", "courtroom", "community", "campaign", "diplomacy", "publicservice", "emergency"] },
+  { id: "learning", label: "School and health", rooms: ["teaching", "academic", "admissions", "school", "health", "patient"] },
+  { id: "life", label: "Everyday life", rooms: ["casual", "networking", "influence", "crosscultural", "eq", "family", "dating", "boundaries", "travel"] },
 ];
 
 // ─── Scene visual config ───────────────────────────────────────────────────────

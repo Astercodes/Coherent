@@ -1,7 +1,8 @@
 import {
-  AlertTriangle, BarChart3, Briefcase, Building2, ClipboardList, Coffee, Compass, Flame, Globe2, GraduationCap,
-  Handshake, Headphones, HeartHandshake, Lightbulb, Megaphone, MessagesSquare, Mic, Network, Presentation,
-  Puzzle, Siren, Sparkles, Star, Swords, Users, type LucideIcon,
+  Ambulance, AlertTriangle, BadgeCheck, BarChart3, BookOpen, Briefcase, Building2, ClipboardList, Coffee, Compass, DoorOpen,
+  Flag, Flame, Gavel, Gift, Globe2, GraduationCap, Hand, Handshake, Headphones, Heart, HeartHandshake, HeartPulse, House,
+  KeyRound, Landmark, Laugh, Lightbulb, Link2, Luggage, Medal, Megaphone, MessagesSquare, Mic, Network, PartyPopper,
+  Presentation, Puzzle, School, Siren, Sparkles, Sprout, Star, Stethoscope, Swords, Trees, Tv, UserSearch, Users, Wallet, type LucideIcon,
 } from "lucide-react";
 
 /** Each room's own colour and mark, by category id. */
@@ -30,6 +31,32 @@ const ROOMS: Record<string, { hue: string; icon: LucideIcon }> = {
   debate: { hue: "#FF9C94", icon: MessagesSquare },
   crosscultural: { hue: "#3DDC9F", icon: Globe2 },
   eq: { hue: "#FFD02E", icon: HeartHandshake },
+  newjob: { hue: "#6EE7B7", icon: DoorOpen },
+  mentoring: { hue: "#A3E635", icon: Sprout },
+  hiring: { hue: "#7DB4FF", icon: UserSearch },
+  fundraising: { hue: "#FF8FB8", icon: Gift },
+  money: { hue: "#5EE08A", icon: Wallet },
+  partnerships: { hue: "#C39BFF", icon: Link2 },
+  property: { hue: "#FFA552", icon: KeyRound },
+  media: { hue: "#FF5F6D", icon: Tv },
+  ceremony: { hue: "#FFC1E3", icon: PartyPopper },
+  openmic: { hue: "#FFDE3D", icon: Laugh },
+  hosting: { hue: "#C77DFF", icon: Medal },
+  courtroom: { hue: "#E3B778", icon: Gavel },
+  community: { hue: "#7BD88F", icon: Trees },
+  campaign: { hue: "#FF6F4E", icon: Flag },
+  diplomacy: { hue: "#6CD4FF", icon: Landmark },
+  publicservice: { hue: "#B8C4D9", icon: BadgeCheck },
+  emergency: { hue: "#FF5A36", icon: Ambulance },
+  academic: { hue: "#9FA8FF", icon: BookOpen },
+  admissions: { hue: "#4FE0C0", icon: GraduationCap },
+  school: { hue: "#FFCB47", icon: School },
+  health: { hue: "#54DFE0", icon: Stethoscope },
+  patient: { hue: "#FF86A5", icon: HeartPulse },
+  family: { hue: "#FFB37A", icon: House },
+  dating: { hue: "#FF7AA2", icon: Heart },
+  boundaries: { hue: "#F2F0E6", icon: Hand },
+  travel: { hue: "#4DC9B0", icon: Luggage },
 };
 
 export const roomLook = (id?: string) => ROOMS[id ?? ""] ?? { hue: "#FF4D2E", icon: Swords };
