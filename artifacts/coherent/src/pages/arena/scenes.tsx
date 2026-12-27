@@ -4,6 +4,8 @@ import { Person, restingFace } from "@/components/practice/person";
 import { BackButton, DifficultyMeter } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
 import type { ArenaCategory, SubScenario } from "./data";
+import { MeetingSetupPanel } from "./meeting/setup";
+import { agendaMissing, type MeetingPlan } from "./meeting/use-plan";
 import { ModePicker } from "./modes-picker";
 import { roomLook } from "./look";
 import { PitchSetupPanel } from "./pitch/setup";
@@ -74,15 +76,17 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onBac
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
   choices: Choices; onChoose: (choices: Choices) => void;
   /** What you bring, in the arenas where you bring something. */
   material?: MaterialControls;
+  /** Your agenda, in the meetings arena. */
+  plan?: MeetingPlan;
 }) {
   const { hue } = roomLook(category.id);
-  const waiting = material && notReady(material.material);
+  const waiting = material ? notReady(material.material) : plan && agendaMissing(plan.setupFor(sub.id));
   const scene = sceneConfig(sub.scene);
   return (
     <div style={{ "--hue": hue } as CSSProperties}>
@@ -107,6 +111,7 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
             <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-4 w-4" />6-dimension scoring</span>
           </div>
           {material && <div className="mt-8"><PitchSetupPanel {...material} /></div>}
+          {plan && <div className="mt-8"><MeetingSetupPanel plan={plan} scene={sub.id} /></div>}
           <button type="button" onClick={onStart} disabled={starting || Boolean(waiting)} className="ar-enter group mt-8">
             {starting
               ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>

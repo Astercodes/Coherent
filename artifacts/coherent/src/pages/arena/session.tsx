@@ -7,6 +7,7 @@ import { EMOTION_CONFIG, type EmotionState } from "./data";
 import { Room, sceneConfig } from "./room";
 import type { ServerSession } from "./server-session";
 import type { Opening, ScoreBreakdown, SessionConfig, SessionMessage } from "./types";
+import { AgendaBoard, boardOf } from "./meeting/board";
 import { AskedAbout, askerOf, DeckStage, PitchClock } from "./pitch/stage";
 import { Said } from "./transcript";
 import { audioContext } from "./voice/context";
@@ -129,7 +130,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
 }) {
   const chat = useConversation({ server, config, opening, past: from.messages, talk: config.talk });
   const { talk, stage, messages, speaker, muted, done, ended, unsent, clearUnsent, floor } = chat;
-  const { pitch } = config;
+  const { pitch, meeting } = config;
   const deck = pitch?.deck;
   const [input, setInput] = useState(from.draft);
   const [scoring, setScoring] = useState(false);
@@ -217,7 +218,8 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
   const speaking = config.participants.find((p) => p.id === speaker);
   const scene = sceneConfig(config.scene);
   const micLabel = talk === "live" ? (muted ? "Unmute" : "Mute") : stage === "hearing" ? "Send what you said" : "Speak your reply";
-  const status = statusText({ stage, talk, muted, micOn: chat.micOn, name: speaking?.name, floor });
+  const timeUp = Boolean(meeting?.minutes) && chat.presented >= Math.round(meeting!.minutes! * 60);
+  const status = timeUp && stage === "waiting" ? "Time's up. Wrap it up: what was decided, who does what?" : statusText({ stage, talk, muted, micOn: chat.micOn, name: speaking?.name, floor });
 
   return (
     <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] xl:grid-rows-1 xl:gap-4">
@@ -233,7 +235,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
           floating={chat.floating}
           thinking={stage === "thinking"}
           names
-          className={cn("ar-open shrink-0 rounded-3xl", deck ? "ar-audience h-28 md:h-44 xl:h-auto xl:min-h-32 xl:flex-1" : "h-48 md:h-72 xl:h-auto xl:min-h-64 xl:flex-1")}
+          className={cn("ar-open shrink-0 rounded-3xl", deck ? "ar-audience h-28 md:h-44 xl:h-auto xl:min-h-32 xl:flex-1" : meeting ? "h-36 md:h-64 xl:h-auto xl:min-h-56 xl:flex-1" : "h-48 md:h-72 xl:h-auto xl:min-h-64 xl:flex-1")}
         >
           <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 md:p-4">
             {asker ? <AskedAbout asker={asker} participants={config.participants} /> : <p className={cn("items-center gap-2 rounded-full bg-[#0D0D0D]/70 px-3 text-sm font-semibold text-white min-h-9", deck ? "hidden sm:inline-flex" : "inline-flex")} title={scene.ambientLabel}>
@@ -254,9 +256,12 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
 
         {pitch
           ? <PitchClock seconds={chat.presented} minutes={pitch.minutes} questions={floor === "open"} asked={messages.filter((m) => m.role === "user" && m.phase === "questions").length} />
+          : meeting ? <PitchClock seconds={chat.presented} minutes={meeting.minutes} doing="In session" />
           : <PressureBar elapsed={elapsed} exchangeCount={replies} maxExchanges={maxExchanges} />}
 
-        <div className={cn("hidden shrink-0 grid-cols-[auto_1fr] gap-8 rounded-2xl bg-card p-5", !deck && "xl:grid")}>
+        {meeting && <AgendaBoard board={boardOf(messages, meeting)} config={config} messages={messages} busy={busy || done || stage === "hearing"} onSay={chat.say} />}
+
+        <div className={cn("hidden shrink-0 grid-cols-[auto_1fr] gap-8 rounded-2xl bg-card p-5", !deck && !meeting && "xl:grid")}>
           <div>
             <h2 className="font-bold">Read the room</h2>
             <ul className="mt-3 grid grid-cols-3 gap-x-4 gap-y-3">

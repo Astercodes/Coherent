@@ -1,6 +1,8 @@
 import { useId, useRef, useState, type FocusEvent } from "react";
 
-const TIMES: { minutes: number | null; label: string }[] = [
+type Time = { minutes: number | null; label: string };
+
+const TIMES: Time[] = [
   { minutes: 3, label: "3 min" }, { minutes: 5, label: "5 min" }, { minutes: 10, label: "10 min" }, { minutes: null, label: "No limit" },
 ];
 
@@ -20,8 +22,10 @@ export function timeInWords(minutes: number) {
 }
 
 /** How long you get: one of the usual times, or your own. */
-export function PitchTime({ minutes, onChange }: { minutes: number | null; onChange: (minutes: number | null) => void }) {
-  const [custom, setCustom] = useState(() => !TIMES.some((t) => t.minutes === minutes));
+export function PitchTime({ minutes, onChange, times = TIMES, legend = "How long do you get?", hint: about = "You present first and they may cut in. Then they ask questions." }: {
+  minutes: number | null; onChange: (minutes: number | null) => void; times?: Time[]; legend?: string; hint?: string;
+}) {
+  const [custom, setCustom] = useState(() => !times.some((t) => t.minutes === minutes));
   const [typed, setTyped] = useState(() => parts(minutes ?? 15));
   const first = useRef<HTMLInputElement>(null);
   const hint = useId();
@@ -41,9 +45,9 @@ export function PitchTime({ minutes, onChange }: { minutes: number | null; onCha
 
   return (
     <fieldset>
-      <legend className="text-xl font-bold tracking-tight">How long do you get?</legend>
+      <legend className="text-xl font-bold tracking-tight">{legend}</legend>
       <div className="ar-modes ar-times mt-3 !bg-card">
-        {TIMES.map(({ minutes: time, label }) => (
+        {times.map(({ minutes: time, label }) => (
           <button key={label} type="button" role="radio" aria-checked={!custom && minutes === time} onClick={() => { setCustom(false); onChange(time); }}>{label}</button>
         ))}
         <button
@@ -77,7 +81,7 @@ export function PitchTime({ minutes, onChange }: { minutes: number | null; onCha
           <p id={hint} className={allowed === seconds ? "mt-3 text-sm text-muted-foreground" : "mt-3 text-sm font-semibold text-secondary"}>From {SHORTEST} seconds to {LONGEST / 60} minutes.</p>
         </div>
       )}
-      <p className="mt-2 text-sm text-muted-foreground">You present first and they may cut in. Then they ask questions.</p>
+      <p className="mt-2 text-sm text-muted-foreground">{about}</p>
     </fieldset>
   );
 }

@@ -15,8 +15,10 @@ export const sceneRequest = ({ talk: _talk, pitch, ...scene }: SessionConfig) =>
 export class ServerSession {
   constructor(private id: number | null, private readonly config: SessionConfig) {}
 
-  /** `before` is the conversation so far, without what `body` adds to it. */
-  async post(action: "respond" | "score", before: SessionMessage[], body: unknown = {}, quiet = false): Promise<Response> {
+  /** `before` is the conversation so far, without what `details` adds to it. */
+  async post(action: "respond" | "score", before: SessionMessage[], details: object = {}, quiet = false): Promise<Response> {
+    const { meeting } = this.config;
+    const body = meeting ? { ...details, meeting } : details;
     if (this.id !== null) {
       try {
         return await postJson(`/api/arena/${this.id}/${action}`, body, { quiet: true });
