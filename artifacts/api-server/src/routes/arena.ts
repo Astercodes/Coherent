@@ -11,7 +11,7 @@ import {
 } from "@workspace/integrations-openai-ai-server";
 
 import {
-  MAX_REPLIES, meetingFields, meetingOpening, meetingReview, meetingRules, meetingTurn, newBoard, readBoard, readMeetingReview, readMeetingSetup,
+  endMeeting, MAX_REPLIES, meetingFields, meetingOpening, meetingReview, meetingRules, meetingTurn, newBoard, readBoard, readMeetingReview, readMeetingSetup,
   secondsIn, updateBoard, type Board, type MeetingSetup,
 } from "../lib/arena-meeting";
 import {
@@ -389,7 +389,7 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
     const phase = pitch && (pitch.phase === "questions" || (reply.floor === "questions" && reply.lines.length > 0) ? "questions" : "pitch");
     const lines = pitch?.mustBeSilent && phase === "pitch" ? [] : reply.lines;
     if (board) spoken.board = updateBoard(board, reply.item, reply.agenda);
-    const isComplete = final || (reply.done && (!pitch || turn!.phase === "questions"));
+    const isComplete = final || (reply.done && (spoken.board ? endMeeting(spoken.board) : !pitch || turn!.phase === "questions"));
 
     await db.update(arenaSessionsTable)
       .set({ messages: [...history, spoken, ...(lines.length ? [{ role: "assistant", content: asText(lines), lines }] : [])], isCompleted: isComplete })

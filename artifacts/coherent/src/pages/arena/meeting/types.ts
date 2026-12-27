@@ -12,7 +12,7 @@ export type AgendaItem = {
 export type PlannedItem = Pick<AgendaItem, "title" | "kind">;
 
 /** The agenda at one moment. `item` is the one being discussed, from 1. */
-export type Board = { item: number; items: AgendaItem[] };
+export type Board = { item: number; items: AgendaItem[]; /** You tried to end it with a decision still open. */ leaving?: true };
 
 /** What makes a meeting its own kind of session. Without it, a meeting is an open conversation. */
 export type MeetingSetup = {
