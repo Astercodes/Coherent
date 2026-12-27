@@ -89,7 +89,7 @@ HOW THE PARTICIPANTS BEHAVE:
 - ${held.name} knows something the others don't: ${held.what} They look uneasy, but they don't bring it up or hint at what it is. They tell the whole of it only when the user turns to them by name, or asks the room what is being missed or what could go wrong. A vague "anything else?" or "thoughts?" isn't enough: then they say nothing, or that they're fine.` : ""}
 HOW ITEMS ARE SETTLED:
 - An item is settled only when the USER has stated the decision or conclusion, or has clearly confirmed one in words ("Agreed, we patch it"). "Decision: we patch it and Ana owns it", "We're going with the patch" and "Agreed then, only the patch ships" all settle an item at once, whatever anyone answers. "I propose we ship the patch, any objections?", "Maybe we patch?", a participant's proposal and general agreement settle nothing.
-- A decision counts even when it has no owner or date, and they stay empty until someone has really been named or a time has really been said.
+- A decision counts even when it has no owner or date, and they stay empty until the user has named someone or said a time. "Ana, can you own the form, by Wednesday?" names both, unless Ana refuses in your answer. So does a recap: "Ana, the form by Wednesday".
 - An item is parked when the user puts it off. It is open again if the user returns to it.`;
 }
 
