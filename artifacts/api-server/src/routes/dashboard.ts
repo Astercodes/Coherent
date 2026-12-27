@@ -17,6 +17,7 @@ import {
   vaultItemsTable,
 } from "@workspace/db";
 import { loadProgress } from "../lib/progress";
+import { visitorId } from "../lib/visitor";
 import { formatMission } from "./missions";
 
 const router = Router();
@@ -31,7 +32,7 @@ const newestFirst = (a: Item, b: Item) => b.createdAt.getTime() - a.createdAt.ge
 const countWhere = (condition: ReturnType<typeof sql>) => sql<number>`count(*) filter (where ${condition})`.mapWith(Number);
 
 /** The newest things done on every screen that keeps a record. */
-async function loadActivity(): Promise<Item[]> {
+async function loadActivity(visitor: string | undefined): Promise<Item[]> {
   const [simulations, missions, arena, dissections, drills, observatory, books, goals, models] = await Promise.all([
     db
       .select({
@@ -57,7 +58,10 @@ async function loadActivity(): Promise<Item[]> {
       .innerJoin(missionsTable, eq(missionCompletionsTable.missionId, missionsTable.id))
       .orderBy(desc(missionCompletionsTable.createdAt))
       .limit(LATEST),
-    db.select().from(arenaSessionsTable).orderBy(desc(arenaSessionsTable.createdAt)).limit(LATEST),
+    db.select().from(arenaSessionsTable)
+      // What someone rehearses is theirs. Everyone else sees only that the Arena is in use.
+      .where(visitor ? eq(arenaSessionsTable.visitorId, visitor) : sql`false`)
+      .orderBy(desc(arenaSessionsTable.createdAt)).limit(LATEST),
     db
       .select({ id: dissectorAnalysesTable.id, createdAt: dissectorAnalysesTable.createdAt, text: dissectorAnalysesTable.inputText })
       .from(dissectorAnalysesTable)
@@ -222,11 +226,11 @@ async function loadUnfinished(): Promise<Item[]> {
   ].sort(newestFirst);
 }
 
-router.get("/summary", async (_req, res): Promise<void> => {
+router.get("/summary", async (req, res): Promise<void> => {
   const [progress, activity, unfinished, missions, simulations, [vault], [vaultPick], [arena], [dissector], [observatory], [library], [models], [goals]] =
     await Promise.all([
       loadProgress(),
-      loadActivity(),
+      loadActivity(visitorId(req)),
       loadUnfinished(),
       db.select().from(missionsTable).orderBy(asc(missionsTable.id)),
       db.select().from(simulationsTable).orderBy(asc(simulationsTable.id)),

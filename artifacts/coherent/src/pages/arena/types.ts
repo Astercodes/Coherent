@@ -1,7 +1,7 @@
 import type { Participant } from "./data";
 import type { Pressure, TalkMode } from "./voice/modes";
 
-export type Phase = "library" | "subscenario" | "custom" | "briefing" | "session" | "score";
+export type Phase = "library" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
 
 export type SessionConfig = {
   arenaType: string;
@@ -22,7 +22,8 @@ export type Opening = { scene: string; lines: Line[] };
 export type ParticipantEmotion = { id: string; emotion: string };
 
 export type SessionMessage =
-  | { role: "user"; content: string }
+  /** `seconds` is set when it was spoken. */
+  | { role: "user"; content: string; seconds?: number }
   | { role: "scene"; content: string }
   | { role: "line"; line: Line };
 
@@ -36,16 +37,6 @@ export type ScoreBreakdown = {
   nextFocus: string;
   /** Only when some replies were spoken. */
   delivery?: { replies: number; seconds: number; wordsPerMinute: number };
-};
-
-export type PastSession = {
-  id: number;
-  arenaType: string;
-  scenarioTitle: string;
-  isCompleted: boolean;
-  scores: ScoreBreakdown | null;
-  messageCount: number;
-  createdAt: string;
 };
 
 export type FloatingReaction = { id: string; emotion: string; participantId: string };

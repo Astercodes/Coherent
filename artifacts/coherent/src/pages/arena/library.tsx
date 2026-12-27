@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { Person, restingFace } from "@/components/practice/person";
-import { scoreColor } from "@/components/practice/ui";
 import { ARENA_CATEGORIES, type ArenaCategory, type SubScenario } from "./data";
 import { House } from "./house";
 import { roomLook } from "./look";
-import type { PastSession } from "./types";
+import type { SavedSession } from "./saved";
 
 const SCENES = ARENA_CATEGORIES.flatMap((category) => category.subScenarios.map((sub) => ({ category, sub })));
 
@@ -96,7 +95,7 @@ function Hero({ search, onSearch, onOpen }: {
 
 // ─── Rooms ────────────────────────────────────────────────────────────────────
 
-function RoomTile({ category, index, onClick }: { category: ArenaCategory; index: number; onClick: () => void }) {
+function RoomTile({ category, index, saved, onClick }: { category: ArenaCategory; index: number; saved: number; onClick: () => void }) {
   const { hue, icon: Icon } = roomLook(category.id);
   const scenes = category.subScenarios;
   return (
@@ -108,7 +107,7 @@ function RoomTile({ category, index, onClick }: { category: ArenaCategory; index
     >
       <span className="relative flex w-full items-start justify-between p-4 pb-0 md:p-5 md:pb-0">
         <Icon className="ar-tile-icon h-8 w-8" strokeWidth={1.9} aria-hidden="true" />
-        <span className="text-sm font-semibold opacity-70">{scenes.length} scenes</span>
+        <span className="text-sm font-semibold opacity-70">{scenes.length} scenes{saved > 0 && ` · ${saved} saved`}</span>
       </span>
       <span className="relative mt-4 block px-4 md:px-5">
         <span className="block text-lg font-bold leading-tight tracking-tight text-balance md:text-xl">{category.label}</span>
@@ -145,7 +144,8 @@ function CustomBanner({ onClick }: { onClick: () => void }) {
   );
 }
 
-export function ArenaLibrary({ onSelectCategory, onSelectScene, onCustom }: {
+export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom }: {
+  saved: SavedSession[];
   onSelectCategory: (cat: ArenaCategory) => void;
   onSelectScene: (cat: ArenaCategory, sub: SubScenario) => void;
   onCustom: () => void;
@@ -159,7 +159,7 @@ export function ArenaLibrary({ onSelectCategory, onSelectScene, onCustom }: {
       <Hero search={search} onSearch={setSearch} onOpen={onSelectScene} />
 
       <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} onClick={() => onSelectCategory(cat)} />)}
+        {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} saved={saved.filter((s) => s.arenaId === cat.id).length} onClick={() => onSelectCategory(cat)} />)}
       </div>
 
       {filtered.length === 0 && (
@@ -172,48 +172,5 @@ export function ArenaLibrary({ onSelectCategory, onSelectScene, onCustom }: {
 
       {!search && <CustomBanner onClick={onCustom} />}
     </div>
-  );
-}
-
-// ─── Recent sessions ──────────────────────────────────────────────────────────
-
-export function RecentSessions({ sessions }: { sessions: PastSession[] }) {
-  return (
-    <section>
-      <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Recent sessions</h2>
-      <ul className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {sessions.slice(0, 6).map((s) => {
-          const cat = ARENA_CATEGORIES.find((c) => c.label === s.arenaType || c.id === s.arenaType);
-          const { hue, icon: Icon } = roomLook(cat?.id);
-          const overall = s.scores?.overall;
-          return (
-            <li key={s.id} className="flex flex-col rounded-3xl bg-card p-5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-start gap-3">
-                  <Icon className="mt-0.5 h-6 w-6 shrink-0" style={{ color: hue }} aria-hidden="true" />
-                  <div className="min-w-0">
-                    <p className="truncate text-lg font-bold leading-tight">{s.scenarioTitle}</p>
-                    <p className="truncate text-sm text-muted-foreground">{s.arenaType}</p>
-                  </div>
-                </div>
-                {overall !== undefined && <span className="text-4xl font-bold leading-none tracking-tight">{overall}</span>}
-              </div>
-              <div className="mb-4 mt-5 flex h-10 items-end gap-1.5">
-                {s.scores ? Object.entries(s.scores.breakdown).map(([k, v]) => (
-                  <div key={k} title={`${k}: ${v}`} className="flex h-full flex-1 items-end rounded-[4px] bg-muted">
-                    <div className="w-full rounded-[4px]" style={{ height: `${v}%`, background: scoreColor(v) }} />
-                  </div>
-                )) : <p className="text-sm text-muted-foreground">Not yet scored</p>}
-              </div>
-              <p className="mt-auto flex flex-wrap gap-x-4 text-sm text-muted-foreground">
-                <span>{s.messageCount} exchanges</span>
-                <span>{new Date(s.createdAt).toLocaleDateString()}</span>
-                {s.isCompleted && <span>Scored</span>}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }

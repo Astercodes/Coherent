@@ -29,6 +29,13 @@
       "when": 1798303960731,
       "tag": "0003_mission_areas",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798330388523,
+      "tag": "0004_arena_visitor",
+      "breakpoints": true
     }
   ]
 }
