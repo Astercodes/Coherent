@@ -69,7 +69,7 @@ const QUESTIONS = 8;
 
 /** Your time to present, then how far the questions have got. */
 export function PitchClock({ seconds, minutes, questions, asked }: { seconds: number; minutes: number | null; questions: boolean; asked: number }) {
-  const limit = minutes ? minutes * 60 : null;
+  const limit = minutes ? Math.round(minutes * 60) : null;
   const used = limit ? Math.min(1, seconds / limit) : 0;
   const color = used < 0.75 ? "#22C55E" : used < 1 ? "#FFC72C" : "#FF4D2E";
   const left = limit ? limit - seconds : 0;

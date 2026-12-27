@@ -7,7 +7,7 @@ export type Deck = { name: string; slides: Slide[] };
 
 /** What makes a pitch its own kind of session. */
 export type PitchSetup = {
-  /** How long you have to present. Null for as long as you like. */
+  /** How long you have to present, such as 7.5. Null for as long as you like. */
   minutes: number | null;
   deck?: Deck;
 };

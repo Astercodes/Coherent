@@ -468,8 +468,12 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       const typed = text.trim();
       if (!typed) return;
       cutIn();
+      // Typing counts as the time it would take to say. The room is told the time with this included.
+      if (now.current.talk === "text" || now.current.talk === "listen") {
+        now.current.presented += Math.round(words(typed).length / 2.5);
+        setPresented(now.current.presented);
+      }
       remark(async () => ({ text: typed }));
-      if (now.current.talk === "text" || now.current.talk === "listen") setPresented((s) => s + Math.round(words(typed).length / 2.5));
       go("waiting");
     },
     floor, slide, goToSlide, presented, openFloor,

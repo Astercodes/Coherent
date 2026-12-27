@@ -11,7 +11,7 @@ import {
 } from "@workspace/integrations-openai-ai-server";
 
 import {
-  deckIn, MAX_SLIDES, pitchFields, pitchOpening, pitchReview, pitchRules, pitchTurn, readPitchReview, readPitchSetup, readPitchTurn,
+  deckIn, MAX_REMARKS, MAX_SLIDES, pitchFields, pitchOpening, pitchReview, pitchRules, pitchTurn, readPitchReview, readPitchSetup, readPitchTurn,
   type PitchPhase, type PitchSetup,
 } from "../lib/arena-pitch";
 import { knownVisitor, visitorId } from "../lib/visitor";
@@ -20,8 +20,6 @@ const router = Router();
 
 /** How many times the user can reply before the scene closes. */
 const MAX_EXCHANGES = 12;
-/** A pitch is told in many short remarks, and ends by its own rules. */
-const MAX_PITCH_REMARKS = 100;
 
 const EMOTIONS = ["engaged", "skeptical", "confused", "impressed", "bored", "hostile", "nodding", "neutral"];
 
@@ -263,7 +261,7 @@ router.post("/start", async (req, res): Promise<void> => {
       sessionId: session.id,
       ...finalConfig,
       opening: { scene: opening.scene, lines: opening.lines },
-      maxExchanges: pitch ? MAX_PITCH_REMARKS : MAX_EXCHANGES,
+      maxExchanges: pitch ? MAX_REMARKS : MAX_EXCHANGES,
     });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
@@ -276,7 +274,7 @@ type Said = UserMessage | { role: "line"; line: Line };
 
 /** What the visitor's browser kept, as the messages of a session. Null when it can't be read. */
 function readHistory(history: unknown, participants: Participant[]): Message[] | null {
-  if (!Array.isArray(history) || history.length > MAX_PITCH_REMARKS * 3) return null;
+  if (!Array.isArray(history) || history.length > MAX_REMARKS * 3) return null;
   const messages: Message[] = [];
   for (const said of history as Said[]) {
     if (said?.role === "user" && typeof said.content === "string") {
