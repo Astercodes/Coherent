@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import type { ArenaCategory, SubScenario } from "./data";
 import { ModePicker } from "./modes-picker";
 import { roomLook } from "./look";
+import { PitchSetupPanel } from "./pitch/setup";
+import { notReady, type MaterialControls } from "./pitch/use-material";
 import { PastSessions } from "./past";
 import { Room, sceneConfig } from "./room";
 import type { SavedSession } from "./saved";
@@ -72,12 +74,15 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onBac
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
   choices: Choices; onChoose: (choices: Choices) => void;
+  /** What you bring, in the arenas where you bring something. */
+  material?: MaterialControls;
 }) {
   const { hue } = roomLook(category.id);
+  const waiting = material && notReady(material.material);
   const scene = sceneConfig(sub.scene);
   return (
     <div style={{ "--hue": hue } as CSSProperties}>
@@ -101,9 +106,11 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{scene.label}</span>
             <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-4 w-4" />6-dimension scoring</span>
           </div>
-          <button type="button" onClick={onStart} disabled={starting} className="ar-enter group mt-8">
+          {material && <div className="mt-8"><PitchSetupPanel {...material} /></div>}
+          <button type="button" onClick={onStart} disabled={starting || Boolean(waiting)} className="ar-enter group mt-8">
             {starting
               ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>
+              : waiting ? waiting
               : <>Enter Arena <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" /></>}
           </button>
           <ModePicker value={choices} onChange={onChoose} className="mt-10" />

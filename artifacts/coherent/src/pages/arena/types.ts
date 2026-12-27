@@ -1,4 +1,5 @@
 import type { Participant } from "./data";
+import type { PitchPhase, PitchReview, PitchSetup } from "./pitch/types";
 import type { Pressure, TalkMode } from "./voice/modes";
 
 export type Phase = "library" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
@@ -12,18 +13,31 @@ export type SessionConfig = {
   customPrompt?: string;
   talk: TalkMode;
   pressure: Pressure;
+  /** Only in the pitch arena. */
+  pitch?: PitchSetup;
 };
 
 /** One character's turn to speak. */
-export type Line = { speakerId: string; name: string; action: string; style: string; text: string };
+export type Line = { speakerId: string; name: string; action: string; style: string; text: string; /** The slide it is about, from 1. */ slide?: number };
 
 export type Opening = { scene: string; lines: Line[] };
 
 export type ParticipantEmotion = { id: string; emotion: string };
 
+export type UserMessage = {
+  role: "user";
+  content: string;
+  /** Set when it was spoken. */
+  seconds?: number;
+  /** In a pitch: which part it was said in, the slide on screen, whether it answers someone who cut in, and the seconds presented by then. */
+  phase?: PitchPhase;
+  slide?: number;
+  answering?: boolean;
+  at?: number;
+};
+
 export type SessionMessage =
-  /** `seconds` is set when it was spoken. */
-  | { role: "user"; content: string; seconds?: number }
+  | UserMessage
   | { role: "scene"; content: string }
   | { role: "line"; line: Line };
 
@@ -37,6 +51,6 @@ export type ScoreBreakdown = {
   nextFocus: string;
   /** Only when some replies were spoken. */
   delivery?: { replies: number; seconds: number; wordsPerMinute: number };
-};
+} & PitchReview;
 
 export type FloatingReaction = { id: string; emotion: string; participantId: string };

@@ -5,6 +5,8 @@ const LEAD = 0.5;
 /** A pause this long means you've finished. Shorter ones are you thinking. */
 const PAUSE = 1.2;
 const LONGEST = 80;
+/** While you present, a pause is only a breath. What you say is passed on in stretches of about this long. */
+const STRETCH = 14;
 /** Less sound than this in all is a cough or a door. */
 const SHORTEST = 0.3;
 
@@ -20,6 +22,10 @@ export class Listener {
   active = false;
   /** True while a character talks. It then takes a firmer voice to be heard over them. */
   overVoices = false;
+  /** True while you present to a room that listens. */
+  presenting = false;
+  /** Passes on what you've said at the next breath, such as when the slide changes. */
+  wrapUp = false;
 
   private floor = 0.004;
   private chunks: Float32Array[] = [];
@@ -53,7 +59,7 @@ export class Listener {
 
   reset() {
     this.chunks = [];
-    this.talking = this.held = false;
+    this.talking = this.held = this.wrapUp = false;
     this.loud = this.quiet = this.total = this.length = 0;
   }
 
@@ -64,9 +70,18 @@ export class Listener {
     if (!this.active && !this.held) return;
 
     this.chunks.push(samples);
-    if (this.held) { this.length += seconds; return; }
-
     const threshold = Math.max(0.012, this.floor * 3.2) * (this.overVoices ? 2 : 1);
+
+    if (this.held) {
+      this.length += seconds;
+      this.quiet = level > threshold * 0.55 ? 0 : this.quiet + seconds;
+      if (this.presenting && ((this.quiet >= 0.5 && (this.wrapUp || this.length > STRETCH)) || this.length > LONGEST)) {
+        const recording = this.release();
+        this.hold();
+        if (recording.seconds > 1) this.on.end(recording);
+      }
+      return;
+    }
 
     if (!this.talking) {
       if (!this.overVoices) this.floor += (level - this.floor) * (level < threshold ? 0.06 : 0.008);
@@ -83,7 +98,8 @@ export class Listener {
 
     this.length += seconds;
     if (level > threshold * 0.55) { this.quiet = 0; this.total += seconds; } else this.quiet += seconds;
-    if (this.quiet < PAUSE && this.length < LONGEST) return;
+    const pause = !this.presenting ? PAUSE : this.wrapUp ? 0.4 : this.length > STRETCH ? 0.6 : 2.2;
+    if (this.quiet < pause && this.length < LONGEST) return;
 
     const enough = this.total >= SHORTEST;
     const recording = { chunks: this.chunks, rate: this.rate, seconds: Math.max(0.1, this.length - this.quiet) };

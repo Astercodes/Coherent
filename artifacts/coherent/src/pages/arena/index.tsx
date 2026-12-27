@@ -9,6 +9,7 @@ import { CustomScenarioBuilder } from "./custom";
 import { ArenaLibrary } from "./library";
 import { PastSessions, PastSessionScreen, useSavedSessions } from "./past";
 import { repliesIn, SAVED_SESSIONS, saveSession, type SavedSession } from "./saved";
+import { pitchSetup, useMaterial } from "./pitch/use-material";
 import { BriefingScreen, SubScenarioPanel } from "./scenes";
 import { ScorePanel } from "./score";
 import { sceneRequest, ServerSession } from "./server-session";
@@ -33,6 +34,7 @@ export default function Arena() {
   const [live, setLive] = useState<Live | null>(null);
   const [choices, setChoices] = useState<Choices>(savedChoices);
   const [starting, setStarting] = useState(false);
+  const material = useMaterial();
   /** The past session you're looking at, and the step you opened it from. */
   const [opened, setOpened] = useState<{ key: string; from: Phase } | null>(null);
   const saved = useSavedSessions();
@@ -85,12 +87,13 @@ export default function Arena() {
     const config = { ...session.config, talk: choices.talk };
     // If you left before they answered, what you said goes back in the box.
     const last = session.messages.at(-1);
-    const unanswered = last?.role === "user";
+    // Nobody answers while you present, so that part stays as it is.
+    const unanswered = last?.role === "user" && (last.phase !== "pitch" || last.answering);
     setCurrent({ ...session, config });
     setLive({
       server: new ServerSession(null, config),
       opening: null,
-      from: { messages: unanswered ? session.messages.slice(0, -1) : session.messages, elapsed: session.elapsed, draft: unanswered ? last.content : "" },
+      from: { messages: unanswered ? session.messages.slice(0, -1) : session.messages, elapsed: session.elapsed, draft: last && unanswered ? last.content : "" },
     });
     setPhase("session");
   };
@@ -211,6 +214,7 @@ export default function Arena() {
           starting={starting}
           choices={choices}
           onChoose={choose}
+          material={selectedCategory.id === "pitch" ? material : undefined}
           onBack={() => setPhase("subscenario")}
           onStart={() => void startSession(selectedCategory.id, {
             arenaType: selectedCategory.label,
@@ -218,6 +222,7 @@ export default function Arena() {
             scenarioContext: selectedSub.systemPromptHint,
             scene: selectedSub.scene,
             participants: selectedSub.participants,
+            ...(selectedCategory.id === "pitch" && { pitch: pitchSetup(material.material) }),
           })}
         />
       );

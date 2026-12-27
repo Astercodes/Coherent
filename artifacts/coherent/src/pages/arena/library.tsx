@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { Person, restingFace } from "@/components/practice/person";
-import { ARENA_CATEGORIES, type ArenaCategory, type SubScenario } from "./data";
+import { ARENA_CATEGORIES, ROOM_COUNT, ROOM_GROUPS, type ArenaCategory, type SubScenario } from "./data";
 import { House } from "./house";
 import { roomLook } from "./look";
 import type { SavedSession } from "./saved";
@@ -11,6 +11,7 @@ const SCENES = ARENA_CATEGORIES.flatMap((category) => category.subScenarios.map(
 const matches = (c: ArenaCategory, search: string) =>
   search === "" ||
   c.label.toLowerCase().includes(search.toLowerCase()) ||
+  c.subScenarios.some((s) => s.label.toLowerCase().includes(search.toLowerCase())) ||
   c.description.toLowerCase().includes(search.toLowerCase());
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
@@ -38,7 +39,7 @@ function SceneFinder({ search, onOpen }: { search: string; onOpen: (category: Ar
 
   return (
     <div className="mx-auto w-full max-w-2xl" onPointerLeave={(e) => { if (e.pointerType === "mouse") setHeld(false); }}>
-      <House rows={4} seats={seats}>
+      <House rows={6} seats={seats}>
         <button type="button" onClick={() => onOpen(category, sub)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)} className="group flex w-full flex-col items-center rounded-2xl px-1 pb-1 text-[#0D0D0D]">
           <span key={sub.id} className="ar-rise flex w-full flex-col items-center">
             <span className="flex justify-center -space-x-1.5">
@@ -67,14 +68,14 @@ function Hero({ search, onSearch, onOpen }: {
           <h1 className="ar-title font-bold tracking-tight">Arena</h1>
           <div className="mt-5 xl:mt-10">
             <p className="max-w-md text-lg font-semibold leading-snug text-pretty">
-              25 rooms with people who push back: panels, courtrooms, investor pitches. Talk to them out loud, hear them answer, and get scored on six skills.
+              {ROOM_COUNT} rooms with people who push back: panels, courtrooms, investor pitches. Talk to them out loud, hear them answer, and get scored on six skills.
             </p>
             <div className="relative mt-6 max-w-md">
               <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="search"
                 aria-label="Search arenas"
-                placeholder="Search 25 arenas"
+                placeholder={`Search ${ROOM_COUNT} arenas`}
                 value={search}
                 onChange={(e) => onSearch(e.target.value)}
                 className="h-14 w-full rounded-full bg-white pl-13 pr-14 text-base font-semibold text-[#0D0D0D] outline-none placeholder:text-[#0D0D0D]/60 focus-visible:ring-4 focus-visible:ring-[#0D0D0D]"
@@ -151,12 +152,22 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom 
   onCustom: () => void;
 }) {
   const [search, setSearch] = useState("");
+  const [group, setGroup] = useState("all");
+  const shown = search ? null : ROOM_GROUPS.find((g) => g.id === group);
   const filtered = ARENA_CATEGORIES.filter((c) => matches(c, search));
-  const regularArenas = filtered.filter((c) => c.id !== "custom");
+  const regularArenas = filtered.filter((c) => c.id !== "custom" && (!shown || shown.rooms.includes(c.id)));
 
   return (
     <div className="space-y-4">
       <Hero search={search} onSearch={setSearch} onOpen={onSelectScene} />
+
+      {!search && (
+        <div className="ar-groups" role="radiogroup" aria-label="Kind of room">
+          {[{ id: "all", label: "All", rooms: { length: ROOM_COUNT } }, ...ROOM_GROUPS].map(({ id, label, rooms }) => (
+            <button key={id} type="button" role="radio" aria-checked={group === id} onClick={() => setGroup(id)}>{label} <span>{rooms.length}</span></button>
+          ))}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} saved={saved.filter((s) => s.arenaId === cat.id).length} onClick={() => onSelectCategory(cat)} />)}

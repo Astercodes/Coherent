@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Check, RotateCcw, TriangleAlert } from "l
 import { Person, type EmotionState } from "@/components/practice/person";
 import { scoreColor, useCountUp } from "@/components/practice/ui";
 import { House } from "./house";
+import { PanelVerdicts, SlideNotes } from "./pitch/review";
 import type { ScoreBreakdown, SessionConfig } from "./types";
 
 const SCORE_LABELS: Record<string, string> = {
@@ -88,7 +89,11 @@ export function ScorePanel({ scores, config, again = "Try another arena", busy =
         </dl>
       </section>
 
+      {scores.panel && scores.panel.length > 0 && <PanelVerdicts panel={scores.panel} pitch={scores.pitch} config={config} />}
+
       {scores.delivery && <Delivery {...scores.delivery} />}
+
+      {scores.slides && scores.slides.length > 0 && config.pitch?.deck && <SlideNotes notes={scores.slides} deck={config.pitch.deck} />}
 
       <div className="grid gap-4 md:grid-cols-2">
         {[

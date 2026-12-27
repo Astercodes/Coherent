@@ -26,7 +26,7 @@ export function House({ seats, rows, className, children }: { seats: Seat[]; row
           const y = HEIGHT - 8 - Math.sin(angle) * radius;
           return (
             <g key={key} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} onPointerEnter={onHover} onClick={onPick} className={onPick && "cursor-pointer"}>
-              {onPick && <circle r={13 + row * 2} fill="transparent" />}
+              {onPick && <circle r={Math.max(9, ((Math.PI * radius) / columns) * 0.6)} fill="transparent" />}
               <circle
                 r={((Math.PI * radius) / columns) * 0.36}
                 fill={fill}

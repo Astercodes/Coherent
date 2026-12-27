@@ -8,6 +8,7 @@ export function Said({ message, config, speaking = false }: { message: SessionMe
   if (message.role === "user") {
     return (
       <div className="ar-say-me ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-primary px-5 py-3 text-base font-semibold leading-snug text-[#0D0D0D]">
+        {message.slide !== undefined && <span className="mb-0.5 block text-sm font-bold opacity-65">Slide {message.slide}</span>}
         {message.content}
       </div>
     );
@@ -18,7 +19,7 @@ export function Said({ message, config, speaking = false }: { message: SessionMe
     <div className="ar-say flex gap-3">
       <Person color={config.participants[seat]?.color ?? "#FFC72C"} index={Math.max(0, seat)} speaking={speaking} className="mt-0.5 h-10 w-10" />
       <div className="min-w-0 flex-1">
-        <p className="pb-1 text-sm leading-snug text-muted-foreground"><b className="font-bold text-foreground">{line.name}</b> <i>{line.action}</i></p>
+        <p className="pb-1 text-sm leading-snug text-muted-foreground"><b className="font-bold text-foreground">{line.name}</b> <i>{line.action}</i>{line.slide !== undefined && <span className="ml-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-[13px] font-bold text-foreground">Slide {line.slide}</span>}</p>
         <p className="whitespace-pre-wrap break-words text-[17px] leading-relaxed">{line.text}</p>
       </div>
     </div>
