@@ -422,7 +422,7 @@ Report only what is there. If something can't be read, say so.`,
           ]),
         },
       ],
-    }, { timeout: 45_000 });
+    }, { timeout: 25_000 });
     const read = JSON.parse(completion.choices[0]?.message?.content?.match(/\{[\s\S]*\}/)?.[0] ?? "") as { slides?: Record<string, unknown>[] };
     res.json({
       slides: (Array.isArray(read.slides) ? read.slides : []).flatMap((s) =>
@@ -494,7 +494,7 @@ Be honest. Base on actual message quality. Return ONLY valid JSON.`;
       max_completion_tokens: isPitch ? 2400 : 900,
       response_format: { type: "json_object" },
       messages: [{ role: "user", content: scoringPrompt }],
-    }, { timeout: 45_000 });
+    }, { timeout: 25_000 });
     const raw = completion.choices[0]?.message?.content ?? "";
     const jsonMatch = raw.match(/\{[\s\S]*\}/);
     const scores = jsonMatch ? JSON.parse(jsonMatch[0]) as Record<string, unknown> : null;
