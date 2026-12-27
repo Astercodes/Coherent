@@ -88,17 +88,17 @@ HOW THE PARTICIPANTS BEHAVE:
 - They take on a task when the user asks them by name and it is reasonable. If the deadline isn't, they say what is.${held ? `
 - ${held.name} knows something the others don't: ${held.what} They look uneasy, but they don't bring it up or hint at what it is. They tell the whole of it only when the user turns to them by name, or asks the room what is being missed or what could go wrong. A vague "anything else?" or "thoughts?" isn't enough: then they say nothing, or that they're fine.` : ""}
 HOW ITEMS ARE SETTLED:
-- An item is settled only when the USER has stated the decision or conclusion, or has clearly confirmed one in words ("Agreed, we patch it"). A participant's proposal, a question or general agreement settles nothing.
+- An item is settled only when the USER has stated the decision or conclusion, or has clearly confirmed one in words ("Agreed, we patch it"). "Decision: we patch it and Ana owns it", "We're going with the patch" and "Agreed then, only the patch ships" all settle an item at once, whatever anyone answers. "I propose we ship the patch, any objections?", "Maybe we patch?", a participant's proposal and general agreement settle nothing.
 - A decision counts even when it has no owner or date, and they stay empty until someone has really been named or a time has really been said.
 - An item is parked when the user puts it off. It is open again if the user returns to it.`;
 }
 
 export const meetingOpening = "(The user comes in to chair the meeting. Set the scene with everyone already seated and some tension in the air. Then one participant says one or two short sentences that hand the start to the user, such as asking where they want to begin. Don't argue about any item yet.)";
 
-/** The fields a meeting adds to the JSON answer. */
-export const meetingFields = `,
+/** The fields a meeting adds to the JSON answer. They come first, so the agenda is settled before anyone answers. */
+export const meetingFields = `
   "item": the number of the agenda item the user has the meeting on now,
-  "agenda": [{ "item": 1, "status": "settled|parked|open", "outcome": "the decision or conclusion as the user put it, at most 20 words", "owner": "exact participant name, You for the user, or an empty string", "due": "the time that was agreed, or an empty string" }]. Only items the user's latest message changed, also when it added an owner or a date to a settled one. Usually an empty array`;
+  "agenda": [{ "item": 1, "words": "the user's words that did it, quoted", "status": "settled|parked|open", "outcome": "the decision or conclusion as the user put it, at most 20 words", "owner": "exact participant name, You for the user, or an empty string", "due": "the time that was agreed, or an empty string" }]. Read the user's latest message against every item. List each one it settled, parked or reopened, or gave an owner or a date, also when the message then goes on to something else. Also list an item the user settled earlier if the agenda in the note still shows it open. Otherwise an empty array,`;
 
 type Said = { role: string; at?: number; lines?: { name: string }[] };
 
@@ -134,7 +134,7 @@ export function meetingTurn({ minutes }: MeetingSetup, board: Board, elapsed: nu
   const state = `The agenda now: ${board.items.map((i, n) => `${n + 1} is ${i.status}${i.status === "settled" ? ` (${i.outcome}; owner: ${i.owner ?? "nobody"}; by: ${i.due ?? "no date"})` : ""}`).join(". ")}. Item ${board.item} was being discussed. `;
   const time = limit === null ? "" : `${clock(elapsed)} of ${clock(limit)} used. `;
   // What the user just said can still settle something, so the agenda is updated in every case.
-  const update = "Still report in \"agenda\" whatever the user's message settled, parked or assigned.";
+  const update = "Fill in \"agenda\" first, with whatever the user's message settled, parked or assigned. What the participants say then fits it.";
 
   if (closing) {
     return { closing, note: `${state}The meeting is over, and that was the user's last word. One participant answers in one sentence that shows whether they know what happens next. Set done to true. ${update}` };
