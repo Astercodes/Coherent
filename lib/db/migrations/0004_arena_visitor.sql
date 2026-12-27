@@ -1,0 +1,1 @@
+ALTER TABLE "arena_sessions" ADD COLUMN "visitor_id" text;

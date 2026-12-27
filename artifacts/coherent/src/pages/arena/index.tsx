@@ -1,91 +1,141 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { X } from "lucide-react";
-import { apiFetch } from "@/lib/api";
+import { toast } from "@/hooks/use-toast";
+import { postJson } from "@/lib/api";
 import "./arena.css";
-import type { ArenaCategory, Participant, SubScenario } from "./data";
+import type { ArenaCategory, SubScenario } from "./data";
 import { CustomScenarioBuilder } from "./custom";
-import { ArenaLibrary, RecentSessions } from "./library";
+import { ArenaLibrary } from "./library";
+import { PastSessions, PastSessionScreen, useSavedSessions } from "./past";
+import { repliesIn, SAVED_SESSIONS, saveSession, type SavedSession } from "./saved";
 import { BriefingScreen, SubScenarioPanel } from "./scenes";
 import { ScorePanel } from "./score";
-import { ArenaSession } from "./session";
-import type { Opening, PastSession, Phase, ScoreBreakdown, SessionConfig } from "./types";
+import { sceneRequest, ServerSession } from "./server-session";
+import { ArenaSession, type SessionProgress } from "./session";
+import { Transcript } from "./transcript";
+import type { Opening, Phase, ScoreBreakdown, SessionConfig, SessionMessage } from "./types";
 import { unlockAudio } from "./voice/context";
 import { closeMic, openMic } from "./voice/mic";
 import { saveChoices, savedChoices, type Choices } from "./voice/modes";
+
+/** What a conversation needs while it is running, on top of what is saved. */
+type Live = { server: ServerSession; opening: Opening | null; from: { messages: SessionMessage[]; elapsed: number; draft: string } };
+
+const newKey = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
 export default function Arena() {
   const [phase, setPhase] = useState<Phase>("library");
   const [selectedCategory, setSelectedCategory] = useState<ArenaCategory | null>(null);
   const [selectedSub, setSelectedSub] = useState<SubScenario | null>(null);
-  const [sessionId, setSessionId] = useState<number | null>(null);
-  const [sessionConfig, setSessionConfig] = useState<SessionConfig | null>(null);
-  const [opening, setOpening] = useState<Opening | null>(null);
-  const [maxExchanges, setMaxExchanges] = useState(12);
+  /** The conversation you're in, or the last one you had. */
+  const [current, setCurrent] = useState<SavedSession | null>(null);
+  const [live, setLive] = useState<Live | null>(null);
   const [choices, setChoices] = useState<Choices>(savedChoices);
-  const [scores, setScores] = useState<ScoreBreakdown | null>(null);
   const [starting, setStarting] = useState(false);
+  /** The past session you're looking at, and the step you opened it from. */
+  const [opened, setOpened] = useState<{ key: string; from: Phase } | null>(null);
+  const saved = useSavedSessions();
+  const reviewed = saved.find((s) => s.key === opened?.key);
   const qc = useQueryClient();
-
-  const { data: pastSessions = [] } = useQuery<PastSession[]>({
-    queryKey: ["arena-sessions"],
-    queryFn: async () => { const r = await apiFetch("/api/arena/sessions"); return r.json() as Promise<PastSession[]>; },
-  });
 
   const choose = (next: Choices) => { setChoices(next); saveChoices(next); };
 
-  const startSession = async (scene: Omit<SessionConfig, keyof Choices>) => {
-    const config: SessionConfig = { ...scene, ...choices };
-    // Sound and the microphone need the tap that brought you here. A refusal is handled inside.
+  const warned = useRef(false);
+  const keep = useCallback(async (session: SavedSession) => {
+    try {
+      await saveSession(session);
+      await qc.invalidateQueries({ queryKey: SAVED_SESSIONS });
+    } catch {
+      if (warned.current) return;
+      warned.current = true;
+      toast({ variant: "destructive", title: "This session won't be saved", description: "Your browser isn't letting Coherent keep anything. Private windows often don't." });
+    }
+  }, [qc]);
+
+  // Sound and the microphone need the tap that brought you here. A refusal is handled inside.
+  const openSound = () => {
     unlockAudio();
     if (choices.talk === "live") openMic().catch(() => {});
+  };
+
+  const startSession = async (arenaId: string, scene: Omit<SessionConfig, keyof Choices>, pressure = choices.pressure) => {
+    openSound();
     setStarting(true);
     let entered = false;
     try {
-      const body: Record<string, unknown> = {
-        arenaType: config.arenaType,
-        subScenario: config.subScenario,
-        scenarioContext: config.scenarioContext,
-        scene: config.scene,
-        participants: config.participants,
-        pressure: config.pressure,
-      };
-      if (config.customPrompt) body.customPrompt = config.customPrompt;
-
-      const r = await apiFetch("/api/arena/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      if (r.ok) {
-        const data = await r.json() as { sessionId: number; opening: Opening; maxExchanges: number; scene?: string; participants?: Participant[] };
-        setSessionId(data.sessionId);
-        const finalConfig: SessionConfig = {
-          ...config,
-          scene: data.scene ?? config.scene,
-          participants: data.participants ?? config.participants,
-        };
-        setSessionConfig(finalConfig);
-        setOpening(data.opening);
-        setMaxExchanges(data.maxExchanges);
-        entered = true;
-        setPhase("session");
-        void qc.invalidateQueries({ queryKey: ["arena-sessions"] });
-      }
-    } finally {
+      const config: SessionConfig = { ...scene, talk: choices.talk, pressure };
+      const response = await postJson("/api/arena/start", sceneRequest(config));
+      const { sessionId, opening, maxExchanges, ...made } = await response.json() as
+        Pick<SessionConfig, "arenaType" | "subScenario" | "scenarioContext" | "scene" | "participants"> & { sessionId: number; opening: Opening; maxExchanges: number };
+      const played = { ...config, ...made };
+      const now = Date.now();
+      setCurrent({ key: newKey(), arenaId, config: played, messages: [], maxExchanges, elapsed: 0, ended: false, scores: null, startedAt: now, updatedAt: now });
+      setLive({ server: new ServerSession(sessionId, played), opening, from: { messages: [], elapsed: 0, draft: "" } });
+      entered = true;
+      setPhase("session");
+    } catch { /* Already in a toast. */ } finally {
       setStarting(false);
       if (!entered) closeMic();
     }
+  };
+
+  const continueSession = (session: SavedSession) => {
+    openSound();
+    const config = { ...session.config, talk: choices.talk };
+    // If you left before they answered, what you said goes back in the box.
+    const last = session.messages.at(-1);
+    const unanswered = last?.role === "user";
+    setCurrent({ ...session, config });
+    setLive({
+      server: new ServerSession(null, config),
+      opening: null,
+      from: { messages: unanswered ? session.messages.slice(0, -1) : session.messages, elapsed: session.elapsed, draft: unanswered ? last.content : "" },
+    });
+    setPhase("session");
+  };
+
+  const latest = useRef(current);
+  latest.current = current;
+  const onProgress = useCallback(({ messages, elapsed, ended }: SessionProgress) => {
+    const before = latest.current;
+    // Nothing is worth keeping until you've said something.
+    if (!before || !repliesIn(messages) || (messages.length <= before.messages.length && ended === before.ended)) return;
+    const next = { ...before, messages, elapsed, ended, updatedAt: Date.now() };
+    latest.current = next;
+    setCurrent(next);
+    void keep(next);
+  }, [keep]);
+
+  const finishWith = (session: SavedSession, scores: ScoreBreakdown) => {
+    const next = { ...session, scores };
+    void keep(next);
+    return next;
+  };
+
+  const scoreSaved = async (session: SavedSession) => {
+    const response = await new ServerSession(null, session.config).post("score", session.messages);
+    const { scores } = await response.json() as { scores: ScoreBreakdown };
+    finishWith(session, scores);
   };
 
   const reset = () => {
     setPhase("library");
     setSelectedCategory(null);
     setSelectedSub(null);
-    setSessionId(null);
-    setSessionConfig(null);
-    setOpening(null);
-    setScores(null);
+    setCurrent(null);
+    setLive(null);
+    setOpened(null);
+  };
+
+  const exit = () => {
+    if (current?.messages.length) toast({ title: "Session saved", description: "Find it under Recent sessions, or in its arena, to carry on." });
+    reset();
+  };
+
+  const openSaved = (session: SavedSession) => {
+    setOpened({ key: session.key, from: phase });
+    setPhase("review");
   };
 
   const openScene = useCallback((cat: ArenaCategory, sub: SubScenario) => {
@@ -105,31 +155,52 @@ export default function Arena() {
   }, [phase]);
 
   const step = () => {
-    if (phase === "session" && sessionId && sessionConfig && opening) {
+    if (phase === "session" && current && live) {
+      const { config } = current;
       return (
         <>
           <header className="mb-3 flex items-center justify-between gap-4 md:mb-4">
             <div className="min-w-0">
-              <h1 className="truncate text-2xl font-bold leading-tight tracking-tight md:text-3xl">{sessionConfig.subScenario || sessionConfig.arenaType}</h1>
-              <p className="truncate text-sm first-letter:uppercase text-muted-foreground md:text-[15px]">{sessionConfig.arenaType} · Stay in character. You are being evaluated.</p>
+              <h1 className="truncate text-2xl font-bold leading-tight tracking-tight md:text-3xl">{config.subScenario || config.arenaType}</h1>
+              <p className="truncate text-sm first-letter:uppercase text-muted-foreground md:text-[15px]">{config.arenaType} · Stay in character. You are being evaluated.</p>
             </div>
-            <button type="button" onClick={reset} aria-label="Exit Arena" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-card px-3.5 font-semibold transition-colors duration-200 hover:bg-muted md:px-5">
+            <button type="button" onClick={exit} aria-label="Exit Arena" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-card px-3.5 font-semibold transition-colors duration-200 hover:bg-muted md:px-5">
               <X className="h-5 w-5" /> <span className="hidden md:inline">Exit Arena</span>
             </button>
           </header>
           <ArenaSession
-            sessionId={sessionId}
-            config={sessionConfig}
-            opening={opening}
-            maxExchanges={maxExchanges}
-            onComplete={s => { setScores(s); setPhase("score"); }}
+            {...live}
+            config={config}
+            maxExchanges={current.maxExchanges}
+            onProgress={onProgress}
+            onComplete={(scores) => { setCurrent(finishWith(latest.current ?? current, scores)); setPhase("score"); }}
           />
         </>
       );
     }
 
-    if (phase === "score" && scores && sessionConfig) {
-      return <ScorePanel scores={scores} config={sessionConfig} onRestart={reset} />;
+    if (phase === "score" && current?.scores) {
+      return (
+        <div className="space-y-4">
+          <ScorePanel scores={current.scores} config={current.config} onRestart={reset} />
+          <Transcript messages={current.messages} config={current.config} />
+        </div>
+      );
+    }
+
+    if (phase === "review" && reviewed && opened) {
+      return (
+        <PastSessionScreen
+          key={reviewed.key}
+          session={reviewed}
+          backTo={opened.from === "subscenario" && selectedCategory ? selectedCategory.label : opened.from === "custom" ? "Design your scenario" : "All rooms"}
+          starting={starting}
+          onBack={() => { setPhase(opened.from); setOpened(null); }}
+          onContinue={() => continueSession(reviewed)}
+          onScore={() => scoreSaved(reviewed)}
+          onAgain={() => void startSession(reviewed.arenaId, reviewed.config, reviewed.config.pressure)}
+        />
+      );
     }
 
     if (phase === "briefing" && selectedSub && selectedCategory) {
@@ -141,7 +212,7 @@ export default function Arena() {
           choices={choices}
           onChoose={choose}
           onBack={() => setPhase("subscenario")}
-          onStart={() => void startSession({
+          onStart={() => void startSession(selectedCategory.id, {
             arenaType: selectedCategory.label,
             subScenario: selectedSub.label,
             scenarioContext: selectedSub.systemPromptHint,
@@ -156,6 +227,8 @@ export default function Arena() {
       return (
         <SubScenarioPanel
           category={selectedCategory}
+          saved={saved.filter((s) => s.arenaId === selectedCategory.id)}
+          onOpenSaved={openSaved}
           onBack={() => { setPhase("library"); setSelectedCategory(null); }}
           onSelect={sub => { setSelectedSub(sub); setPhase("briefing"); }}
         />
@@ -165,11 +238,13 @@ export default function Arena() {
     if (phase === "custom") {
       return (
         <CustomScenarioBuilder
+          saved={saved.filter((s) => s.arenaId === "custom")}
+          onOpenSaved={openSaved}
           starting={starting}
           choices={choices}
           onChoose={choose}
           onBack={() => setPhase("library")}
-          onStart={cfg => void startSession({
+          onStart={cfg => void startSession("custom", {
             arenaType: cfg.arenaType ?? "Custom",
             subScenario: cfg.subScenario ?? "Custom",
             scenarioContext: cfg.scenarioContext ?? "",
@@ -184,11 +259,12 @@ export default function Arena() {
     return (
       <div className="space-y-14">
         <ArenaLibrary
+          saved={saved}
           onSelectCategory={cat => { setSelectedCategory(cat); setPhase("subscenario"); }}
           onSelectScene={openScene}
           onCustom={() => setPhase("custom")}
         />
-        {pastSessions.length > 0 && <RecentSessions sessions={pastSessions} />}
+        <PastSessions title="Recent sessions" sessions={saved} onOpen={openSaved} />
       </div>
     );
   };

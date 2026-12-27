@@ -38,4 +38,5 @@ pnpm dev               # http://localhost:5173
 ## Good to know
 
 - One deployment is one workspace. Everyone who can open it shares the same Vault, goals and scores.
+- Arena sessions are the exception. Each visitor's are kept in their own browser, so they are private and outlast the server, but don't follow anyone to another device.
 - Uploads are kept in the database, up to 25 MB each.

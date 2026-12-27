@@ -2,6 +2,8 @@ import { pgTable, serial, text, boolean, timestamp, jsonb } from "drizzle-orm/pg
 
 export const arenaSessionsTable = pgTable("arena_sessions", {
   id:              serial("id").primaryKey(),
+  /** From the visitor's cookie. Only they can carry the conversation on. */
+  visitorId:       text("visitor_id"),
   arenaType:       text("arena_type").notNull(),
   scenarioTitle:   text("scenario_title").notNull(),
   scenarioContext: text("scenario_context").notNull().default(""),

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@/hooks/use-toast";
-import { apiFetch, blobToBase64, postJson } from "@/lib/api";
+import { blobToBase64, postJson } from "@/lib/api";
 import type { EmotionState } from "../data";
+import type { ServerSession } from "../server-session";
 import type { FloatingReaction, Line, Opening, ParticipantEmotion, SessionConfig, SessionMessage } from "../types";
 import { castVoices } from "./cast";
 import { Listener, type Recording } from "./listener";
@@ -24,16 +25,20 @@ function isEcho(heard: string, line: string) {
   return got.length > 2 && got.filter((w) => said.has(w)).length / got.length >= 0.75;
 }
 
-export function useConversation({ sessionId, config, opening, talk: firstTalk }: {
-  sessionId: number; config: SessionConfig; opening: Opening; talk: TalkMode;
+export function useConversation({ server, config, opening, past, talk: firstTalk }: {
+  server: ServerSession; config: SessionConfig; talk: TalkMode;
+  /** Null when you carry on from `past`. */
+  opening: Opening | null; past: SessionMessage[];
 }) {
   const [talk, setTalk] = useState(firstTalk);
   const [stage, setStage] = useState<Stage>("waiting");
-  const [messages, setMessages] = useState<SessionMessage[]>(opening.scene ? [{ role: "scene", content: opening.scene }] : []);
+  const [messages, setMessages] = useState<SessionMessage[]>(opening?.scene ? [{ role: "scene", content: opening.scene }] : past);
   const [speaker, setSpeaker] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);
   const [micOn, setMicOn] = useState(false);
   const [done, setDone] = useState(false);
+  /** They closed the scene, rather than you leaving it early. */
+  const [ended, setEnded] = useState(false);
   const [emotions, setEmotions] = useState<Record<string, EmotionState>>({});
   const [pulsingId, setPulsingId] = useState<string | null>(null);
   const [floating, setFloating] = useState<FloatingReaction[]>([]);
@@ -47,8 +52,8 @@ export function useConversation({ sessionId, config, opening, talk: firstTalk }:
   const turn = useRef<Line[]>([]);
   const gone = useRef(false);
   // The microphone and the player call back later, when these may have changed.
-  const now = useRef({ talk, stage, done, muted });
-  now.current = { talk, stage, done, muted };
+  const now = useRef({ talk, stage, done, ended, muted, messages });
+  now.current = { talk, stage, done, ended, muted, messages };
   const go = useCallback((next: Stage) => { now.current.stage = next; setStage(next); }, []);
 
   const show = useCallback((line: Line) => setMessages((all) => [...all, { role: "line", line }]), []);
@@ -94,14 +99,16 @@ export function useConversation({ sessionId, config, opening, talk: firstTalk }:
     const message = text.trim();
     if (!message || now.current.done || now.current.stage === "thinking") return;
     const heardLines = cutIn();
+    const before = now.current.messages;
     go("thinking");
-    setMessages((all) => [...all, { role: "user", content: message }]);
+    setMessages((all) => [...all, { role: "user", content: message, seconds }]);
     try {
-      const response = await postJson(`/api/arena/${sessionId}/respond`, {
+      const response = await server.post("respond", before, {
         userMessage: message, participants: config.participants, seconds, heardLines,
       });
       const data = (await response.json()) as { lines: Line[]; reactions: ParticipantEmotion[]; isComplete: boolean };
       if (gone.current || now.current.done) return;
+      if (data.isComplete) setEnded(true);
       react(data.reactions);
       void present(data.lines, data.isComplete);
     } catch {
@@ -111,7 +118,7 @@ export function useConversation({ sessionId, config, opening, talk: firstTalk }:
       setUnsent(message);
       go("waiting");
     }
-  }, [config.participants, cutIn, go, present, react, sessionId]);
+  }, [config.participants, cutIn, go, present, react, server]);
 
   /** Lets them carry on after a noise, or their own echo, stopped them. */
   const carryOn = useCallback(() => {
@@ -219,6 +226,7 @@ export function useConversation({ sessionId, config, opening, talk: firstTalk }:
       turn.current = [];
       rest.forEach(show);
       setSpeaker(null);
+      if (now.current.ended) setDone(true);
       go("waiting");
     }
   }, [carryOn, go, hangUp, performer, show]);
@@ -230,6 +238,7 @@ export function useConversation({ sessionId, config, opening, talk: firstTalk }:
     turn.current = [];
     rest.forEach(show);
     setSpeaker(null);
+    if (now.current.ended) setDone(true);
     go("waiting");
   }, [go, performer, show]);
 
@@ -238,7 +247,7 @@ export function useConversation({ sessionId, config, opening, talk: firstTalk }:
   // ── The opening ──
   useEffect(() => {
     gone.current = false;
-    void present(opening.lines, false);
+    if (opening) void present(opening.lines, false);
     return () => {
       gone.current = true;
       performer.stop();
@@ -247,11 +256,9 @@ export function useConversation({ sessionId, config, opening, talk: firstTalk }:
   }, [opening, performer, present]);
 
   return {
-    talk, changeTalk, stage, messages, speaker, muted, micOn, done, emotions, pulsingId, floating,
+    talk, changeTalk, stage, messages, speaker, muted, micOn, done, ended, emotions, pulsingId, floating,
     unsent, clearUnsent, meter, say, tapMic, skip,
     /** Ends the scene early, to be scored on what has been said. */
     finish: () => { performer.stop(); turn.current = []; setSpeaker(null); hangUp(); setDone(true); go("waiting"); },
   };
 }
-
-export const requestScore = (sessionId: number) => apiFetch(`/api/arena/${sessionId}/score`, { method: "POST" });

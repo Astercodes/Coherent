@@ -1,7 +1,7 @@
-import { Router } from "express";
+import { Router, type Request } from "express";
 import { db } from "@workspace/db";
 import { arenaSessionsTable } from "@workspace/db";
-import { eq, desc } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import {
   AiNotConfiguredError,
   characterSpeech,
@@ -9,6 +9,8 @@ import {
   speechToText,
   SPEECH_STYLES,
 } from "@workspace/integrations-openai-ai-server";
+
+import { knownVisitor, visitorId } from "../lib/visitor";
 
 const router = Router();
 
@@ -187,20 +189,33 @@ Return ONLY valid JSON.`;
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 
+type SceneRequest = {
+  arenaType: string;
+  subScenario: string;
+  scenarioContext?: string;
+  scene?: string;
+  participants?: Participant[];
+  customPrompt?: string;
+  pressure?: string;
+};
+
+/** The visitor's own session. Anyone else's might as well not exist. */
+async function findSession(req: Request) {
+  const id = Number(req.params.id);
+  const visitor = visitorId(req);
+  if (!Number.isInteger(id) || !visitor) return undefined;
+  const [session] = await db.select().from(arenaSessionsTable)
+    .where(and(eq(arenaSessionsTable.id, id), eq(arenaSessionsTable.visitorId, visitor))).limit(1);
+  return session;
+}
+
 router.post("/start", async (req, res): Promise<void> => {
-  const { arenaType, subScenario, scenarioContext, scene, participants, customPrompt, pressure = "realistic" } = req.body as {
-    arenaType: string;
-    subScenario: string;
-    scenarioContext?: string;
-    scene?: string;
-    participants?: Participant[];
-    customPrompt?: string;
-    pressure?: string;
-  };
+  const { arenaType, subScenario, scenarioContext, scene, participants, customPrompt, pressure = "realistic" } = req.body as SceneRequest;
 
   let finalConfig = { arenaType, subScenario, scenarioContext: scenarioContext ?? "", scene: scene ?? "office", participants: participants ?? [] };
 
-  if (customPrompt) {
+  // Running a scenario again keeps the people it was given the first time.
+  if (customPrompt && !finalConfig.participants.length) {
     finalConfig = { ...(await generateCustomConfig(customPrompt)), };
   }
 
@@ -217,6 +232,7 @@ router.post("/start", async (req, res): Promise<void> => {
     const messages: Message[] = [{ role: "assistant", content: asText(opening.lines), lines: opening.lines }];
 
     const [session] = await db.insert(arenaSessionsTable).values({
+      visitorId: knownVisitor(req, res),
       arenaType: finalConfig.arenaType,
       scenarioTitle: finalConfig.subScenario || finalConfig.arenaType,
       scenarioContext: systemPrompt,
@@ -236,9 +252,50 @@ router.post("/start", async (req, res): Promise<void> => {
   }
 });
 
+type Said = { role: "user"; content: string; seconds?: number } | { role: "line"; line: Line };
+
+/** What the visitor's browser kept, as the messages of a session. Null when it can't be read. */
+function readHistory(history: unknown, participants: Participant[]): Message[] | null {
+  if (!Array.isArray(history) || history.length > MAX_EXCHANGES * 4) return null;
+  const messages: Message[] = [];
+  for (const said of history as Said[]) {
+    if (said?.role === "user" && typeof said.content === "string") {
+      messages.push({ role: "user", content: said.content, ...(typeof said.seconds === "number" && said.seconds > 0 && { seconds: said.seconds }) });
+    } else if (said?.role === "line" && typeof said.line?.text === "string" && participants.some((p) => p.id === said.line.speakerId)) {
+      const { speakerId, name, action, style, text } = said.line;
+      const line = { speakerId, name, action, style, text };
+      const last = messages.at(-1);
+      const lines = last?.role === "assistant" ? [...last.lines, line] : [line];
+      if (last?.role === "assistant") messages.pop();
+      messages.push({ role: "assistant", content: asText(lines), lines });
+    } else {
+      return null;
+    }
+  }
+  return messages.length ? messages : null;
+}
+
+/**
+ * Picks a conversation up from what the visitor's browser saved, for when they come
+ * back to it, or when the server that held it is gone. Takes what /start does, plus `history`.
+ */
+router.post("/resume", async (req, res): Promise<void> => {
+  const { history, ...scene } = req.body as SceneRequest & { history: unknown };
+  const { arenaType, subScenario, scenarioContext = "", participants = [], customPrompt, pressure = "realistic" } = scene;
+  const messages = readHistory(history, participants);
+  if (!arenaType || !messages) { res.status(400).json({ error: "This session can't be picked up again." }); return; }
+
+  const [session] = await db.insert(arenaSessionsTable).values({
+    visitorId: knownVisitor(req, res),
+    arenaType,
+    scenarioTitle: subScenario || arenaType,
+    scenarioContext: buildSystemPrompt(arenaType, subScenario, scenarioContext, participants, pressure, customPrompt),
+    messages,
+  }).returning();
+  res.json({ sessionId: session.id });
+});
+
 router.post("/:id/respond", async (req, res): Promise<void> => {
-  const id = Number(req.params.id);
-  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
 
   // `seconds` is set when the reply was spoken. `heardLines` is set when the user cut in:
   // how many of the last lines had started by then.
@@ -247,7 +304,7 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
   };
   if (!userMessage?.trim()) { res.status(400).json({ error: "Message required" }); return; }
 
-  const [session] = await db.select().from(arenaSessionsTable).where(eq(arenaSessionsTable.id, id)).limit(1);
+  const session = await findSession(req);
   if (!session) { res.status(404).json({ error: "This session has ended. Start the scene again." }); return; }
   if (session.isCompleted) { res.status(400).json({ error: "Session already completed" }); return; }
 
@@ -278,7 +335,7 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
 
     await db.update(arenaSessionsTable)
       .set({ messages: [...history, spoken, { role: "assistant", content: asText(reply.lines), lines: reply.lines }], isCompleted: isComplete })
-      .where(eq(arenaSessionsTable.id, id));
+      .where(eq(arenaSessionsTable.id, session.id));
 
     res.json({ lines: reply.lines, reactions: reply.reactions, isComplete });
   } catch (err) {
@@ -298,10 +355,7 @@ function delivery(messages: Message[]) {
 }
 
 router.post("/:id/score", async (req, res): Promise<void> => {
-  const id = Number(req.params.id);
-  if (isNaN(id)) { res.status(400).json({ error: "Invalid id" }); return; }
-
-  const [session] = await db.select().from(arenaSessionsTable).where(eq(arenaSessionsTable.id, id)).limit(1);
+  const session = await findSession(req);
   if (!session) { res.status(404).json({ error: "Not found" }); return; }
   if (session.scores) { res.json({ scores: session.scores }); return; }
 
@@ -350,27 +404,13 @@ Be honest. Base on actual message quality. Return ONLY valid JSON.`;
 
     if (!scores) throw new Error("The model returned no scores");
     if (voice) scores.delivery = voice;
-    await db.update(arenaSessionsTable).set({ scores, isCompleted: true }).where(eq(arenaSessionsTable.id, id));
+    await db.update(arenaSessionsTable).set({ scores, isCompleted: true }).where(eq(arenaSessionsTable.id, session.id));
     res.json({ scores });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
     req.log.error({ err }, "Arena scoring failed");
     res.status(500).json({ error: "Scoring failed" });
   }
-});
-
-router.get("/sessions", async (req, res): Promise<void> => {
-  const sessions = await db.select().from(arenaSessionsTable).orderBy(desc(arenaSessionsTable.createdAt)).limit(20);
-  type SessionMsg = { role: string };
-  res.json(sessions.map(s => ({
-    id: s.id,
-    arenaType: s.arenaType,
-    scenarioTitle: s.scenarioTitle,
-    isCompleted: s.isCompleted,
-    scores: s.scores,
-    messageCount: (s.messages as SessionMsg[]).filter(m => m.role === "user").length,
-    createdAt: s.createdAt.toISOString(),
-  })));
 });
 
 // ─── TTS: a character's line → Audio ──────────────────────────────────────────
