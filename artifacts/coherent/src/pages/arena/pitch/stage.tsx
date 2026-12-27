@@ -68,7 +68,7 @@ export function DeckStage({ deck, slide, onTurn }: { deck: Deck; slide: number; 
 const QUESTIONS = 8;
 
 /** Your time to present, then how far the questions have got. */
-export function PitchClock({ seconds, minutes, questions, asked }: { seconds: number; minutes: number | null; questions: boolean; asked: number }) {
+export function PitchClock({ seconds, minutes, questions = false, asked = 0, doing = "Presenting" }: { seconds: number; minutes: number | null; questions?: boolean; asked?: number; doing?: string }) {
   const limit = minutes ? Math.round(minutes * 60) : null;
   const used = limit ? Math.min(1, seconds / limit) : 0;
   const color = used < 0.75 ? "#22C55E" : used < 1 ? "#FFC72C" : "#FF4D2E";
@@ -86,7 +86,7 @@ export function PitchClock({ seconds, minutes, questions, asked }: { seconds: nu
         </span>
       )}
       <span className="shrink-0 tabular-nums">
-        {questions ? "Questions" : !limit ? "Presenting" : left > 0 ? `${clock(left)} left` : "Time's up"}
+        {questions ? "Questions" : !limit ? doing : left > 0 ? `${clock(left)} left` : "Time's up"}
       </span>
     </div>
   );

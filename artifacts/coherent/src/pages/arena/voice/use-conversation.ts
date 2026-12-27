@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@/hooks/use-toast";
 import { blobToBase64, postJson } from "@/lib/api";
 import type { EmotionState } from "../data";
+import type { Board } from "../meeting/types";
 import type { ServerSession } from "../server-session";
 import type { FloatingReaction, Line, Opening, ParticipantEmotion, SessionConfig, SessionMessage, UserMessage } from "../types";
 import { castVoices } from "./cast";
@@ -57,11 +58,11 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
   const [emotions, setEmotions] = useState<Record<string, EmotionState>>({});
   const [pulsingId, setPulsingId] = useState<string | null>(null);
   const [floating, setFloating] = useState<FloatingReaction[]>([]);
-  const { pitch } = config;
+  const { pitch, meeting } = config;
   const lastSaid = past.findLast((m): m is UserMessage => m.role === "user");
   const [floor, setFloor] = useState<Floor | null>(pitch ? floorAfter(past) : null);
   const [slide, setSlide] = useState(() => { const last = past.at(-1); return (last?.role === "line" && last.line.slide) || (lastSaid?.slide ?? 1); });
-  /** Seconds spent presenting. */
+  /** Seconds spent presenting, or that the meeting has run. */
   const [presented, setPresented] = useState(lastSaid?.at ?? 0);
   /** Someone has just cut in, so the microphone ignores the end of your sentence. */
   const [cutOff, setCutOff] = useState(false);
@@ -151,6 +152,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     const earlier = held.current.filter((m) => m !== message);
     const response = await server.post("respond", now.current.messages.filter((m) => m !== message && !earlier.includes(m as UserMessage)), {
       userMessage: message.content, participants: config.participants, seconds: message.seconds, heardLines,
+      ...(meeting && { elapsed: message.at, pressure: config.pressure }),
       ...(message.phase && {
         pitch: {
           phase: message.phase, slide: message.slide, answering: message.answering, elapsed: message.at,
@@ -160,16 +162,16 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       }),
     }, quiet);
     held.current = held.current.filter((m) => m !== message && !earlier.includes(m));
-    return (await response.json()) as { lines: Line[]; reactions: ParticipantEmotion[]; isComplete: boolean; phase?: "pitch" | "questions"; carryOn?: boolean };
-  }, [config.participants, config.pressure, pitch, server]);
+    return (await response.json()) as { lines: Line[]; reactions: ParticipantEmotion[]; isComplete: boolean; phase?: "pitch" | "questions"; carryOn?: boolean; board?: Board };
+  }, [config.participants, config.pressure, meeting, pitch, server]);
 
   const messageOf = useCallback((content: string, seconds?: number): UserMessage => {
     const { floor: whose, slide: on, presented: at } = now.current;
     return {
-      role: "user", content, seconds,
+      role: "user", content, seconds, ...(meeting && { at }),
       ...(whose && { phase: whose === "open" ? "questions" : "pitch", at, ...(whose === "theirs" && { answering: true }), ...(pitch?.deck && { slide: on }) }),
     };
-  }, [pitch]);
+  }, [meeting, pitch]);
 
   const say = useCallback(async (text: string, seconds?: number) => {
     const content = text.trim();
@@ -183,6 +185,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       const data = await post(message, heardLines);
       if (gone.current || now.current.done) return;
       if (data.isComplete) setEnded(true);
+      if (data.board) write((all) => all.map((m) => (m === message ? { ...message, board: data.board } : m)));
       react(data.reactions);
       if (data.phase === "questions") { give("open"); leftAt.current = null; }
       else if (data.phase === "pitch" && data.lines.length && !data.carryOn) give("theirs");
@@ -372,7 +375,8 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
   }, [talk, stage, muted, micOn, floor, cutOff]);
 
   // The clock runs while you present. For typed words it adds the time they'd take to say.
-  const counting = floor === "yours" && !done && (talk === "tap" ? stage === "hearing" : talk === "live" && !muted && micOn && (stage === "waiting" || stage === "hearing"));
+  // A meeting's clock only waits for the app.
+  const counting = meeting ? !done && stage !== "thinking" && stage !== "transcribing" : floor === "yours" && !done && (talk === "tap" ? stage === "hearing" : talk === "live" && !muted && micOn && (stage === "waiting" || stage === "hearing"));
   useEffect(() => {
     if (!counting) return undefined;
     const t = setInterval(() => setPresented((s) => s + 1), 1000);

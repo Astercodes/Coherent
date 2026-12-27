@@ -1,4 +1,5 @@
 import type { Participant } from "./data";
+import type { Board, MeetingReview, MeetingSetup } from "./meeting/types";
 import type { PitchPhase, PitchReview, PitchSetup } from "./pitch/types";
 import type { Pressure, TalkMode } from "./voice/modes";
 
@@ -15,6 +16,8 @@ export type SessionConfig = {
   pressure: Pressure;
   /** Only in the pitch arena. */
   pitch?: PitchSetup;
+  /** Only in the meetings arena, when it is run to an agenda. */
+  meeting?: MeetingSetup;
 };
 
 /** One character's turn to speak. */
@@ -34,6 +37,8 @@ export type UserMessage = {
   slide?: number;
   answering?: boolean;
   at?: number;
+  /** In a meeting: the agenda once this had been answered. `at` is then the seconds the meeting had run. */
+  board?: Board;
 };
 
 export type SessionMessage =
@@ -51,6 +56,6 @@ export type ScoreBreakdown = {
   nextFocus: string;
   /** Only when some replies were spoken. */
   delivery?: { replies: number; seconds: number; wordsPerMinute: number };
-} & PitchReview;
+} & PitchReview & MeetingReview;
 
 export type FloatingReaction = { id: string; emotion: string; participantId: string };

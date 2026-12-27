@@ -126,6 +126,10 @@
 .ar-groups button[aria-checked="true"] { background: #fff; color: #0d0d0d; }
 .ar-groups button:focus-visible { outline: 3px solid hsl(var(--secondary)); outline-offset: 2px; }
 
+/* ── Meetings ── */
+.ar-mark { animation: ar-mark 0.45s cubic-bezier(0.34, 1.6, 0.64, 1); }
+@keyframes ar-mark { from { transform: scale(0.4); } }
+
 /* ── Pitching ── */
 .ar-drop { display: flex; min-height: 11rem; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed #4a4a4a; border-radius: 1.25rem; padding: 1.5rem; text-align: center; text-wrap: balance; transition: border-color 0.2s, background-color 0.2s; }
 .ar-drop:hover, .ar-drop-over { border-color: var(--hue); background: color-mix(in srgb, var(--hue) 10%, transparent); }

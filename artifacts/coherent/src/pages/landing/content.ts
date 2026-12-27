@@ -169,7 +169,7 @@ export const FEATURES = [
     group: "Practice",
     items: [
       { name: "Simulations", href: "/simulations", text: "100 one-to-one conversations, typed or spoken, with scores" },
-      { name: "Arena", href: "/arena", text: "50 kinds of room, and pitches with your own slides" },
+      { name: "Arena", href: "/arena", text: "50 kinds of room, pitches with your slides, meetings with your agenda" },
       { name: "Missions", href: "/missions", text: "Small tasks to try with real people" },
       { name: "Scenario Search", href: "/scenario", text: "Describe a situation, get a plan" },
     ],

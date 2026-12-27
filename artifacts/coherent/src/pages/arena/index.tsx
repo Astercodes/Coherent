@@ -9,6 +9,7 @@ import { CustomScenarioBuilder } from "./custom";
 import { ArenaLibrary } from "./library";
 import { PastSessions, PastSessionScreen, useSavedSessions } from "./past";
 import { repliesIn, SAVED_SESSIONS, saveSession, type SavedSession } from "./saved";
+import { useMeetingPlan } from "./meeting/use-plan";
 import { pitchSetup, useMaterial } from "./pitch/use-material";
 import { BriefingScreen, SubScenarioPanel } from "./scenes";
 import { ScorePanel } from "./score";
@@ -35,6 +36,7 @@ export default function Arena() {
   const [choices, setChoices] = useState<Choices>(savedChoices);
   const [starting, setStarting] = useState(false);
   const material = useMaterial();
+  const plan = useMeetingPlan();
   /** The past session you're looking at, and the step you opened it from. */
   const [opened, setOpened] = useState<{ key: string; from: Phase } | null>(null);
   const saved = useSavedSessions();
@@ -215,6 +217,7 @@ export default function Arena() {
           choices={choices}
           onChoose={choose}
           material={selectedCategory.id === "pitch" ? material : undefined}
+          plan={selectedCategory.id === "meeting" ? plan : undefined}
           onBack={() => setPhase("subscenario")}
           onStart={() => void startSession(selectedCategory.id, {
             arenaType: selectedCategory.label,
@@ -223,6 +226,7 @@ export default function Arena() {
             scene: selectedSub.scene,
             participants: selectedSub.participants,
             ...(selectedCategory.id === "pitch" && { pitch: pitchSetup(material.material) }),
+            ...(selectedCategory.id === "meeting" && { meeting: plan.setupFor(selectedSub.id) }),
           })}
         />
       );

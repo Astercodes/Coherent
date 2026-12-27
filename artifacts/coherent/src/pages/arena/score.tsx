@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Check, RotateCcw, TriangleAlert } from "l
 import { Person, type EmotionState } from "@/components/practice/person";
 import { scoreColor, useCountUp } from "@/components/practice/ui";
 import { House } from "./house";
+import { Minutes } from "./meeting/review";
 import { PanelVerdicts, SlideNotes } from "./pitch/review";
 import type { ScoreBreakdown, SessionConfig } from "./types";
 
@@ -90,6 +91,8 @@ export function ScorePanel({ scores, config, again = "Try another arena", busy =
       </section>
 
       {scores.panel && scores.panel.length > 0 && <PanelVerdicts panel={scores.panel} pitch={scores.pitch} config={config} />}
+
+      {scores.meeting && <Minutes meeting={scores.meeting} config={config} />}
 
       {scores.delivery && <Delivery {...scores.delivery} />}
 
