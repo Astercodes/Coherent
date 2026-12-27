@@ -15,8 +15,8 @@ export type AgendaItem = {
   due?: string;
 };
 
-/** The agenda at one moment. `item` is the one being discussed, from 1. */
-export type Board = { item: number; items: AgendaItem[] };
+/** The agenda at one moment. `item` is the one being discussed, from 1. `leaving` is set once the user has tried to end with a decision still open. */
+export type Board = { item: number; items: AgendaItem[]; leaving?: true };
 
 /** Chosen before walking in. */
 export type MeetingSetup = {
@@ -57,7 +57,7 @@ export const newBoard = ({ agenda }: MeetingSetup): Board => ({ item: 1, items: 
 
 /** A board the browser kept. */
 export function readBoard(value: unknown): Board | undefined {
-  const { item, items } = (value ?? {}) as { item?: unknown; items?: unknown };
+  const { item, items, leaving } = (value ?? {}) as { item?: unknown; items?: unknown; leaving?: unknown };
   const read = list(items).slice(0, MAX_ITEMS).flatMap((i): AgendaItem[] => {
     const title = clip(i?.title, 120);
     if (!title) return [];
@@ -67,7 +67,11 @@ export function readBoard(value: unknown): Board | undefined {
       ...(outcome && { outcome }), ...(owner && { owner }), ...(due && { due }),
     }];
   });
-  return read.length ? { item: typeof item === "number" && Number.isInteger(item) && item > 0 && item <= read.length ? item : 1, items: read } : undefined;
+  if (!read.length) return undefined;
+  return {
+    item: typeof item === "number" && Number.isInteger(item) && item > 0 && item <= read.length ? item : 1, items: read,
+    ...(leaving === true && { leaving }),
+  };
 }
 
 /** The part of the prompt that explains a meeting. */
@@ -82,7 +86,7 @@ HOW THE PARTICIPANTS BEHAVE:
 - When the user asks one person something, that person answers.
 - They can be won over. A fair summary, a real trade-off or a question that shows the user listened moves them. If the user decides over an objection that was never answered, whoever raised it says so once, then accepts it.
 - They take on a task when the user asks them by name and it is reasonable. If the deadline isn't, they say what is.${held ? `
-- ${held.name} knows something the others don't: ${held.what} They look uneasy, but they don't bring it up or hint at what it is. They tell the whole of it only when the user asks them directly what they think or know, or asks whether anyone sees a problem and leaves room for them.` : ""}
+- ${held.name} knows something the others don't: ${held.what} They look uneasy, but they don't bring it up or hint at what it is. They tell the whole of it only when the user turns to them by name, or asks the room what is being missed or what could go wrong. A vague "anything else?" or "thoughts?" isn't enough: then they say nothing, or that they're fine.` : ""}
 HOW ITEMS ARE SETTLED:
 - An item is settled only when the USER has stated the decision or conclusion, or has clearly confirmed one in words ("Agreed, we patch it"). A participant's proposal, a question or general agreement settles nothing.
 - A decision counts even when it has no owner or date, and they stay empty until someone has really been named or a time has really been said.
@@ -110,6 +114,15 @@ const EVERY: Record<string, number> = { warmup: 5, realistic: 3, grilling: 2 };
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)} min ${seconds % 60} s`;
 
+const undecided = (board: Board) => board.items.some((i) => i.kind === "decide" && i.status === "open");
+
+/** Whether the meeting is over once the user has ended it. With a decision still open, they are asked about it once. */
+export function endMeeting(board: Board): boolean {
+  if (!undecided(board) || board.leaving) return true;
+  board.leaving = true;
+  return false;
+}
+
 /** What the model is told about the meeting after the user has said something. */
 export function meetingTurn({ minutes }: MeetingSetup, board: Board, elapsed: number, pressure: string | undefined, history: Said[]) {
   const replies = history.filter((m) => m.role === "user").length + 1;
@@ -136,7 +149,7 @@ export function meetingTurn({ minutes }: MeetingSetup, board: Board, elapsed: nu
   const late = limit !== null && open && limit - elapsed <= Math.max(45, limit * 0.2) ? "Time is short, and someone shows it: a look at the watch, or a word about their next call. " : "";
   return {
     closing,
-    note: `${state}${time}${late}${habit}${update} Set done to true only if the user has ended the whole meeting. If they end it while a decision is still open, someone asks about it first and done is false, unless they were already asked.`,
+    note: `${state}${time}${late}${habit}${update} If the user's message ends the whole meeting, as in "that's all, thanks" or "bye", set done to true, whatever is still open. ${undecided(board) && !board.leaving ? "In that case someone asks what happens with the decision that is still open." : "In that case nobody holds them back or brings up anything new: one participant closes in a few words that show whether they know what happens next."}`,
   };
 }
 
@@ -161,7 +174,7 @@ export function updateBoard(board: Board, item: unknown, changes: unknown): Boar
     }
   }
   const at = Number(item);
-  return { item: Number.isInteger(at) && at > 0 && at <= items.length ? at : board.item, items };
+  return { item: Number.isInteger(at) && at > 0 && at <= items.length ? at : board.item, items, ...(board.leaving && { leaving: true }) };
 }
 
 /** What a meeting adds to the scoring request. */
