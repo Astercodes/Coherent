@@ -89,7 +89,7 @@ HOW THE PARTICIPANTS BEHAVE:
 - ${held.name} knows something the others don't: ${held.what} They look uneasy, but they don't bring it up or hint at what it is. They tell the whole of it only when the user turns to them by name, or asks the room what is being missed or what could go wrong. A vague "anything else?" or "thoughts?" isn't enough: then they say nothing, or that they're fine.` : ""}
 HOW ITEMS ARE SETTLED:
 - An item is settled only when the USER has stated the decision or conclusion, or has clearly confirmed one in words ("Agreed, we patch it"). "Decision: we patch it and Ana owns it", "We're going with the patch" and "Agreed then, only the patch ships" all settle an item at once, whatever anyone answers. "I propose we ship the patch, any objections?", "Maybe we patch?", a participant's proposal and general agreement settle nothing.
-- A decision counts even when it has no owner or date, and they stay empty until the user has named someone or said a time. "Ana, can you own the form, by Wednesday?" names both, unless Ana refuses in your answer. So does a recap: "Ana, the form by Wednesday".
+- A decision counts even when it has no owner or date, and they stay empty until the user has named someone or said a time. The owner is whoever the user gives the item to, or any piece of work that comes out of it: after deciding to patch the checkout and fix its form, "Ana, can you own the form, by Wednesday?" makes Ana the owner and Wednesday the date, unless she refuses in your answer. A recap such as "Ana, the form by Wednesday" does the same.
 - An item is parked when the user puts it off. It is open again if the user returns to it.`;
 }
 
@@ -98,7 +98,7 @@ export const meetingOpening = "(The user comes in to chair the meeting. Set the 
 /** The fields a meeting adds to the JSON answer. They come first, so the agenda is settled before anyone answers. */
 export const meetingFields = `
   "item": the number of the agenda item the user has the meeting on now,
-  "agenda": [{ "item": 1, "words": "the user's words that did it, quoted", "status": "settled|parked|open", "outcome": "the decision or conclusion as the user put it, at most 20 words", "owner": "exact participant name, You for the user, or an empty string", "due": "the time that was agreed, or an empty string" }]. Read the user's latest message against every item. List each one it settled, parked or reopened, or gave an owner or a date, also when the message then goes on to something else. Also list an item the user settled earlier if the agenda in the note still shows it open. Otherwise an empty array,`;
+  "agenda": [{ "item": 1, "words": "the user's words that did it, quoted", "status": "settled|parked|open", "outcome": "the decision or conclusion as the user put it, at most 20 words", "owner": "who the user gave it, or a task from it, to: exact participant name, You for the user, or an empty string", "due": "the time the user said for it, or an empty string" }]. Read the user's latest message against every item. List each one it settled, parked or reopened, or gave an owner or a date, also when the message then goes on to something else. Also list an item the user settled earlier if the agenda in the note still shows it open. Otherwise an empty array,`;
 
 type Said = { role: string; at?: number; lines?: { name: string }[] };
 
