@@ -101,19 +101,18 @@ export const pitchFields = (deck: boolean) => `${deck ? `,
   "carryOn": true when the user should go on presenting,
   "floor": "pitch" or "questions": "questions" once the user has finished presenting or invited questions`;
 
-type Said = { role: string; phase?: PitchPhase };
+type Said = { role: string; phase?: PitchPhase; answering?: boolean };
 
 /** What happens after the user has said something: who may speak, and what the model is told. */
-export function pitchTurn(turn: PitchTurn, history: Said[], minutes: number | null) {
+export function pitchTurn(turn: Omit<PitchTurn, "earlier">, history: Said[], minutes: number | null) {
   const { phase, slide, elapsed, answering } = turn;
-  const earlier = turn.earlier?.length ?? 0;
-  const remarks = history.filter((m) => m.role === "user").length + earlier + 1;
+  const remarks = history.filter((m) => m.role === "user").length + 1;
 
   if (phase === "questions") {
     const asked = history.filter((m) => m.role === "user" && m.phase === "questions").length + 1;
     const closing = asked >= QUESTIONS;
     return {
-      phase, closing, mayBeSilent: false, mustBeSilent: false,
+      phase, closing, mayBeSilent: false, mustBeSilent: false, letGo: false,
       note: closing
         ? "Part two. This is the last answer. Close the meeting: one or two participants say plainly whether they are in, out or need something first, and why. Set done to true."
         : `Part two, answer ${asked} of about ${QUESTIONS - 1}. Someone asks the next question or follows up. ${asked >= 5 ? "Once the main doubts are covered, give the verdict and set done to true." : "Don't close the meeting yet, so done is false."}`,
@@ -123,7 +122,7 @@ export function pitchTurn(turn: PitchTurn, history: Said[], minutes: number | nu
   const timeUp = minutes !== null && elapsed >= minutes * 60;
   if (!answering && (timeUp || remarks >= MAX_REMARKS)) {
     return {
-      phase: "questions" as const, closing: false, mayBeSilent: false, mustBeSilent: false,
+      phase: "questions" as const, closing: false, mayBeSilent: false, mustBeSilent: false, letGo: false,
       note: "The time for presenting is up. One participant says so politely and asks the first question. Part two begins now. floor is \"questions\".",
     };
   }
@@ -131,9 +130,9 @@ export function pitchTurn(turn: PitchTurn, history: Said[], minutes: number | nu
   const clock = minutes ? `${Math.floor(elapsed / 60)} min ${elapsed % 60} s of ${minutes} minutes used. ` : "";
   if (answering) {
     // Someone who has pressed once already lets it go.
-    let presses = 0;
-    for (let i = history.length - 1; i >= 0 && !(history[i].role === "user" && history[i - 1]?.role === "user"); i--) if (history[i].role === "user") presses++;
-    const letGo = presses >= 2 || (turn.pressure === "warmup" && presses >= 1);
+    let answers = 1;
+    for (let i = history.length - 1; i >= 0 && (history[i].role === "assistant" || history[i].answering); i--) if (history[i].answering) answers++;
+    const letGo = answers >= (turn.pressure === "warmup" ? 1 : 2);
     return {
       phase, closing: false, mayBeSilent: false, mustBeSilent: false, letGo,
       note: `Part one. ${clock}The user is answering whoever cut in. ${letGo ? "They accept it, or note that they'll come back to it, and hand the floor back. carryOn is true, and nobody asks anything new." : "If the answer holds, hand the floor back with carryOn true. If it dodges the point, press once, with carryOn false."}`,
@@ -141,13 +140,13 @@ export function pitchTurn(turn: PitchTurn, history: Said[], minutes: number | nu
   }
 
   const { gap, most } = PATIENCE[turn.pressure ?? ""] ?? PATIENCE.realistic;
-  let since = earlier + 1;
+  let since = 1;
   for (let i = history.length - 1; i >= 0 && history[i].role === "user"; i--) since++;
-  const interruptions = Math.max(0, history.filter((m, i) => m.role === "assistant" && i > 0 && history[i - 1].role === "user").length);
+  const interruptions = history.filter((m, i) => m.role === "assistant" && history[i - 1]?.role === "user" && !history[i - 1].answering).length;
   const mustBeSilent = since < gap || interruptions >= most;
   const floor = "If the user has just said they've finished, or asked for questions, set floor to \"questions\" and have someone ask the first one.";
   return {
-    phase, closing: false, mayBeSilent: true, mustBeSilent,
+    phase, closing: false, mayBeSilent: true, mustBeSilent, letGo: false,
     note: `Part one. ${clock}${slide ? `Slide ${slide} is on screen. ` : ""}${mustBeSilent
       ? `Everyone listens. lines is empty. ${floor}`
       : `${turn.pressure === "grilling" ? "They are impatient today: someone cuts in unless what was just said was clear and proven." : "Someone cuts in only if what was just said would really stop them. Otherwise everyone listens and lines is empty."} ${floor}`}`,

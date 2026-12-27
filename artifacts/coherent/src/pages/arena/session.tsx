@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUp, Flag, Loader2, Mic, MicOff, SkipForward, Square, Trophy, Volume2, VolumeX } from "lucide-react";
+import { ArrowUp, Flag, Hand, Loader2, Mic, MicOff, SkipForward, Square, Trophy, Volume2, VolumeX } from "lucide-react";
 import { Person } from "@/components/practice/person";
 import { cn } from "@/lib/utils";
 import { createAmbientSound, type AmbientHandle } from "./audio";
@@ -7,10 +7,11 @@ import { EMOTION_CONFIG, type EmotionState } from "./data";
 import { Room, sceneConfig } from "./room";
 import type { ServerSession } from "./server-session";
 import type { Opening, ScoreBreakdown, SessionConfig, SessionMessage } from "./types";
+import { AskedAbout, askerOf, DeckStage, PitchClock } from "./pitch/stage";
 import { Said } from "./transcript";
 import { audioContext } from "./voice/context";
 import { saveChoices, TALK_MODES, type TalkMode } from "./voice/modes";
-import { useConversation, type Stage } from "./voice/use-conversation";
+import { useConversation, type Floor, type Stage } from "./voice/use-conversation";
 
 const REACTIONS: EmotionState[] = ["engaged", "nodding", "skeptical", "confused", "impressed", "hostile"];
 
@@ -20,6 +21,14 @@ const TIPS = [
   "Use data to persuade",
   "Stay composed under fire",
   "Mirror their energy level",
+];
+
+const PITCH_TIPS = [
+  "Say what you do in the first line",
+  "One idea to a slide, one breath to an idea",
+  "Answer first, then explain",
+  "Not sure? Say so, and say how you'd find out",
+  "End on what you're asking for",
 ];
 
 // ─── Pressure bar ─────────────────────────────────────────────────────────────
@@ -83,7 +92,12 @@ function TalkModes({ value, onChange }: { value: TalkMode; onChange: (mode: Talk
   );
 }
 
-function statusText({ stage, talk, muted, micOn, name }: { stage: Stage; talk: TalkMode; muted: boolean; micOn: boolean; name?: string }) {
+function statusText({ stage, talk, muted, micOn, name, floor }: { stage: Stage; talk: TalkMode; muted: boolean; micOn: boolean; name?: string; floor: Floor | null }) {
+  if (floor === "yours" && (stage === "waiting" || stage === "hearing")) {
+    if (talk === "live") return muted ? "You're muted. Tap the mic to go on presenting." : micOn ? "You have the floor. Keep going, they're listening." : "Waiting for your microphone…";
+    if (talk === "tap") return stage === "hearing" ? "You're on. Tap when you want to stop." : "You have the floor. Tap the mic and present.";
+    return "You have the floor. Type what you'd say.";
+  }
   if (stage === "transcribing") return "Got it…";
   if (stage === "thinking") return "They're taking that in…";
   if (stage === "speaking" && !name) return "About to speak…";
@@ -114,7 +128,9 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
   onComplete: (scores: ScoreBreakdown) => void;
 }) {
   const chat = useConversation({ server, config, opening, past: from.messages, talk: config.talk });
-  const { talk, stage, messages, speaker, muted, done, ended, unsent, clearUnsent } = chat;
+  const { talk, stage, messages, speaker, muted, done, ended, unsent, clearUnsent, floor } = chat;
+  const { pitch } = config;
+  const deck = pitch?.deck;
   const [input, setInput] = useState(from.draft);
   const [scoring, setScoring] = useState(false);
   const [elapsed, setElapsed] = useState(from.elapsed);
@@ -161,7 +177,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
 
   const sendTyped = () => {
     if (!input.trim()) return;
-    void chat.say(input);
+    chat.say(input);
     setInput("");
   };
 
@@ -179,17 +195,35 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
     } catch { /* Already in a toast. */ } finally { setScoring(false); }
   };
 
+  // The arrow keys turn the slides, unless you're typing.
+  const { goToSlide } = chat;
+  const slideNow = useRef(chat.slide);
+  slideNow.current = chat.slide;
+  useEffect(() => {
+    if (!deck) return undefined;
+    const turn = (e: KeyboardEvent) => {
+      const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+      if (!step || (e.target instanceof HTMLTextAreaElement && e.target.value) || (e.target instanceof HTMLElement && e.target.closest('[role="radiogroup"]'))) return;
+      e.preventDefault();
+      goToSlide(slideNow.current + step);
+    };
+    window.addEventListener("keydown", turn);
+    return () => window.removeEventListener("keydown", turn);
+  }, [deck, goToSlide]);
+
+  const asker = deck && floor !== "yours" ? askerOf(messages, chat.slide) : null;
   const replies = messages.filter((m) => m.role === "user").length;
   const busy = stage === "thinking" || stage === "transcribing";
   const speaking = config.participants.find((p) => p.id === speaker);
   const scene = sceneConfig(config.scene);
   const micLabel = talk === "live" ? (muted ? "Unmute" : "Mute") : stage === "hearing" ? "Send what you said" : "Speak your reply";
-  const status = statusText({ stage, talk, muted, micOn: chat.micOn, name: speaking?.name });
+  const status = statusText({ stage, talk, muted, micOn: chat.micOn, name: speaking?.name, floor });
 
   return (
     <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] xl:grid-rows-1 xl:gap-4">
       {/* ── The room ── */}
       <div className="flex min-h-0 flex-col gap-3">
+        {deck && <DeckStage deck={deck} slide={chat.slide} onTurn={goToSlide} />}
         <Room
           scene={config.scene}
           participants={config.participants}
@@ -199,12 +233,12 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
           floating={chat.floating}
           thinking={stage === "thinking"}
           names
-          className="ar-open h-48 shrink-0 rounded-3xl md:h-72 xl:h-auto xl:min-h-64 xl:flex-1"
+          className={cn("ar-open shrink-0 rounded-3xl", deck ? "ar-audience h-28 md:h-44 xl:h-auto xl:min-h-32 xl:flex-1" : "h-48 md:h-72 xl:h-auto xl:min-h-64 xl:flex-1")}
         >
           <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 md:p-4">
-            <p className="inline-flex min-h-9 items-center gap-2 rounded-full bg-[#0D0D0D]/70 px-3 text-sm font-semibold text-white" title={scene.ambientLabel}>
+            {asker ? <AskedAbout asker={asker} participants={config.participants} /> : <p className={cn("items-center gap-2 rounded-full bg-[#0D0D0D]/70 px-3 text-sm font-semibold text-white min-h-9", deck ? "hidden sm:inline-flex" : "inline-flex")} title={scene.ambientLabel}>
               <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> {scene.label}
-            </p>
+            </p>}
             {talk !== "text" && (
               <button
                 type="button"
@@ -212,15 +246,17 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
                 aria-pressed={ambientOn}
                 className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors duration-200", ambientOn ? "bg-white text-[#0D0D0D]" : "bg-[#0D0D0D]/70 text-white/80")}
               >
-                {ambientOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />} Room sound
+                {ambientOn ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />} <span className={cn(deck && "sr-only sm:not-sr-only")}>Room sound</span>
               </button>
             )}
           </div>
         </Room>
 
-        <PressureBar elapsed={elapsed} exchangeCount={replies} maxExchanges={maxExchanges} />
+        {pitch
+          ? <PitchClock seconds={chat.presented} minutes={pitch.minutes} questions={floor === "open"} asked={messages.filter((m) => m.role === "user" && m.phase === "questions").length} />
+          : <PressureBar elapsed={elapsed} exchangeCount={replies} maxExchanges={maxExchanges} />}
 
-        <div className="hidden shrink-0 grid-cols-[auto_1fr] gap-8 rounded-2xl bg-card p-5 xl:grid">
+        <div className={cn("hidden shrink-0 grid-cols-[auto_1fr] gap-8 rounded-2xl bg-card p-5", !deck && "xl:grid")}>
           <div>
             <h2 className="font-bold">Read the room</h2>
             <ul className="mt-3 grid grid-cols-3 gap-x-4 gap-y-3">
@@ -235,7 +271,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
           <div>
             <h2 className="font-bold">Tips</h2>
             <ul className="mt-3 space-y-1.5 text-[15px] leading-snug text-muted-foreground">
-              {TIPS.map((tip) => <li key={tip}>{tip}</li>)}
+              {(pitch ? PITCH_TIPS : TIPS).map((tip) => <li key={tip}>{tip}</li>)}
             </ul>
           </div>
         </div>
@@ -285,6 +321,10 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
                 {speaking && stage === "speaking" ? (
                   <button type="button" onClick={chat.skip} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-bold transition-colors hover:bg-[#343434]">
                     <SkipForward className="h-4 w-4" aria-hidden="true" /> Skip
+                  </button>
+                ) : floor === "yours" && replies > 0 && !busy ? (
+                  <button type="button" onClick={() => void chat.openFloor()} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3.5 text-sm font-bold text-[#0D0D0D] transition-colors hover:bg-white">
+                    <Hand className="h-4 w-4" aria-hidden="true" /> Take questions
                   </button>
                 ) : replies > 0 && !busy && stage !== "hearing" ? (
                   <button type="button" onClick={chat.finish} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-bold transition-colors hover:bg-[#343434]">
