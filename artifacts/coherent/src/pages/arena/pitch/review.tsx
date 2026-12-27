@@ -1,6 +1,7 @@
 import { Check, Minus, Wrench, X } from "lucide-react";
 import { Person, type EmotionState } from "@/components/practice/person";
 import type { SessionConfig } from "../types";
+import { timeInWords } from "./time";
 import type { Deck, PitchReview } from "./types";
 import { useSlideUrls } from "./use-material";
 
@@ -13,7 +14,7 @@ const VERDICTS: Record<"yes" | "maybe" | "no", { label: string; color: string; f
 /** What each person in the room decided. */
 export function PanelVerdicts({ panel, pitch, config }: { panel: NonNullable<PitchReview["panel"]>; pitch: PitchReview["pitch"]; config: SessionConfig }) {
   const limit = config.pitch?.minutes;
-  const time = pitch && pitch.seconds > 0 ? `You presented for ${Math.floor(pitch.seconds / 60)} min ${pitch.seconds % 60} s${limit ? ` of your ${limit} minutes` : ""}` : "";
+  const time = pitch && pitch.seconds > 0 ? `You presented for ${Math.floor(pitch.seconds / 60)} min ${pitch.seconds % 60} s${limit ? ` of your ${timeInWords(limit)}` : ""}` : "";
   const cuts = pitch ? `${pitch.interruptions ? `${pitch.interruptions === 1 ? "someone cut in once" : `they cut in ${pitch.interruptions} times`}` : "nobody cut in"}` : "";
   return (
     <section className="rounded-3xl bg-card p-5 md:p-8">

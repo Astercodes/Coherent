@@ -2,11 +2,8 @@ import { useId, useState, type CSSProperties, type DragEvent } from "react";
 import { FileUp, Loader2, MessageCircle, Presentation, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DECK_TYPES, MAX_SLIDES } from "./deck";
+import { PitchTime } from "./time";
 import { useSlideUrls, type MaterialControls } from "./use-material";
-
-const TIMES: { minutes: number | null; label: string }[] = [
-  { minutes: 3, label: "3 min" }, { minutes: 5, label: "5 min" }, { minutes: 10, label: "10 min" }, { minutes: null, label: "No limit" },
-];
 
 const WAYS = [
   { slides: false, label: "Just talk", about: "No slides. Your words carry it.", icon: MessageCircle },
@@ -84,15 +81,7 @@ export function PitchSetupPanel({ material, add, remove, change }: MaterialContr
         {withSlides && problem && <p className="mt-3 font-semibold text-primary" role="alert">{problem}</p>}
       </fieldset>
 
-      <fieldset>
-        <legend className="text-xl font-bold tracking-tight">How long do you get?</legend>
-        <div className="ar-modes mt-3 !bg-card">
-          {TIMES.map(({ minutes: time, label }) => (
-            <button key={label} type="button" role="radio" aria-checked={minutes === time} onClick={() => change({ minutes: time })}>{label}</button>
-          ))}
-        </div>
-        <p className="mt-2 text-sm text-muted-foreground">You present first and they may cut in. Then they ask questions.</p>
-      </fieldset>
+      <PitchTime minutes={minutes} onChange={(time) => change({ minutes: time })} />
     </div>
   );
 }
