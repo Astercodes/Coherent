@@ -1,19 +1,24 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, Clock, Loader2, MapPin, BarChart3 } from "lucide-react";
+import { ArrowDown, ArrowRight, Clock, Loader2, MapPin, BarChart3 } from "lucide-react";
 import { Person, restingFace } from "@/components/practice/person";
 import { BackButton, DifficultyMeter } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
 import type { ArenaCategory, SubScenario } from "./data";
 import { ModePicker } from "./modes-picker";
 import { roomLook } from "./look";
+import { PastSessions } from "./past";
 import { Room, sceneConfig } from "./room";
+import type { SavedSession } from "./saved";
 import type { Choices } from "./voice/modes";
 import { VoiceSample } from "./voice/sample";
 
 // ─── Sub-scenario panel ───────────────────────────────────────────────────────
 
-export function SubScenarioPanel({ category, onSelect, onBack }: {
+export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onBack }: {
   category: ArenaCategory;
+  /** Your past sessions in this arena. */
+  saved: SavedSession[];
+  onOpenSaved: (session: SavedSession) => void;
   onSelect: (sub: SubScenario) => void;
   onBack: () => void;
 }) {
@@ -26,6 +31,11 @@ export function SubScenarioPanel({ category, onSelect, onBack }: {
           <BackButton onClick={onBack}>All rooms</BackButton>
           <h1 className="mt-8 max-w-3xl text-4xl font-bold leading-[0.95] tracking-tight text-balance md:mt-14 md:text-7xl">{category.label}</h1>
           <p className="mt-4 max-w-xl text-lg font-semibold leading-snug text-pretty">{category.description}</p>
+          {saved.length > 0 && (
+            <a href="#past-sessions" onClick={(e) => { e.preventDefault(); document.getElementById("past-sessions")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0D0D0D] px-6 font-bold text-white">
+              {saved.length} previous {saved.length === 1 ? "session" : "sessions"} <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </header>
 
@@ -54,6 +64,8 @@ export function SubScenarioPanel({ category, onSelect, onBack }: {
           </button>
         ))}
       </div>
+
+      <div className="pt-8 empty:hidden"><PastSessions id="past-sessions" title="Previous sessions" sessions={saved} onOpen={onOpenSaved} /></div>
     </div>
   );
 }

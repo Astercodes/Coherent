@@ -5,10 +5,12 @@ import { cn } from "@/lib/utils";
 import { createAmbientSound, type AmbientHandle } from "./audio";
 import { EMOTION_CONFIG, type EmotionState } from "./data";
 import { Room, sceneConfig } from "./room";
-import type { Opening, ScoreBreakdown, SessionConfig } from "./types";
+import type { ServerSession } from "./server-session";
+import type { Opening, ScoreBreakdown, SessionConfig, SessionMessage } from "./types";
+import { Said } from "./transcript";
 import { audioContext } from "./voice/context";
 import { saveChoices, TALK_MODES, type TalkMode } from "./voice/modes";
-import { requestScore, useConversation, type Stage } from "./voice/use-conversation";
+import { useConversation, type Stage } from "./voice/use-conversation";
 
 const REACTIONS: EmotionState[] = ["engaged", "nodding", "skeptical", "confused", "impressed", "hostile"];
 
@@ -98,18 +100,24 @@ function statusText({ stage, talk, muted, micOn, name }: { stage: Stage; talk: T
 
 // ─── Session view ─────────────────────────────────────────────────────────────
 
-export function ArenaSession({ sessionId, config, opening, maxExchanges, onComplete }: {
-  sessionId: number;
+/** How far a conversation has got. */
+export type SessionProgress = { messages: SessionMessage[]; elapsed: number; ended: boolean };
+
+export function ArenaSession({ server, config, opening, from, maxExchanges, onProgress, onComplete }: {
+  server: ServerSession;
   config: SessionConfig;
-  opening: Opening;
+  /** Null when you carry on from where you left it. */
+  opening: Opening | null;
+  from: { messages: SessionMessage[]; elapsed: number; draft: string };
   maxExchanges: number;
+  onProgress: (progress: SessionProgress) => void;
   onComplete: (scores: ScoreBreakdown) => void;
 }) {
-  const chat = useConversation({ sessionId, config, opening, talk: config.talk });
-  const { talk, stage, messages, speaker, muted, done, unsent, clearUnsent } = chat;
-  const [input, setInput] = useState("");
+  const chat = useConversation({ server, config, opening, past: from.messages, talk: config.talk });
+  const { talk, stage, messages, speaker, muted, done, ended, unsent, clearUnsent } = chat;
+  const [input, setInput] = useState(from.draft);
   const [scoring, setScoring] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(from.elapsed);
   const [ambientOn, setAmbientOn] = useState(true);
   const transcriptRef = useRef<HTMLDivElement>(null);
   const ambient = useRef<AmbientHandle | null>(null);
@@ -144,6 +152,13 @@ export function ArenaSession({ sessionId, config, opening, maxExchanges, onCompl
     clearUnsent();
   }, [unsent, clearUnsent]);
 
+  // Kept after every turn, so leaving at any point loses nothing.
+  const seconds = useRef(elapsed);
+  seconds.current = elapsed;
+  useEffect(() => {
+    onProgress({ messages, ended: ended && done, elapsed: seconds.current });
+  }, [messages, ended, done, onProgress]);
+
   const sendTyped = () => {
     if (!input.trim()) return;
     void chat.say(input);
@@ -158,7 +173,7 @@ export function ArenaSession({ sessionId, config, opening, maxExchanges, onCompl
   const handleScore = async () => {
     setScoring(true);
     try {
-      const r = await requestScore(sessionId);
+      const r = await server.post("score", messages);
       const data = (await r.json()) as { scores: ScoreBreakdown };
       onComplete(data.scores);
     } catch { /* Already in a toast. */ } finally { setScoring(false); }
@@ -234,27 +249,9 @@ export function ArenaSession({ sessionId, config, opening, maxExchanges, onCompl
           </div>
         )}
         <div ref={transcriptRef} className="flex-1 space-y-5 overflow-y-auto p-4 md:p-6" aria-live="polite">
-          {messages.map((m, i) => {
-            if (m.role === "scene") return <p key={i} className="ar-say text-[15px] italic leading-relaxed text-muted-foreground">{m.content}</p>;
-            if (m.role === "user") {
-              return (
-                <div key={i} className="ar-say-me ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-primary px-5 py-3 text-base font-semibold leading-snug text-[#0D0D0D]">
-                  {m.content}
-                </div>
-              );
-            }
-            const { line } = m;
-            const seat = config.participants.findIndex((p) => p.id === line.speakerId);
-            return (
-              <div key={i} className="ar-say flex gap-3">
-                <Person color={config.participants[seat]?.color ?? "#FFC72C"} index={Math.max(0, seat)} speaking={speaker === line.speakerId && i === messages.length - 1} className="mt-0.5 h-10 w-10" />
-                <div className="min-w-0 flex-1">
-                  <p className="pb-1 text-sm leading-snug text-muted-foreground"><b className="font-bold text-foreground">{line.name}</b> <i>{line.action}</i></p>
-                  <p className="whitespace-pre-wrap break-words text-[17px] leading-relaxed">{line.text}</p>
-                </div>
-              </div>
-            );
-          })}
+          {messages.map((m, i) => (
+            <Said key={i} message={m} config={config} speaking={m.role === "line" && speaker === m.line.speakerId && i === messages.length - 1} />
+          ))}
 
           {stage === "thinking" && (
             <div className="flex items-center gap-1 pl-1" aria-hidden="true">

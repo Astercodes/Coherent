@@ -37,7 +37,7 @@ function Delivery({ replies, seconds, wordsPerMinute: wpm }: NonNullable<ScoreBr
   );
 }
 
-export function ScorePanel({ scores, config, onRestart }: { scores: ScoreBreakdown; config: SessionConfig; onRestart: () => void }) {
+export function ScorePanel({ scores, config, again = "Try another arena", busy = false, onRestart }: { scores: ScoreBreakdown; config: SessionConfig; again?: string; busy?: boolean; onRestart: () => void }) {
   const shown = useCountUp(scores.overall);
   const mood: EmotionState = scores.overall >= 80 ? "impressed" : scores.overall >= 60 ? "nodding" : "skeptical";
 
@@ -133,8 +133,8 @@ export function ScorePanel({ scores, config, onRestart }: { scores: ScoreBreakdo
           <h2 className="text-lg font-bold">Next focus</h2>
           <p className="mt-2 text-2xl font-bold leading-tight tracking-tight text-pretty md:text-3xl">{scores.nextFocus}</p>
         </div>
-        <button type="button" onClick={onRestart} className="group inline-flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-7 text-lg font-bold text-white">
-          <RotateCcw className="h-5 w-5 transition-transform duration-500 group-hover:-rotate-180" /> Try another arena
+        <button type="button" onClick={onRestart} disabled={busy} className="group inline-flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-7 text-lg font-bold text-white">
+          <RotateCcw className="h-5 w-5 transition-transform duration-500 group-hover:-rotate-180" /> {again}
         </button>
       </section>
     </div>

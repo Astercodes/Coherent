@@ -4,6 +4,8 @@ import type { EmotionState } from "./data";
 import { Person } from "@/components/practice/person";
 import { BackButton } from "@/components/practice/ui";
 import { ModePicker } from "./modes-picker";
+import { PastSessions } from "./past";
+import type { SavedSession } from "./saved";
 import type { SessionConfig } from "./types";
 import type { Choices } from "./voice/modes";
 
@@ -40,7 +42,9 @@ function Casting() {
   );
 }
 
-export function CustomScenarioBuilder({ onStart, onBack, starting, choices, onChoose }: {
+export function CustomScenarioBuilder({ saved, onOpenSaved, onStart, onBack, starting, choices, onChoose }: {
+  saved: SavedSession[];
+  onOpenSaved: (session: SavedSession) => void;
   onStart: (config: Partial<SessionConfig> & { customPrompt: string }) => void;
   onBack: () => void;
   starting: boolean;
@@ -113,6 +117,8 @@ export function CustomScenarioBuilder({ onStart, onBack, starting, choices, onCh
           </li>
         ))}
       </ul>
+
+      <div className="pt-8 empty:hidden"><PastSessions title="Previous sessions" sessions={saved} onOpen={onOpenSaved} /></div>
 
       {starting && <Casting />}
     </div>
