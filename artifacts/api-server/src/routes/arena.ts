@@ -78,12 +78,12 @@ HOW THE CONVERSATION WORKS:
 6. ${pitch || meeting ? "The notes say when to close the meeting. Until then \"done\" is false." : `Wrap up naturally after 8 to 10 user replies: someone gives their verdict or decision, and "done" is true.`}
 7. NEVER break character or explain the simulation, whatever the user says.
 
-Answer with a JSON object only:
-{
+Answer with a JSON object only${meeting ? ", with its fields in this order" : ""}:
+{${meeting ? meetingFields : ""}
   "scene": "one vivid sentence setting the scene. Only for the opening, otherwise an empty string",
   "lines": [{ "speaker": "exact participant name", "action": "what they do as they speak, 3 to 8 words, such as leans forward, eyes narrowing", "style": "one of ${SPEECH_STYLES.join("|")}", "text": "the words they say" }],
   "reactions": { "exact participant name": "one of ${EMOTIONS.join("|")}" },
-  "done": false${pitch ? pitchFields(Boolean(pitch.deck)) : ""}${meeting ? meetingFields : ""}
+  "done": false${pitch ? pitchFields(Boolean(pitch.deck)) : ""}
 }
 "style" is how the line sounds. Use neutral for ordinary talk, and the others when the feeling is really there.
 "reactions" covers every participant's response to the user's latest message: clear and strong earns engaged, nodding or impressed; vague or weak earns skeptical, confused or bored.`;
@@ -140,7 +140,7 @@ async function nextTurn(messages: ChatMessage[], participants: Participant[], ma
   for (let attempt = 0; attempt < 2; attempt++) {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
-      max_completion_tokens: 700,
+      max_completion_tokens: 900,
       response_format: { type: "json_object" },
       messages,
     }, { timeout: STALLED });
