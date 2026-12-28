@@ -24,6 +24,7 @@ export const newsRules = (setup: NewsSetup) => `THIS SESSION IS ABOUT A REAL EVE
 ${material(setup)}
 WHAT ALWAYS HOLDS:
 - The participants argue from the briefing and from well-established general knowledge. The event may be newer than what you know, so where they differ, the briefing is right. If something isn't in the briefing, they say it isn't known or ask the user, and never invent a figure, a quotation, a source or a development.
+- When the user holds an office, they are addressed by its title in the country concerned, such as President where a president leads the government.
 - They are fictional people. None of them is, speaks as, or puts words in the mouth of a real person. They may say what the briefing reports a real person said or did.
 - Each participant holds a different, honest position on this event, drawn from the sides in the briefing, and gives concrete reasons for it. They disagree with each other as well as with the user, and give ground to a good argument.
 - When the user states something about the event that the briefing contradicts, someone puts it right in a few words. When the user asks for a fact, whoever would know answers it from the briefing first.
