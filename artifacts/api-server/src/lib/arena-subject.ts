@@ -79,7 +79,7 @@ export function subjectNote({ way }: SubjectSetup, closing: boolean) {
     : "someone says what they'll take away from the talk, and one thing worth looking into next";
   return closing
     ? `This is the last exchange. Respond to what the user said, then ${verdict}. Ask nothing more, and set done to true.`
-    : `Before answering, check whether what the user just said is true, and act on it as this drill says. Only if the user says they want to stop, ${verdict}, and done is true. Otherwise keep going, and done is false.`;
+    : `Before answering, check whether what the user just said is true, and act on it as this drill says. ${way === "exam" ? "If it is wrong and this is the user's first try at that point, one examiner only says it isn't right yet and asks how they got there. The right answer must not appear in any line, not even as an alternative (\"rather than\", \"or could it be\"). " : ""}Only if the user says they want to stop, ${verdict}, and done is true. Otherwise keep going, and done is false.`;
 }
 
 /** What a subject drill adds to the scoring request. */
