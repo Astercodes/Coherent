@@ -19,7 +19,7 @@ const today = () => new Date().toISOString().slice(0, 10);
  */
 function share(res: Response, day: string) {
   const over = day < shift(today(), -1);
-  res.set("Cache-Control", `public, max-age=300, s-maxage=${over ? 604_800 : 3600}, stale-while-revalidate=${over ? 604_800 : 21_600}`);
+  res.set("Cache-Control", `public, max-age=300, s-maxage=${over ? 604_800 : 10_800}, stale-while-revalidate=${over ? 604_800 : 21_600}`);
 }
 
 function failed(req: Request, res: Response, err: unknown, message: string) {

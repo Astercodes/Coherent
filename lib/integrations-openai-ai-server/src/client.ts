@@ -68,9 +68,10 @@ export type WebSource = { url: string; title: string };
 /**
  * What can look things up on the live web, best first. The gateway allows each model only so
  * many questions a minute (five on its free tier), so the next one answers when one is busy.
- * Perplexity's own models search by themselves. The last is given a search tool.
+ * Perplexity's searches by itself (its sonar-pro counts towards the same limit). The other is
+ * given a search tool.
  */
-const WEB_MODELS = ["perplexity/sonar", "perplexity/sonar-pro", "google/gemini-3.5-flash-lite"];
+const WEB_MODELS = ["perplexity/sonar", "openai/gpt-4.1-mini"];
 
 /** Every model that could answer has been asked too often in the last minute. */
 export class AiBusyError extends Error {
@@ -95,7 +96,7 @@ type Part =
   | { type: "text"; text: string }
   | { type: "source"; url?: string; title?: string }
   | { type: "tool-call"; toolCallId: string; toolName: string; input: string | object }
-  | { type: "tool-result"; toolCallId: string; toolName: string; result: { results?: { url: string; title: string }[] } }
+  | { type: "tool-result"; toolCallId: string; toolName: string; result: { results?: { url: string; title?: string | null; publish_date?: string | null; excerpts: string[] }[]; message?: string } }
   | { type: "reasoning" };
 
 const american = (day: string) => day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$2/$3/$1");
@@ -110,6 +111,7 @@ export async function askTheWeb(question: WebQuestion, timeoutMs: number): Promi
   const until = Date.now() + timeoutMs * 2;
   const ready = WEB_MODELS.filter((m) => (resting.get(m) ?? 0) < Date.now());
   let failure: unknown = new AiBusyError();
+  let busy = ready.length < WEB_MODELS.length;
   // Now and then an answer never comes, or its JSON is cut short, and then the next model is asked too.
   for (const model of ready) {
     const left = Math.min(timeoutMs, until - Date.now());
@@ -119,10 +121,12 @@ export async function askTheWeb(question: WebQuestion, timeoutMs: number): Promi
     } catch (error) {
       if (error instanceof AiNotConfiguredError) throw error;
       console.warn(`Web question failed on ${model}: ${error instanceof Error ? error.message : error}`);
-      if (!(error instanceof AiBusyError)) failure = error;
+      if (error instanceof AiBusyError) busy = true;
+      else failure = error;
     }
   }
-  throw failure;
+  // A busy model may well answer in a minute, so that is the thing to say.
+  throw busy ? new AiBusyError() : failure;
 }
 
 async function askSearcher(model: string, { system, prompt, schema, maxTokens, after, before, sites }: WebQuestion, timeoutMs: number): Promise<WebAnswer> {
@@ -149,9 +153,13 @@ async function askSearcher(model: string, { system, prompt, schema, maxTokens, a
 /** The gateway runs the searches. The model then gets the results back with the question, and answers. */
 async function askWithSearchTool(model: string, { system, prompt, schema, maxTokens, after, before, sites }: WebQuestion, timeoutMs: number): Promise<WebAnswer> {
   const until = Date.now() + timeoutMs;
-  const dates = [after && `search_after_date ${american(after)}`, before && `search_before_date ${american(before)}`].filter(Boolean).join(" and ");
+  const barred = sites?.filter((site) => site.startsWith("-")).map((site) => site.slice(1));
+  const sourcePolicy = {
+    ...(sites && (barred?.length ? { excludeDomains: barred } : { includeDomains: sites })),
+    ...(after && { afterDate: after }),
+  };
   const messages: unknown[] = [
-    { role: "system", content: `${system}\n\nSearch the web before you answer, with two or three different queries at once${dates ? `, each with ${dates}` : ""}. Use only what the results say, and answer in JSON.` },
+    { role: "system", content: `${system}\n\nSearch the web before you answer.${before ? ` Leave out anything published after ${before}.` : ""} Use only what the results say, and answer in JSON.` },
     { role: "user", content: [{ type: "text", text: prompt }] },
   ];
   const sources: WebSource[] = [];
@@ -164,14 +172,18 @@ async function askWithSearchTool(model: string, { system, prompt, schema, maxTok
       ...(searched
         ? { responseFormat: { type: "json", schema } }
         : {
-          tools: [{ type: "provider", id: "gateway.perplexity_search", name: "perplexity_search", args: { maxResults: 10, maxTokensPerPage: 1024, ...(sites && { searchDomainFilter: sites }) } }],
+          tools: [{ type: "provider", id: "gateway.parallel_search", name: "parallel_search", args: { mode: "fast", maxResults: 15, maxCharsTotal: 40_000, sourcePolicy } }],
           toolChoice: { type: "required" },
         }),
     }, Math.max(1000, until - Date.now()));
     if (searched) return { data: readJson(content), sources };
     const found = content.flatMap((part) => (part.type === "tool-result" ? part.result.results ?? [] : []));
-    if (!found.length) continue;
-    sources.push(...found.map(({ url, title }) => ({ url, title })));
+    if (!found.length) {
+      const said = content.flatMap((part) => (part.type === "tool-result" && part.result.message ? [part.result.message] : []));
+      console.warn(`${model}'s search came back empty: ${said.join(" ") || content.map((part) => part.type).join(", ")}`);
+      continue;
+    }
+    sources.push(...found.map(({ url, title }) => ({ url, title: title ?? "" })));
     messages.push({ role: "user", content: [{ type: "text", text: `What the searches found:\n${JSON.stringify(found)}` }] });
   }
   throw new Error(`${model} found nothing`);

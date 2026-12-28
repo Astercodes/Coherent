@@ -215,7 +215,7 @@ export function NewsDesk({ news, onBack, children }: { news: News; onBack: () =>
       </div>
 
       {events.isError ? <Failed error={events.error} onRetry={() => void events.refetch()} />
-        : !events.data ? <Reading lines={6} />
+        : !events.data ? <Reading queued={events.failureCount > 0} lines={6} />
         : !events.data.stories.length ? <Failed onRetry={() => void events.refetch()}>Nothing solid was reported here for {sayDay(day).toLowerCase()}. Try a wider place, another topic or another day.</Failed>
         : (
           <>
@@ -224,7 +224,7 @@ export function NewsDesk({ news, onBack, children }: { news: News; onBack: () =>
           </>
         )}
       {general && (fields.isError ? <Failed onRetry={() => void fields.refetch()}>Business, science, culture and sport couldn't be fetched.</Failed>
-        : !fields.data ? (events.data && <Reading label="Now business, science, culture and sport…" />)
+        : !fields.data ? (events.data && <Reading queued={fields.failureCount > 0} label="Now business, science, culture and sport…" />)
         : fields.data.stories.length > 0 && <Stories key={`fields ${view}`} part="fields" title="Business, science, culture and sport" briefing={fields.data} action={action} onOpen={openStory} />)}
 
       {all.length > 0 && (

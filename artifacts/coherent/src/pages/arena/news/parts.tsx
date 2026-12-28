@@ -18,8 +18,11 @@ export function Sources({ sources, className }: { sources: Source[]; className?:
 
 const STEPS = ["Searching the world's newsrooms…", "Reading the reports…", "Checking them against each other…", "Writing it up…"];
 
+/** For when too many people ask at once, and it tries again by itself. */
+export const QUEUED = "It's busy right now. You're in the queue, which takes a minute at most…";
+
 /** Holds the place of what is being written. */
-export function Reading({ label, lines = 4, className }: { label?: string; lines?: number; className?: string }) {
+export function Reading({ label, queued, lines = 4, className }: { label?: string; queued?: boolean; lines?: number; className?: string }) {
   const [step, setStep] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setStep((s) => Math.min(s + 1, STEPS.length - 1)), 3500);
@@ -27,7 +30,7 @@ export function Reading({ label, lines = 4, className }: { label?: string; lines
   }, []);
   return (
     <div className={cn("rounded-3xl bg-card p-5 md:p-8", className)} role="status">
-      <p className="text-lg font-bold">{label ?? STEPS[step]}</p>
+      <p className="text-lg font-bold">{queued ? QUEUED : label ?? STEPS[step]}</p>
       <div className="mt-5 space-y-3" aria-hidden="true">
         {Array.from({ length: lines }, (_, i) => <span key={i} className="nw-line block h-4 rounded-full" style={{ width: `${[96, 88, 93, 62, 90, 74][i % 6]}%`, animationDelay: `${i * 0.12}s` }} />)}
       </div>

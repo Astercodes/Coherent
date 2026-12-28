@@ -127,7 +127,7 @@ export function NewsEvent({ event, news, formats, onArgue, onOwn }: {
         </div>
       </header>
 
-      {facts.isError ? <Failed error={facts.error} onRetry={() => void facts.refetch()} /> : !f ? <Reading lines={6} /> : !f.happened.length ? (
+      {facts.isError ? <Failed error={facts.error} onRetry={() => void facts.refetch()} /> : !f ? <Reading queued={facts.failureCount > 0} lines={6} /> : !f.happened.length ? (
         <Failed onRetry={() => void facts.refetch()}>No reports of this event turned up. Try again, or ask about it below.</Failed>
       ) : (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
@@ -163,7 +163,7 @@ export function NewsEvent({ event, news, formats, onArgue, onOwn }: {
         </div>
       )}
 
-      {wider.isError ? <Failed onRetry={() => void wider.refetch()}>The wider picture couldn't be fetched.</Failed> : !w ? (f && <Reading label="Now the wider picture: who thinks what, and what it's tied to…" />) : (
+      {wider.isError ? <Failed onRetry={() => void wider.refetch()}>The wider picture couldn't be fetched.</Failed> : !w ? (f && <Reading queued={wider.failureCount > 0} label="Now the wider picture: who thinks what, and what it's tied to…" />) : (
         <>
           <div className="grid gap-4 xl:grid-cols-2">
             {w.sides.length > 0 && (
