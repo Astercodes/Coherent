@@ -69,7 +69,7 @@ export function readPitchTurn(value: unknown): PitchTurn | undefined {
     pressure: typeof turn.pressure === "string" ? turn.pressure : undefined,
     answering: turn.answering === true,
     earlier: (Array.isArray(turn.earlier) ? (turn.earlier as Record<string, unknown>[]) : []).slice(0, 20).flatMap((e) => {
-      const content = typeof e?.content === "string" ? e.content.trim().slice(0, 6000) : "";
+      const content = typeof e?.content === "string" ? e.content.trim().slice(0, 30_000) : "";
       return content ? [{ content, seconds: typeof e.seconds === "number" && e.seconds > 0 ? e.seconds : undefined, slide: slideOf(e.slide) }] : [];
     }),
   };

@@ -13,6 +13,8 @@ import { notReady, type MaterialControls } from "./pitch/use-material";
 import { PastSessions } from "./past";
 import { Room, sceneConfig } from "./room";
 import type { SavedSession } from "./saved";
+import { SubjectSetupPanel } from "./subject/setup";
+import { topicMissing, type SubjectChoice } from "./subject/use-subject";
 import type { Choices } from "./voice/modes";
 import { VoiceSample } from "./voice/sample";
 
@@ -81,11 +83,12 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onOwn
             </span>
           </button>
         ))}
-        <button type="button" onClick={onOwn} className="ar-scene group flex min-h-56 flex-col rounded-3xl bg-[var(--hue)] p-5 text-left text-[#0D0D0D] hover:!bg-white md:p-6">
+        {/* A subject drill is already about whatever you name. */}
+        {category.id !== "subject" && <button type="button" onClick={onOwn} className="ar-scene group flex min-h-56 flex-col rounded-3xl bg-[var(--hue)] p-5 text-left text-[#0D0D0D] hover:!bg-white md:p-6">
           <PencilLine className="h-10 w-10" strokeWidth={1.9} aria-hidden="true" />
           <span className="mt-auto block pt-8 text-2xl font-bold leading-tight tracking-tight">Something else? Describe your own</span>
           <span className="mt-2 block text-[15px] font-semibold leading-snug text-pretty">Say what you're facing, and the Arena builds the room and the people in it.</span>
-        </button>
+        </button>}
       </div>
 
       <div className="pt-8 empty:hidden"><PastSessions id="past-sessions" title="Previous sessions" sessions={saved} onOpen={onOpenSaved} /></div>
@@ -95,7 +98,7 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onOwn
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
   choices: Choices; onChoose: (choices: Choices) => void;
@@ -103,9 +106,11 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
   material?: MaterialControls;
   /** Your agenda, in the meetings arena. */
   plan?: MeetingPlan;
+  /** What you want to talk about, in subject drills. */
+  subject?: SubjectChoice;
 }) {
   const { hue } = roomLook(category.id);
-  const waiting = material ? notReady(material.material) : plan && agendaMissing(plan.setupFor(sub.id));
+  const waiting = material ? notReady(material.material) : plan ? agendaMissing(plan.setupFor(sub.id)) : subject && topicMissing(subject);
   const scene = sceneConfig(sub.scene);
   return (
     <div style={{ "--hue": hue } as CSSProperties}>
@@ -131,6 +136,7 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
           </div>
           {material && <div className="mt-8"><PitchSetupPanel {...material} /></div>}
           {plan && <div className="mt-8"><MeetingSetupPanel plan={plan} scene={sub.id} /></div>}
+          {subject && <div className="mt-8"><SubjectSetupPanel subject={subject} scene={sub.id} /></div>}
           <button type="button" onClick={onStart} disabled={starting || Boolean(waiting)} className="ar-enter group mt-8">
             {starting
               ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>

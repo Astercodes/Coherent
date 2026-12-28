@@ -180,11 +180,13 @@ function CustomBanner({ onClick }: { onClick: () => void }) {
   );
 }
 
-export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom }: {
+export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom, onSubject }: {
   saved: SavedSession[];
   onSelectCategory: (cat: ArenaCategory) => void;
   onSelectScene: (cat: ArenaCategory, sub: SubScenario) => void;
   onCustom: () => void;
+  /** Drill what they searched for. */
+  onSubject: (topic: string) => void;
 }) {
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("all");
@@ -214,7 +216,8 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom 
         <div className="flex flex-col items-center py-14 text-center">
           <Person color="#FFC72C" emotion="confused" className="h-20 w-20" />
           <p className="mt-5 text-xl font-bold">No scenarios match "{search}"</p>
-          <p className="mt-1 text-muted-foreground">Describe it below and the Arena will build it.</p>
+          <p className="mt-1 text-muted-foreground">If it's something you want to talk about or learn, make it a subject drill. If it's a situation, describe it below.</p>
+          <button type="button" onClick={() => onSubject(search.trim())} className="mt-5 inline-flex min-h-12 max-w-full items-center gap-2 rounded-full bg-secondary px-6 font-bold text-[#0D0D0D]"><span className="truncate">Drill “{search.trim()}”</span> <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></button>
           <button type="button" onClick={() => setSearch("")} className="mt-2 min-h-11 font-semibold text-primary hover:underline">Clear search</button>
         </div>
       )}

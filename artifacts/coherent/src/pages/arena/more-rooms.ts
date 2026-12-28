@@ -15,6 +15,13 @@ const scene = (id: string, label: string, difficulty: Difficulty, duration: stri
 
 const room = (id: string, label: string, description: string, ...subScenarios: SubScenario[]): ArenaCategory => ({ id, label, description, subScenarios });
 
+/** The room where you bring the subject. Its four scenes are ways to drill it: see subject/. */
+export const SUBJECT_ROOM = room("subject", "Subject Drills", "Name any topic or concept, in any field, and talk about it with people who know it.",
+  scene("subject-discuss", "Talk It Through", "beginner", "Stop when you like", "casual", "An open conversation with two people who love the subject. Ask, wonder, and be put right.", "a relaxed conversation about the subject with two people who know it well", ["Dr. Leila Haddad", "coach", "f", "warm, explains with everyday pictures"], ["Owen Park", "friend", "m", "curious, links it to other fields"]),
+  scene("subject-explain", "Explain It Simply", "intermediate", "6–10 min", "classroom", "Teach it to two people who've never heard of it. If they get it, you know it.", "the user teaching the subject to two bright beginners", ["Tobi Lawson", "student", "m", "curious, asks what words mean"], ["Ines Duarte", "student", "f", "sharp, notices a skipped step"]),
+  scene("subject-exam", "Oral Exam", "advanced", "8–12 min", "interview-room", "Two examiners, one question at a time, each harder than the last.", "an oral exam on the subject with two examiners", ["Dr. Amina Yusuf", "interviewer", "f", "precise, firm about loose wording"], ["Professor Lindqvist", "interviewer", "m", "calm, keeps asking why"]),
+  scene("subject-defend", "Defend Your View", "expert", "8–12 min", "conference", "Take a position on it. Three people think you're wrong, for three different reasons.", "a debate in which the user defends a view on the subject against three informed critics", ["Rafael Costa", "opponent", "m", "blunt, goes for the weakest point"], ["Dr. Helen Marsh", "panelist", "f", "sceptical, asks for evidence"], ["Kwame Boateng", "panelist", "m", "friendly, finds the awkward counterexample"]));
+
 /** 26 rooms that joined the first 24. */
 export const MORE_ROOMS: ArenaCategory[] = [
   // ── Work ──

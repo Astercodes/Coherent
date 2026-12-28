@@ -2,7 +2,7 @@ import { postJson, RequestError, announce } from "@/lib/api";
 import type { SessionConfig, SessionMessage } from "./types";
 
 /** What the server needs to set a scene. */
-export const sceneRequest = ({ talk: _talk, pitch, ...scene }: SessionConfig) => ({
+export const sceneRequest = ({ talk: _talk, ending: _ending, pitch, ...scene }: SessionConfig) => ({
   ...scene,
   // The pictures of the slides stay in the browser. The server only needs to know what's on them.
   ...(pitch && { pitch: { minutes: pitch.minutes, ...(pitch.deck && { deck: { name: pitch.deck.name, slides: pitch.deck.slides.map(({ title, text }) => ({ title, text })) } }) } }),
@@ -17,8 +17,8 @@ export class ServerSession {
 
   /** `before` is the conversation so far, without what `details` adds to it. */
   async post(action: "respond" | "score", before: SessionMessage[], details: object = {}, quiet = false): Promise<Response> {
-    const { meeting } = this.config;
-    const body = meeting ? { ...details, meeting } : details;
+    const { meeting, subject } = this.config;
+    const body = { ...details, ...(meeting && { meeting }), ...(subject && { subject }) };
     if (this.id !== null) {
       try {
         return await postJson(`/api/arena/${this.id}/${action}`, body, { quiet: true });
