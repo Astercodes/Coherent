@@ -133,6 +133,18 @@ export const ROOMS = [
   { name: "Dating", scene: "The Job Abroad", text: "You got the job. It's four thousand miles away." },
   { name: "Boundaries", scene: "The Friend Who Always Asks", text: "Another lift, another loan, another weekend." },
   { name: "Travel", scene: "The Cancelled Flight", text: "Two hundred people want what you want. Be the one she helps." },
+  { name: "Calls", scene: "Presenting to a Silent Screen", text: "Twelve black squares. No faces, no laughs." },
+  { name: "Tech teams", scene: "The Post-Mortem", text: "Four hours down. Find the cause, not the culprit." },
+  { name: "Speaking up", scene: "Questioning Your Pay", text: "Same job, same years. He earns more." },
+  { name: "Leaving", scene: "Handing in Your Notice", text: "You've rehearsed it in the shower for a week." },
+  { name: "Freelancing", scene: "Quoting Your Price", text: "Say the number. Then stop talking." },
+  { name: "Storytelling", scene: "A Story in One Minute", text: "Sixty seconds. Somebody wants something, and something's in the way." },
+  { name: "On camera", scene: "Hook Them in Five Seconds", text: "They've already moved their thumb." },
+  { name: "Everyday English", scene: "The Two-Minute Talk", text: "One card, one minute to think, two minutes to speak." },
+  { name: "Parenting", scene: "The Teenager's Closed Door", text: "One-word answers since September." },
+  { name: "Shops and services", scene: "Cancelling a Subscription", text: "He's been trained to keep you." },
+  { name: "Sport", scene: "Half-Time, Losing", text: "Two down. Fifteen minutes. What do you change?" },
+  { name: "Faith", scene: "Your First Sermon", text: "They've known you since you were six." },
 ];
 
 /** The ten Observatory labs, each shown at work on PASSAGE. */
@@ -170,7 +182,7 @@ export const FEATURES = [
     group: "Practice",
     items: [
       { name: "Simulations", href: "/simulations", text: "100 one-to-one conversations, typed or spoken, with scores" },
-      { name: "Arena", href: "/arena", text: "51 kinds of room, pitches with your slides, drills on any subject" },
+      { name: "Arena", href: "/arena", text: "63 kinds of room, 748 scenarios, pitches with your slides, drills on any subject" },
       { name: "Missions", href: "/missions", text: "Small tasks to try with real people" },
       { name: "Scenario Search", href: "/scenario", text: "Describe a situation, get a plan" },
     ],

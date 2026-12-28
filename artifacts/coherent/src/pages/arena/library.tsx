@@ -8,30 +8,32 @@ import type { SavedSession } from "./saved";
 
 const SCENES = ARENA_CATEGORIES.flatMap((category) => category.subScenarios.map((sub) => ({ category, sub })));
 
-const matches = (c: ArenaCategory, search: string) =>
-  search === "" ||
-  c.label.toLowerCase().includes(search.toLowerCase()) ||
-  c.subScenarios.some((s) => s.label.toLowerCase().includes(search.toLowerCase())) ||
-  c.description.toLowerCase().includes(search.toLowerCase());
+/** Every third scene has a seat: about four from each arena. */
+const SEATED = SCENES.filter((_, i) => i % 3 === 0);
+
+const says = (words: string, search: string) => words.toLowerCase().includes(search.trim().toLowerCase());
+const roomMatches = (c: ArenaCategory, search: string) => says(`${c.label} ${c.description}`, search);
+const sceneMatches = (s: SubScenario, search: string) => says(`${s.label} ${s.description} ${s.systemPromptHint}`, search);
+const FOUND_AT_FIRST = 12;
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
-/** Every seat in the house is one of the scenes. The spotlight wanders until someone points at a seat. */
+/** The seats in the house are scenes. The spotlight wanders until someone points at a seat. */
 function SceneFinder({ search, onOpen }: { search: string; onOpen: (category: ArenaCategory, sub: SubScenario) => void }) {
   const [at, setAt] = useState(13);
   const [held, setHeld] = useState(false);
-  const { category, sub } = SCENES[at];
+  const { category, sub } = SEATED[at];
 
   useEffect(() => {
     if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setAt((i) => (i + 37) % SCENES.length), 3600);
+    const t = setInterval(() => setAt((i) => (i + 37) % SEATED.length), 3600);
     return () => clearInterval(t);
   }, [held]);
 
-  const seats = useMemo(() => SCENES.map((scene, i) => ({
+  const seats = useMemo(() => SEATED.map((scene, i) => ({
     key: scene.sub.id,
     fill: i === at ? "#FFFFFF" : "#0D0D0D",
-    className: i === at ? "ar-dot-on" : matches(scene.category, search) ? (search ? "ar-dot-match" : "ar-dot-wave") : "ar-dot-off",
+    className: i === at ? "ar-dot-on" : (search === "" || roomMatches(scene.category, search) || sceneMatches(scene.sub, search)) ? (search ? "ar-dot-match" : "ar-dot-wave") : "ar-dot-off",
     onHover: () => { setHeld(true); setAt(i); },
     // A tap first shows the scene. With a mouse, hovering already has.
     onPick: () => (i === at ? onOpen(scene.category, scene.sub) : setAt(i)),
@@ -68,14 +70,14 @@ function Hero({ search, onSearch, onOpen }: {
           <h1 className="ar-title font-bold tracking-tight">Arena</h1>
           <div className="mt-5 xl:mt-10">
             <p className="max-w-md text-lg font-semibold leading-snug text-pretty">
-              {ROOM_COUNT} rooms with people who push back: panels, courtrooms, investor pitches. Talk to them out loud, hear them answer, and get scored on six skills.
+              {ROOM_COUNT} rooms and {SCENES.length} scenarios with people who push back: panels, courtrooms, investor pitches. Talk to them out loud, hear them answer, and get scored on six skills.
             </p>
             <div className="relative mt-6 max-w-md">
               <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="search"
-                aria-label="Search arenas"
-                placeholder={`Search ${ROOM_COUNT} arenas`}
+                aria-label="Search arenas and scenarios"
+                placeholder={`Search ${SCENES.length} scenarios`}
                 value={search}
                 onChange={(e) => onSearch(e.target.value)}
                 className="h-14 w-full rounded-full bg-white pl-13 pr-14 text-base font-semibold text-[#0D0D0D] outline-none placeholder:text-[#0D0D0D]/60 focus-visible:ring-4 focus-visible:ring-[#0D0D0D]"
@@ -108,7 +110,7 @@ function RoomTile({ category, index, saved, onClick }: { category: ArenaCategory
     >
       <span className="relative flex w-full items-start justify-between p-4 pb-0 md:p-5 md:pb-0">
         <Icon className="ar-tile-icon h-8 w-8" strokeWidth={1.9} aria-hidden="true" />
-        <span className="text-sm font-semibold opacity-70">{scenes.length} scenes{saved > 0 && ` · ${saved} saved`}</span>
+        <span className="text-sm font-semibold opacity-70">{scenes.length} scenarios{saved > 0 && ` · ${saved} saved`}</span>
       </span>
       <span className="relative mt-4 block px-4 md:px-5">
         <span className="block text-lg font-bold leading-tight tracking-tight text-balance md:text-xl">{category.label}</span>
@@ -120,6 +122,39 @@ function RoomTile({ category, index, saved, onClick }: { category: ArenaCategory
         ))}
       </span>
     </button>
+  );
+}
+
+/** Scenes that match a search, whichever arena they're in. */
+function FoundScenes({ search, onOpen }: { search: string; onOpen: (category: ArenaCategory, sub: SubScenario) => void }) {
+  const [all, setAll] = useState(false);
+  const found = SCENES.filter(({ sub }) => sceneMatches(sub, search));
+  if (!found.length) return null;
+  return (
+    <section>
+      <h2 className="px-1 pt-4 text-2xl font-bold tracking-tight">{found.length} {found.length === 1 ? "scenario" : "scenarios"}</h2>
+      <ul className="mt-3 grid gap-2 lg:grid-cols-2">
+        {(all ? found : found.slice(0, FOUND_AT_FIRST)).map(({ category, sub }) => {
+          const { hue, icon: Icon } = roomLook(category.id);
+          return (
+            <li key={sub.id}>
+              <button type="button" onClick={() => onOpen(category, sub)} className="ar-scene group flex h-full w-full items-center gap-4 rounded-3xl bg-card p-4 text-left" style={{ "--hue": hue } as CSSProperties}>
+                <Icon className="h-7 w-7 shrink-0 text-[var(--hue)]" strokeWidth={1.9} aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-lg font-bold leading-tight tracking-tight">{sub.label}</span>
+                  <span className="mt-1 block text-sm leading-snug text-muted-foreground">{sub.description}</span>
+                  <span className="mt-1.5 block text-sm font-semibold text-[var(--hue)]">{category.label}</span>
+                </span>
+                <ArrowRight className="ar-go h-10 w-10 shrink-0 rounded-full p-2.5" aria-hidden="true" />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {!all && found.length > FOUND_AT_FIRST && (
+        <button type="button" onClick={() => setAll(true)} className="mt-3 min-h-12 rounded-full bg-card px-6 font-bold transition-colors hover:bg-muted">Show all {found.length}</button>
+      )}
+    </section>
   );
 }
 
@@ -156,8 +191,8 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("all");
   const shown = search ? null : ROOM_GROUPS.find((g) => g.id === group);
-  const filtered = ARENA_CATEGORIES.filter((c) => matches(c, search));
-  const regularArenas = filtered.filter((c) => c.id !== "custom" && (!shown || shown.rooms.includes(c.id)));
+  const regularArenas = ARENA_CATEGORIES.filter((c) => c.id !== "custom" && (search ? roomMatches(c, search) : !shown || shown.rooms.includes(c.id)));
+  const nothing = regularArenas.length === 0 && !SCENES.some(({ sub }) => sceneMatches(sub, search));
 
   return (
     <div className="space-y-4">
@@ -175,17 +210,19 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
         {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} saved={saved.filter((s) => s.arenaId === cat.id).length} onClick={() => onSelectCategory(cat)} />)}
       </div>
 
-      {filtered.length === 0 && (
+      {search && <FoundScenes key={search} search={search} onOpen={onSelectScene} />}
+
+      {nothing && (
         <div className="flex flex-col items-center py-14 text-center">
           <Person color="#FFC72C" emotion="confused" className="h-20 w-20" />
-          <p className="mt-5 text-xl font-bold">No arenas match "{search}"</p>
-          <p className="mt-1 text-muted-foreground">If it's something you want to talk about or learn, make it a subject drill.</p>
+          <p className="mt-5 text-xl font-bold">No scenarios match "{search}"</p>
+          <p className="mt-1 text-muted-foreground">If it's something you want to talk about or learn, make it a subject drill. If it's a situation, describe it below.</p>
           <button type="button" onClick={() => onSubject(search.trim())} className="mt-5 inline-flex min-h-12 max-w-full items-center gap-2 rounded-full bg-secondary px-6 font-bold text-[#0D0D0D]"><span className="truncate">Drill “{search.trim()}”</span> <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></button>
           <button type="button" onClick={() => setSearch("")} className="mt-2 min-h-11 font-semibold text-primary hover:underline">Clear search</button>
         </div>
       )}
 
-      {!search && <CustomBanner onClick={onCustom} />}
+      {(!search || nothing) && <CustomBanner onClick={onCustom} />}
     </div>
   );
 }
