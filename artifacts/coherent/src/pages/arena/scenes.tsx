@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { DIFFICULTY_CONFIG, type ArenaCategory, type SubScenario } from "./data";
 import { MeetingSetupPanel } from "./meeting/setup";
 import { agendaMissing, type MeetingPlan } from "./meeting/use-plan";
+import { NewsSetupPanel } from "./news/setup";
+import type { NewsChoice } from "./news/use-news";
 import { ModePicker } from "./modes-picker";
 import { roomLook } from "./look";
 import { PitchSetupPanel } from "./pitch/setup";
@@ -98,7 +100,7 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onOwn
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject, event, back = category.label }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject, news, back = category.label }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
   choices: Choices; onChoose: (choices: Choices) => void;
@@ -108,13 +110,13 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
   plan?: MeetingPlan;
   /** What you want to talk about, in subject drills. */
   subject?: SubjectChoice;
-  /** The event it's about, in World News. */
-  event?: string;
+  /** The news it's about, in World News. */
+  news?: NewsChoice;
   /** Where the back button goes, when it isn't the arena. */
   back?: string;
 }) {
   const { hue } = roomLook(category.id);
-  const waiting = material ? notReady(material.material) : plan ? agendaMissing(plan.setupFor(sub.id)) : subject && topicMissing(subject);
+  const waiting = material ? notReady(material.material) : plan ? agendaMissing(plan.setupFor(sub.id)) : subject ? topicMissing(subject) : news?.waiting;
   const scene = sceneConfig(sub.scene);
   return (
     <div style={{ "--hue": hue } as CSSProperties}>
@@ -129,10 +131,9 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
       />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-4xl font-bold leading-[0.95] tracking-tight text-balance md:text-6xl">{sub.label}</h1>
           <p className="mt-4 text-lg text-muted-foreground text-pretty">{sub.description}</p>
-          {event && <p className="mt-6 rounded-3xl bg-[var(--hue)] p-5 text-xl font-bold leading-snug text-[#0D0D0D] text-pretty">{event}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
             <DifficultyMeter level={sub.difficulty} />
             <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{sub.duration}</span>
@@ -142,6 +143,7 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
           {material && <div className="mt-8"><PitchSetupPanel {...material} /></div>}
           {plan && <div className="mt-8"><MeetingSetupPanel plan={plan} scene={sub.id} /></div>}
           {subject && <div className="mt-8"><SubjectSetupPanel subject={subject} scene={sub.id} /></div>}
+          {news && <div className="mt-8"><NewsSetupPanel news={news} /></div>}
           <button type="button" onClick={onStart} disabled={starting || Boolean(waiting)} className="ar-enter group mt-8">
             {starting
               ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>

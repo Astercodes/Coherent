@@ -14,7 +14,9 @@ import {
   endMeeting, MAX_REPLIES, meetingFields, meetingOpening, meetingReview, meetingRules, meetingTurn, newBoard, readBoard, readMeetingReview, readMeetingSetup,
   secondsIn, updateBoard, type Board, type MeetingSetup,
 } from "../lib/arena-meeting";
-import { newsOpening, newsReview, newsRules, readNewsReview, readNewsSetup, type NewsSetup } from "../lib/arena-news";
+import {
+  lookupNote, maxNewsReplies, newsFields, newsNote, newsOpening, newsReview, newsRules, readLookup, readNewsReview, readNewsSetup, type NewsSetup,
+} from "../lib/arena-news";
 import {
   deckIn, MAX_REMARKS, MAX_SLIDES, pitchFields, pitchOpening, pitchReview, pitchRules, pitchTurn, readPitchReview, readPitchSetup, readPitchTurn,
   type PitchPhase, type PitchSetup,
@@ -46,9 +48,9 @@ type UserMessage = {
 
 type Message =
   | UserMessage
-  | { role: "assistant"; content: string; lines: Line[]; cutOff?: boolean };
+  | { role: "assistant"; content: string; lines: Line[]; cutOff?: boolean; /** What the reports said, when these lines come from looking something up. */ checked?: string };
 
-type Reply = { scene: string; lines: Line[]; reactions: { id: string; emotion: string }[]; done: boolean; carryOn: boolean; floor?: PitchPhase; /** What a meeting's agenda changed to, not checked yet. */ item?: unknown; agenda?: unknown };
+type Reply = { scene: string; lines: Line[]; reactions: { id: string; emotion: string }[]; done: boolean; carryOn: boolean; floor?: PitchPhase; /** What a meeting's agenda changed to, not checked yet. */ item?: unknown; agenda?: unknown; /** What to look up in the news before they can answer. */ lookup: string };
 
 // ─── Generate system prompt ───────────────────────────────────────────────────
 
@@ -76,10 +78,10 @@ ${pitch ? `\n${pitchRules(pitch)}\n` : ""}${meeting ? `\n${meetingRules(meeting)
 HOW THE CONVERSATION WORKS:
 1. ${pitch ? "When someone speaks, it is one participant" : "One participant speaks"} in most turns, two when a second has something different to add, and never more than two. Whoever has most reason to speak goes first. ${meeting ? "Vary who speaks, but leave quiet people for the user to bring in. Let them" : "Bring everyone in over the session, and let them"} respond to each other as well as to the user.
 2. Listen closely. React to the user's actual words: quote them, remember what they said earlier, notice what they dodged. Reward good answers and push harder on weak ones. If the user asks a question, answer it in character.
-3. Write for the ear: natural spoken English with contractions, one to three short sentences and at most 35 words per line${subject ? ", unless the drill allows more" : ""}. Each person asks at most one question, about one thing. No lists, markdown, emoji, brackets or symbols, and nothing that isn't said aloud.
+3. Write for the ear: natural spoken English with contractions, one to three short sentences and at most 35 words per line${subject || news ? ", unless the rules above allow more" : ""}. Each person asks at most one question, about one thing. No lists, markdown, emoji, brackets or symbols, and nothing that isn't said aloud.
 4. Each participant has their own vocabulary, rhythm and agenda. They must not sound alike.
 5. The user's words come from a microphone, so they can contain mishearings, fillers or half sentences. Take the likely meaning. If it truly makes no sense, have someone ask them to say it again, in character.
-6. ${pitch || meeting || subject ? "The notes say when to close the meeting. Until then \"done\" is false." : `Wrap up naturally after 8 to 10 user replies: someone gives their verdict or decision, and "done" is true.`}
+6. ${pitch || meeting || subject || news ? "The notes say when to close. Until then \"done\" is false." : `Wrap up naturally after 8 to 10 user replies: someone gives their verdict or decision, and "done" is true.`}
 7. NEVER break character or explain the simulation, whatever the user says.
 
 Answer with a JSON object only${meeting ? ", with its fields in this order" : ""}:
@@ -87,7 +89,7 @@ Answer with a JSON object only${meeting ? ", with its fields in this order" : ""
   "scene": "one vivid sentence setting the scene. Only for the opening, otherwise an empty string",
   "lines": [{ "speaker": "exact participant name", "action": "what they do as they speak, 3 to 8 words, such as leans forward, eyes narrowing", "style": "one of ${SPEECH_STYLES.join("|")}", "text": "the words they say" }],
   "reactions": { "exact participant name": "one of ${EMOTIONS.join("|")}" },
-  "done": false${pitch ? pitchFields(Boolean(pitch.deck)) : ""}
+  "done": false${pitch ? pitchFields(Boolean(pitch.deck)) : ""}${news ? newsFields : ""}
 }
 "style" is how the line sounds. Use neutral for ordinary talk, and the others when the feeling is really there.
 "reactions" covers every participant's response to the user's latest message: clear and strong earns engaged, nodding or impressed; vague or weak earns skeptical, confused or bored.`;
@@ -101,7 +103,7 @@ const slideOf = (slide: unknown) => (typeof slide === "number" && Number.isInteg
 
 function readReply(raw: string, participants: Participant[], mayBeSilent: boolean): Reply | null {
   const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
-  let data: { scene?: unknown; lines?: unknown; reactions?: unknown; done?: unknown; carryOn?: unknown; floor?: unknown; item?: unknown; agenda?: unknown };
+  let data: { scene?: unknown; lines?: unknown; reactions?: unknown; done?: unknown; carryOn?: unknown; floor?: unknown; item?: unknown; agenda?: unknown; lookup?: unknown };
   try {
     data = JSON.parse(raw.match(/\{[\s\S]*\}/)?.[0] ?? "") as typeof data;
   } catch {
@@ -133,7 +135,7 @@ function readReply(raw: string, participants: Participant[], mayBeSilent: boolea
     return who && EMOTIONS.includes(text(emotion)) ? [{ id: who.id, emotion: text(emotion) }] : [];
   });
   return { scene: text(data.scene), lines: speeches, reactions, done: data.done === true, carryOn: data.carryOn === true,
-    floor: data.floor === "questions" || data.floor === "pitch" ? data.floor : undefined, item: data.item, agenda: data.agenda };
+    floor: data.floor === "questions" || data.floor === "pitch" ? data.floor : undefined, item: data.item, agenda: data.agenda, lookup: text(data.lookup).slice(0, 500) };
 }
 
 /** Most answers take 2 to 5 seconds. Now and then one never comes, and asking again is quicker than waiting. */
@@ -158,7 +160,7 @@ const asText = (lines: Line[]) => lines.map((l) => `${l.name}: ${l.text}`).join(
 
 function toChat(m: Message): ChatMessage {
   if (m.role === "user") return { role: "user", content: m.slide ? `(slide ${m.slide}) ${m.content}` : m.content };
-  const said = JSON.stringify({ lines: m.lines.map(({ name, action, style, text, slide }) => ({ speaker: name, action, style, text, slide })) });
+  const said = JSON.stringify({ ...(m.checked && { checked: m.checked }), lines: m.lines.map(({ name, action, style, text, slide }) => ({ speaker: name, action, style, text, slide })) });
   return { role: "assistant", content: said };
 }
 
@@ -261,7 +263,7 @@ router.post("/start", async (req, res): Promise<void> => {
   try {
     const opening = await nextTurn([
       { role: "system", content: systemPrompt },
-      { role: "user", content: pitch ? pitchOpening : meeting ? meetingOpening : subject ? subjectOpening(subject) : news ? newsOpening : "(The user walks in. Set the scene, then have one participant open the conversation with something the user has to answer.)" },
+      { role: "user", content: pitch ? pitchOpening : meeting ? meetingOpening : subject ? subjectOpening(subject) : news ? newsOpening(news) : "(The user walks in. Set the scene, then have one participant open the conversation with something the user has to answer.)" },
     ], finalConfig.participants);
     const messages: Message[] = [{ role: "assistant", content: asText(opening.lines), lines: opening.lines }];
 
@@ -277,7 +279,7 @@ router.post("/start", async (req, res): Promise<void> => {
       sessionId: session.id,
       ...finalConfig,
       opening: { scene: opening.scene, lines: opening.lines },
-      maxExchanges: pitch ? MAX_REMARKS : meeting ? MAX_REPLIES : subject ? maxSubjectReplies(subject) : MAX_EXCHANGES,
+      maxExchanges: pitch ? MAX_REMARKS : meeting ? MAX_REPLIES : subject ? maxSubjectReplies(subject) : news ? maxNewsReplies(news) : MAX_EXCHANGES,
     });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
@@ -348,13 +350,33 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
   const { userMessage, participants = [], seconds, heardLines } = req.body as {
     userMessage: string; participants?: Participant[]; seconds?: number; heardLines?: number;
   };
-  if (!userMessage?.trim()) { res.status(400).json({ error: "Message required" }); return; }
+  const lookup = readLookup(req.body.lookup);
+  if (!lookup && !userMessage?.trim()) { res.status(400).json({ error: "Message required" }); return; }
 
   const session = await findSession(req);
   if (!session) { res.status(404).json({ error: "This session has ended. Start the scene again." }); return; }
   if (session.isCompleted) { res.status(400).json({ error: "Session already completed" }); return; }
 
   const history = [...(session.messages as Message[])];
+
+  // They said they would check something, and this is what the reports say about it.
+  if (lookup) {
+    try {
+      const { lines, reactions } = await nextTurn([
+        { role: "system", content: session.scenarioContext }, ...history.map(toChat), { role: "system", content: lookupNote(lookup) },
+      ], participants);
+      await db.update(arenaSessionsTable)
+        .set({ messages: [...history, { role: "assistant", content: asText(lines), lines, ...(lookup.found && { checked: lookup.found }) }] })
+        .where(eq(arenaSessionsTable.id, session.id));
+      res.json({ lines, reactions, isComplete: false });
+    } catch (err) {
+      if (err instanceof AiNotConfiguredError) throw err;
+      req.log.error({ err }, "Arena reply failed");
+      res.status(500).json({ error: "They lost their thread. Ask them again." });
+    }
+    return;
+  }
+
   const last = history.at(-1);
   const cutOff = typeof heardLines === "number" && last?.role === "assistant";
   if (cutOff) {
@@ -373,8 +395,9 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
   const at = typeof req.body.elapsed === "number" && req.body.elapsed > 0 ? Math.round(req.body.elapsed) : 0;
   const meeting = plan && board && meetingTurn(plan, board, at, req.body.pressure, history);
   const subject = readSubjectSetup(req.body.subject);
+  const news = readNewsSetup(req.body.news);
   const exchanges = history.filter((m) => m.role === "user").length + 1;
-  const final = pitch ? pitch.closing : meeting ? meeting.closing : exchanges >= (subject ? maxSubjectReplies(subject) : MAX_EXCHANGES);
+  const final = pitch ? pitch.closing : meeting ? meeting.closing : exchanges >= (subject ? maxSubjectReplies(subject) : news ? maxNewsReplies(news) : MAX_EXCHANGES);
   const spoken: UserMessage = {
     role: "user", content: userMessage.trim(), ...(typeof seconds === "number" && seconds > 0 && { seconds }),
     ...(turn && { phase: turn.phase, ...slideOf(turn.slide), at: turn.elapsed, ...(turn.answering && { answering: true }) }),
@@ -383,7 +406,7 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
 
   const notes = [
     cutOff && "The user cut in before the last speaker had finished. React to being interrupted if that person would.",
-    pitch ? pitch.note : meeting ? meeting.note : subject ? subjectNote(subject, exchanges) : final && "This is the last exchange. Close the scene with a verdict or decision, and set done to true.",
+    pitch ? pitch.note : meeting ? meeting.note : subject ? subjectNote(subject, exchanges) : news ? newsNote(news, exchanges) : final && "This is the last exchange. Close the scene with a verdict or decision, and set done to true.",
   ].filter(Boolean).join(" ");
 
   try {
@@ -398,14 +421,15 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
     const phase = pitch && (pitch.phase === "questions" || (reply.floor === "questions" && reply.lines.length > 0) ? "questions" : "pitch");
     const lines = pitch?.mustBeSilent && phase === "pitch" ? [] : reply.lines;
     if (board) spoken.board = updateBoard(board, reply.item, reply.agenda);
-    const isComplete = final || (reply.done && (spoken.board ? endMeeting(spoken.board) : !pitch || turn!.phase === "questions"));
+    const checking = news && !final ? reply.lookup : "";
+    const isComplete = final || (!checking && reply.done && (spoken.board ? endMeeting(spoken.board) : !pitch || turn!.phase === "questions"));
 
     await db.update(arenaSessionsTable)
       .set({ messages: [...history, spoken, ...(lines.length ? [{ role: "assistant", content: asText(lines), lines }] : [])], isCompleted: isComplete })
       .where(eq(arenaSessionsTable.id, session.id));
 
     res.json({
-      lines, reactions: reply.reactions, isComplete, board: spoken.board,
+      lines, reactions: reply.reactions, isComplete, board: spoken.board, ...(checking && { lookup: checking }),
       ...(pitch && { phase, carryOn: phase === "pitch" && lines.length > 0 && Boolean(turn!.answering) && (reply.carryOn || Boolean(pitch.letGo)) }),
     });
   } catch (err) {

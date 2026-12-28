@@ -1,5 +1,6 @@
 import { Check, CircleHelp, X } from "lucide-react";
-import type { NewsReview } from "./types";
+import { Sources } from "./parts";
+import type { NewsReview, Source } from "./types";
 
 const VERDICTS = {
   backed: { label: "Backed up", color: "#22C55E", icon: Check },
@@ -7,14 +8,14 @@ const VERDICTS = {
   wrong: { label: "Not right", color: "#FF6B4E", icon: X },
 };
 
-/** What you said about the event, held against what was reported. */
-export function FactCheck({ claims, missed }: NonNullable<NewsReview["news"]>) {
+/** What you said about the news, held against what was reported. */
+export function FactCheck({ claims, missed, sources = [] }: NonNullable<NewsReview["news"]> & { sources?: Source[] }) {
   return (
     <>
       {claims.length > 0 && (
         <section className="rounded-3xl bg-card p-5 md:p-8">
           <h2 className="text-2xl font-bold tracking-tight">Your facts</h2>
-          <p className="mt-1 text-muted-foreground">What you said about the event, checked against the page you read.</p>
+          <p className="mt-1 text-muted-foreground">What you said about the news, checked against the reports.</p>
           <ul className="mt-4 divide-y divide-border">
             {claims.map(({ said, verdict, note }) => {
               const { label, color, icon: Icon } = VERDICTS[verdict];
@@ -35,6 +36,12 @@ export function FactCheck({ claims, missed }: NonNullable<NewsReview["news"]>) {
         <section className="rounded-3xl bg-card p-5 md:p-8">
           <h2 className="text-2xl font-bold tracking-tight">What you left out</h2>
           <ul className="mt-4 divide-y divide-border">{missed.map((m) => <li key={m} className="py-4 text-lg font-semibold leading-snug text-pretty">{m}</li>)}</ul>
+        </section>
+      )}
+      {sources.length > 0 && (
+        <section className="rounded-3xl bg-card p-5 md:p-8">
+          <h2 className="text-2xl font-bold tracking-tight">Read the reports</h2>
+          <Sources sources={sources} className="mt-2 text-base" />
         </section>
       )}
     </>

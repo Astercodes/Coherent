@@ -3,6 +3,7 @@ import { toast } from "@/hooks/use-toast";
 import { blobToBase64, postJson } from "@/lib/api";
 import type { EmotionState } from "../data";
 import type { Board } from "../meeting/types";
+import { lookUp } from "../news/use-news";
 import type { ServerSession } from "../server-session";
 import type { FloatingReaction, Line, Opening, ParticipantEmotion, SessionConfig, SessionMessage, UserMessage } from "../types";
 import { castVoices } from "./cast";
@@ -89,7 +90,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
   const [emotions, setEmotions] = useState<Record<string, EmotionState>>({});
   const [pulsingId, setPulsingId] = useState<string | null>(null);
   const [floating, setFloating] = useState<FloatingReaction[]>([]);
-  const { pitch, meeting } = config;
+  const { pitch, meeting, news } = config;
   const lastSaid = past.findLast((m): m is UserMessage => m.role === "user");
   const [floor, setFloor] = useState<Floor | null>(pitch ? floorAfter(past) : null);
   const [slide, setSlide] = useState(() => { const last = past.at(-1); return (last?.role === "line" && last.line.slide) || (lastSaid?.slide ?? 1); });
@@ -105,6 +106,9 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
   const [hand, setHand] = useState<Question | null>(null);
   /** After you hand over a point: the room is thinking about it, or has nothing to ask. */
   const [room, setRoom] = useState<"thinking" | "following" | null>(null);
+
+  /** They're looking something up in the news. */
+  const [checking, setChecking] = useState(false);
 
   const performer = useMemo(() => new Performer(castVoices(config.participants)), [config.participants]);
   const listener = useRef<Listener | null>(null);
@@ -142,7 +146,8 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
   // ── Their turn ──
   /** What follows once these lines are over, however they end. */
   const after = useRef<(() => void) | null>(null);
-  const present = useCallback(async (lines: Line[], last: boolean, then?: () => void) => {
+  /** True once they've finished, false when you cut in. `hold` keeps the turn with them, because more is coming. */
+  const present = useCallback(async (lines: Line[], last: boolean, then?: () => void, hold = false) => {
     turn.current = lines;
     after.current = then ?? null;
     if (now.current.talk === "text") {
@@ -150,14 +155,15 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     } else {
       go("speaking");
       const finished = await performer.perform(lines, (line) => { setSpeaker(line.speakerId); show(line); });
-      if (!finished || gone.current) return;
+      if (!finished || gone.current) return false;
     }
     turn.current = [];
     setSpeaker(null);
     if (last) setDone(true);
     after.current?.();
     after.current = null;
-    go("waiting");
+    go(hold ? "thinking" : "waiting");
+    return true;
   }, [go, performer, show]);
 
   /** Stops them mid-turn. Returns how many lines you'd heard, or undefined when nobody was talking. */
@@ -203,7 +209,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       }),
     }, quiet);
     held.current = held.current.filter((m) => m !== message && !earlier.includes(m));
-    return (await response.json()) as { lines: Line[]; reactions: ParticipantEmotion[]; isComplete: boolean; phase?: "pitch" | "questions"; carryOn?: boolean; board?: Board };
+    return (await response.json()) as { lines: Line[]; reactions: ParticipantEmotion[]; isComplete: boolean; phase?: "pitch" | "questions"; carryOn?: boolean; board?: Board; lookup?: string };
   }, [config.participants, config.pressure, meeting, pitch, server]);
 
   const messageOf = useCallback((content: string, seconds?: number): UserMessage => {
@@ -213,6 +219,26 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       ...(whose && { phase: whose === "open" ? "questions" : "pitch", at, ...(whose === "theirs" && { answering: true }), ...(pitch?.deck && { slide: on }) }),
     };
   }, [meeting, pitch]);
+
+  /** They said they'd check the news. What they find is looked for while they say so. */
+  const check = useCallback(async (holding: Line[], question: string) => {
+    const search = lookUp(news!, question);
+    setChecking(true);
+    try {
+      // Cut in, and you've moved on.
+      if (!await present(holding, false, undefined, true)) return;
+      const { found, sources } = await search;
+      if (gone.current || now.current.done) return;
+      const response = await server.post("respond", now.current.messages, { lookup: { question, found }, participants: config.participants });
+      const data = (await response.json()) as { lines: Line[]; reactions: ParticipantEmotion[] };
+      if (gone.current || now.current.done) return;
+      react(data.reactions);
+      void present(data.lines.map((line, i) => (i === 0 && sources.length ? { ...line, sources } : line)), false);
+    } catch {
+      // The reason is already in a toast, and you can ask again.
+      if (!gone.current) go("waiting");
+    } finally { setChecking(false); }
+  }, [config.participants, go, news, present, react, server]);
 
   const say = useCallback(async (text: string, seconds?: number) => {
     const content = text.trim();
@@ -228,6 +254,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       if (data.isComplete) setEnded(true);
       if (data.board) write((all) => all.map((m) => (m === message ? { ...message, board: data.board } : m)));
       react(data.reactions);
+      if (data.lookup && news) { void check(data.lines, data.lookup); return; }
       if (data.phase === "questions") { give("open"); leftAt.current = null; }
       else if (data.phase === "pitch" && data.lines.length && !data.carryOn) give("theirs");
       void present(data.lines, data.isComplete, data.carryOn ? () => {
@@ -242,7 +269,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       setUnsent(content);
       go("waiting");
     }
-  }, [cutIn, give, go, messageOf, pitch, post, present, react, turnTo, write]);
+  }, [check, cutIn, give, go, messageOf, news, pitch, post, present, react, turnTo, write]);
 
   // ── What you're saying ──
   const parts = useRef<Part[]>([]);
@@ -606,7 +633,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       go("waiting");
       letThemAsk();
     },
-    floor, slide, goToSlide, presented, openFloor,
+    checking, floor, slide, goToSlide, presented, openFloor,
     /** Ends the scene early, to be scored on what has been said. */
     finish: () => { performer.stop(); turn.current = []; setSpeaker(null); hangUp(); setDone(true); go("waiting"); },
   };

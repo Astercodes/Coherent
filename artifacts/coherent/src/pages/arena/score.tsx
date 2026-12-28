@@ -95,7 +95,7 @@ export function ScorePanel({ scores, config, again = "Try another arena", busy =
       {scores.panel && scores.panel.length > 0 && <PanelVerdicts panel={scores.panel} pitch={scores.pitch} config={config} />}
 
       {scores.subject && <KnowledgeReport {...scores.subject} />}
-      {scores.news && <FactCheck {...scores.news} />}
+      {scores.news && <FactCheck {...scores.news} sources={config.news?.sources} />}
 
       {scores.meeting && <Minutes meeting={scores.meeting} config={config} />}
 

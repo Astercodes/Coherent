@@ -215,7 +215,7 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
       )}
 
       <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} saved={saved.filter((s) => s.arenaId === cat.id).length} {...(cat.id === "mix" ? { note: mixToday(mix), people: mixPeople, onClick: onMix } : { onClick: () => onSelectCategory(cat), ...(cat.id === "news" && { note: "New every day" }) })} />)}
+        {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} saved={saved.filter((s) => s.arenaId === cat.id).length} {...(cat.id === "mix" ? { note: mixToday(mix), people: mixPeople, onClick: onMix } : { onClick: () => onSelectCategory(cat) })} />)}
       </div>
 
       {search && <FoundScenes key={search} search={search} onOpen={onSelectScene} />}

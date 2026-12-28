@@ -1,11 +1,11 @@
 import type { Participant } from "./data";
 import type { Board, MeetingReview, MeetingSetup } from "./meeting/types";
-import type { NewsReview, NewsSetup } from "./news/types";
+import type { NewsReview, NewsSetup, Source } from "./news/types";
 import type { PitchPhase, PitchReview, PitchSetup } from "./pitch/types";
 import type { SubjectReview, SubjectSetup } from "./subject/types";
 import type { Ending, Pressure, TalkMode } from "./voice/modes";
 
-export type Phase = "library" | "mix" | "news" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
+export type Phase = "library" | "mix" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
 
 export type SessionConfig = {
   arenaType: string;
@@ -24,12 +24,12 @@ export type SessionConfig = {
   meeting?: MeetingSetup;
   /** Only in subject drills: what they are about. */
   subject?: SubjectSetup;
-  /** Only in World News: the event it is about, and what you had read. */
+  /** Only in World News: the news it is about. */
   news?: NewsSetup;
 };
 
 /** One character's turn to speak. */
-export type Line = { speakerId: string; name: string; action: string; style: string; text: string; /** The slide it is about, from 1. */ slide?: number };
+export type Line = { speakerId: string; name: string; action: string; style: string; text: string; /** The slide it is about, from 1. */ slide?: number; /** Where the news in it was reported, when they looked it up. */ sources?: Source[] };
 
 export type Opening = { scene: string; lines: Line[] };
 
