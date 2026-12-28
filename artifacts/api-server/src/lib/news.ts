@@ -114,10 +114,10 @@ const toSource = ({ url, title }: WebSource): Source[] => {
   return site && /^https?:\/\//.test(url) ? [{ url, site, title: clip(title, 200) || site }] : [];
 };
 
-/** The pages a story names, among those the search found. */
 /** Anyone can write one of these under any name. */
 const BLOG = /^https?:\/\/[^/]*\.(blogspot|wordpress|substack|medium|tumblr)\.com\//i;
 
+/** The pages a story names, among those the search found. */
 function backedBy(value: unknown, found: WebSource[], most = 4): Source[] {
   const wanted = new Set((Array.isArray(value) ? value : []).map((v) => (typeof v === "string" ? bare(v) : "")).filter(Boolean));
   return unique(found.filter((s) => wanted.has(bare(s.url)) && !BLOG.test(s.url))).slice(0, most);
