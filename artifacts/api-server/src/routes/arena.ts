@@ -356,7 +356,7 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
   // What was said to a silent room before this, and never reached the server.
   const turn = readPitchTurn(req.body.pitch);
   for (const { content, seconds: length, slide } of turn?.earlier ?? []) {
-    history.push({ role: "user", content, ...(length && { seconds: length }), phase: turn!.phase, ...slideOf(slide), at: turn!.elapsed });
+    history.push({ role: "user", content, ...(length && { seconds: length }), phase: "pitch", ...slideOf(slide), at: turn!.elapsed });
   }
   const minutes = readMinutes(req.body.pitch);
   const pitch = turn && pitchTurn(turn, history, minutes);

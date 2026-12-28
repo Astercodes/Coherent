@@ -1,7 +1,7 @@
 import type { Participant } from "./data";
 import type { Board, MeetingReview, MeetingSetup } from "./meeting/types";
 import type { PitchPhase, PitchReview, PitchSetup } from "./pitch/types";
-import type { Pressure, TalkMode } from "./voice/modes";
+import type { Ending, Pressure, TalkMode } from "./voice/modes";
 
 export type Phase = "library" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
 
@@ -13,6 +13,8 @@ export type SessionConfig = {
   participants: Participant[];
   customPrompt?: string;
   talk: TalkMode;
+  /** Missing from sessions saved before there was a choice. */
+  ending?: Ending;
   pressure: Pressure;
   /** Only in the pitch arena. */
   pitch?: PitchSetup;

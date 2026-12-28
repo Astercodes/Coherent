@@ -6,9 +6,9 @@ import type { Board } from "../meeting/types";
 import type { ServerSession } from "../server-session";
 import type { FloatingReaction, Line, Opening, ParticipantEmotion, SessionConfig, SessionMessage, UserMessage } from "../types";
 import { castVoices } from "./cast";
-import { Listener, type Recording } from "./listener";
+import { Listener, SHORTEST, type Recording } from "./listener";
 import { closeMic, openMic, toWav } from "./mic";
-import type { TalkMode } from "./modes";
+import type { Ending, TalkMode } from "./modes";
 import { Performer } from "./performer";
 
 /**
@@ -32,6 +32,37 @@ const FINISHED = "That's my pitch. I'm happy to take your questions.";
 /** People go on talking for a moment after someone cuts in. */
 const TALKED_OVER = 1800;
 
+/** Some of what you're saying, being written down while you go on. The text is null when that failed. */
+type Part = { recording: Recording; text: Promise<string | null> };
+/** What someone wants to say to you as you present, and whether it ends the presentation. */
+type Question = { lines: Line[]; opensFloor: boolean };
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function writeDown({ chunks, rate }: Recording): Promise<string | null> {
+  try {
+    const audio = await blobToBase64(toWav(chunks, rate));
+    const response = await postJson("/api/arena/transcribe", { audio }, { quiet: true });
+    return ((await response.json()) as { text: string }).text.trim();
+  } catch { return null; }
+}
+
+/** Everything in these parts as one text. What couldn't be written down is tried once more. */
+async function readAll(parts: Part[]) {
+  const texts: string[] = [];
+  for (const part of parts) {
+    let text = await part.text;
+    if (text === null) {
+      await sleep(3000);
+      part.text = writeDown(part.recording);
+      text = await part.text;
+    }
+    if (text === null) throw new Error("Speech couldn't be written down.");
+    texts.push(text);
+  }
+  return { text: texts.filter(Boolean).join(" "), seconds: parts.reduce((sum, p) => sum + p.recording.seconds, 0) };
+}
+
 const words = (text: string) => text.toLowerCase().match(/[a-z0-9']+/g) ?? [];
 
 /** Whether the microphone only picked up the character's own voice from the speakers. */
@@ -41,8 +72,8 @@ function isEcho(heard: string, line: string) {
   return got.length > 2 && got.filter((w) => said.has(w)).length / got.length >= 0.75;
 }
 
-export function useConversation({ server, config, opening, past, talk: firstTalk }: {
-  server: ServerSession; config: SessionConfig; talk: TalkMode;
+export function useConversation({ server, config, opening, past, talk: firstTalk, ending }: {
+  server: ServerSession; config: SessionConfig; talk: TalkMode; ending: Ending;
   /** Null when you carry on from `past`. */
   opening: Opening | null; past: SessionMessage[];
 }) {
@@ -68,6 +99,12 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
   const [cutOff, setCutOff] = useState(false);
   /** What you said, when it couldn't be sent. */
   const [unsent, setUnsent] = useState("");
+  /** What you said couldn't be written down. It is kept, to be sent again. */
+  const [kept, setKept] = useState(false);
+  /** Someone has their hand up, and waits until you've finished. */
+  const [hand, setHand] = useState<Question | null>(null);
+  /** After you hand over a point: the room is thinking about it, or has nothing to ask. */
+  const [room, setRoom] = useState<"thinking" | "following" | null>(null);
 
   const performer = useMemo(() => new Performer(castVoices(config.participants)), [config.participants]);
   const listener = useRef<Listener | null>(null);
@@ -76,8 +113,11 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
   const turn = useRef<Line[]>([]);
   const gone = useRef(false);
   // The microphone and the player call back later, when these may have changed.
-  const now = useRef({ talk, stage, done, ended, muted, messages, floor, slide, presented });
-  now.current = { talk, stage, done, ended, muted, messages, floor, slide, presented };
+  const latest = { talk, ending, stage, done, ended, muted, messages, floor, slide, presented, hand };
+  const now = useRef(latest);
+  now.current = latest;
+  /** Whether only you say when you've finished, so nobody talks over you either. */
+  const patient = () => now.current.talk === "tap" || (now.current.talk === "live" && now.current.ending === "me");
   const go = useCallback((next: Stage) => { now.current.stage = next; setStage(next); }, []);
 
   /** Every change to the conversation goes through here, so what's sent next always has the latest. */
@@ -85,6 +125,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     now.current.messages = change(now.current.messages);
     setMessages(change);
   }, []);
+  const raise = useCallback((next: Question | null) => { now.current.hand = next; setHand(next); }, []);
   const give = useCallback((next: Floor) => { now.current.floor = next; setFloor(next); }, []);
 
   /** The slide you were on when they turned to another. */
@@ -203,22 +244,41 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     }
   }, [cutIn, give, go, messageOf, pitch, post, present, react, turnTo, write]);
 
+  // ── What you're saying ──
+  const parts = useRef<Part[]>([]);
+  /** The slide that what you're saying belongs to, when you've just turned to another. */
+  const slideBefore = useRef<number | undefined>(undefined);
+  const keepPart = useCallback((recording: Recording) => { parts.current.push({ recording, text: writeDown(recording) }); }, []);
+  /** Everything said since you started, which ends the recording. */
+  const takeTurn = useCallback((last = listener.current?.release()) => {
+    if (last && last.seconds > 0.4 && (!parts.current.length || last.voiced >= SHORTEST)) keepPart(last);
+    const said = parts.current;
+    parts.current = [];
+    setKept(false);
+    return said;
+  }, [keepPart]);
+
   // ── Presenting ──
-  /** From when someone decides to cut in until they do. */
-  const cuttingIn = useRef(false);
-  /** Someone cuts in. They start once their first words are ready, whatever you're in the middle of. */
-  const interrupt = useCallback(async (lines: Line[], opensFloor: boolean) => {
-    cuttingIn.current = true;
-    let first = true;
+  /** Someone has decided to cut in, and their first words are on the way. */
+  const comingIn = useRef<Question | null>(null);
+  /** You've asked for questions, so nobody needs to cut in any more. */
+  const closing = useRef(false);
+  /** Someone cuts in once their first words are ready. If only you say when you've finished, they put a hand up instead. */
+  const interrupt = useCallback(async (question: Question) => {
+    const { lines, opensFloor } = question;
+    if (patient() && now.current.stage === "hearing") { raise(question); return; }
+    comingIn.current = question;
+    // They wait for a breath, not the middle of a word.
+    for (let i = 0; i < 80 && now.current.stage === "hearing" && (listener.current?.silence ?? 1) < 0.6; i++) await sleep(100);
+    if (gone.current || now.current.done || comingIn.current !== question) return;
     const begin = () => {
-      if (!first) return;
-      first = false;
-      cuttingIn.current = false;
-      const said = now.current.stage === "hearing" ? listener.current?.release() : undefined;
-      if (now.current.talk === "tap") hangUp();
-      if (said && said.seconds > 0.6) remark(() => transcribe(said));
+      if (comingIn.current !== question) return;
+      comingIn.current = null;
+      if (now.current.stage === "hearing") passOn(takeTurn());
       give(opensFloor ? "open" : "theirs");
+      setRoom(null);
       turn.current = lines;
+      if (patient()) return;
       setCutOff(true);
       setTimeout(() => setCutOff(false), TALKED_OVER);
     };
@@ -232,15 +292,40 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     turn.current = [];
     setSpeaker(null);
     go("waiting");
-  }, [give, go, performer, show]);
+  }, [give, go, performer, raise, show, takeTurn]);
 
-  /** Passes on a stretch of the presentation without stopping you. */
-  const remark = useCallback((hear: () => Promise<{ text: string; seconds?: number } | null>) => {
+  /** You've started talking, so whoever was about to cut in puts a hand up. */
+  const holdBack = useCallback(() => {
+    setRoom(null);
+    if (!patient() || !comingIn.current) return;
+    raise(comingIn.current);
+    comingIn.current = null;
+    performer.stop();
+  }, [performer, raise]);
+
+  const letThemAsk = useCallback(() => {
+    const question = now.current.hand;
+    if (!question) return;
+    raise(null);
+    void interrupt(question);
+  }, [interrupt, raise]);
+
+  /** Passes on some of the presentation without stopping you. */
+  const passOn = useCallback((said: Part[], typed = "") => {
     const draft = messageOf("");
+    if (slideBefore.current) draft.slide = slideBefore.current;
+    slideBefore.current = undefined;
+    if (!said.length && !typed) return;
     queue.current = queue.current.then(async () => {
-      const heard = await hear().catch(() => null);
-      if (gone.current || now.current.done || !heard || !words(heard.text).length) return;
-      const message: UserMessage = { ...draft, phase: "pitch", answering: undefined, content: heard.text.trim(), seconds: heard.seconds };
+      const heard = await readAll(said).catch(() => null);
+      if (gone.current || now.current.done) return;
+      if (!heard) {
+        parts.current.unshift(...said);
+        toast({ variant: "destructive", title: "The room missed that", description: "It's kept, and goes along with the next thing you say." });
+      }
+      const content = [heard?.text, typed].filter(Boolean).join(" ");
+      if (!words(content).length) { setRoom(null); return; }
+      const message: UserMessage = { ...draft, phase: "pitch", answering: undefined, content, seconds: heard?.seconds || undefined };
       // The end of a sentence someone cut off belongs before what they said.
       write((all) => {
         let at = all.length;
@@ -248,42 +333,43 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
         return [...all.slice(0, at), message, ...all.slice(at)];
       });
       held.current.push(message);
-      if (now.current.floor !== "yours" || cuttingIn.current) return;
+      if (now.current.floor !== "yours" || comingIn.current || now.current.hand || closing.current) return;
       try {
         const data = await post(message, undefined, true);
         if (gone.current || now.current.done || now.current.floor !== "yours") return;
         react(data.reactions);
-        if (data.lines.length) void interrupt(data.lines, data.phase === "questions");
-      } catch { /* It goes along with the next stretch. */ }
+        if (!data.lines.length) { setRoom((was) => was && "following"); return; }
+        const question = { lines: data.lines, opensFloor: data.phase === "questions" };
+        if (closing.current) raise(question);
+        else void interrupt(question);
+      } catch { setRoom(null); /* It goes along with the next stretch. */ }
     });
-  }, [interrupt, messageOf, post, react, write]);
-
-  const transcribe = useCallback(async (recording: Recording) => {
-    const audio = await blobToBase64(toWav(recording.chunks, recording.rate));
-    const ask = () => postJson("/api/arena/transcribe", { audio }, { quiet: true });
-    // Nobody can repeat a stretch of a presentation, so it gets a second try.
-    const response = await ask().catch(async () => { await new Promise((r) => setTimeout(r, 3000)); return ask(); })
-      .catch((error: unknown) => { toast({ variant: "destructive", title: "A sentence was missed", description: "The room didn't catch the last thing you said. Carry on, or say it again." }); throw error; });
-    return { text: ((await response.json()) as { text: string }).text, seconds: recording.seconds };
-  }, []);
+  }, [interrupt, messageOf, post, raise, react, write]);
 
   /** Ends the presentation and invites questions. */
   const openFloor = useCallback(async () => {
     if (now.current.floor !== "yours" || now.current.stage === "thinking") return;
     cutIn();
     performer.stop();
-    cuttingIn.current = false;
-    const said = now.current.stage === "hearing" ? listener.current?.release() : undefined;
-    if (now.current.talk === "tap") hangUp();
-    if (said && said.seconds > 0.6) remark(() => transcribe(said));
+    if (comingIn.current) raise(comingIn.current);
+    comingIn.current = null;
+    closing.current = true;
+    if (now.current.stage === "hearing") {
+      passOn(takeTurn());
+      if (now.current.talk === "tap") hangUp();
+    }
     go("thinking");
     await queue.current;
-    // Someone may have cut in at the last moment. They go first.
-    if (gone.current || (now.current.floor as Floor) !== "yours") return;
+    closing.current = false;
+    if (gone.current) return;
+    // Whoever had a hand up asks the first question.
+    const first = now.current.hand;
+    raise(null);
+    if (first) { void interrupt({ ...first, opensFloor: true }); return; }
     give("open");
     go("waiting");
     await say(FINISHED);
-  }, [cutIn, give, go, performer, remark, say, transcribe]);
+  }, [cutIn, give, go, interrupt, passOn, performer, raise, say, takeTurn]);
 
   /** Turns the slide. What you've said so far belongs to the one before. */
   const goToSlide = useCallback((next: number) => {
@@ -291,7 +377,10 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     const to = Math.max(1, Math.min(count, next));
     if (to === now.current.slide) return;
     leftAt.current = null;
-    if (now.current.floor === "yours" && now.current.stage === "hearing" && listener.current) listener.current.wrapUp = true;
+    if (now.current.floor === "yours" && now.current.stage === "hearing" && listener.current) {
+      listener.current.wrapUp = true;
+      slideBefore.current ??= now.current.slide;
+    }
     turnTo(to);
   }, [pitch, turnTo]);
 
@@ -301,42 +390,85 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     else go(turn.current.length ? "speaking" : "waiting");
   }, [go, performer]);
 
-  const sendRecording = useCallback(async (recording: Recording) => {
+  const sendTurn = useCallback(async (said: Part[], typed = "") => {
     go("transcribing");
     try {
-      const audio = await blobToBase64(toWav(recording.chunks, recording.rate));
-      const { text } = (await (await postJson("/api/arena/transcribe", { audio })).json()) as { text: string };
+      const { text, seconds } = await readAll(said);
       if (gone.current) return;
       const over = performer.current;
-      if (!words(text).length || (over && isEcho(text, over.text))) { carryOn(); return; }
-      await say(text, recording.seconds);
+      if (!typed && (!words(text).length || (over && isEcho(text, over.text)))) { carryOn(); return; }
+      await say([text, typed].filter(Boolean).join(" "), seconds || undefined);
     } catch {
-      if (!gone.current) carryOn();
+      if (gone.current) return;
+      parts.current = said;
+      if (typed) setUnsent(typed);
+      setKept(true);
+      go("hearing");
     }
   }, [carryOn, go, performer, say]);
+
+  /** You've finished. Sends what you said, and what you typed along with it. */
+  const finishTurn = useCallback((typed = "") => {
+    if (now.current.stage !== "hearing") return;
+    const said = takeTurn();
+    if (now.current.talk === "tap") hangUp();
+    if (now.current.floor !== "yours") {
+      if (said.length || typed) void sendTurn(said, typed);
+      else carryOn();
+      return;
+    }
+    cutIn();
+    go("waiting");
+    if (said.length || typed) setRoom("thinking");
+    passOn(said, typed);
+    letThemAsk();
+  }, [carryOn, cutIn, go, letThemAsk, passOn, sendTurn, takeTurn]);
+
+  /** Throws away what you've said since you started, so you can say it again. */
+  const startOver = useCallback(() => {
+    if (now.current.stage !== "hearing") return;
+    parts.current = [];
+    slideBefore.current = undefined;
+    setKept(false);
+    if (now.current.talk === "tap" && listener.current) { listener.current.hold(); return; }
+    listener.current?.reset();
+    carryOn();
+  }, [carryOn]);
 
   // ── Microphone ──
   const listen = useCallback(async () => {
     const mic = await openMic();
     if (gone.current) { closeMic(); throw new Error("The scene was closed."); }
-    const ear = new Listener(mic.rate, {
+    const ear: Listener = new Listener(mic.rate, {
       level: (level) => meter.current?.style.setProperty("--level", level.toFixed(2)),
-      start: () => { performer.pause(); go("hearing"); },
+      start: () => { performer.pause(); holdBack(); setKept(false); go("hearing"); },
+      part: keepPart,
       end: (recording) => {
+        const said = takeTurn(recording);
         if (now.current.floor === "yours") {
           cutIn();
-          remark(() => transcribe(recording));
+          passOn(said);
           // A tapped microphone stays on until you tap again.
           if (now.current.talk === "live") go("waiting");
-        } else void sendRecording(recording);
+        } else void sendTurn(said);
       },
-      nothing: carryOn,
+      doubt: (recording) => {
+        const { voiced } = ear;
+        const over = performer.current;
+        void writeDown(recording).then((text) => {
+          if (text === null || gone.current || now.current.stage !== "hearing" || listener.current !== ear || ear.voiced !== voiced) return;
+          if (words(text).length && !(over && isEcho(text, over.text))) return;
+          ear.reset();
+          carryOn();
+        });
+      },
+      nothing: () => { slideBefore.current = undefined; carryOn(); },
     });
     mic.onChunk = (samples) => ear.hear(samples);
     listener.current = ear;
     setMicOn(true);
     return ear;
-  }, [carryOn, cutIn, go, performer, remark, sendRecording, transcribe]);
+  }, [carryOn, cutIn, go, holdBack, keepPart, passOn, performer, sendTurn, takeTurn]);
 
   const hangUp = useCallback(() => {
     closeMic();
@@ -367,12 +499,13 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     const ear = listener.current;
     if (!ear) return;
     ear.presenting = floor === "yours";
+    ear.patient = talk === "tap" || ending === "me";
     if (talk !== "live") return;
     const active = !muted && !cutOff && (stage === "waiting" || stage === "speaking" || stage === "hearing");
-    if (active && !ear.active) ear.reset();
+    if (active && !ear.active && !ear.recording) ear.reset();
     ear.active = active;
     ear.overVoices = stage === "speaking";
-  }, [talk, stage, muted, micOn, floor, cutOff]);
+  }, [talk, ending, stage, muted, micOn, floor, cutOff]);
 
   // The clock runs while you present. For typed words it adds the time they'd take to say.
   // A meeting's clock only waits for the app.
@@ -383,40 +516,31 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
     return () => clearInterval(t);
   }, [counting]);
 
-  /** Live: mutes and unmutes. Otherwise: starts talking, then sends. */
+  /** Live: mutes and unmutes, which keeps what you've said so far. Otherwise: starts talking, then sends. */
   const tapMic = useCallback(async () => {
-    if (now.current.talk === "live") {
-      const next = !now.current.muted;
-      setMuted(next);
-      if (next && now.current.stage === "hearing") {
-        const said = listener.current?.release();
-        if (now.current.floor === "yours" && said && said.seconds > 0.6) remark(() => transcribe(said));
-        carryOn();
-      }
-      return;
-    }
-    if (now.current.stage === "hearing") {
-      const recording = listener.current?.release();
-      hangUp();
-      if (!recording || recording.seconds <= 0.4) carryOn();
-      else if (now.current.floor === "yours") { cutIn(); remark(() => transcribe(recording)); go("waiting"); }
-      else void sendRecording(recording);
-      return;
-    }
+    if (now.current.talk === "live") { setMuted(!now.current.muted); return; }
+    if (now.current.stage === "hearing") { finishTurn(); return; }
     try {
+      holdBack();
       const ear = await listen();
       performer.pause();
+      holdBack();
       ear.presenting = now.current.floor === "yours";
+      ear.patient = true;
       ear.hold();
       go("hearing");
     } catch { noMic(); }
-  }, [carryOn, cutIn, go, hangUp, listen, noMic, performer, remark, sendRecording, transcribe]);
+  }, [finishTurn, go, holdBack, listen, noMic, performer]);
 
   const changeTalk = useCallback((next: TalkMode) => {
     if (next === now.current.talk) return;
     if (now.current.stage === "hearing") {
-      const said = listener.current?.release();
-      if (now.current.floor === "yours" && said && said.seconds > 0.6) remark(() => transcribe(said));
+      const said = takeTurn();
+      if (now.current.floor === "yours") passOn(said);
+      // It isn't finished, so it goes in the box to be finished there.
+      else if (said.length) void readAll(said).then(({ text }) => { if (!gone.current && words(text).length) setUnsent(text); }, () => {
+        toast({ variant: "destructive", title: "That didn't come through", description: "What you'd said couldn't be written down. Please say it again." });
+      });
       hangUp();
       carryOn();
     }
@@ -435,7 +559,7 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
       after.current = null;
       go("waiting");
     }
-  }, [carryOn, go, hangUp, performer, remark, show, transcribe]);
+  }, [carryOn, go, hangUp, passOn, performer, show, takeTurn]);
 
   /** Skips to the end of what they're saying. */
   const skip = useCallback(() => {
@@ -465,9 +589,10 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
 
   return {
     talk, changeTalk, stage, messages, speaker, muted, micOn, done, ended, emotions, pulsingId, floating,
-    unsent, clearUnsent, meter, tapMic, skip,
+    unsent, clearUnsent, meter, tapMic, skip, finishTurn, startOver, kept, hand, letThemAsk, room,
     /** Sends what you typed. */
     say: (text: string) => {
+      if (now.current.stage === "hearing") { finishTurn(text.trim()); return; }
       if (now.current.floor !== "yours") { void say(text); return; }
       const typed = text.trim();
       if (!typed) return;
@@ -477,8 +602,9 @@ export function useConversation({ server, config, opening, past, talk: firstTalk
         now.current.presented += Math.round(words(typed).length / 2.5);
         setPresented(now.current.presented);
       }
-      remark(async () => ({ text: typed }));
+      passOn([], typed);
       go("waiting");
+      letThemAsk();
     },
     floor, slide, goToSlide, presented, openFloor,
     /** Ends the scene early, to be scored on what has been said. */
