@@ -82,6 +82,7 @@ export const FINDINGS = [
 ];
 
 export const ROOMS = [
+  { name: "Any subject", scene: "Oral Exam", text: "Two examiners, any topic you name, and each question harder than the last." },
   { name: "Pitch", scene: "Startup Pitch", text: "Four minutes with a room of demanding investors who have seen it all." },
   { name: "Meetings", scene: "Cross-Functional Meeting", text: "Sales, Engineering and Marketing all want different things. You're the referee." },
   { name: "Interviews", scene: "Panel Interview", text: "Five people. Five agendas. Every answer is heard differently." },
@@ -169,7 +170,7 @@ export const FEATURES = [
     group: "Practice",
     items: [
       { name: "Simulations", href: "/simulations", text: "100 one-to-one conversations, typed or spoken, with scores" },
-      { name: "Arena", href: "/arena", text: "50 kinds of room, pitches with your slides, meetings with your agenda" },
+      { name: "Arena", href: "/arena", text: "51 kinds of room, pitches with your slides, drills on any subject" },
       { name: "Missions", href: "/missions", text: "Small tasks to try with real people" },
       { name: "Scenario Search", href: "/scenario", text: "Describe a situation, get a plan" },
     ],

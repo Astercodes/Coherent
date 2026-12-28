@@ -36,7 +36,7 @@ function Simulations() {
 }
 
 function Arena() {
-  const [active, setActive] = useState(3);
+  const [active, setActive] = useState(4);
   const room = ROOMS[active];
   return (
     <article className="relative mt-20 overflow-hidden rounded-3xl bg-primary p-6 text-background md:mt-28 md:p-12">
@@ -46,7 +46,7 @@ function Arena() {
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <h3 className="text-4xl font-bold leading-none tracking-tight md:text-5xl">Arena: walk into a room that won't go easy on you.</h3>
           <p className="text-lg font-medium text-pretty">
-            Several people at once, each with a name, a job and an agenda. You talk to them out loud, and each answers in their own voice, reacts to how you're doing and lets you cut in. Bring your slides to a pitch, set how long you get, and investors cut in and ask about them. Chair a meeting to your own agenda, against the clock, and leave with minutes: what was decided, who does it and by when. Pick one of 50 rooms with four scenes each, or describe your own and the AI builds it.
+            Several people at once, each with a name, a job and an agenda. You talk to them out loud, and each answers in their own voice, reacts to how you're doing and lets you cut in. Bring your slides to a pitch, set how long you get, and investors cut in and ask about them. Chair a meeting to your own agenda, against the clock, and leave with minutes: what was decided, who does it and by when. Name any subject, from photosynthesis to contract law, and talk it through, teach it, sit an oral exam on it or defend your view. Pick one of 51 rooms with four scenes each, or describe your own and the AI builds it.
           </p>
         </div>
         <Choices

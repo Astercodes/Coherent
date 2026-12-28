@@ -6,6 +6,7 @@ import { postJson } from "@/lib/api";
 import "./arena.css";
 import type { ArenaCategory, SubScenario } from "./data";
 import { CustomScenarioBuilder } from "./custom";
+import { SUBJECT_ROOM } from "./more-rooms";
 import { ArenaLibrary } from "./library";
 import { PastSessions, PastSessionScreen, useSavedSessions } from "./past";
 import { repliesIn, SAVED_SESSIONS, saveSession, type SavedSession } from "./saved";
@@ -15,6 +16,7 @@ import { BriefingScreen, SubScenarioPanel } from "./scenes";
 import { ScorePanel } from "./score";
 import { sceneRequest, ServerSession } from "./server-session";
 import { ArenaSession, type SessionProgress } from "./session";
+import { subjectScene, useSubject } from "./subject/use-subject";
 import { Transcript } from "./transcript";
 import type { Opening, Phase, ScoreBreakdown, SessionConfig, SessionMessage } from "./types";
 import { unlockAudio } from "./voice/context";
@@ -37,6 +39,7 @@ export default function Arena() {
   const [starting, setStarting] = useState(false);
   const material = useMaterial();
   const plan = useMeetingPlan();
+  const subject = useSubject();
   /** The past session you're looking at, and the step you opened it from. */
   const [opened, setOpened] = useState<{ key: string; from: Phase } | null>(null);
   const saved = useSavedSessions();
@@ -218,6 +221,7 @@ export default function Arena() {
           onChoose={choose}
           material={selectedCategory.id === "pitch" ? material : undefined}
           plan={selectedCategory.id === "meeting" ? plan : undefined}
+          subject={selectedCategory.id === "subject" ? subject : undefined}
           onBack={() => setPhase("subscenario")}
           onStart={() => void startSession(selectedCategory.id, {
             arenaType: selectedCategory.label,
@@ -227,6 +231,7 @@ export default function Arena() {
             participants: selectedSub.participants,
             ...(selectedCategory.id === "pitch" && { pitch: pitchSetup(material.material) }),
             ...(selectedCategory.id === "meeting" && { meeting: plan.setupFor(selectedSub.id) }),
+            ...(selectedCategory.id === "subject" && subjectScene(subject, selectedSub)),
           })}
         />
       );
@@ -272,6 +277,7 @@ export default function Arena() {
           onSelectCategory={cat => { setSelectedCategory(cat); setPhase("subscenario"); }}
           onSelectScene={openScene}
           onCustom={() => setPhase("custom")}
+          onSubject={(topic) => { subject.change({ topic }); setSelectedCategory(SUBJECT_ROOM); setPhase("subscenario"); }}
         />
         <PastSessions title="Recent sessions" sessions={saved} onOpen={openSaved} />
       </div>

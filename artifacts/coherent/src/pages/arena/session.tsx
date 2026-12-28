@@ -24,6 +24,14 @@ const TIPS = [
   "Mirror their energy level",
 ];
 
+const SUBJECT_TIPS = [
+  "Give an example for every idea",
+  "Say why, not only what",
+  "Not sure? Say which part",
+  "Put terms into plain words",
+  "Ask them things too",
+];
+
 const PITCH_TIPS = [
   "Say what you do in the first line",
   "One idea to a slide, one breath to an idea",
@@ -333,7 +341,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
           <div>
             <h2 className="font-bold">Tips</h2>
             <ul className="mt-3 space-y-1.5 text-[15px] leading-snug text-muted-foreground">
-              {(pitch ? PITCH_TIPS : TIPS).map((tip) => <li key={tip}>{tip}</li>)}
+              {(pitch ? PITCH_TIPS : config.subject ? SUBJECT_TIPS : TIPS).map((tip) => <li key={tip}>{tip}</li>)}
             </ul>
           </div>
         </div>

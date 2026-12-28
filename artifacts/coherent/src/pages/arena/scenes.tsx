@@ -13,6 +13,8 @@ import { notReady, type MaterialControls } from "./pitch/use-material";
 import { PastSessions } from "./past";
 import { Room, sceneConfig } from "./room";
 import type { SavedSession } from "./saved";
+import { SubjectSetupPanel } from "./subject/setup";
+import { topicMissing, type SubjectChoice } from "./subject/use-subject";
 import type { Choices } from "./voice/modes";
 import { VoiceSample } from "./voice/sample";
 
@@ -76,7 +78,7 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onBac
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
   choices: Choices; onChoose: (choices: Choices) => void;
@@ -84,9 +86,11 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
   material?: MaterialControls;
   /** Your agenda, in the meetings arena. */
   plan?: MeetingPlan;
+  /** What you want to talk about, in subject drills. */
+  subject?: SubjectChoice;
 }) {
   const { hue } = roomLook(category.id);
-  const waiting = material ? notReady(material.material) : plan && agendaMissing(plan.setupFor(sub.id));
+  const waiting = material ? notReady(material.material) : plan ? agendaMissing(plan.setupFor(sub.id)) : subject && topicMissing(subject);
   const scene = sceneConfig(sub.scene);
   return (
     <div style={{ "--hue": hue } as CSSProperties}>
@@ -112,6 +116,7 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
           </div>
           {material && <div className="mt-8"><PitchSetupPanel {...material} /></div>}
           {plan && <div className="mt-8"><MeetingSetupPanel plan={plan} scene={sub.id} /></div>}
+          {subject && <div className="mt-8"><SubjectSetupPanel subject={subject} scene={sub.id} /></div>}
           <button type="button" onClick={onStart} disabled={starting || Boolean(waiting)} className="ar-enter group mt-8">
             {starting
               ? <><Loader2 className="h-5 w-5 animate-spin" /> Generating scenario…</>
