@@ -1,8 +1,9 @@
-import { Check, CircleDashed, Minus, X } from "lucide-react";
+import { Check, CircleDashed, MessageCircleQuestion, Minus, X } from "lucide-react";
 import type { SubjectReview } from "./types";
 
 const VERDICTS = {
   solid: { label: "Solid", color: "#22C55E", icon: Check },
+  explored: { label: "Explored", color: "#5AA2FF", icon: MessageCircleQuestion },
   shaky: { label: "Shaky", color: "#FFC72C", icon: Minus },
   wrong: { label: "Not right", color: "#FF6B4E", icon: X },
   missed: { label: "Missed", color: "#D5DCE6", icon: CircleDashed },
@@ -11,12 +12,13 @@ const VERDICTS = {
 /** What you know about the subject, idea by idea, and what to try next. */
 export function KnowledgeReport({ ideas, next }: NonNullable<SubjectReview["subject"]>) {
   const solid = ideas.filter((i) => i.verdict === "solid").length;
+  const explored = ideas.filter((i) => i.verdict === "explored").length;
   return (
     <>
       {ideas.length > 0 && (
         <section className="rounded-3xl bg-card p-5 md:p-8">
           <h2 className="text-2xl font-bold tracking-tight">What you know</h2>
-          <p className="mt-1 text-muted-foreground">{solid} of {ideas.length} main ideas solid. The AI checked these, so look up anything that matters.</p>
+          <p className="mt-1 text-muted-foreground">{solid} of {ideas.length} main ideas solid{explored > 0 && `, ${explored} explored`}. The AI checked these, so look up anything that matters.</p>
           <ul className="mt-4 divide-y divide-border">
             {ideas.map(({ idea, verdict, said, right }) => {
               const { label, color, icon: Icon } = VERDICTS[verdict];
@@ -28,7 +30,7 @@ export function KnowledgeReport({ ideas, next }: NonNullable<SubjectReview["subj
                   </div>
                   <div className="space-y-2 leading-snug">
                     {said && <p><span className="font-bold">You said:</span> “{said.replace(/^["“”]+|["“”]+$/g, "")}”</p>}
-                    {right && <p className="text-muted-foreground"><span className="font-bold text-foreground">{verdict === "solid" ? "In short:" : "What's right:"}</span> {right}</p>}
+                    {right && <p className="text-muted-foreground"><span className="font-bold text-foreground">{verdict === "solid" || verdict === "explored" ? "In short:" : "What's right:"}</span> {right}</p>}
                   </div>
                 </li>
               );
