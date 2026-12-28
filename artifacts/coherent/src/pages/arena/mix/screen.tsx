@@ -1,14 +1,16 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   ArrowRight, Atom, Brain, Check, Coins, Cpu, Earth, Flame, Landmark, Languages, Leaf, Lightbulb, MessageCircleQuestion, Palette, Scale, Shuffle, Sigma, type LucideIcon,
 } from "lucide-react";
 import { BackButton } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
+import { roomLook } from "../look";
+import { REVIEW_SCENE } from "../more-rooms";
 import type { MixItem } from "./plan";
 import { FIELDS, type FieldId } from "./topics";
 import type { DailyMix } from "./use-mix";
 
-const HUE = "#6CD4FF";
+const HUE = roomLook("mix").hue;
 
 const ICONS: Record<FieldId, LucideIcon> = {
   science: Atom, earth: Earth, life: Leaf, body: Brain, maths: Sigma, technology: Cpu,
@@ -73,27 +75,14 @@ const progress = ({ fresh, reviews }: DailyMix) => {
   return { done, total: all.length, finished: all.length > 0 && done === all.length };
 };
 
-/** The way in, on the Arena's front page. */
-export function MixBanner({ mix, onClick }: { mix: DailyMix; onClick: () => void }) {
+/** For its tile among the arenas: how far you are today. */
+export const mixToday = (mix: DailyMix) => {
   const { done, total, finished } = progress(mix);
-  const next = [...mix.fresh, ...mix.reviews].filter((i) => !i.done).map((i) => i.topic);
-  return (
-    <button type="button" onClick={onClick} className="ar-custom ar-mix group relative flex w-full items-center justify-between gap-8 overflow-hidden rounded-[2rem] p-6 text-left text-[#0D0D0D] md:p-8" style={{ background: HUE }}>
-      <span className="relative z-10 min-w-0">
-        <span className="block text-3xl font-bold leading-none tracking-tight md:text-4xl">Today's mix</span>
-        <span className="mt-3 block max-w-2xl text-lg font-semibold leading-snug text-pretty">
-          {finished ? "All done for today. Come back tomorrow for more." : mix.known === 0 ? "Know a bit about everything. A few new topics a day, drawn from 12 fields, and they come back until they stick." : next.slice(0, 3).join(" · ")}
-        </span>
-        <span className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0D0D0D] px-6 font-bold text-white">
-          {finished ? "See what you know" : done ? `${done} of ${total} done` : mix.known ? `${total} for today` : "Start today's mix"} <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        </span>
-      </span>
-      <Wheel covered={mix.covered} className="hidden h-44 w-44 shrink-0 sm:block" />
-    </button>
-  );
-}
+  return finished ? "Done today" : done ? `${done} of ${total} done` : `${total} for today`;
+};
+export const mixPeople = REVIEW_SCENE.participants;
 
-export function MixScreen({ mix, onOpen, onOwn, onBack }: { mix: DailyMix; onOpen: (item: MixItem) => void; /** Learn something that isn't in the mix. */ onOwn: () => void; onBack: () => void }) {
+export function MixScreen({ mix, onOpen, onOwn, onBack, children }: { mix: DailyMix; /** Your previous sessions. */ children?: ReactNode; onOpen: (item: MixItem) => void; /** Learn something that isn't in the mix. */ onOwn: () => void; onBack: () => void }) {
   const { fresh, reviews, waiting, next, covered, known, streak, chosen } = mix;
   const { finished } = progress(mix);
   return (
@@ -101,7 +90,7 @@ export function MixScreen({ mix, onOpen, onOwn, onBack }: { mix: DailyMix; onOpe
       <header className="ar-flood relative grid gap-6 overflow-hidden rounded-[2rem] p-6 text-[#0D0D0D] md:grid-cols-[1fr_auto] md:items-end md:p-10">
         <div>
           <BackButton onClick={onBack}>All rooms</BackButton>
-          <h1 className="mt-8 text-4xl font-bold leading-[0.95] tracking-tight md:mt-14 md:text-7xl">Today's mix</h1>
+          <h1 className="mt-8 text-4xl font-bold leading-[0.95] tracking-tight md:mt-14 md:text-7xl">Today's Mix</h1>
           <p className="mt-4 max-w-xl text-lg font-semibold leading-snug text-pretty">
             {finished ? "That's today done. Come back tomorrow for more." : "A little about everything. Learn a few new topics each day, five minutes at a time, and recall the old ones before they fade."}
           </p>
@@ -166,6 +155,8 @@ export function MixScreen({ mix, onOpen, onOwn, onBack }: { mix: DailyMix; onOpe
           })}
         </ul>
       </section>
+
+      {children}
 
       <p className="text-sm text-muted-foreground">Your progress is kept in this browser, with your sessions. Deleting a session takes its progress with it.</p>
     </div>
