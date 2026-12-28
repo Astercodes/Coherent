@@ -1,8 +1,15 @@
-export type Way = "discuss" | "explain" | "exam" | "defend";
+export type Way = "discuss" | "explain" | "exam" | "defend" | "learn" | "review";
 export type Level = "new" | "some" | "expert";
 
 /** What makes a session a subject drill. */
-export type SubjectSetup = { topic: string; way: Way; level: Level };
+export type SubjectSetup = {
+  topic: string; way: Way; level: Level;
+  /** What to recall, the weakest first. Only in a review. */
+  ideas?: RecallIdea[];
+};
+
+/** One idea from an earlier session, and the fact it comes down to. */
+export type RecallIdea = { idea: string; right: string };
 
 export type SubjectReview = {
   subject?: {

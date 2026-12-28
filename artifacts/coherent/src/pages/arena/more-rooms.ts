@@ -15,8 +15,14 @@ const scene = (id: string, label: string, difficulty: Difficulty, duration: stri
 
 const room = (id: string, label: string, description: string, ...subScenarios: SubScenario[]): ArenaCategory => ({ id, label, description, subScenarios });
 
-/** The room where you bring the subject. Its four scenes are ways to drill it: see subject/. */
+const GUIDES: Cast[] = [["Zainab Aliyu", "coach", "f", "warm, teaches with stories and pictures"], ["Felix Brandt", "friend", "m", "curious, links everything to something else"]];
+
+/** For the daily mix: recalling a topic from an earlier day. It isn't in the room, because it needs that day's ideas. */
+export const REVIEW_SCENE = scene("subject-review", "Recall It", "intermediate", "3–5 min", "casual", "A few quick questions on what you covered last time, starting with what was shaky.", "a quick recall of a subject the user learned on an earlier day, with two guides", ...GUIDES);
+
+/** The room where you bring the subject. Its scenes are ways to drill it: see subject/. */
 export const SUBJECT_ROOM = room("subject", "Subject Drills", "Name any topic or concept, in any field, and talk about it with people who know it.",
+  scene("subject-learn", "Learn It From Scratch", "beginner", "5–8 min", "casual", "Two guides teach you the main ideas, one at a time, and check that each one landed.", "a short, lively lesson on the subject with two guides", ...GUIDES),
   scene("subject-discuss", "Talk It Through", "beginner", "Stop when you like", "casual", "An open conversation with two people who love the subject. Ask, wonder, and be put right.", "a relaxed conversation about the subject with two people who know it well", ["Dr. Leila Haddad", "coach", "f", "warm, explains with everyday pictures"], ["Owen Park", "friend", "m", "curious, links it to other fields"]),
   scene("subject-explain", "Explain It Simply", "intermediate", "6–10 min", "classroom", "Teach it to two people who've never heard of it. If they get it, you know it.", "the user teaching the subject to two bright beginners", ["Tobi Lawson", "student", "m", "curious, asks what words mean"], ["Ines Duarte", "student", "f", "sharp, notices a skipped step"]),
   scene("subject-exam", "Oral Exam", "advanced", "8–12 min", "interview-room", "Two examiners, one question at a time, each harder than the last.", "an oral exam on the subject with two examiners", ["Dr. Amina Yusuf", "interviewer", "f", "precise, firm about loose wording"], ["Professor Lindqvist", "interviewer", "m", "calm, keeps asking why"]),

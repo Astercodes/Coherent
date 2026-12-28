@@ -4,7 +4,7 @@ import type { PitchPhase, PitchReview, PitchSetup } from "./pitch/types";
 import type { SubjectReview, SubjectSetup } from "./subject/types";
 import type { Ending, Pressure, TalkMode } from "./voice/modes";
 
-export type Phase = "library" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
+export type Phase = "library" | "mix" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
 
 export type SessionConfig = {
   arenaType: string;

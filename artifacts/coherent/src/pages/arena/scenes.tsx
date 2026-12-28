@@ -98,7 +98,7 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onOwn
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject, back = category.label }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
   choices: Choices; onChoose: (choices: Choices) => void;
@@ -108,13 +108,15 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
   plan?: MeetingPlan;
   /** What you want to talk about, in subject drills. */
   subject?: SubjectChoice;
+  /** Where the back button goes, when it isn't the arena. */
+  back?: string;
 }) {
   const { hue } = roomLook(category.id);
   const waiting = material ? notReady(material.material) : plan ? agendaMissing(plan.setupFor(sub.id)) : subject && topicMissing(subject);
   const scene = sceneConfig(sub.scene);
   return (
     <div style={{ "--hue": hue } as CSSProperties}>
-      <BackButton onClick={onBack} className="mb-3 text-muted-foreground hover:text-foreground">{category.label}</BackButton>
+      <BackButton onClick={onBack} className="mb-3 text-muted-foreground hover:text-foreground">{back}</BackButton>
 
       <Room
         scene={sub.scene}
