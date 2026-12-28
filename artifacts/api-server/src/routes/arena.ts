@@ -183,7 +183,7 @@ Return a JSON object:
   ]
 }
 
-participants: 2-4 people appropriate for the scenario. Use realistic names.
+participants: the 1-4 people the user talks to, all played by AI. The user is the person who wrote the scenario ("I", "me", "my"), and is never one of them. Don't make up a name for the user: scenarioContext calls them "the user". Only include people the scenario needs. Use realistic names.
 colors: use from this set: #F97316, #3B82F6, #8B5CF6, #10B981, #EF4444, #F59E0B, #EC4899, #6366F1
 Return ONLY valid JSON.`;
 
