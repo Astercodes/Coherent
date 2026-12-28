@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { Person, restingFace } from "@/components/practice/person";
-import { ARENA_CATEGORIES, ROOM_COUNT, ROOM_GROUPS, type ArenaCategory, type SubScenario } from "./data";
+import { ARENA_CATEGORIES, ROOM_COUNT, ROOM_GROUPS, type ArenaCategory, type Participant, type SubScenario } from "./data";
 import { House } from "./house";
 import { roomLook } from "./look";
-import { MixBanner } from "./mix/screen";
+import { mixPeople, mixToday } from "./mix/screen";
 import type { DailyMix } from "./mix/use-mix";
 import type { SavedSession } from "./saved";
 
@@ -100,7 +100,11 @@ function Hero({ search, onSearch, onOpen }: {
 
 // ─── Rooms ────────────────────────────────────────────────────────────────────
 
-function RoomTile({ category, index, saved, onClick }: { category: ArenaCategory; index: number; saved: number; onClick: () => void }) {
+function RoomTile({ category, index, saved, onClick, note, people }: {
+  category: ArenaCategory; index: number; saved: number; onClick: () => void;
+  /** For an arena without fixed scenes: what it offers, and who is in it. */
+  note?: string; people?: Participant[];
+}) {
   const { hue, icon: Icon } = roomLook(category.id);
   const scenes = category.subScenarios;
   return (
@@ -112,14 +116,14 @@ function RoomTile({ category, index, saved, onClick }: { category: ArenaCategory
     >
       <span className="relative flex w-full items-start justify-between p-4 pb-0 md:p-5 md:pb-0">
         <Icon className="ar-tile-icon h-8 w-8" strokeWidth={1.9} aria-hidden="true" />
-        <span className="text-sm font-semibold opacity-70">{scenes.length} scenarios{saved > 0 && ` · ${saved} saved`}</span>
+        <span className="text-sm font-semibold opacity-70">{note ?? `${scenes.length} scenarios`}{saved > 0 && ` · ${saved} saved`}</span>
       </span>
       <span className="relative mt-4 block px-4 md:px-5">
         <span className="block text-lg font-bold leading-tight tracking-tight text-balance md:text-xl">{category.label}</span>
         <span className="mt-1.5 line-clamp-3 text-sm leading-snug opacity-75">{category.description}</span>
       </span>
       <span className="ar-peek" aria-hidden="true">
-        {scenes[0]?.participants.slice(0, 4).map((p, i) => (
+        {(people ?? scenes[0]?.participants)?.slice(0, 4).map((p, i) => (
           <Person key={p.id} bust color={p.color} index={i} emotion={restingFace(p.personality)} style={{ transitionDelay: `${i * 45}ms` }} />
         ))}
       </span>
@@ -202,8 +206,6 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
     <div className="space-y-4">
       <Hero search={search} onSearch={setSearch} onOpen={onSelectScene} />
 
-      {(!search || /knowledge|learn|trivia|daily|mix|topic/i.test(search)) && <MixBanner mix={mix} onClick={onMix} />}
-
       {!search && (
         <div className="ar-groups" role="radiogroup" aria-label="Kind of room">
           {[{ id: "all", label: "All", rooms: { length: ROOM_COUNT } }, ...ROOM_GROUPS].map(({ id, label, rooms }) => (
@@ -213,7 +215,7 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
       )}
 
       <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} saved={saved.filter((s) => s.arenaId === cat.id).length} onClick={() => onSelectCategory(cat)} />)}
+        {regularArenas.map((cat, i) => <RoomTile key={cat.id} category={cat} index={i} saved={saved.filter((s) => s.arenaId === cat.id).length} {...(cat.id === "mix" ? { note: mixToday(mix), people: mixPeople, onClick: onMix } : { onClick: () => onSelectCategory(cat) })} />)}
       </div>
 
       {search && <FoundScenes key={search} search={search} onOpen={onSelectScene} />}

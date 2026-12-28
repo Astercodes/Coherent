@@ -54,6 +54,13 @@ const makeP = (id: string, name: string, role: ParticipantRole, personality: str
 const ROOMS: ArenaCategory[] = [
   SUBJECT_ROOM,
   {
+    // Its topics change every day, so it has no fixed scenes: see mix/.
+    id: "mix",
+    label: "Today's Mix",
+    description: "Know a bit about everything. Learn a few new topics each day, and recall the old ones before they fade.",
+    subScenarios: [],
+  },
+  {
     id: "pitch",
     label: "Pitch Presentation",
     description: "Face investors and stakeholders. Win them over with story, data, and conviction.",
@@ -683,7 +690,7 @@ const ROOMS: ArenaCategory[] = [
 export const ARENA_CATEGORIES = ROOMS.map(withMoreScenes);
 
 /** The rooms you can walk into. The custom one is built on the spot, so it isn't among them. */
-export const ROOM_COUNT = ARENA_CATEGORIES.filter((c) => c.subScenarios.length).length;
+export const ROOM_COUNT = ARENA_CATEGORIES.filter((c) => c.id !== "custom").length;
 
 /** How the rooms are sorted on the Arena's front page. */
 export const ROOM_GROUPS: { id: string; label: string; rooms: string[] }[] = [
@@ -691,7 +698,7 @@ export const ROOM_GROUPS: { id: string; label: string; rooms: string[] }[] = [
   { id: "money", label: "Money and deals", rooms: ["pitch", "negotiation", "sales", "customer", "fundraising", "money", "partnerships", "property", "freelance"] },
   { id: "stage", label: "Stage and media", rooms: ["speaking", "presentation", "panel", "debate", "branding", "media", "ceremony", "openmic", "hosting", "storytelling", "oncamera"] },
   { id: "public", label: "Law and public life", rooms: ["pressure", "crisis", "courtroom", "community", "campaign", "diplomacy", "publicservice", "emergency"] },
-  { id: "learning", label: "School and health", rooms: ["subject", "teaching", "academic", "admissions", "school", "language", "health", "patient"] },
+  { id: "learning", label: "School and health", rooms: ["subject", "mix", "teaching", "academic", "admissions", "school", "language", "health", "patient"] },
   { id: "life", label: "Everyday life", rooms: ["casual", "networking", "influence", "crosscultural", "eq", "family", "parenting", "dating", "boundaries", "consumer", "travel", "sport", "faith"] },
 ];
 

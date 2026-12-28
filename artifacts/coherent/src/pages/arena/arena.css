@@ -175,7 +175,6 @@
 .ar-audience .ar-card span { display: none; }
 
 /* The daily mix's wheel. */
-.ar-mix { padding-bottom: 1.5rem; }
 .ar-petal { transform-origin: 0 -18px; animation: ar-petal 0.7s cubic-bezier(0.34, 1.5, 0.64, 1) backwards; animation-delay: calc(var(--i) * 0.04s); }
 @keyframes ar-petal { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) { .ar-petal { animation: none; } }
