@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { Router, type Request, type RequestHandler } from "express";
-import { databaseUrl, isTemporary } from "@workspace/db";
+import { databaseUrl, isTemporary } from "@workspace/db/where";
 
 /**
  * Coherent is a single workspace: every table is shared by whoever can reach
@@ -32,26 +32,30 @@ function isSignedIn(req: Request): boolean {
   return safeEqual(Buffer.from(signature, "base64url"), digest(`session:${expires}`));
 }
 
+const missingForSignIn = signInRequired && !password ? ["APP_PASSWORD"] : [];
+
 /** Settings the workspace can't open without. */
 const missing = [
-  ...(signInRequired && !password ? ["APP_PASSWORD"] : []),
+  ...missingForSignIn,
   ...(!databaseUrl && !isTemporary ? ["DATABASE_URL"] : []),
 ];
 
 type AuthState = "open" | "signed_in" | "signed_out" | "not_configured";
 
-function authState(req: Request): AuthState {
-  if (missing.length) return "not_configured";
+function authState(req: Request, needed = missing): AuthState {
+  if (needed.length) return "not_configured";
   if (!signInRequired) return "open";
   return isSignedIn(req) ? "signed_in" : "signed_out";
 }
 
-export const requireAuth: RequestHandler = (req, res, next) => {
-  const state = authState(req);
+/** Lets nobody in who has to sign in first. Routes that keep nothing work without a database. */
+export const requireAuth = ({ database }: { database: boolean }): RequestHandler => (req, res, next) => {
+  const needed = database ? missing : missingForSignIn;
+  const state = authState(req, needed);
   if (state === "signed_out") {
     res.status(401).json({ error: "Please sign in." });
   } else if (state === "not_configured") {
-    res.status(503).json({ error: `The server still needs ${missing.join(" and ")}.` });
+    res.status(503).json({ error: `The server still needs ${needed.join(" and ")}.` });
   } else {
     next();
   }

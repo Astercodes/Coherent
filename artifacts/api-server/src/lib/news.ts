@@ -6,7 +6,11 @@ import type { WebSource } from "@workspace/integrations-openai-ai-server";
 import { above, findPlace, findTopic, type Place, type Topic } from "@workspace/world-desks";
 
 /** Which news someone is looking at. `about` is their own words, for what has no topic. */
-export type Desk = { place: Place; topic?: Topic; about?: string; day: string };
+export type Desk = {
+  place: Place; topic?: Topic; about?: string; day: string;
+  /** With no subject, the day comes in two halves, so that a big story can't push out everything else. */
+  half: "events" | "fields";
+};
 
 export const MAX_TITLE = 200;
 const OLDEST = 60;
@@ -30,7 +34,7 @@ export function readDesk(query: Record<string, unknown>): Desk | null {
   const day = readDay(query.day);
   if (!place || !day || (query.topic && !topic)) return null;
   const about = clip(query.about, 80);
-  return { place, topic, day, ...(about && { about }) };
+  return { place, topic, day, half: query.half === "fields" ? "fields" : "events", ...(about && { about }) };
 }
 
 const long = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -65,7 +69,11 @@ const text = { type: "string" };
 const list = (items: object) => ({ type: "array", items });
 const object = (properties: Record<string, object>) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
 
-const MOST_STORIES = 10;
+const MOST_STORIES = 8;
+const HALVES: Record<Desk["half"], string> = {
+  events: "public life: politics, government, conflict, diplomacy, security, disasters, law and crime, society and the economy",
+  fields: "everything outside politics and crime: business and industry, markets, technology, energy, transport, health, science, climate and nature, education, culture, entertainment and sport. Cover at least 5 different fields",
+};
 /** How far back a quiet place's briefing may reach. */
 const REACH = 7;
 
@@ -79,12 +87,12 @@ export function deskPrompt(desk: Desk) {
   const about = subject(desk);
   return `Write the news briefing for ${long(desk.day)}.
 PLACE: ${where(desk)}
-${about ? `SUBJECT: ${about}` : "SUBJECT: everything that matters, across politics, conflict, business, technology, health, science, climate, culture and sport"}
+${about ? `SUBJECT: ${about}` : `SUBJECT: ${HALVES[desk.half]}`}
 
 Find the ${MOST_STORIES} most important separate events or developments from ${long(shift(desk.day, -1))} and ${long(desk.day)}, the most important first.${desk.place.kind === "world" ? "" : ` Each must have happened in ${desk.place.name} or directly involve it.`}${about ? " Each must really be about the subject." : ""}
-Search several times with different words${desk.place.kind === "country" ? ", including local outlets," : ""} before you answer. If fewer than 5 are that recent, add earlier ones from the ${REACH} days before, with their real dates. Never include anything from after ${long(desk.day)}. One event is one story: don't split it or repeat it.
+Search several times with different words${desk.place.kind === "country" ? ", including local outlets," : ""} before you answer. If fewer than 5 are that recent, add earlier ones from the ${REACH} days before, with their real dates. Keep looking until you have at least 6, unless there really are fewer. Never include anything from after ${long(desk.day)}. One event is one story: don't split it or repeat it.
 
-- overview: the day in 2 or 3 sentences, at most 60 words. If it was quiet, say so.
+- overview: the day in 2 or 3 sentences, at most 60 words. Write about the news only, never about your search, the reports you had or how many stories there are.
 - headline: what happened, in at most 14 words, clear to someone who hasn't followed it.
 - what: 2 or 3 sentences, at most 60 words, with the names, places and figures.
 - matters: why it matters, in one sentence of at most 25 words.
@@ -212,7 +220,7 @@ Search for reactions and analysis, for what is due next, and for other events ti
 - matters: why it matters beyond the people directly involved, in 40 to 70 words.
 - sides: 2 to 5 parties with different views or interests. who: a person, group or government. view: what they want or argue, and their best reason, in at most 35 words, fair to each.
 - effects: 3 to 6 places, industries or groups it touches. on: the name, such as "Oil prices" or "Kenya". how: at most 25 words. Say "could" for what hasn't happened.
-- next: up to 4 dates, decisions or signs to watch. when: a date, or words such as "within weeks".
+- next: up to 4 dates, decisions or signs to watch. when: a date, or words such as "within weeks". Leave out anything with no known or expected time.
 - connections: 4 to 8 other real, specific events tied to this one. title: a headline of at most 14 words that makes sense by itself. date: YYYY-MM-DD, or YYYY if that is all that's known. kind: "cause" if it helped bring this about, "result" if it followed from this, "related" if it is happening alongside, "echo" if it is a similar event from the past. how: the link between them, in at most 25 words. Never this event itself.
 - questions: 4 short questions a curious reader would ask next, each at most 14 words.`;
 

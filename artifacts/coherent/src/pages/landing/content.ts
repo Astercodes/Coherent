@@ -182,7 +182,7 @@ export const FEATURES = [
     group: "Practice",
     items: [
       { name: "Simulations", href: "/simulations", text: "100 one-to-one conversations, typed or spoken, with scores" },
-      { name: "Arena", href: "/arena", text: "63 kinds of room, 749 scenarios, pitches with your slides, and a daily mix of new topics to learn" },
+      { name: "Arena", href: "/arena", text: "64 kinds of room, 761 scenarios, pitches with your slides, world news by country and industry, and a daily mix of new topics to learn" },
       { name: "Missions", href: "/missions", text: "Small tasks to try with real people" },
       { name: "Scenario Search", href: "/scenario", text: "Describe a situation, get a plan" },
     ],

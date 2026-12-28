@@ -1,10 +1,11 @@
 import type { Participant } from "./data";
 import type { Board, MeetingReview, MeetingSetup } from "./meeting/types";
+import type { NewsReview, NewsSetup } from "./news/types";
 import type { PitchPhase, PitchReview, PitchSetup } from "./pitch/types";
 import type { SubjectReview, SubjectSetup } from "./subject/types";
 import type { Ending, Pressure, TalkMode } from "./voice/modes";
 
-export type Phase = "library" | "mix" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
+export type Phase = "library" | "mix" | "news" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
 
 export type SessionConfig = {
   arenaType: string;
@@ -23,6 +24,8 @@ export type SessionConfig = {
   meeting?: MeetingSetup;
   /** Only in subject drills: what they are about. */
   subject?: SubjectSetup;
+  /** Only in World News: the event it is about, and what you had read. */
+  news?: NewsSetup;
 };
 
 /** One character's turn to speak. */
@@ -61,6 +64,6 @@ export type ScoreBreakdown = {
   nextFocus: string;
   /** Only when some replies were spoken. */
   delivery?: { replies: number; seconds: number; wordsPerMinute: number };
-} & PitchReview & MeetingReview & SubjectReview;
+} & PitchReview & MeetingReview & SubjectReview & NewsReview;
 
 export type FloatingReaction = { id: string; emotion: string; participantId: string };

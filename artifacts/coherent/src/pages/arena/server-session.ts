@@ -17,8 +17,8 @@ export class ServerSession {
 
   /** `before` is the conversation so far, without what `details` adds to it. */
   async post(action: "respond" | "score", before: SessionMessage[], details: object = {}, quiet = false): Promise<Response> {
-    const { meeting, subject } = this.config;
-    const body = { ...details, ...(meeting && { meeting }), ...(subject && { subject }) };
+    const { meeting, subject, news } = this.config;
+    const body = { ...details, ...(meeting && { meeting }), ...(subject && { subject }), ...(news && { news }) };
     if (this.id !== null) {
       try {
         return await postJson(`/api/arena/${this.id}/${action}`, body, { quiet: true });

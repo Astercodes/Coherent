@@ -690,7 +690,7 @@ export const ROOM_GROUPS: { id: string; label: string; rooms: string[] }[] = [
   { id: "work", label: "Work", rooms: ["meeting", "interview", "leadership", "feedback", "collaboration", "authority", "conflict", "newjob", "mentoring", "hiring", "calls", "tech", "speakup", "leaving"] },
   { id: "money", label: "Money and deals", rooms: ["pitch", "negotiation", "sales", "customer", "fundraising", "money", "partnerships", "property", "freelance"] },
   { id: "stage", label: "Stage and media", rooms: ["speaking", "presentation", "panel", "debate", "branding", "media", "ceremony", "openmic", "hosting", "storytelling", "oncamera"] },
-  { id: "public", label: "Law and public life", rooms: ["pressure", "crisis", "courtroom", "community", "campaign", "diplomacy", "publicservice", "emergency"] },
+  { id: "public", label: "Law and public life", rooms: ["pressure", "crisis", "courtroom", "community", "campaign", "news", "diplomacy", "publicservice", "emergency"] },
   { id: "learning", label: "School and health", rooms: ["subject", "teaching", "academic", "admissions", "school", "language", "health", "patient"] },
   { id: "life", label: "Everyday life", rooms: ["casual", "networking", "influence", "crosscultural", "eq", "family", "parenting", "dating", "boundaries", "consumer", "travel", "sport", "faith"] },
 ];

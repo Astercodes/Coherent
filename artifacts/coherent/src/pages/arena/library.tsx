@@ -4,6 +4,7 @@ import { Person, restingFace } from "@/components/practice/person";
 import { ARENA_CATEGORIES, ROOM_COUNT, ROOM_GROUPS, type ArenaCategory, type SubScenario } from "./data";
 import { House } from "./house";
 import { roomLook } from "./look";
+import { NewsBanner } from "./news/screen";
 import { MixBanner } from "./mix/screen";
 import type { DailyMix } from "./mix/use-mix";
 import type { SavedSession } from "./saved";
@@ -182,7 +183,7 @@ function CustomBanner({ onClick }: { onClick: () => void }) {
   );
 }
 
-export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom, onSubject, mix, onMix }: {
+export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom, onSubject, mix, onMix, onNews }: {
   saved: SavedSession[];
   onSelectCategory: (cat: ArenaCategory) => void;
   onSelectScene: (cat: ArenaCategory, sub: SubScenario) => void;
@@ -191,6 +192,7 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
   onSubject: (topic: string) => void;
   mix: DailyMix;
   onMix: () => void;
+  onNews: () => void;
 }) {
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("all");
@@ -203,6 +205,8 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
       <Hero search={search} onSearch={setSearch} onOpen={onSelectScene} />
 
       {(!search || /knowledge|learn|trivia|daily|mix|topic/i.test(search)) && <MixBanner mix={mix} onClick={onMix} />}
+
+      {(!search || /news|world|event|headline|current affairs/i.test(search)) && <NewsBanner onClick={onNews} />}
 
       {!search && (
         <div className="ar-groups" role="radiogroup" aria-label="Kind of room">

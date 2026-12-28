@@ -11,6 +11,7 @@ Practice the conversation before it counts. Coherent plays the other person in a
 | `lib/db` | Database tables and migrations (Postgres, Drizzle) |
 | `lib/api-spec` | The API description. `pnpm --filter @workspace/api-spec codegen` regenerates `lib/api-zod` and `lib/api-client-react` |
 | `lib/integrations-openai-ai-*` | AI text and voice |
+| `lib/world-desks` | Every place and topic World News covers |
 | `scripts` | Database setup, starter content, and the Vercel build |
 
 ## Run it on your computer
@@ -39,4 +40,5 @@ pnpm dev               # http://localhost:5173
 
 - One deployment is one workspace. Everyone who can open it shares the same Vault, goals and scores.
 - Arena sessions are the exception. Each visitor's are kept in their own browser, so they are private and outlast the server, but don't follow anyone to another device.
+- World News (in the Arena) searches the live web through Perplexity on the AI Gateway. Vercel keeps each answer for an hour, so readers of the same page share one search.
 - Uploads are kept in the database, up to 25 MB each.

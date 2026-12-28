@@ -98,7 +98,7 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onOwn
 
 // ─── Briefing screen ──────────────────────────────────────────────────────────
 
-export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject, back = category.label }: {
+export function BriefingScreen({ sub, category, onStart, onBack, starting, choices, onChoose, material, plan, subject, event, back = category.label }: {
   sub: SubScenario; category: ArenaCategory;
   onStart: () => void; onBack: () => void; starting: boolean;
   choices: Choices; onChoose: (choices: Choices) => void;
@@ -108,6 +108,8 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
   plan?: MeetingPlan;
   /** What you want to talk about, in subject drills. */
   subject?: SubjectChoice;
+  /** The event it's about, in World News. */
+  event?: string;
   /** Where the back button goes, when it isn't the arena. */
   back?: string;
 }) {
@@ -130,6 +132,7 @@ export function BriefingScreen({ sub, category, onStart, onBack, starting, choic
         <div>
           <h1 className="text-4xl font-bold leading-[0.95] tracking-tight text-balance md:text-6xl">{sub.label}</h1>
           <p className="mt-4 text-lg text-muted-foreground text-pretty">{sub.description}</p>
+          {event && <p className="mt-6 rounded-3xl bg-[var(--hue)] p-5 text-xl font-bold leading-snug text-[#0D0D0D] text-pretty">{event}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
             <DifficultyMeter level={sub.difficulty} />
             <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{sub.duration}</span>
