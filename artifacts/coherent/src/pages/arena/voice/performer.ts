@@ -19,6 +19,9 @@ export class Performer {
   private offset = 0;
   private startedAt = 0;
   private finish: (() => void) | null = null;
+  private performing = false;
+  /** Lets a line that was about to begin go ahead. */
+  private wake: (() => void) | null = null;
   /** After two failures in a row, the browser's voices take over until this time. */
   private browserUntil = 0;
   private failures = 0;
@@ -30,11 +33,14 @@ export class Performer {
     this.stop();
     const run = this.run;
     this.started = 0;
+    this.performing = true;
     const signal = this.stopFetching.signal;
     // All are asked for now, so the next is ready when the last one ends.
     const recordings = lines.map((line) => this.record(line, signal));
     for (const [i, line] of lines.entries()) {
       const buffer = await recordings[i];
+      // Nobody begins while you're talking.
+      if (this.paused && run === this.run) await new Promise<void>((resolve) => { this.wake = resolve; });
       if (run !== this.run) return false;
       this.current = line;
       this.started = i + 1;
@@ -43,6 +49,7 @@ export class Performer {
       if (run !== this.run) return false;
     }
     this.current = null;
+    this.performing = false;
     return true;
   }
 
@@ -52,15 +59,17 @@ export class Performer {
     this.stopFetching = new AbortController();
     this.silence();
     window.speechSynthesis?.cancel();
-    this.paused = false;
+    this.paused = this.performing = false;
     this.current = null;
     this.buffer = null;
+    this.wake?.();
+    this.wake = null;
     this.finish?.();
     this.finish = null;
   }
 
   pause() {
-    if (this.paused || !this.current) return;
+    if (this.paused || !this.performing) return;
     this.paused = true;
     if (this.buffer) {
       this.offset += audioContext().currentTime - this.startedAt;
@@ -71,6 +80,8 @@ export class Performer {
   resume() {
     if (!this.paused) return;
     this.paused = false;
+    this.wake?.();
+    this.wake = null;
     // A moment back, so the sentence picks up naturally.
     if (this.buffer) this.playFrom(Math.max(0, this.offset - 0.4));
     else window.speechSynthesis?.resume();

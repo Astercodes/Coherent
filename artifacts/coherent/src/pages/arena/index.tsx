@@ -71,7 +71,7 @@ export default function Arena() {
     setStarting(true);
     let entered = false;
     try {
-      const config: SessionConfig = { ...scene, talk: choices.talk, pressure };
+      const config: SessionConfig = { ...scene, talk: choices.talk, ending: choices.ending, pressure };
       const response = await postJson("/api/arena/start", sceneRequest(config));
       const { sessionId, opening, maxExchanges, ...made } = await response.json() as
         Pick<SessionConfig, "arenaType" | "subScenario" | "scenarioContext" | "scene" | "participants"> & { sessionId: number; opening: Opening; maxExchanges: number };
@@ -89,7 +89,7 @@ export default function Arena() {
 
   const continueSession = (session: SavedSession) => {
     openSound();
-    const config = { ...session.config, talk: choices.talk };
+    const config = { ...session.config, talk: choices.talk, ending: choices.ending };
     // If you left before they answered, what you said goes back in the box.
     const last = session.messages.at(-1);
     // Nobody answers while you present, so that part stays as it is.

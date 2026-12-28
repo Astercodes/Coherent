@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUp, Flag, Hand, Loader2, Mic, MicOff, SkipForward, Square, Trophy, Volume2, VolumeX } from "lucide-react";
+import { ArrowUp, Check, Flag, Hand, Loader2, Mic, MicOff, RotateCcw, SkipForward, Trophy, Volume2, VolumeX } from "lucide-react";
 import { Person } from "@/components/practice/person";
 import { cn } from "@/lib/utils";
 import { createAmbientSound, type AmbientHandle } from "./audio";
@@ -11,7 +11,7 @@ import { AgendaBoard, boardOf } from "./meeting/board";
 import { AskedAbout, askerOf, DeckStage, PitchClock } from "./pitch/stage";
 import { Said } from "./transcript";
 import { audioContext } from "./voice/context";
-import { saveChoices, TALK_MODES, type TalkMode } from "./voice/modes";
+import { ENDINGS, saveChoices, TALK_MODES, type Ending, type TalkMode } from "./voice/modes";
 import { useConversation, type Floor, type Stage } from "./voice/use-conversation";
 
 const REACTIONS: EmotionState[] = ["engaged", "nodding", "skeptical", "confused", "impressed", "hostile"];
@@ -101,22 +101,57 @@ function TalkModes({ value, onChange }: { value: TalkMode; onChange: (mode: Talk
   );
 }
 
-function statusText({ stage, talk, muted, micOn, name, floor }: { stage: Stage; talk: TalkMode; muted: boolean; micOn: boolean; name?: string; floor: Floor | null }) {
-  if (floor === "yours" && (stage === "waiting" || stage === "hearing")) {
+/** Who decides that you've finished: you or a pause. */
+function Endings({ value, onChange }: { value: Ending; onChange: (ending: Ending) => void }) {
+  return (
+    <div className="mt-2 flex items-center gap-3 pl-2">
+      <span id="ar-ending" className="shrink-0 text-sm font-semibold text-muted-foreground">They answer</span>
+      <div className="ar-modes ar-endings flex-1" role="radiogroup" aria-labelledby="ar-ending">
+        {ENDINGS.map(({ id, label, about }) => (
+          <button key={id} type="button" role="radio" aria-checked={value === id} title={about} onClick={() => onChange(id)}>{label.replace("When", "when")}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** How long you've been talking, to show that nothing is cutting you short. */
+function Talked({ paused }: { paused: boolean }) {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    if (paused) return undefined;
+    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [paused]);
+  return <span className="tabular-nums opacity-70">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>;
+}
+
+function statusText({ stage, talk, ending, muted, micOn, name, floor, kept, hand, room }: {
+  stage: Stage; talk: TalkMode; ending: Ending; muted: boolean; micOn: boolean; name?: string; floor: Floor | null;
+  kept: boolean; hand?: string; room: "thinking" | "following" | null;
+}) {
+  if (stage === "hearing") {
+    if (kept) return "That didn't get through, but it's kept. Tap Done to try again.";
+    if (hand) return `${hand} has a question, and will wait until you're done.`;
+    if (talk === "live" && muted) return "Muted. What you've said is kept.";
+    if (talk === "live" && ending === "pause") return floor === "yours" ? "You have the floor. Keep going, they're listening." : "Hearing you. A few seconds of silence sends it.";
+    return "Take your time. Pause as long as you like.";
+  }
+  if (hand && stage === "waiting") return `${hand} has a question.`;
+  if (floor === "yours" && stage === "waiting" && room) return room === "thinking" ? "They're taking that in. Go on when you like." : talk === "tap" ? "They're following. Tap the mic to go on, or take questions." : "They're following. Go on, or take questions.";
+  if (floor === "yours" && stage === "waiting") {
     if (talk === "live") return muted ? "You're muted. Tap the mic to go on presenting." : micOn ? "You have the floor. Keep going, they're listening." : "Waiting for your microphone…";
-    if (talk === "tap") return stage === "hearing" ? "You're on. Tap when you want to stop." : "You have the floor. Tap the mic and present.";
+    if (talk === "tap") return "You have the floor. Tap the mic and present.";
     return "You have the floor. Type what you'd say.";
   }
   if (stage === "transcribing") return "Got it…";
   if (stage === "thinking") return "They're taking that in…";
   if (stage === "speaking" && !name) return "About to speak…";
   if (talk === "live") {
-    if (stage === "hearing") return "Hearing you. Pause when you've finished.";
     if (stage === "speaking") return muted ? `${name} is speaking` : `${name} is speaking. Talk to cut in.`;
     if (muted) return "You're muted. Tap the mic when you're ready.";
     return micOn ? "Your turn. Just talk." : "Waiting for your microphone…";
   }
-  if (stage === "hearing") return "Recording. Tap to send.";
   if (stage === "speaking") return `${name} is speaking`;
   return talk === "tap" ? "Your turn. Tap the mic, or type." : "Your turn.";
 }
@@ -136,8 +171,9 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
   onProgress: (progress: SessionProgress) => void;
   onComplete: (scores: ScoreBreakdown) => void;
 }) {
-  const chat = useConversation({ server, config, opening, past: from.messages, talk: config.talk });
-  const { talk, stage, messages, speaker, muted, done, ended, unsent, clearUnsent, floor } = chat;
+  const [ending, setEnding] = useState<Ending>(config.ending ?? "me");
+  const chat = useConversation({ server, config, opening, past: from.messages, talk: config.talk, ending });
+  const { talk, stage, messages, speaker, muted, done, ended, unsent, clearUnsent, floor, hand, finishTurn } = chat;
   const { pitch, meeting } = config;
   const deck = pitch?.deck;
   const [input, setInput] = useState(from.draft);
@@ -173,7 +209,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
   // A reply that couldn't be sent goes back in the box.
   useEffect(() => {
     if (!unsent) return;
-    setInput(unsent);
+    setInput((typed) => [typed.trim(), unsent].filter(Boolean).join(" "));
     clearUnsent();
   }, [unsent, clearUnsent]);
 
@@ -192,8 +228,12 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
 
   const changeTalk = useCallback((mode: TalkMode) => {
     chat.changeTalk(mode);
-    saveChoices({ talk: mode, pressure: config.pressure });
-  }, [chat.changeTalk, config.pressure]);
+    saveChoices({ talk: mode, ending, pressure: config.pressure });
+  }, [chat.changeTalk, config.pressure, ending]);
+  const changeEnding = (next: Ending) => {
+    setEnding(next);
+    saveChoices({ talk, ending: next, pressure: config.pressure });
+  };
 
   const handleScore = async () => {
     setScoring(true);
@@ -220,14 +260,31 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
     return () => window.removeEventListener("keydown", turn);
   }, [deck, goToSlide]);
 
+  // Enter says that you've finished, unless something else has the keyboard.
+  const hearing = stage === "hearing";
+  useEffect(() => {
+    if (!hearing) return undefined;
+    const finish = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || e.repeat || (e.target instanceof HTMLElement && e.target.closest("button, a, textarea, input"))) return;
+      e.preventDefault();
+      finishTurn();
+    };
+    window.addEventListener("keydown", finish);
+    return () => window.removeEventListener("keydown", finish);
+  }, [hearing, finishTurn]);
+
   const asker = deck && floor !== "yours" ? askerOf(messages, chat.slide) : null;
   const replies = messages.filter((m) => m.role === "user").length;
   const busy = stage === "thinking" || stage === "transcribing";
   const speaking = config.participants.find((p) => p.id === speaker);
   const scene = sceneConfig(config.scene);
-  const micLabel = talk === "live" ? (muted ? "Unmute" : "Mute") : stage === "hearing" ? "Send what you said" : "Speak your reply";
-  const timeUp = Boolean(meeting?.minutes) && chat.presented >= Math.round(meeting!.minutes! * 60);
-  const status = timeUp && stage === "waiting" ? "Time's up. Wrap it up: what was decided, who does what?" : statusText({ stage, talk, muted, micOn: chat.micOn, name: speaking?.name, floor });
+  const micLabel = talk === "live" ? (muted ? "Unmute" : "Mute") : "Speak your reply";
+  const minutes = meeting?.minutes ?? pitch?.minutes;
+  const timeUp = Boolean(minutes) && chat.presented >= Math.round(minutes! * 60);
+  const asking = hand?.lines[0]?.name.split(" ")[0];
+  const status = timeUp && meeting && stage === "waiting" ? "Time's up. Wrap it up: what was decided, who does what?"
+    : timeUp && floor === "yours" && hearing && !chat.kept ? "Time's up. Finish your point, then tap Done."
+    : statusText({ stage, talk, ending, muted, micOn: chat.micOn, name: speaking?.name, floor, kept: chat.kept, hand: asking, room: chat.room });
 
   return (
     <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] xl:grid-rows-1 xl:gap-4">
@@ -239,7 +296,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
           participants={config.participants}
           emotions={chat.emotions}
           speakingId={stage === "speaking" ? speaker : null}
-          pulsingId={speaker ?? chat.pulsingId}
+          pulsingId={speaker ?? hand?.lines[0]?.speakerId ?? chat.pulsingId}
           floating={chat.floating}
           thinking={stage === "thinking"}
           names
@@ -295,6 +352,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
         {!done && (
           <div className="border-b border-border p-2.5 md:p-3">
             <TalkModes value={talk} onChange={changeTalk} />
+            {talk === "live" && <Endings value={ending} onChange={changeEnding} />}
           </div>
         )}
         <div ref={transcriptRef} className="flex-1 space-y-5 overflow-y-auto p-4 md:p-6" aria-live="polite">
@@ -335,7 +393,11 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
                   <button type="button" onClick={chat.skip} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-bold transition-colors hover:bg-[#343434]">
                     <SkipForward className="h-4 w-4" aria-hidden="true" /> Skip
                   </button>
-                ) : floor === "yours" && replies > 0 && !busy ? (
+                ) : hand && !hearing && !busy ? (
+                  <button type="button" onClick={chat.letThemAsk} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3.5 text-sm font-bold text-[#0D0D0D] transition-colors hover:bg-white">
+                    <Hand className="h-4 w-4" aria-hidden="true" /> Let {asking} ask
+                  </button>
+                ) : floor === "yours" && (replies > 0 || hearing) && !busy ? (
                   <button type="button" onClick={() => void chat.openFloor()} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3.5 text-sm font-bold text-[#0D0D0D] transition-colors hover:bg-white">
                     <Hand className="h-4 w-4" aria-hidden="true" /> Take questions
                   </button>
@@ -350,19 +412,34 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
                 {(talk === "live" || (talk === "tap" && stage === "hearing")) && (
                   <VoiceBars className={cn("mb-3 transition-colors", stage === "hearing" ? "text-primary" : "text-muted-foreground/50")} />
                 )}
-                <div className="flex items-end gap-3">
-                  {(talk === "live" || talk === "tap") && (
+                {hearing && (
+                  <div className={cn("ar-talk", input.trim() && "mb-3")}>
+                    {talk === "live" && (
+                      <button type="button" onClick={() => void chat.tapMic()} aria-label={micLabel} title={micLabel} className={cn("ar-mic", muted ? "ar-mic-off" : "ar-mic-on")}>
+                        {muted ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
+                      </button>
+                    )}
+                    <button type="button" onClick={chat.startOver} aria-label="Start over" title="Forget what you just said and start over" className="flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-muted px-4 text-sm font-bold transition-colors hover:bg-[#343434] sm:px-5">
+                      <RotateCcw className="h-5 w-5" aria-hidden="true" /> <span className="hidden sm:inline">Start over</span>
+                    </button>
+                    <button type="button" onClick={() => { finishTurn(input.trim()); setInput(""); }} className="ar-done">
+                      <Check className="h-6 w-6 shrink-0" strokeWidth={3} aria-hidden="true" />
+                      <span className="truncate">{hand ? `Let ${asking} ask` : "Done"}</span>
+                      {!hand && <Talked paused={(talk === "live" && muted) || chat.kept} />}
+                    </button>
+                  </div>
+                )}
+                {(!hearing || input.trim()) && <div className="flex items-end gap-3">
+                  {(talk === "live" || talk === "tap") && !hearing && (
                     <button
                       type="button"
                       onClick={() => void chat.tapMic()}
                       disabled={busy || (talk === "live" && !chat.micOn)}
                       aria-label={micLabel}
                       title={micLabel}
-                      className={cn("ar-mic", (talk === "live" ? !muted : stage === "hearing") && "ar-mic-on", talk === "live" && muted && "ar-mic-off")}
+                      className={cn("ar-mic", talk === "live" && !muted && "ar-mic-on", talk === "live" && muted && "ar-mic-off")}
                     >
-                      {talk === "live"
-                        ? muted ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />
-                        : stage === "hearing" ? <Square className="h-5 w-5 fill-current" /> : <Mic className="h-6 w-6" />}
+                      {talk === "live" && muted ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
                     </button>
                   )}
                   <div className="flex min-w-0 flex-1 items-end rounded-[1.75rem] bg-background p-1.5 ring-1 ring-border transition-shadow focus-within:ring-2 focus-within:ring-secondary">
@@ -387,7 +464,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
                       <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
                     </button>
                   </div>
-                </div>
+                </div>}
               </div>
             </>
           )}
