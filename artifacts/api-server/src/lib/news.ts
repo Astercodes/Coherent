@@ -80,7 +80,7 @@ const REACH = 7;
 export const deskSchema = object({
   overview: text,
   stories: list(object({ headline: text, what: text, matters: text, date: text, countries: list(text), sources: list(text) })),
-  links: list(object({ first: { type: "integer" }, second: { type: "integer" }, how: text })),
+  links: list(object({ first: text, second: text, how: text })),
 });
 
 export function deskPrompt(desk: Desk) {
@@ -89,8 +89,8 @@ export function deskPrompt(desk: Desk) {
 PLACE: ${where(desk)}
 ${about ? `SUBJECT: ${about}` : `SUBJECT: ${HALVES[desk.half]}`}
 
-Find the ${MOST_STORIES} most important separate events or developments from ${long(shift(desk.day, -1))} and ${long(desk.day)}, the most important first.${desk.place.kind === "world" ? "" : ` Each must have happened in ${desk.place.name} or directly involve it.`}${about ? " Each must really be about the subject." : ""}
-Search several times with different words${desk.place.kind === "country" ? ", including local outlets," : ""} before you answer. If fewer than 5 are that recent, add earlier ones from the ${REACH} days before, with their real dates. Keep looking until you have at least 6, unless there really are fewer. Never include anything from after ${long(desk.day)}. One event is one story: don't split it or repeat it.
+Find up to ${MOST_STORIES} of the most important separate events or developments from ${long(shift(desk.day, -1))} and ${long(desk.day)}, the most important first.${desk.place.kind === "world" ? "" : ` Each must have happened in ${desk.place.name} or directly involve it.`}${about ? " Each must really be about the subject." : ""}
+Search several times with different words${desk.place.kind === "country" ? ", including local outlets," : ""} before you answer. If fewer than 5 are that recent, add earlier ones from the ${REACH} days before, with their real dates. Never include anything from after ${long(desk.day)}. One event is one story: don't split it or repeat it.
 
 - overview: the day in 2 or 3 sentences, at most 60 words. Write about the news only, never about your search, the reports you had or how many stories there are.
 - headline: what happened, in at most 14 words, clear to someone who hasn't followed it.
@@ -98,7 +98,7 @@ Search several times with different words${desk.place.kind === "country" ? ", in
 - matters: why it matters, in one sentence of at most 25 words.
 - date: the day it happened or was reported, as YYYY-MM-DD.
 - countries: the two-letter ISO codes of the countries it is about, the main one first, at most 4.
-- links: pairs of these stories that are truly connected, by their position from 1, and how, in at most 18 words. Leave it empty if none are.`;
+- links: pairs of these stories that are truly connected, such as cause and effect or the same people. first and second: their headlines, copied exactly. how: the connection, in at most 18 words. Two stories from one country or industry aren't connected by that alone. Leave it empty if none are.`;
 }
 
 type Raw = Record<string, unknown>;
@@ -128,6 +128,11 @@ const unique = (found: WebSource[]) => {
 /** Citation marks slip in now and then. */
 const prose = (value: unknown, length: number) => clip(typeof value === "string" ? value.replace(/\s*\[\d+\]/g, "").replace(/\*\*/g, "") : "", length);
 
+/** Drops sentences about the search instead of the news, which the model adds when it finds little. */
+const newsOnly = (text: string) => (text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+(?=\S)[^.!?]*)*[.!?]*/g) ?? [])
+  .filter((s) => !/\b(available|retrieved|search) (reports?|results?|coverage|sources?)|reports? available|several results|(this|global|balanced) briefing|reliable stories|event-specific|distinct (events|developments)|do(es)? not (establish|support)|most directly relevant/i.test(s))
+  .join("").trim();
+
 const dated = (value: unknown, latest: string) => (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && value <= latest ? value : null);
 
 export function readBriefing(data: unknown, found: WebSource[], { day, place }: Desk) {
@@ -142,15 +147,15 @@ export function readBriefing(data: unknown, found: WebSource[], { day, place }: 
     const countries = [...new Set((Array.isArray(s.countries) ? s.countries : []).map((c) => findPlace(String(c).toLowerCase().replace(/^uk$/, "gb"))).filter((p) => p?.kind === "country").map((p) => p!.id))].slice(0, 4);
     return { headline, what, matters: prose(s.matters, 300), date, countries: countries.length || place.kind !== "country" ? countries : [place.id], sources };
   });
-  const position = new Map<number, number>();
-  kept.forEach((s, i) => { if (s) position.set(i + 1, position.size); });
+  const position = new Map<string, number>();
+  for (const s of kept) if (s) position.set(s.headline.toLowerCase(), position.size);
   const links = rows(raw.links).flatMap((l) => {
-    const first = position.get(Number(l.first));
-    const second = position.get(Number(l.second));
+    const first = position.get(prose(l.first, MAX_TITLE).toLowerCase());
+    const second = position.get(prose(l.second, MAX_TITLE).toLowerCase());
     const how = prose(l.how, 200);
     return first !== undefined && second !== undefined && first !== second && how ? [{ first, second, how }] : [];
   });
-  return { overview: prose(raw.overview, 700), stories: kept.filter((s) => s !== null), links };
+  return { overview: newsOnly(prose(raw.overview, 700)), stories: kept.filter((s) => s !== null), links };
 }
 
 // ─── One event, in detail ─────────────────────────────────────────────────────

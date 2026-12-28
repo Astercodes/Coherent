@@ -72,13 +72,15 @@ type WebQuestion = {
   system: string; prompt: string; schema: Record<string, unknown>; maxTokens: number;
   /** Pages published between these days only, as YYYY-MM-DD. */
   after?: string; before?: string;
+  /** Up to 20 sites: the only ones to search, or, each with a minus in front, ones to leave out. */
+  sites?: string[];
 };
 
 /**
  * Asks something that needs today's web. Answers with JSON that follows `schema`, and
  * with the pages the search really found, so that a made-up link can be told apart.
  */
-export async function askTheWeb({ system, prompt, schema, maxTokens, after, before }: WebQuestion, timeoutMs: number): Promise<{ data: unknown; sources: WebSource[] }> {
+export async function askTheWeb({ system, prompt, schema, maxTokens, after, before, sites }: WebQuestion, timeoutMs: number): Promise<{ data: unknown; sources: WebSource[] }> {
   const american = (day: string) => day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$2/$3/$1");
   let failure: unknown;
   // Now and then an answer never comes, or its JSON is cut short. A second try is nearly always fine.
@@ -93,6 +95,7 @@ export async function askTheWeb({ system, prompt, schema, maxTokens, after, befo
           perplexity: {
             web_search_options: { search_context_size: "high" },
             ...(after && { search_after_date_filter: american(after) }),
+            ...(sites && { search_domain_filter: sites }),
             ...(before && { search_before_date_filter: american(before) }),
           },
         },
