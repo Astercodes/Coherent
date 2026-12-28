@@ -528,7 +528,7 @@ Be honest. Base on actual message quality. Return ONLY valid JSON.`;
     if (!scores) throw new Error("The model returned no scores");
     if (voice) scores.delivery = voice;
     if (plan && board) scores.meeting = readMeetingReview(scores, board, plan, history, people);
-    if (subject) scores.subject = readSubjectReview(scores, history);
+    if (subject) scores.subject = readSubjectReview(scores, subject, history);
     if (isPitch) {
       Object.assign(scores, readPitchReview(scores, Boolean(deck)));
       scores.pitch = {
