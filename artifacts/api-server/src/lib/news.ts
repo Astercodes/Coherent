@@ -129,9 +129,9 @@ const unique = (found: WebSource[]) => {
 const prose = (value: unknown, length: number) => clip(typeof value === "string" ? value.replace(/\s*\[\d+\]/g, "").replace(/\*\*/g, "") : "", length);
 
 /** Drops sentences about the search instead of the news, which the model adds when it finds little. */
-const newsOnly = (text: string) => (text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+(?=\S)[^.!?]*)*[.!?]*/g) ?? [])
-  .filter((s) => !/\b(available|retrieved|search) (reports?|results?|coverage|sources?)|reports? available|several results|(this|global|balanced) briefing|reliable stories|event-specific|distinct (events|developments)|do(es)? not (establish|support)|most directly relevant/i.test(s))
-  .join("").trim();
+const newsOnly = (text: string) => text.split(/(?<=[.!?])\s+(?=[\p{Lu}“"])/u)
+  .filter((s) => !/\b(available|retrieved|search) (reports?|results?|coverage|sources?)|(reports?|coverage|sources?) (found|available|reviewed)|several results|(this|global|balanced) briefing|reliable stories|event-specific|verified|distinct (events|developments)|do(es)? not (establish|support)|most directly relevant/i.test(s))
+  .join(" ");
 
 const dated = (value: unknown, latest: string) => (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && value <= latest ? value : null);
 
