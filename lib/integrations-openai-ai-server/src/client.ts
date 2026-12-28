@@ -158,8 +158,13 @@ async function askWithSearchTool(model: string, { system, prompt, schema, maxTok
     ...(sites && (barred?.length ? { excludeDomains: barred } : { includeDomains: sites })),
     ...(after && { afterDate: after }),
   };
+  // An old page would be told as today's news, so where dates matter, a page with none is left out.
+  const inTime = ({ url, publish_date }: { url: string; publish_date?: string | null }) => {
+    const day = publish_date?.slice(0, 10) ?? url.match(/\/(20\d\d)[/-](\d\d)[/-](\d\d)\b/)?.slice(1).join("-");
+    return day ? (!after || day >= after) && (!before || day <= before) : !after;
+  };
   const messages: unknown[] = [
-    { role: "system", content: `${system}\n\nSearch the web before you answer.${before ? ` Leave out anything published after ${before}.` : ""} Use only what the results say, and answer in JSON.` },
+    { role: "system", content: `${system}\n\nSearch the web before you answer.${before ? ` Leave out anything published after ${before}.` : ""} Use only what the results say, date each event by when the results say it happened, and answer in JSON.` },
     { role: "user", content: [{ type: "text", text: prompt }] },
   ];
   const sources: WebSource[] = [];
@@ -177,7 +182,7 @@ async function askWithSearchTool(model: string, { system, prompt, schema, maxTok
         }),
     }, Math.max(1000, until - Date.now()));
     if (searched) return { data: readJson(content), sources };
-    const found = content.flatMap((part) => (part.type === "tool-result" ? part.result.results ?? [] : []));
+    const found = content.flatMap((part) => (part.type === "tool-result" ? part.result.results ?? [] : [])).filter(inTime);
     if (!found.length) {
       const said = content.flatMap((part) => (part.type === "tool-result" && part.result.message ? [part.result.message] : []));
       console.warn(`${model}'s search came back empty: ${said.join(" ") || content.map((part) => part.type).join(", ")}`);
