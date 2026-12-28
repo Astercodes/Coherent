@@ -65,49 +65,144 @@ export async function gatewayAudio<T>(kind: "speech" | "transcription", models: 
 /** A page an answer was drawn from. */
 export type WebSource = { url: string; title: string };
 
-/** Perplexity's model looks things up on the live web before it answers. It is only on the gateway. */
-const WEB_MODEL = "perplexity/sonar";
+/**
+ * What can look things up on the live web, best first. The gateway allows each model only so
+ * many questions a minute (five on its free tier), so the next one answers when one is busy.
+ * Perplexity's searches by itself (its sonar-pro counts towards the same limit). The other is
+ * given a search tool.
+ */
+const WEB_MODELS = ["perplexity/sonar", "openai/gpt-4.1"];
+
+/** Every model that could answer has been asked too often in the last minute. */
+export class AiBusyError extends Error {
+  constructor() {
+    super("Every web model has reached its limit for this minute");
+    this.name = "AiBusyError";
+  }
+}
 
 type WebQuestion = {
   system: string; prompt: string; schema: Record<string, unknown>; maxTokens: number;
   /** Pages published between these days only, as YYYY-MM-DD. */
   after?: string; before?: string;
+  /** Up to 20 sites: the only ones to search, or, each with a minus in front, ones to leave out. */
+  sites?: string[];
 };
+
+type WebAnswer = { data: unknown; sources: WebSource[] };
+
+/** The parts of a model's answer that matter here. */
+type Part =
+  | { type: "text"; text: string }
+  | { type: "source"; url?: string; title?: string }
+  | { type: "tool-call"; toolCallId: string; toolName: string; input: string | object }
+  | { type: "tool-result"; toolCallId: string; toolName: string; result: { results?: { url: string; title?: string | null; publish_date?: string | null; excerpts: string[] }[]; message?: string } }
+  | { type: "reasoning" };
+
+const american = (day: string) => day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$2/$3/$1");
+
+const readJson = (content: Part[]) => JSON.parse(content.map((part) => (part.type === "text" ? part.text : "")).join("").match(/\{[\s\S]*\}/)?.[0] ?? "");
 
 /**
  * Asks something that needs today's web. Answers with JSON that follows `schema`, and
  * with the pages the search really found, so that a made-up link can be told apart.
  */
-export async function askTheWeb({ system, prompt, schema, maxTokens, after, before }: WebQuestion, timeoutMs: number): Promise<{ data: unknown; sources: WebSource[] }> {
-  const american = (day: string) => day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$2/$3/$1");
-  let failure: unknown;
-  // Now and then an answer never comes, or its JSON is cut short. A second try is nearly always fine.
-  for (let attempt = 0; attempt < 2; attempt++) {
+export async function askTheWeb(question: WebQuestion, timeoutMs: number): Promise<WebAnswer> {
+  const until = Date.now() + timeoutMs * 2;
+  const ready = WEB_MODELS.filter((m) => (resting.get(m) ?? 0) < Date.now());
+  let failure: unknown = new AiBusyError();
+  let busy = ready.length < WEB_MODELS.length;
+  // Now and then an answer never comes, or its JSON is cut short, and then the next model is asked too.
+  for (const model of ready) {
+    const left = Math.min(timeoutMs, until - Date.now());
+    if (left < 5000) break;
     try {
-      const { content } = await askGateway<{ content: { type: string; text?: string; url?: string; title?: string }[] }>("language", WEB_MODEL, {
-        prompt: [{ role: "system", content: system }, { role: "user", content: [{ type: "text", text: prompt }] }],
-        maxOutputTokens: maxTokens,
-        temperature: 0.2,
-        responseFormat: { type: "json", schema },
-        providerOptions: {
-          perplexity: {
-            web_search_options: { search_context_size: "high" },
-            ...(after && { search_after_date_filter: american(after) }),
-            ...(before && { search_before_date_filter: american(before) }),
-          },
-        },
-      }, timeoutMs);
-      const text = content.map((part) => (part.type === "text" ? part.text ?? "" : "")).join("");
-      return {
-        data: JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? ""),
-        sources: content.flatMap((part) => (part.type === "source" && part.url ? [{ url: part.url, title: part.title ?? "" }] : [])),
-      };
+      return await (model.startsWith("perplexity/") ? askSearcher : askWithSearchTool)(model, question, left);
     } catch (error) {
       if (error instanceof AiNotConfiguredError) throw error;
-      failure = error;
+      console.warn(`Web question failed on ${model}: ${error instanceof Error ? error.message : error}`);
+      if (error instanceof AiBusyError) busy = true;
+      else failure = error;
     }
   }
-  throw failure;
+  // A busy model may well answer in a minute, so that is the thing to say.
+  throw busy ? new AiBusyError() : failure;
+}
+
+async function askSearcher(model: string, { system, prompt, schema, maxTokens, after, before, sites }: WebQuestion, timeoutMs: number): Promise<WebAnswer> {
+  const { content } = await askGateway<{ content: Part[] }>("language", model, {
+    prompt: [{ role: "system", content: system }, { role: "user", content: [{ type: "text", text: prompt }] }],
+    maxOutputTokens: maxTokens,
+    temperature: 0.2,
+    responseFormat: { type: "json", schema },
+    providerOptions: {
+      perplexity: {
+        web_search_options: { search_context_size: "high" },
+        ...(after && { search_after_date_filter: american(after) }),
+        ...(before && { search_before_date_filter: american(before) }),
+        ...(sites && { search_domain_filter: sites }),
+      },
+    },
+  }, timeoutMs);
+  return {
+    data: readJson(content),
+    sources: content.flatMap((part) => (part.type === "source" && part.url ? [{ url: part.url, title: part.title ?? "" }] : [])),
+  };
+}
+
+/** The day, or the month, that a newspaper put in an article's address: /2026/12/28/, /28-12-2026/, -2026-12-28, /20261228 or /2026/12/. */
+export function dayInAddress(url: string): string | null {
+  const day = url.match(/(?<!\d)(20\d\d)[/-]?(0[1-9]|1[0-2])[/-]?(0[1-9]|[12]\d|3[01])(?!\d)/);
+  if (day) return day.slice(1).join("-");
+  const turned = url.match(/(?<!\d)(0[1-9]|[12]\d|3[01])-(0[1-9]|1[0-2])-(20\d\d)(?!\d)/);
+  if (turned) return turned.slice(1).reverse().join("-");
+  const month = url.match(/\/(20\d\d)[/-](0[1-9]|1[0-2])\//);
+  return month ? month.slice(1).join("-") : null;
+}
+
+/** The gateway runs the searches. The model then gets the results back with the question, and answers. */
+async function askWithSearchTool(model: string, { system, prompt, schema, maxTokens, after, before, sites }: WebQuestion, timeoutMs: number): Promise<WebAnswer> {
+  const until = Date.now() + timeoutMs;
+  const barred = sites?.filter((site) => site.startsWith("-")).map((site) => site.slice(1));
+  const sourcePolicy = {
+    ...(sites && (barred?.length ? { excludeDomains: barred } : { includeDomains: sites })),
+    ...(after && { afterDate: after }),
+  };
+  // Some old pages come back dated today. Where dates matter, only an address that carries its date is believed.
+  const inTime = ({ url }: { url: string }) => {
+    if (!after) return true;
+    const day = dayInAddress(url);
+    return Boolean(day && day >= after.slice(0, day.length) && (!before || day <= before));
+  };
+  const messages: unknown[] = [
+    { role: "system", content: `${system}\n\nSearch the web before you answer.${before ? ` Leave out anything published after ${before}.` : ""} Use only what the results say, date each event by when the results say it happened, and answer in JSON.` },
+    { role: "user", content: [{ type: "text", text: prompt }] },
+  ];
+  const sources: WebSource[] = [];
+  for (let step = 0; step < 3; step++) {
+    const searched = sources.length > 0;
+    const { content } = await askGateway<{ content: Part[] }>("language", model, {
+      prompt: messages,
+      maxOutputTokens: maxTokens,
+      temperature: 0.2,
+      ...(searched
+        ? { responseFormat: { type: "json", schema } }
+        : {
+          tools: [{ type: "provider", id: "gateway.parallel_search", name: "parallel_search", args: { mode: "fast", maxResults: 20, maxCharsTotal: 40_000, sourcePolicy } }],
+          toolChoice: { type: "required" },
+        }),
+    }, Math.max(1000, until - Date.now()));
+    if (searched) return { data: readJson(content), sources };
+    const found = content.flatMap((part) => (part.type === "tool-result" ? part.result.results ?? [] : [])).filter(inTime);
+    if (!found.length) {
+      const said = content.flatMap((part) => (part.type === "tool-result" && part.result.message ? [part.result.message] : []));
+      console.warn(`${model}'s search came back empty: ${said.join(" ") || content.map((part) => part.type).join(", ")}`);
+      continue;
+    }
+    sources.push(...found.map(({ url, title }) => ({ url, title: title ?? "" })));
+    messages.push({ role: "user", content: [{ type: "text", text: `What the searches found:\n${JSON.stringify(found)}` }] });
+  }
+  throw new Error(`${model} found nothing`);
 }
 
 async function askGateway<T>(kind: "speech" | "transcription" | "language", model: string, body: unknown, timeoutMs: number): Promise<T> {
@@ -129,6 +224,7 @@ async function askGateway<T>(kind: "speech" | "transcription" | "language", mode
   if (response.status === 429) {
     const seconds = Number(response.headers.get("retry-after"));
     resting.set(model, Date.now() + (seconds > 0 ? Math.min(seconds, 60) : 15) * 1000);
+    if (kind === "language") throw new AiBusyError();
   }
   if (!response.ok) throw new Error(`${model} answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
   return (await response.json()) as T;

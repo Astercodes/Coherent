@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowUp } from "lucide-react";
 import { errorMessage, postJson } from "@/lib/api";
-import { Sources } from "./parts";
+import { QUEUED, Sources } from "./parts";
 import type { Answer } from "./types";
-import { localDay } from "./use-news";
+import { localDay, wait } from "./use-news";
 
 type Exchange = { question: string } & Answer;
 
@@ -14,6 +14,7 @@ export function Ask({ title, subject, known, ideas }: { title: string; subject: 
   const [question, setQuestion] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
   const answer = useMutation({
+    ...wait,
     mutationFn: async (q: string) => (await postJson("/api/news/ask", {
       subject, known, question: q, day: localDay(), before: asked.map(({ question: before, answer: said }) => ({ question: before, answer: said })),
     }, { quiet: true })).json() as Promise<Answer>,
@@ -44,7 +45,7 @@ export function Ask({ title, subject, known, ideas }: { title: string; subject: 
         {answer.isPending && (
           <div className="py-6">
             <p className="text-xl font-bold leading-snug text-[#59F0A7]">{answer.variables}</p>
-            <p className="mt-3 text-lg text-muted-foreground">Looking it up…</p>
+            <p className="mt-3 text-lg text-muted-foreground">{answer.failureCount ? QUEUED : "Looking it up…"}</p>
           </div>
         )}
       </div>

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { findPlace, findTopic } from "@workspace/world-desks";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, RequestError } from "@/lib/api";
 import type { SubScenario } from "../data";
 import type { Briefing, Desk, EventRef, Facts, NewsScene, Wider } from "./types";
 
@@ -83,8 +83,14 @@ const ask = async <T,>(path: string, params: Record<string, string | undefined>)
   return (await apiFetch(`/api/news/${path}?${new URLSearchParams(given)}`, { quiet: true })).json() as Promise<T>;
 };
 
+/** The news can be looked up only so often. When it's busy, waiting your turn beats being told to try again. */
+export const wait = {
+  retry: (tries: number, error: Error) => error instanceof RequestError && error.status === 503 && tries < 3,
+  retryDelay: 20_000,
+};
+
 // The page shows what went wrong itself, with a way to try again.
-const calm = { retry: false, throwOnError: false, staleTime: 30 * 60_000, gcTime: 2 * 3_600_000, refetchOnWindowFocus: false } as const;
+const calm = { ...wait, throwOnError: false, staleTime: 30 * 60_000, gcTime: 2 * 3_600_000, refetchOnWindowFocus: false } as const;
 
 /** `fields` is the second half of a day with no topic: business, science, culture and sport. */
 export const useBriefing = ({ place, topic, about }: Desk, day: string, half?: "fields", enabled = true) => useQuery({
