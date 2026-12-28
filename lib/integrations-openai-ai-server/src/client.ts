@@ -62,7 +62,55 @@ export async function gatewayAudio<T>(kind: "speech" | "transcription", models: 
   throw failure;
 }
 
-async function askGateway<T>(kind: "speech" | "transcription", model: string, body: unknown, timeoutMs: number): Promise<T> {
+/** A page an answer was drawn from. */
+export type WebSource = { url: string; title: string };
+
+/** Perplexity's model looks things up on the live web before it answers. It is only on the gateway. */
+const WEB_MODEL = "perplexity/sonar";
+
+type WebQuestion = {
+  system: string; prompt: string; schema: Record<string, unknown>; maxTokens: number;
+  /** Pages published between these days only, as YYYY-MM-DD. */
+  after?: string; before?: string;
+};
+
+/**
+ * Asks something that needs today's web. Answers with JSON that follows `schema`, and
+ * with the pages the search really found, so that a made-up link can be told apart.
+ */
+export async function askTheWeb({ system, prompt, schema, maxTokens, after, before }: WebQuestion, timeoutMs: number): Promise<{ data: unknown; sources: WebSource[] }> {
+  const american = (day: string) => day.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$2/$3/$1");
+  let failure: unknown;
+  // Now and then an answer never comes, or its JSON is cut short. A second try is nearly always fine.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const { content } = await askGateway<{ content: { type: string; text?: string; url?: string; title?: string }[] }>("language", WEB_MODEL, {
+        prompt: [{ role: "system", content: system }, { role: "user", content: [{ type: "text", text: prompt }] }],
+        maxOutputTokens: maxTokens,
+        temperature: 0.2,
+        responseFormat: { type: "json", schema },
+        providerOptions: {
+          perplexity: {
+            web_search_options: { search_context_size: "high" },
+            ...(after && { search_after_date_filter: american(after) }),
+            ...(before && { search_before_date_filter: american(before) }),
+          },
+        },
+      }, timeoutMs);
+      const text = content.map((part) => (part.type === "text" ? part.text ?? "" : "")).join("");
+      return {
+        data: JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? ""),
+        sources: content.flatMap((part) => (part.type === "source" && part.url ? [{ url: part.url, title: part.title ?? "" }] : [])),
+      };
+    } catch (error) {
+      if (error instanceof AiNotConfiguredError) throw error;
+      failure = error;
+    }
+  }
+  throw failure;
+}
+
+async function askGateway<T>(kind: "speech" | "transcription" | "language", model: string, body: unknown, timeoutMs: number): Promise<T> {
   const token = gatewayToken();
   if (!token) throw notConfigured();
   const response = await fetch(`${GATEWAY_AUDIO_URL}/${kind}-model`, {
@@ -73,6 +121,7 @@ async function askGateway<T>(kind: "speech" | "transcription", model: string, bo
       "ai-gateway-protocol-version": "0.0.1",
       [`ai-${kind}-model-specification-version`]: "4",
       "ai-model-id": model,
+      ...(kind === "language" && { "ai-language-model-id": model, "ai-language-model-streaming": "false" }),
     },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(timeoutMs),

@@ -14,6 +14,7 @@ import {
   endMeeting, MAX_REPLIES, meetingFields, meetingOpening, meetingReview, meetingRules, meetingTurn, newBoard, readBoard, readMeetingReview, readMeetingSetup,
   secondsIn, updateBoard, type Board, type MeetingSetup,
 } from "../lib/arena-meeting";
+import { newsOpening, newsReview, newsRules, readNewsReview, readNewsSetup, type NewsSetup } from "../lib/arena-news";
 import {
   deckIn, MAX_REMARKS, MAX_SLIDES, pitchFields, pitchOpening, pitchReview, pitchRules, pitchTurn, readPitchReview, readPitchSetup, readPitchTurn,
   type PitchPhase, type PitchSetup,
@@ -57,7 +58,7 @@ const PRESSURE: Record<string, string> = {
   grilling: "GRILLING. The participants are at their toughest. They interrupt, pile on, catch contradictions with what the user said earlier, reject vague answers and demand specifics. They never insult who the user is, only what they say.",
 };
 
-function buildSystemPrompt(arenaType: string, subScenario: string, scenarioContext: string, participants: Participant[], pressure: string, customPrompt?: string, pitch?: PitchSetup, meeting?: MeetingSetup, subject?: SubjectSetup) {
+function buildSystemPrompt(arenaType: string, subScenario: string, scenarioContext: string, participants: Participant[], pressure: string, customPrompt?: string, pitch?: PitchSetup, meeting?: MeetingSetup, subject?: SubjectSetup, news?: NewsSetup) {
   const base = customPrompt
     ? `The user has requested a CUSTOM scenario: "${customPrompt}"
 SCENARIO CONTEXT: ${scenarioContext}`
@@ -71,7 +72,7 @@ PARTICIPANTS (the user sees these people on screen, so use only them, by these e
 ${participants.map((p) => `- ${p.name}, ${p.role}: ${p.personality}`).join("\n")}
 
 PRESSURE LEVEL: ${PRESSURE[pressure] ?? PRESSURE.realistic}
-${pitch ? `\n${pitchRules(pitch)}\n` : ""}${meeting ? `\n${meetingRules(meeting)}\n` : ""}${subject ? `\n${subjectRules(subject)}\n` : ""}
+${pitch ? `\n${pitchRules(pitch)}\n` : ""}${meeting ? `\n${meetingRules(meeting)}\n` : ""}${subject ? `\n${subjectRules(subject)}\n` : ""}${news ? `\n${newsRules(news)}\n` : ""}
 HOW THE CONVERSATION WORKS:
 1. ${pitch ? "When someone speaks, it is one participant" : "One participant speaks"} in most turns, two when a second has something different to add, and never more than two. Whoever has most reason to speak goes first. ${meeting ? "Vary who speaks, but leave quiet people for the user to bring in. Let them" : "Bring everyone in over the session, and let them"} respond to each other as well as to the user.
 2. Listen closely. React to the user's actual words: quote them, remember what they said earlier, notice what they dodged. Reward good answers and push harder on weak ones. If the user asks a question, answer it in character.
@@ -225,6 +226,7 @@ type SceneRequest = {
   pitch?: unknown;
   meeting?: unknown;
   subject?: unknown;
+  news?: unknown;
 };
 
 /** The visitor's own session. Anyone else's might as well not exist. */
@@ -242,6 +244,7 @@ router.post("/start", async (req, res): Promise<void> => {
   const pitch = readPitchSetup(req.body.pitch);
   const meeting = readMeetingSetup(req.body.meeting);
   const subject = readSubjectSetup(req.body.subject);
+  const news = readNewsSetup(req.body.news);
 
   let finalConfig = { arenaType, subScenario, scenarioContext: scenarioContext ?? "", scene: scene ?? "office", participants: participants ?? [] };
 
@@ -253,12 +256,12 @@ router.post("/start", async (req, res): Promise<void> => {
   if (!finalConfig.arenaType) { res.status(400).json({ error: "arenaType is required" }); return; }
   if (!finalConfig.participants.length) { res.status(400).json({ error: "This scene has nobody in it." }); return; }
 
-  const systemPrompt = buildSystemPrompt(finalConfig.arenaType, finalConfig.subScenario, finalConfig.scenarioContext, finalConfig.participants, pressure, customPrompt, pitch, meeting, subject);
+  const systemPrompt = buildSystemPrompt(finalConfig.arenaType, finalConfig.subScenario, finalConfig.scenarioContext, finalConfig.participants, pressure, customPrompt, pitch, meeting, subject, news);
 
   try {
     const opening = await nextTurn([
       { role: "system", content: systemPrompt },
-      { role: "user", content: pitch ? pitchOpening : meeting ? meetingOpening : subject ? subjectOpening(subject) : "(The user walks in. Set the scene, then have one participant open the conversation with something the user has to answer.)" },
+      { role: "user", content: pitch ? pitchOpening : meeting ? meetingOpening : subject ? subjectOpening(subject) : news ? newsOpening : "(The user walks in. Set the scene, then have one participant open the conversation with something the user has to answer.)" },
     ], finalConfig.participants);
     const messages: Message[] = [{ role: "assistant", content: asText(opening.lines), lines: opening.lines }];
 
@@ -325,7 +328,7 @@ router.post("/resume", async (req, res): Promise<void> => {
     visitorId: knownVisitor(req, res),
     arenaType,
     scenarioTitle: subScenario || arenaType,
-    scenarioContext: buildSystemPrompt(arenaType, subScenario, scenarioContext, participants, pressure, customPrompt, readPitchSetup(scene.pitch), readMeetingSetup(scene.meeting), readSubjectSetup(scene.subject)),
+    scenarioContext: buildSystemPrompt(arenaType, subScenario, scenarioContext, participants, pressure, customPrompt, readPitchSetup(scene.pitch), readMeetingSetup(scene.meeting), readSubjectSetup(scene.subject), readNewsSetup(scene.news)),
     messages,
   }).returning();
   res.json({ sessionId: session.id });
@@ -486,6 +489,7 @@ router.post("/:id/score", async (req, res): Promise<void> => {
   const plan = readMeetingSetup(req.body?.meeting);
   const board = plan && (lastBoard(history) ?? newBoard(plan));
   const subject = readSubjectSetup(req.body?.subject);
+  const news = readNewsSetup(req.body?.news);
   const people = namesIn(session.scenarioContext);
 
   const scoringPrompt = `Score a communication performance in the "${session.scenarioTitle}" scenario.
@@ -511,13 +515,13 @@ Return JSON:
   ],
   "overallFeedback": "2-3 honest sentences",
   "nextFocus": "one specific improvement action"
-}${isPitch ? pitchReview(people, deck) : ""}${plan && board ? meetingReview(board, plan, secondsIn(history)) : ""}${subject ? subjectReview(subject) : ""}
+}${isPitch ? pitchReview(people, deck) : ""}${plan && board ? meetingReview(board, plan, secondsIn(history)) : ""}${subject ? subjectReview(subject) : ""}${news ? newsReview(news) : ""}
 Be honest. Base on actual message quality. Return ONLY valid JSON.`;
 
   try {
     const completion = await openai.chat.completions.create({
       model: "gpt-5.1",
-      max_completion_tokens: isPitch ? 2400 : plan || subject ? 1600 : 900,
+      max_completion_tokens: isPitch ? 2400 : plan || subject || news ? 1600 : 900,
       response_format: { type: "json_object" },
       messages: [{ role: "user", content: scoringPrompt }],
     }, { timeout: 25_000 });
@@ -529,6 +533,7 @@ Be honest. Base on actual message quality. Return ONLY valid JSON.`;
     if (voice) scores.delivery = voice;
     if (plan && board) scores.meeting = readMeetingReview(scores, board, plan, history, people);
     if (subject) scores.subject = readSubjectReview(scores, subject, history);
+    if (news) scores.news = readNewsReview(scores, history);
     if (isPitch) {
       Object.assign(scores, readPitchReview(scores, Boolean(deck)));
       scores.pitch = {

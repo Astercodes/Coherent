@@ -13,6 +13,9 @@
       "path": "./lib/api-zod"
     },
     {
+      "path": "./lib/world-desks"
+    },
+    {
       "path": "./lib/integrations-openai-ai-server"
     },
     {
