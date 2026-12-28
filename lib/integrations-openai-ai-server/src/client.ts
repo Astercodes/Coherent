@@ -150,6 +150,16 @@ async function askSearcher(model: string, { system, prompt, schema, maxTokens, a
   };
 }
 
+/** The day, or the month, that a newspaper put in an article's address: /2026/12/28/, /28-12-2026/, -2026-12-28, /20261228 or /2026/12/. */
+export function dayInAddress(url: string): string | null {
+  const day = url.match(/(?<!\d)(20\d\d)[/-]?(0[1-9]|1[0-2])[/-]?(0[1-9]|[12]\d|3[01])(?!\d)/);
+  if (day) return day.slice(1).join("-");
+  const turned = url.match(/(?<!\d)(0[1-9]|[12]\d|3[01])-(0[1-9]|1[0-2])-(20\d\d)(?!\d)/);
+  if (turned) return turned.slice(1).reverse().join("-");
+  const month = url.match(/\/(20\d\d)[/-](0[1-9]|1[0-2])\//);
+  return month ? month.slice(1).join("-") : null;
+}
+
 /** The gateway runs the searches. The model then gets the results back with the question, and answers. */
 async function askWithSearchTool(model: string, { system, prompt, schema, maxTokens, after, before, sites }: WebQuestion, timeoutMs: number): Promise<WebAnswer> {
   const until = Date.now() + timeoutMs;
@@ -158,10 +168,11 @@ async function askWithSearchTool(model: string, { system, prompt, schema, maxTok
     ...(sites && (barred?.length ? { excludeDomains: barred } : { includeDomains: sites })),
     ...(after && { afterDate: after }),
   };
-  // An old page would be told as today's news, so where dates matter, a page with none is left out.
-  const inTime = ({ url, publish_date }: { url: string; publish_date?: string | null }) => {
-    const day = publish_date?.slice(0, 10) ?? url.match(/\/(20\d\d)[/-](\d\d)[/-](\d\d)\b/)?.slice(1).join("-");
-    return day ? (!after || day >= after) && (!before || day <= before) : !after;
+  // Some old pages come back dated today. Where dates matter, only an address that carries its date is believed.
+  const inTime = ({ url }: { url: string }) => {
+    if (!after) return true;
+    const day = dayInAddress(url);
+    return Boolean(day && day >= after.slice(0, day.length) && (!before || day <= before));
   };
   const messages: unknown[] = [
     { role: "system", content: `${system}\n\nSearch the web before you answer.${before ? ` Leave out anything published after ${before}.` : ""} Use only what the results say, date each event by when the results say it happened, and answer in JSON.` },
@@ -177,7 +188,7 @@ async function askWithSearchTool(model: string, { system, prompt, schema, maxTok
       ...(searched
         ? { responseFormat: { type: "json", schema } }
         : {
-          tools: [{ type: "provider", id: "gateway.parallel_search", name: "parallel_search", args: { mode: "fast", maxResults: 15, maxCharsTotal: 40_000, sourcePolicy } }],
+          tools: [{ type: "provider", id: "gateway.parallel_search", name: "parallel_search", args: { mode: "fast", maxResults: 20, maxCharsTotal: 40_000, sourcePolicy } }],
           toolChoice: { type: "required" },
         }),
     }, Math.max(1000, until - Date.now()));

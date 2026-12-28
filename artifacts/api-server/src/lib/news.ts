@@ -155,7 +155,8 @@ export function readBriefing(data: unknown, found: WebSource[], { day, place }: 
     const how = prose(l.how, 200);
     return first !== undefined && second !== undefined && first !== second && how ? [{ first, second, how }] : [];
   });
-  return { overview: newsOnly(prose(raw.overview, 700)), stories: kept.filter((s) => s !== null), links };
+  const stories = kept.filter((s) => s !== null);
+  return { overview: stories.length ? newsOnly(prose(raw.overview, 700)) : "", stories, links };
 }
 
 // ─── One event, in detail ─────────────────────────────────────────────────────
