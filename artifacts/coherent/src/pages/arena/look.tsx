@@ -1,12 +1,13 @@
 import {
   AlertTriangle, Ambulance, AudioLines, Baby, BadgeCheck, BarChart3, BookOpen, Brain, CalendarDays, Briefcase, Building2, Church, ClipboardList, Code, Coffee, Compass, DoorOpen,
   Flag, Flame, Gavel, Gift, Globe2, GraduationCap, Hand, Handshake, Headphones, Heart, HeartHandshake, HeartPulse, House,
-  KeyRound, Landmark, Laptop, Laugh, Lightbulb, Link2, LogOut, Luggage, Medal, Megaphone, MessagesSquare, Mic, Network, PartyPopper, Phone,
+  KeyRound, Landmark, Laptop, Laugh, Lightbulb, Link2, LogOut, Luggage, Medal, Megaphone, MessagesSquare, Mic, Network, Newspaper, PartyPopper, Phone,
   Presentation, Puzzle, School, Scroll, ShoppingBag, Siren, Sparkles, Sprout, Star, Stethoscope, Swords, Trees, Trophy, Tv, UserSearch, Users, Video, Volume2, Wallet, type LucideIcon,
 } from "lucide-react";
 
 /** Each room's own colour and mark, by category id. */
 const ROOMS: Record<string, { hue: string; icon: LucideIcon }> = {
+  news: { hue: "#59F0A7", icon: Newspaper },
   subject: { hue: "#C6F135", icon: Brain },
   mix: { hue: "#8BE0FF", icon: CalendarDays },
   pitch: { hue: "#FF8A3D", icon: Presentation },

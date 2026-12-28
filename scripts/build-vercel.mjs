@@ -1,6 +1,7 @@
 /**
  * Assembles the site for Vercel (Build Output API v3): the built web app as static
- * files, and the whole API as one Node.js function behind /api.
+ * files, and the API as Node.js functions behind /api: one for the news, whose web
+ * searches are slow, and one for everything else.
  */
 import { spawnSync } from "node:child_process";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
@@ -49,6 +50,12 @@ await json(path.join(functionDir, ".vc-config.json"), {
   maxDuration: 300,
 });
 
+const newsDir = path.join(output, "functions/api-news.func");
+await mkdir(newsDir);
+await bundle("src/news-app.ts", path.join(newsDir, "index.mjs"), { define: { "process.env.NODE_ENV": '"production"' } });
+await json(path.join(newsDir, "package.json"), { type: "module" });
+await json(path.join(newsDir, ".vc-config.json"), { runtime: "nodejs22.x", handler: "index.mjs", launcherType: "Nodejs", shouldAddHelpers: false, maxDuration: 120 });
+
 await json(path.join(output, "config.json"), {
   version: 3,
   routes: [
@@ -62,6 +69,7 @@ await json(path.join(output, "config.json"), {
       continue: true,
     },
     { src: "/assets/(.*)", headers: { "Cache-Control": "public, max-age=31536000, immutable" }, continue: true },
+    { src: "/api/news/.*", dest: "/api-news" },
     { src: "/api(/.*)?", dest: "/api" },
     { handle: "filesystem" },
     { src: "/assets/(.*)", status: 404 },

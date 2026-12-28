@@ -4,6 +4,7 @@ import { Person, type EmotionState } from "@/components/practice/person";
 import { scoreColor, useCountUp } from "@/components/practice/ui";
 import { House } from "./house";
 import { Minutes } from "./meeting/review";
+import { FactCheck } from "./news/review";
 import { PanelVerdicts, SlideNotes } from "./pitch/review";
 import { KnowledgeReport } from "./subject/review";
 import type { ScoreBreakdown, SessionConfig } from "./types";
@@ -94,6 +95,7 @@ export function ScorePanel({ scores, config, again = "Try another arena", busy =
       {scores.panel && scores.panel.length > 0 && <PanelVerdicts panel={scores.panel} pitch={scores.pitch} config={config} />}
 
       {scores.subject && <KnowledgeReport {...scores.subject} />}
+      {scores.news && <FactCheck {...scores.news} />}
 
       {scores.meeting && <Minutes meeting={scores.meeting} config={config} />}
 

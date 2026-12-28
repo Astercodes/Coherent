@@ -1,4 +1,4 @@
-export { openai, withGatewayToken, AiNotConfiguredError } from "./client";
+export { askTheWeb, openai, withGatewayToken, AiNotConfiguredError, type WebSource } from "./client";
 export {
   speechToText,
   transcribeWithTimestamps,
