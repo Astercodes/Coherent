@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronRight, Link2, Plus, Search, X } from "lucide-react";
 import { above, findPlace, findTopic, placesIn, PLACES, TOPIC_GROUPS, TOPICS, WORLD, type Place } from "@workspace/world-desks";
 import { BackButton } from "@/components/practice/ui";
@@ -71,9 +71,15 @@ type Chip = { id: string; name: string };
 
 /** One row of choices. The one that's on takes you back out when you tap it again. */
 function Chips({ label, all, chips, on, onPick }: { label: string; all?: string; chips: Chip[]; on?: string; onPick: (id: string | undefined) => void }) {
+  const row = useRef<HTMLDivElement>(null);
+  // The one that's on can be far along its row.
+  useEffect(() => {
+    const chosen = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (chosen) row.current!.scrollTo({ left: chosen.offsetLeft - row.current!.offsetLeft - (row.current!.clientWidth - chosen.offsetWidth) / 2 });
+  }, [on, chips.length]);
   if (!chips.length) return null;
   return (
-    <div className="ar-groups nw-chips" role="group" aria-label={label}>
+    <div ref={row} className="ar-groups nw-chips" role="group" aria-label={label}>
       {all && <button type="button" aria-pressed={!on} onClick={() => onPick(undefined)}>{all}</button>}
       {chips.map(({ id, name }) => <button key={id} type="button" aria-pressed={on === id} onClick={() => onPick(on === id ? undefined : id)}>{name}</button>)}
     </div>
@@ -156,6 +162,7 @@ export function NewsDesk({ news, onBack, children }: { news: News; onBack: () =>
   const following = followed.some((f) => deskKey(f) === deskKey(desk));
   const all = [...(events.data?.stories ?? []), ...(general ? fields.data?.stories ?? [] : [])];
   const name = deskName(desk);
+  const view = `${deskKey(desk)} ${day}`;
 
   const toPlace = (id: string) => open({ ...desk, place: id });
   const openStory = (story: Story) => news.openEvent({ title: story.headline, day, place: story.countries[0] ?? (desk.place === "world" ? undefined : desk.place) });
@@ -213,16 +220,16 @@ export function NewsDesk({ news, onBack, children }: { news: News; onBack: () =>
         : (
           <>
             {events.data.overview && <p className="max-w-4xl px-1 py-4 text-xl font-semibold leading-snug text-pretty md:text-2xl">{events.data.overview}</p>}
-            <Stories key={`${deskKey(desk)}${day}`} part="events" briefing={events.data} action={action} onOpen={openStory} />
+            <Stories key={`events ${view}`} part="events" briefing={events.data} action={action} onOpen={openStory} />
           </>
         )}
       {general && (fields.isError ? <Failed onRetry={() => void fields.refetch()}>Business, science, culture and sport couldn't be fetched.</Failed>
         : !fields.data ? (events.data && <Reading label="Now business, science, culture and sport…" />)
-        : fields.data.stories.length > 0 && <Stories key={`${deskKey(desk)}${day}`} part="fields" title="Business, science, culture and sport" briefing={fields.data} action={action} onOpen={openStory} />)}
+        : fields.data.stories.length > 0 && <Stories key={`fields ${view}`} part="fields" title="Business, science, culture and sport" briefing={fields.data} action={action} onOpen={openStory} />)}
 
       {all.length > 0 && (
         <Ask
-          key={`${deskKey(desk)}${day}`}
+          key={`ask ${view}`}
           title="Ask about the news"
           subject={`${name}, ${sayDay(day)}`}
           known={all.map((s) => `${s.headline} (${s.date}). ${s.what}`).join("\n")}

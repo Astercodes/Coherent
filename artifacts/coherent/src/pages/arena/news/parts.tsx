@@ -4,9 +4,6 @@ import { errorMessage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { Source } from "./types";
 
-/** World News's own colour. look.tsx has it too. */
-export const HUE = "#59F0A7";
-
 /** Where something was reported. Each link opens the article. */
 export function Sources({ sources, className }: { sources: Source[]; className?: string }) {
   if (!sources.length) return null;

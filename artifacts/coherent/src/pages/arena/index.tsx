@@ -218,7 +218,7 @@ export default function Arena() {
     if (phase === "score" && current?.scores) {
       return (
         <div className="space-y-4">
-          <ScorePanel scores={current.scores} config={current.config} again={mixItem || opened?.from === "mix" ? "Back to today's mix" : event || opened?.from === "news" ? "Back to the news" : undefined} onRestart={reset} />
+          <ScorePanel scores={current.scores} config={current.config} again={mixItem || opened?.from === "mix" ? "Back to Today's Mix" : event || opened?.from === "news" ? "Back to the news" : undefined} onRestart={reset} />
           <Transcript messages={current.messages} config={current.config} />
         </div>
       );
@@ -229,7 +229,7 @@ export default function Arena() {
         <PastSessionScreen
           key={reviewed.key}
           session={reviewed}
-          backTo={opened.from === "subscenario" && selectedCategory ? selectedCategory.label : opened.from === "custom" ? (selectedCategory ? "Your own scenario" : "Design your scenario") : opened.from === "mix" ? "Today's mix" : opened.from === "news" ? "World News" : "All rooms"}
+          backTo={opened.from === "subscenario" && selectedCategory ? selectedCategory.label : opened.from === "custom" ? (selectedCategory ? "Your own scenario" : "Design your scenario") : opened.from === "mix" ? "Today's Mix" : opened.from === "news" ? "World News" : "All rooms"}
           starting={starting}
           onBack={() => { setPhase(opened.from); setOpened(null); }}
           onContinue={() => continueSession(reviewed)}
@@ -251,9 +251,9 @@ export default function Arena() {
           plan={selectedCategory.id === "meeting" ? plan : undefined}
           subject={selectedCategory.id === "subject" && !mixItem ? subject : undefined}
           event={event?.about.title}
-          back={mixItem ? "Today's mix" : event ? "Back to the event" : undefined}
+          back={mixItem ? "Today's Mix" : event ? "Back to the event" : undefined}
           onBack={() => { setPhase(mixItem ? "mix" : event ? "news" : "subscenario"); setMixItem(null); setEvent(null); }}
-          onStart={() => void startSession(selectedCategory.id, {
+          onStart={() => void startSession(mixItem ? "mix" : selectedCategory.id, {
             arenaType: selectedCategory.label,
             subScenario: selectedSub.label,
             scenarioContext: selectedSub.systemPromptHint,
@@ -282,7 +282,9 @@ export default function Arena() {
             setSelectedSub(mixScene(item));
             setPhase("briefing");
           }}
-        />
+        >
+          <PastSessions title="Previous sessions" sessions={saved.filter((s) => s.arenaId === "mix")} onOpen={openSaved} />
+        </MixScreen>
       );
     }
 
@@ -352,7 +354,6 @@ export default function Arena() {
           onCustom={() => { setSelectedCategory(null); setPhase("custom"); }}
           mix={mix}
           onMix={() => setPhase("mix")}
-          onNews={() => setPhase("news")}
           onSubject={(topic) => { subject.change({ topic }); setSelectedCategory(SUBJECT_ROOM); setPhase("subscenario"); }}
         />
         <PastSessions title="Recent sessions" sessions={saved} onOpen={openSaved} />
