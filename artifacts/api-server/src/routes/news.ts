@@ -2,7 +2,7 @@ import { Router, type Request, type Response } from "express";
 import { AiBusyError, AiNotConfiguredError, askTheWeb } from "@workspace/integrations-openai-ai-server";
 import {
   answerPrompt, answerSchema, clip, deskPrompt, deskSchema, factsPrompt, factsSchema, MAX_TITLE, readAnswer, readBriefing, readDay, readDesk, readEvent, readFacts,
-  readWider, shift, system, widerPrompt, widerSchema, type Asked,
+  readWider, shift, system, widerPrompt, widerSchema,
 } from "../lib/news";
 import { anySites, sitesFor } from "../lib/news-sites";
 
@@ -68,15 +68,15 @@ router.get("/event/:part", async (req, res): Promise<void> => {
   }
 });
 
+/** Something the people in a session were asked and hadn't been briefed on. */
 router.post("/ask", async (req, res): Promise<void> => {
-  const { subject, known, question, before } = req.body as Record<string, unknown>;
+  const { subject, known, question } = req.body as Record<string, unknown>;
   const asked = clip(question, 500);
   const day = readDay(req.body.day);
   if (!asked || !day) { res.status(400).json({ error: "Ask a question first." }); return; }
-  const earlier = (Array.isArray(before) ? before as Partial<Asked>[] : []).slice(-5).map((b) => ({ question: clip(b?.question, 500), answer: clip(b?.answer, 1500) }));
   try {
     const { data, sources } = await askTheWeb({
-      system, prompt: answerPrompt({ subject: clip(subject, MAX_TITLE), known: clip(known, 6000), before: earlier, question: asked, day }),
+      system, prompt: answerPrompt({ subject: clip(subject, MAX_TITLE), known: clip(known, 6000), question: asked, day }),
       schema: answerSchema, maxTokens: 1500, sites: anySites,
     }, PATIENCE);
     const answer = readAnswer(data, sources);

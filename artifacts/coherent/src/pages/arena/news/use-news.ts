@@ -3,7 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { findPlace, findTopic } from "@workspace/world-desks";
 import { apiFetch, RequestError } from "@/lib/api";
 import type { SubScenario } from "../data";
-import type { Briefing, Desk, EventRef, Facts, NewsScene, Wider } from "./types";
+import type { Briefing, Desk, EventRef, Facts, NewsScene, NewsSetup, Source, Story, Wider } from "./types";
+
+/** The scene where you're told the news. Its id comes from its title. */
+const BRIEFING_SCENE = "news-the-daily-briefing";
 
 /** A day as people count it where you are, as YYYY-MM-DD. */
 export const localDay = (daysAgo = 0) => {
@@ -18,62 +21,11 @@ export const sayDay = (day: string, style: Intl.DateTimeFormatOptions = { weekda
   return new Date(`${day}T12:00:00`).toLocaleDateString(undefined, style);
 };
 
-/** A date that may be only a year or a month. */
-export const sayDate = (date: string) => {
-  const [year, month, day] = date.split("-");
-  if (!month) return year;
-  return new Date(`${date}${day ? "" : "-01"}T12:00:00`).toLocaleDateString(undefined, { ...(day && { day: "numeric" }), month: "short", year: "numeric" });
-};
-
-export const deskKey = ({ place, topic, about }: Desk) => [place, topic ?? "", (about ?? "").toLowerCase()].join("|");
-
 export const placeName = (id: string) => findPlace(id)?.name ?? "The world";
 
 export function deskName({ place, topic, about }: Desk) {
   const what = about ? `“${about}”` : findTopic(topic)?.name;
   return place === "world" ? what ?? "The world" : what ? `${what}, ${placeName(place)}` : placeName(place);
-}
-
-// ─── The desks you follow, kept in this browser ───────────────────────────────
-
-const FOLLOWED = "coherent:news-desks";
-const MOST = 24;
-
-function readFollowed(): Desk[] {
-  try {
-    const saved = JSON.parse(localStorage.getItem(FOLLOWED) ?? "[]") as Desk[];
-    return Array.isArray(saved) ? saved.filter((d) => findPlace(d?.place) && (!d.topic || findTopic(d.topic))) : [];
-  } catch {
-    return [];
-  }
-}
-
-export type News = ReturnType<typeof useNews>;
-
-/** Where you are in the news. It outlives the screen, so you come back from an argument to the event it was about. */
-export function useNews() {
-  const [desk, setDesk] = useState<Desk>({ place: "world" });
-  const [day, setDay] = useState(localDay);
-  /** The events you opened, one from the other. The last is on screen. */
-  const [trail, setTrail] = useState<EventRef[]>([]);
-  const [followed, setFollowed] = useState(readFollowed);
-  /** A way to argue it out that you chose before the event. */
-  const [format, setFormat] = useState<SubScenario | null>(null);
-
-  const open = useCallback((next: Desk) => { setDesk(next); setTrail([]); }, []);
-  const openEvent = useCallback((event: EventRef) => setTrail((t) => {
-    const at = t.findIndex((e) => e.title === event.title);
-    return at >= 0 ? t.slice(0, at + 1) : [...t, event];
-  }), []);
-  const back = useCallback(() => setTrail((t) => t.slice(0, -1)), []);
-  const toggleFollow = useCallback((d: Desk) => setFollowed((all) => {
-    const key = deskKey(d);
-    const next = all.some((f) => deskKey(f) === key) ? all.filter((f) => deskKey(f) !== key) : [d, ...all].slice(0, MOST);
-    try { localStorage.setItem(FOLLOWED, JSON.stringify(next)); } catch { /* It lasts until you leave. */ }
-    return next;
-  }), []);
-
-  return useMemo(() => ({ desk, day, trail, followed, format, open, setDay, openEvent, back, setTrail, toggleFollow, setFormat }), [desk, day, trail, followed, format, open, openEvent, back, toggleFollow]);
 }
 
 // ─── Fetching ─────────────────────────────────────────────────────────────────
@@ -84,37 +36,129 @@ const ask = async <T,>(path: string, params: Record<string, string | undefined>)
 };
 
 /** The news can be looked up only so often. When it's busy, waiting your turn beats being told to try again. */
-export const wait = {
+const wait = {
   retry: (tries: number, error: Error) => error instanceof RequestError && error.status === 503 && tries < 3,
   retryDelay: 20_000,
 };
 
-// The page shows what went wrong itself, with a way to try again.
+// The panel shows what went wrong itself, with a way to try again.
 const calm = { ...wait, throwOnError: false, staleTime: 30 * 60_000, gcTime: 2 * 3_600_000, refetchOnWindowFocus: false } as const;
 
 /** `fields` is the second half of a day with no topic: business, science, culture and sport. */
-export const useBriefing = ({ place, topic, about }: Desk, day: string, half?: "fields", enabled = true) => useQuery({
+const useBriefing = ({ place, topic, about }: Desk, day: string, half: "fields" | undefined, enabled: boolean) => useQuery({
   queryKey: ["news", "briefing", place, topic, about, day, half], queryFn: () => ask<Briefing>("briefing", { place, topic, about, day, half }), enabled, ...calm,
 });
 
-export const useFacts = ({ title, day, place }: EventRef) => useQuery({ queryKey: ["news", "facts", title, day, place], queryFn: () => ask<Facts>("event/facts", { title, day, place }), ...calm });
-export const useWider = ({ title, day, place }: EventRef) => useQuery({ queryKey: ["news", "wider", title, day, place], queryFn: () => ask<Wider>("event/wider", { title, day, place }), ...calm });
+const useEvent = <T,>(part: "facts" | "wider", event: EventRef | null) => useQuery({
+  queryKey: ["news", part, event?.title, event?.day, event?.place], queryFn: () => ask<T>(`event/${part}`, { ...event! }), enabled: Boolean(event), ...calm,
+});
 
-// ─── What you've read, for a question or an argument ──────────────────────────
+// ─── What the people in the room know ─────────────────────────────────────────
 
-/** An event in words. The server takes 6,000 characters, so what matters most comes first. */
-export const inWords = (facts?: Facts, wider?: Wider) => [
-  facts?.happened.map((p) => p.text).join("\n"),
+/** An event in words. What matters most comes first, because the end may be cut. */
+const eventInWords = (story: Story, facts?: Facts, wider?: Wider) => [
+  facts?.happened.length ? facts.happened.map((p) => p.text).join("\n") : `${story.what} ${story.matters}`,
   facts?.numbers.length && `Figures: ${facts.numbers.map((n) => `${n.figure}, ${n.what}`).join("; ")}`,
   wider?.sides.length && `Sides: ${wider.sides.map((s) => `${s.who}: ${s.view}`).join(" ")}`,
   facts?.unsure.length && `Not certain: ${facts.unsure.join(" ")}`,
   facts?.background && `Background: ${facts.background}`,
-  wider?.effects.length && `Effects: ${wider.effects.map((e) => `${e.on}: ${e.how}`).join(" ")}`,
   wider?.connections.length && `Tied to: ${wider.connections.map((c) => `${c.title} (${c.date}): ${c.how}`).join(" ")}`,
+  wider?.effects.length && `Effects: ${wider.effects.map((e) => `${e.on}: ${e.how}`).join(" ")}`,
   wider?.next.length && `Next: ${wider.next.map((n) => `${n.what} (${n.when})`).join("; ")}`,
-].filter(Boolean).join("\n").slice(0, 6000);
+].filter(Boolean).join("\n").slice(0, 9000);
 
-/** What the news adds to a scene. The event becomes the title, so it's how you find the session again. */
-export const newsScene = (sub: SubScenario, event: EventRef, briefing: string): NewsScene => ({
-  arenaType: `World News: ${sub.label}`, subScenario: event.title, news: { title: event.title, day: event.day, briefing },
-});
+const dayInWords = (halves: Briefing[]) => [
+  ...halves.map((b) => b.overview),
+  ...halves.flatMap((b) => b.links.map((l) => `Connected: "${b.stories[l.first].headline}" and "${b.stories[l.second].headline}". ${l.how}`)),
+  ...halves.flatMap((b) => b.stories.map((s) => `STORY: ${s.headline} (${s.date}). ${s.what} ${s.matters}`)),
+].filter(Boolean).join("\n").slice(0, 9000);
+
+const unique = (sources: Source[]) => [...new Map(sources.map((s) => [s.url, s])).values()].slice(0, 12);
+
+// ─── Choosing the news ────────────────────────────────────────────────────────
+
+const LAST_DESK = "coherent:news-desk";
+
+function lastDesk(): Desk {
+  try {
+    const desk = JSON.parse(localStorage.getItem(LAST_DESK) ?? "") as Desk;
+    if (findPlace(desk.place) && (!desk.topic || findTopic(desk.topic))) return desk;
+  } catch { /* Nothing chosen yet. */ }
+  return { place: "world" };
+}
+
+const QUEUED = "Busy. You're next in line…";
+
+export type NewsChoice = ReturnType<typeof useNews>;
+
+/** The news you want to talk about: a desk, a day, and one story or all of them. It's fetched while you're choosing (`active`). */
+export function useNews(active: boolean) {
+  const [desk, setDesk] = useState(lastDesk);
+  const [day, setDayOnly] = useState(localDay);
+  const [picked, pick] = useState<string | null>(null);
+
+  const open = useCallback((next: Desk) => {
+    setDesk(next);
+    pick(null);
+    try { localStorage.setItem(LAST_DESK, JSON.stringify(next)); } catch { /* It lasts until you leave. */ }
+  }, []);
+  const setDay = useCallback((next: string) => { setDayOnly(next); pick(null); }, []);
+
+  const general = !desk.topic && !desk.about;
+  const events = useBriefing(desk, day, undefined, active);
+  const fields = useBriefing(desk, day, "fields", active && general);
+  const halves = useMemo(() => [events.data, general ? fields.data : undefined].filter((b): b is Briefing => Boolean(b)), [events.data, fields.data, general]);
+  const stories = useMemo(() => halves.flatMap((b) => b.stories), [halves]);
+  const story = stories.find((s) => s.headline === picked) ?? null;
+
+  const event: EventRef | null = active && story ? { title: story.headline, day, place: story.countries[0] ?? (desk.place === "world" ? undefined : desk.place) } : null;
+  const facts = useEvent<Facts>("facts", event);
+  const wider = useEvent<Wider>("wider", event);
+
+  const loading = events.isLoading || fields.isLoading;
+  const queued = [events, fields].some((q) => q.isLoading && q.failureCount > 0);
+  const error = !loading && !stories.length ? events.error : null;
+  const retry = () => { void events.refetch(); if (general) void fields.refetch(); };
+
+  // When the details are stuck in a queue, the story as it was reported is enough to walk in with.
+  const opening = [facts, wider].some((q) => q.isLoading && !q.failureCount);
+  const waiting = story ? (opening ? "Getting the full story…" : null)
+    : loading && !(stories.length && queued) ? (queued ? QUEUED : "Getting the news…")
+    : stories.length ? null : "Choose other news first";
+
+  /** What the news adds to a scene. It becomes the title, so it's how you find the session again. */
+  const scene = (sub?: SubScenario): NewsScene => {
+    const date = new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { day: "numeric", month: "long" });
+    const title = story?.headline ?? `${desk.place === "world" && general ? "World news" : deskName(desk)}, ${date}`;
+    return {
+      subScenario: title,
+      news: {
+        title, day, scope: story ? "event" : "day",
+        briefing: story ? eventInWords(story, facts.data, wider.data) : dayInWords(halves),
+        sources: unique(story ? [...story.sources, ...(facts.data?.sources ?? []), ...(wider.data?.sources ?? [])] : stories.flatMap((s) => s.sources.slice(0, 1))),
+        ...(sub?.id === BRIEFING_SCENE && { way: "brief" }),
+      },
+    };
+  };
+
+  return { desk, day, open, setDay, stories, overview: events.data?.overview ?? "", story, pick, loading, queued, error, retry, waiting, scene };
+}
+
+// ─── Looking something up in the middle of a conversation ─────────────────────
+
+/** Longer than this, and saying that it couldn't be checked beats the silence. */
+const PATIENCE = 25_000;
+
+/** What the latest reports say. Empty when they couldn't be reached. */
+export async function lookUp(news: NewsSetup, question: string): Promise<{ found: string; sources: Source[] }> {
+  try {
+    const response = await apiFetch("/api/news/ask", {
+      method: "POST", quiet: true, headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(PATIENCE),
+      body: JSON.stringify({ subject: news.title, known: news.briefing.slice(0, 3000), question, day: localDay() }),
+    });
+    const { answer, sources } = await response.json() as { answer: string; sources: Source[] };
+    return { found: answer, sources };
+  } catch {
+    return { found: "", sources: [] };
+  }
+}

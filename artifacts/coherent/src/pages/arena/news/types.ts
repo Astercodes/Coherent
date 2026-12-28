@@ -16,7 +16,7 @@ export type Briefing = {
 /** Which news you're looking at. The world, every topic and today unless you say otherwise. */
 export type Desk = { place: string; topic?: string; about?: string };
 
-/** An event to open. */
+/** One event of a day. */
 export type EventRef = { title: string; day: string; place?: string };
 
 export type Facts = {
@@ -41,10 +41,18 @@ export type Wider = {
   sources: Source[];
 };
 
-export type Answer = { answer: string; sources: Source[]; next: string[] };
-
-/** What makes a session one about the news. */
-export type NewsSetup = { title: string; day: string; briefing: string };
+/** What makes a session one about the news: one event, or a desk's whole day. */
+export type NewsSetup = {
+  title: string; day: string;
+  /** What the people in the room know about it. */
+  briefing: string;
+  /** Missing from sessions saved before you could take a whole day. */
+  scope?: "event" | "day";
+  /** Set when you came to be told the news, not to argue about it. */
+  way?: "brief";
+  /** Where it was reported. */
+  sources?: Source[];
+};
 
 export type NewsReview = {
   news?: {
@@ -53,4 +61,4 @@ export type NewsReview = {
   };
 };
 
-export type NewsScene = Pick<SessionConfig, "arenaType" | "subScenario" | "news">;
+export type NewsScene = Pick<SessionConfig, "subScenario" | "news">;

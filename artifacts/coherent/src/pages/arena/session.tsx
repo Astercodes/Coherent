@@ -16,6 +16,14 @@ import { useConversation, type Floor, type Stage } from "./voice/use-conversatio
 
 const REACTIONS: EmotionState[] = ["engaged", "nodding", "skeptical", "confused", "impressed", "hostile"];
 
+const NEWS_TIPS = [
+  "Ask why now, and who gains",
+  "Say what's fact and what's your view",
+  "Give the other side its best case",
+  "Ask what it's tied to",
+  "Not covered? They'll look it up",
+];
+
 const TIPS = [
   "Be specific, not vague",
   "Acknowledge before rebutting",
@@ -290,7 +298,8 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
   const minutes = meeting?.minutes ?? pitch?.minutes;
   const timeUp = Boolean(minutes) && chat.presented >= Math.round(minutes! * 60);
   const asking = hand?.lines[0]?.name.split(" ")[0];
-  const status = timeUp && meeting && stage === "waiting" ? "Time's up. Wrap it up: what was decided, who does what?"
+  const status = chat.checking && stage === "thinking" ? "Checking the latest reports…"
+    : timeUp && meeting && stage === "waiting" ? "Time's up. Wrap it up: what was decided, who does what?"
     : timeUp && floor === "yours" && hearing && !chat.kept ? "Time's up. Finish your point, then tap Done."
     : statusText({ stage, talk, ending, muted, micOn: chat.micOn, name: speaking?.name, floor, kept: chat.kept, hand: asking, room: chat.room });
 
@@ -349,7 +358,7 @@ export function ArenaSession({ server, config, opening, from, maxExchanges, onPr
           <div>
             <h2 className="font-bold">Tips</h2>
             <ul className="mt-3 space-y-1.5 text-[15px] leading-snug text-muted-foreground">
-              {(pitch ? PITCH_TIPS : config.subject ? (["learn", "review"].includes(config.subject.way) ? LEARNING_TIPS : SUBJECT_TIPS) : TIPS).map((tip) => <li key={tip}>{tip}</li>)}
+              {(pitch ? PITCH_TIPS : config.subject ? (["learn", "review"].includes(config.subject.way) ? LEARNING_TIPS : SUBJECT_TIPS) : config.news ? NEWS_TIPS : TIPS).map((tip) => <li key={tip}>{tip}</li>)}
             </ul>
           </div>
         </div>

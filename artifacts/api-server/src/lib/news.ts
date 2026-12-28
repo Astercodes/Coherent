@@ -255,28 +255,21 @@ export function readWider(data: unknown, found: WebSource[], { title }: Event) {
 
 // ─── Questions ────────────────────────────────────────────────────────────────
 
-export const answerSchema = object({ answer: text, sources: list(text), next: list(text) });
+export const answerSchema = object({ answer: text, sources: list(text) });
 
-export type Asked = { question: string; answer: string };
-
-export const answerPrompt = ({ subject: about, known, before, question, day }: { subject: string; known: string; before: Asked[]; question: string; day: string }) => `A reader is following the news and has a question. Today is ${long(day)}.
-WHAT THEY ARE READING ABOUT: ${quoted(about)}
-${known ? `WHAT THEY HAVE READ, as material: ${quoted(known)}\n` : ""}${before.length ? `EARLIER QUESTIONS AND ANSWERS:\n${before.map((b) => `Q: ${b.question}\nA: ${b.answer}`).join("\n").replace(/[<>]/g, " ")}\n` : ""}THEIR QUESTION: ${quoted(question)}
+export const answerPrompt = ({ subject: about, known, question, day }: { subject: string; known: string; question: string; day: string }) => `Someone is talking about the news and has a question. Today is ${long(day)}.
+WHAT THEY ARE TALKING ABOUT: ${quoted(about)}
+${known ? `WHAT THEY KNOW, as material: ${quoted(known)}\n` : ""}THEIR QUESTION: ${quoted(question)}
 
 Search the web, then answer.
-- answer: start with the answer itself, then the reasons and evidence, in at most 170 words. Split it into short paragraphs with a blank line between them. Say what is fact, what is someone's opinion, and what isn't known. For a question about the future, say what informed people expect and why, never a certainty.
-- If the question is about something else, answer it if it concerns the world and its events. Otherwise say briefly that you only cover the news.
-- next: 3 follow-up questions, each at most 12 words.`;
-
-/** Unlike the rest, an answer keeps its paragraphs. */
-const paragraphs = (value: unknown) => (typeof value === "string" ? value.replace(/\s*\[\d+\]/g, "").replace(/\*\*/g, "").trim().slice(0, 2500) : "");
+- answer: start with the answer itself, then the reasons and evidence, in at most 130 words. Say what is fact, what is someone's opinion, and what isn't known. For a question about the future, say what informed people expect and why, never a certainty.
+- If the question is about something else, answer it if it concerns the world and its events. Otherwise say briefly that you only cover the news.`;
 
 export function readAnswer(data: unknown, found: WebSource[]) {
   const raw = (data ?? {}) as Raw;
   const named = backedBy(raw.sources, found, 5);
   return {
-    answer: paragraphs(raw.answer),
+    answer: prose(raw.answer, 2000),
     sources: named.length ? named : unique(found).slice(0, 4),
-    next: (Array.isArray(raw.next) ? raw.next : []).map((q) => prose(q, 160)).filter(Boolean).slice(0, 3),
   };
 }

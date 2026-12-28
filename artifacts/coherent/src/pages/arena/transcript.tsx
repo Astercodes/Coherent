@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Person } from "@/components/practice/person";
+import { Sources } from "./news/parts";
 import type { SessionConfig, SessionMessage } from "./types";
 
 /** One thing said, by you, by a character, or by the scene itself. */
@@ -21,6 +22,7 @@ export function Said({ message, config, speaking = false }: { message: SessionMe
       <div className="min-w-0 flex-1">
         <p className="pb-1 text-sm leading-snug text-muted-foreground"><b className="font-bold text-foreground">{line.name}</b> <i>{line.action}</i>{line.slide !== undefined && <span className="ml-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-[13px] font-bold text-foreground">Slide {line.slide}</span>}</p>
         <p className="whitespace-pre-wrap break-words text-[17px] leading-relaxed">{line.text}</p>
+        {line.sources && <Sources sources={line.sources} />}
       </div>
     </div>
   );

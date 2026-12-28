@@ -40,5 +40,5 @@ pnpm dev               # http://localhost:5173
 
 - One deployment is one workspace. Everyone who can open it shares the same Vault, goals and scores.
 - Arena sessions are the exception. Each visitor's are kept in their own browser, so they are private and outlast the server, but don't follow anyone to another device.
-- World News (in the Arena) searches the live web through Perplexity on the AI Gateway. Vercel keeps each answer for an hour, so readers of the same page share one search.
+- World News (in the Arena) opens on the day's news for any place or sector, found on the live web through the AI Gateway. Vercel keeps each search for three hours, so everyone who asks for the same news shares it. When you ask the people in the room something they weren't briefed on, they look it up while you talk.
 - Uploads are kept in the database, up to 25 MB each.
