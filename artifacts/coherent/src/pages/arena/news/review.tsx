@@ -1,5 +1,4 @@
 import { Check, CircleHelp, X } from "lucide-react";
-import { Sources } from "./parts";
 import type { NewsReview, Source } from "./types";
 
 const VERDICTS = {
@@ -41,7 +40,11 @@ export function FactCheck({ claims, missed, sources = [] }: NonNullable<NewsRevi
       {sources.length > 0 && (
         <section className="rounded-3xl bg-card p-5 md:p-8">
           <h2 className="text-2xl font-bold tracking-tight">Read the reports</h2>
-          <Sources sources={sources} className="mt-2 text-base" />
+          <ul className="mt-3 divide-y divide-border">
+            {sources.map(({ url, title, site }) => (
+              <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-12 flex-wrap items-baseline gap-x-3 py-3 leading-snug transition-colors hover:text-[#59F0A7]"><span className="font-semibold underline decoration-1 underline-offset-4">{title || site}</span> <span className="text-sm text-muted-foreground">{site}</span></a></li>
+            ))}
+          </ul>
         </section>
       )}
     </>
