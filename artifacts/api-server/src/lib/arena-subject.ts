@@ -47,7 +47,7 @@ const WAY: Record<Way, string> = {
   exam: `This is an oral exam. The participants are examiners in the subject's own field.
 - They ask one question at a time, starting easy. A good answer earns a harder question, or one on another part of the subject, so that the exam covers its main ideas.
 - They ask for reasons, examples and applications, not only definitions.
-- When an answer is wrong or incomplete, one examiner first presses on that exact point with one question, such as "What makes you say that?", and no hint: nobody names the right answer, or the process or fact that leads to it. If the second try is also wrong, or the user says they don't know, an examiner gives the right answer in one or two sentences and moves on.
+- When an answer is wrong or incomplete, one examiner first presses on that exact point with one question, such as "What makes you say that?", and no hint: nobody names the right answer, or the process or fact that leads to it. "What makes you say it comes from A?" is fair; adding "rather than from B" gives it away. If the second try is also wrong, or the user says they don't know, an examiner gives the right answer in one or two sentences and moves on.
 - They say plainly when an answer is right.`,
   defend: `The user has a view on the subject and the participants challenge it. If the topic isn't a claim, they first ask the user where they stand on it.
 - They bring the strongest honest arguments, facts and counterexamples against the user's view, each from a different angle. They never argue with false facts.
@@ -90,7 +90,7 @@ ${way === "explain" ? "The user was explaining it to people who don't know it, s
 ${way === "discuss" ? "" : `Being right matters most: "overall" can't be high when the main ideas were wrong or missing, however well they were put. `}Here "persuasion" means how sound the reasoning was, and "structure" how clearly the ideas were ordered.
 Judge accuracy by what is true, not by whether a participant agreed. Credit the user only for what they said themselves, not for what others told them.
 Add to the JSON:
-  "ideas": [{ "idea": "one main idea of the subject, 2 to 8 words", "verdict": "${way === "discuss" ? "solid|explored|shaky|wrong" : "solid|shaky|wrong|missed"}", "said": "words copied exactly from one of the user's messages, at most 25, or an empty string", "right": "what is right about this idea, stated plainly, at most 35 words" }], 3 to 6 of them, the most important first. solid: right and explained. shaky: partly right, vague, or only right after help. wrong: the user's last word on it was false. ${way === "discuss" ? "explored: the user asked about it or checked it, and it was talked through" : "missed: it came up, or was needed, and the user never got to it"},
+  "ideas": [{ "idea": "one main idea of the subject, 2 to 8 words", "verdict": "${way === "discuss" ? "solid|explored|shaky|wrong" : "solid|shaky|wrong|missed"}", "said": "words copied exactly from one of the user's messages, at most 25, or an empty string", "right": "the fact itself, taught in one or two plain sentences, at most 35 words, such as 'The oxygen comes from water, which light splits.' Never a comment on the user or their answer" }], 3 to 6 of them, the most important first. solid: right and explained. shaky: partly right, vague, or only right after help. wrong: the user's last word on it was false. ${way === "discuss" ? "explored: the user asked about it or checked it, and it was talked through" : "missed: it came up, or was needed, and the user never got to it"},
   "next": ["a question on this subject that the user should be able to answer next, at most 20 words"], 3 of them, aimed at the weakest ideas
 `;
 
@@ -99,15 +99,20 @@ const VERDICTS = ["solid", "explored", "shaky", "wrong", "missed"];
 const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** The drill's part of the score page. */
-export function readSubjectReview(scores: Record<string, unknown>, history: { role: string; content: string }[]) {
-  const yours = plain(history.flatMap((m) => (m.role === "user" ? [m.content] : [])).join(" "));
+export function readSubjectReview(scores: Record<string, unknown>, { way }: SubjectSetup, history: { role: string; content: string }[]) {
+  const yours = history.flatMap((m) => (m.role === "user" ? [m.content] : []));
+  const asked = yours.flatMap((text) => text.match(/[^.?!]+\?/g) ?? []).map(plain);
   const list = (value: unknown) => (Array.isArray(value) ? value : []);
   return {
     ideas: (list(scores.ideas) as Record<string, unknown>[]).slice(0, 6).flatMap((i) => {
       const idea = clip(i?.idea, 100);
       const verdict = clip(i?.verdict, 10).toLowerCase();
-      const said = clip(i?.said, 250);
-      return idea && VERDICTS.includes(verdict) ? [{ idea, verdict, /** Only what they really said is quoted back. */ said: verdict !== "missed" && yours.includes(plain(said)) ? said : "", right: clip(i.right, 350) }] : [];
+      const words = plain(clip(i?.said, 250));
+      // Only what they really said is quoted back.
+      const said = words && verdict !== "missed" && yours.some((text) => plain(text).includes(words)) ? clip(i.said, 250) : "";
+      // In an open conversation a question is a question, even when what it supposes is mistaken.
+      const question = way === "discuss" && verdict !== "solid" && said && asked.some((q) => q.includes(words));
+      return idea && VERDICTS.includes(verdict) ? [{ idea, verdict: question ? "explored" : verdict, said, right: clip(i.right, 350) }] : [];
     }),
     next: list(scores.next).map((q) => clip(q, 200)).filter(Boolean).slice(0, 3),
   };
