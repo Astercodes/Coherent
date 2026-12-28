@@ -1,5 +1,5 @@
 import {
-  Ambulance, AlertTriangle, BadgeCheck, BarChart3, BookOpen, Briefcase, Building2, ClipboardList, Coffee, Compass, DoorOpen,
+  Ambulance, AlertTriangle, BadgeCheck, BarChart3, BookOpen, Briefcase, Building2, Brain, ClipboardList, Coffee, Compass, DoorOpen,
   Flag, Flame, Gavel, Gift, Globe2, GraduationCap, Hand, Handshake, Headphones, Heart, HeartHandshake, HeartPulse, House,
   KeyRound, Landmark, Laugh, Lightbulb, Link2, Luggage, Medal, Megaphone, MessagesSquare, Mic, Network, PartyPopper,
   Presentation, Puzzle, School, Siren, Sparkles, Sprout, Star, Stethoscope, Swords, Trees, Tv, UserSearch, Users, Wallet, type LucideIcon,
@@ -7,6 +7,7 @@ import {
 
 /** Each room's own colour and mark, by category id. */
 const ROOMS: Record<string, { hue: string; icon: LucideIcon }> = {
+  subject: { hue: "#C6F135", icon: Brain },
   pitch: { hue: "#FF8A3D", icon: Presentation },
   meeting: { hue: "#5AA2FF", icon: Users },
   interview: { hue: "#B98CFF", icon: Briefcase },

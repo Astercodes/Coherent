@@ -1,6 +1,7 @@
 import type { Participant } from "./data";
 import type { Board, MeetingReview, MeetingSetup } from "./meeting/types";
 import type { PitchPhase, PitchReview, PitchSetup } from "./pitch/types";
+import type { SubjectReview, SubjectSetup } from "./subject/types";
 import type { Pressure, TalkMode } from "./voice/modes";
 
 export type Phase = "library" | "subscenario" | "custom" | "briefing" | "session" | "score" | "review";
@@ -18,6 +19,8 @@ export type SessionConfig = {
   pitch?: PitchSetup;
   /** Only in the meetings arena, when it is run to an agenda. */
   meeting?: MeetingSetup;
+  /** Only in subject drills: what they are about. */
+  subject?: SubjectSetup;
 };
 
 /** One character's turn to speak. */
@@ -56,6 +59,6 @@ export type ScoreBreakdown = {
   nextFocus: string;
   /** Only when some replies were spoken. */
   delivery?: { replies: number; seconds: number; wordsPerMinute: number };
-} & PitchReview & MeetingReview;
+} & PitchReview & MeetingReview & SubjectReview;
 
 export type FloatingReaction = { id: string; emotion: string; participantId: string };

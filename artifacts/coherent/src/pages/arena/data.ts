@@ -1,5 +1,5 @@
 import type { EmotionState } from "@/components/practice/person";
-import { MORE_ROOMS } from "./more-rooms";
+import { MORE_ROOMS, SUBJECT_ROOM } from "./more-rooms";
 
 // ─── Arena categories with sub-scenarios ─────────────────────────────────────
 
@@ -51,6 +51,7 @@ const makeP = (id: string, name: string, role: ParticipantRole, personality: str
 // ─── The first rooms. The others are in more-rooms.ts ─────────────────────────
 
 export const ARENA_CATEGORIES: ArenaCategory[] = [
+  SUBJECT_ROOM,
   {
     id: "pitch",
     label: "Pitch Presentation",
@@ -685,7 +686,7 @@ export const ROOM_GROUPS: { id: string; label: string; rooms: string[] }[] = [
   { id: "money", label: "Money and deals", rooms: ["pitch", "negotiation", "sales", "customer", "fundraising", "money", "partnerships", "property"] },
   { id: "stage", label: "Stage and media", rooms: ["speaking", "presentation", "panel", "debate", "branding", "media", "ceremony", "openmic", "hosting"] },
   { id: "public", label: "Law and public life", rooms: ["pressure", "crisis", "courtroom", "community", "campaign", "diplomacy", "publicservice", "emergency"] },
-  { id: "learning", label: "School and health", rooms: ["teaching", "academic", "admissions", "school", "health", "patient"] },
+  { id: "learning", label: "School and health", rooms: ["subject", "teaching", "academic", "admissions", "school", "health", "patient"] },
   { id: "life", label: "Everyday life", rooms: ["casual", "networking", "influence", "crosscultural", "eq", "family", "dating", "boundaries", "travel"] },
 ];
 
