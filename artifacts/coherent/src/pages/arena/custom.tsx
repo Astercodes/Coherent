@@ -1,12 +1,13 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import type { EmotionState } from "./data";
+import type { ArenaCategory, EmotionState } from "./data";
 import { Person } from "@/components/practice/person";
 import { BackButton } from "@/components/practice/ui";
 import { ModePicker } from "./modes-picker";
 import { PastSessions } from "./past";
 import type { SavedSession } from "./saved";
 import type { SessionConfig } from "./types";
+import { roomLook } from "./look";
 import type { Choices } from "./voice/modes";
 
 const EXAMPLES = [
@@ -42,7 +43,13 @@ function Casting() {
   );
 }
 
-export function CustomScenarioBuilder({ saved, onOpenSaved, onStart, onBack, starting, choices, onChoose }: {
+export function CustomScenarioBuilder({ room, setup, waiting, saved, onOpenSaved, onStart, onBack, starting, choices, onChoose }: {
+  /** The arena it belongs to. Without one, it can be about anything. */
+  room?: ArenaCategory;
+  /** What this arena lets you bring, such as slides or an agenda. */
+  setup?: ReactNode;
+  /** Why you can't walk in yet. */
+  waiting?: string | null;
   saved: SavedSession[];
   onOpenSaved: (session: SavedSession) => void;
   onStart: (config: Partial<SessionConfig> & { customPrompt: string }) => void;
@@ -52,22 +59,23 @@ export function CustomScenarioBuilder({ saved, onOpenSaved, onStart, onBack, sta
   onChoose: (choices: Choices) => void;
 }) {
   const [prompt, setPrompt] = useState("");
+  const examples = room ? room.subScenarios.slice(-6).map((s) => `${s.label}. ${s.description}`) : EXAMPLES;
 
   return (
-    <div className="space-y-4" style={{ "--hue": "#FFC72C" } as CSSProperties}>
+    <div className="space-y-4" style={{ "--hue": room ? roomLook(room.id).hue : "#FFC72C" } as CSSProperties}>
       <section className="ar-flood rounded-[2rem] p-6 text-[#0D0D0D] md:p-10">
-        <BackButton onClick={onBack}>All rooms</BackButton>
+        <BackButton onClick={onBack}>{room?.label ?? "All rooms"}</BackButton>
         <div className="mt-8 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12">
           <div>
-            <h1 className="text-4xl font-bold leading-[0.95] tracking-tight text-balance md:text-6xl">Design your scenario</h1>
+            <h1 className="text-4xl font-bold leading-[0.95] tracking-tight text-balance md:text-6xl">{room ? "Describe your own scenario" : "Design your scenario"}</h1>
             <p className="mt-4 text-lg font-semibold leading-snug text-pretty">
-              Describe any communication challenge. The Arena generates a matching environment, participants, and pressure.
+              {room ? `Anything that belongs in ${room.label}: who you'll face, what they want and what makes it hard.` : "Describe any communication challenge."} The Arena generates a matching environment, participants, and pressure.
             </p>
           </div>
           <div>
             <textarea
               aria-label="Your scenario"
-              placeholder="Describe your scenario in detail… e.g. 'I want to practice pitching my startup to skeptical investors at a Demo Day event. There are 5 VCs in the room, one of whom is known for being brutally direct.'"
+              placeholder={room ? "Who are you talking to? What do you want from them, and what might go wrong?" : "Describe your scenario in detail… e.g. 'I want to practice pitching my startup to skeptical investors at a Demo Day event. There are 5 VCs in the room, one of whom is known for being brutally direct.'"}
               className="block min-h-48 w-full resize-none rounded-3xl bg-white p-5 text-lg font-medium leading-snug outline-none placeholder:text-[#0D0D0D]/60 focus-visible:ring-4 focus-visible:ring-[#0D0D0D] md:p-6"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
@@ -75,14 +83,16 @@ export function CustomScenarioBuilder({ saved, onOpenSaved, onStart, onBack, sta
             <button
               type="button"
               className="group mt-3 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-6 text-lg font-bold text-white transition-opacity disabled:opacity-45"
-              disabled={!prompt.trim() || starting}
+              disabled={!prompt.trim() || starting || Boolean(waiting)}
               onClick={() => onStart({ customPrompt: prompt, arenaType: "custom", subScenario: "Custom", scenarioContext: "", scene: "office", participants: [] })}
             >
-              Generate & enter Arena <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              {waiting || "Generate & enter Arena"} <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
             </button>
           </div>
         </div>
       </section>
+
+      {setup && <section className="max-w-3xl px-1 py-4">{setup}</section>}
 
       <section className="rounded-3xl bg-card p-5 md:p-8">
         <ModePicker value={choices} onChange={onChoose} className="lg:grid lg:grid-cols-2 lg:gap-10 lg:space-y-0" />
@@ -91,7 +101,7 @@ export function CustomScenarioBuilder({ saved, onOpenSaved, onStart, onBack, sta
       <section className="rounded-3xl bg-card p-5 md:p-8">
         <h2 className="text-xl font-bold tracking-tight">Try an example</h2>
         <div className="mt-3 grid gap-x-10 md:grid-cols-2">
-          {EXAMPLES.map((ex) => (
+          {examples.map((ex) => (
             <button
               type="button"
               key={ex}
@@ -118,7 +128,7 @@ export function CustomScenarioBuilder({ saved, onOpenSaved, onStart, onBack, sta
         ))}
       </ul>
 
-      <div className="pt-8 empty:hidden"><PastSessions title="Previous sessions" sessions={saved} onOpen={onOpenSaved} /></div>
+      <div className="pt-8 empty:hidden"><PastSessions title={room ? `Previous sessions in ${room.label}` : "Previous sessions"} sessions={saved} onOpen={onOpenSaved} /></div>
 
       {starting && <Casting />}
     </div>

@@ -1,0 +1,89 @@
+# networking
+The Alumni Reunion | b | 4-6 | event-hall | He's a director now. You're between things. | meeting an old classmate who has done well, when the user is between jobs | Classmate Rupert, friend, m, proud, kinder than he seems
+Asking for an Introduction | i | 4-6 | casual | She knows exactly the right person. Ask well. | asking a contact to introduce the user to someone, making it easy to say yes or no | Contact Vivian, colleague, f, helpful, careful with her name
+The Conference Coffee Queue | b | 3-4 | event-hall | Four minutes until the next talk. Start. | starting a conversation in a coffee queue at a conference | Attendee Mirko, colleague, m, shy, lights up about his work
+Leaving a Conversation | b | 3-5 | event-hall | He's on his third holiday story. | politely leaving a long conversation at an event | Talker Clifford, friend, m, friendly, doesn't pause
+Joining a Group Already Talking | i | 4-6 | event-hall | Three backs in a circle. Find the gap. | joining three people who are already deep in conversation | Consultant Bea, colleague, f, welcoming ; Banker Nils, colleague, m, cool, carries on ; Artist Oona, friend, f, bored, glad of someone new
+Informational Interview | b | 5-7 | casual | Twenty minutes with someone who does your dream job. | asking someone about their job to learn, not to get hired. Ask the user what the job is first | Professional Anselm, colleague, m, generous, answers good questions well
+Reconnecting After Years | i | 4-6 | casual | You need a favour. You haven't called since 2018. | getting back in touch with an old colleague honestly when the user wants help | Old Colleague Yasmina, friend, f, warm, notices the timing
+Talking to Someone Famous in Your Field | a | 3-5 | event-hall | Don't say “I'm a huge fan”. | a brief chat with a well-known figure who is weary of praise and likes real questions. Ask for the field first | Dr. Isidora Quill, panelist, f, weary of praise, loves a real question
+
+# influence
+Getting Friends to Vote on a Holiday | b | 4-6 | casual | Beach, mountains, or Dave's cousin's farm. | steering three friends to agree on a holiday | Dave, friend, m, pushes the farm ; Amelie, friend, f, wants the beach, sulks ; Kofi Junior, friend, m, says he's easy, isn't
+Stopping a Bad Plan | a | 4-6 | casual | They think it's hilarious. It's dangerous. | talking friends out of a risky dare without lecturing. Nobody describes how to do it | Ringleader Jace, friend, m, daring, hates looking scared ; Friend Remi, friend, f, nervous, hoping someone says no
+Changing a Habit at Home | i | 5-7 | casual | Phones at dinner. All of them. | persuading a family to put phones away at dinner | Teen Saskia, friend, f, sarcastic, has a point about Dad ; Dad Winston Reid, friend, m, guilty, says it's work
+Winning Over the Cynic | a | 5-7 | conference | If he moves, they all move. | winning over an influential cynic before a group vote | Cynic Ferdinand, colleague, m, cynical, respected, burned before
+Asking for a Small Yes | b | 3-5 | outdoor | Not the whole mountain. The first step. | getting a reluctant neighbour to try one small thing for a street project | Neighbour Mrs. Quigley, friend, f, wary of commitments
+Persuading Someone to See a Doctor | a | 5-7 | casual | “It's nothing.” It's been nothing for months. | encouraging a stubborn relative to book a check-up, with care and no scare tactics | Grandad Seamus, friend, m, stubborn, jokes it away
+The Group Chat Mutiny | i | 4-6 | casual | Two of them want him out of the group. | calming friends who want to drop one member of the group | Friend Tasha, friend, f, annoyed, wants him gone ; Friend Luc, friend, m, uncomfortable, will follow you
+Being the Only No | x | 5-7 | conference | Eleven hands up. Yours isn't. | holding a lone dissenting view in a jury-like group and getting them to reconsider an invented case | Foreman Gilbert, colleague, m, impatient, wants to go home ; Member Consuelo, colleague, f, thoughtful, can be moved
+
+# crosscultural
+Direct Meets Indirect | i | 5-7 | conference | He said “that may be difficult”. He meant no. | reading an indirect refusal from a polite partner and responding well. Avoid stereotypes | Partner Mr. Sato, colleague, m, polite, never says no directly
+Getting a Name Right | b | 3-4 | casual | Third time asking. Ask anyway. | asking a colleague to teach the user to say their name properly | Colleague Nguyệt, colleague, f, patient, pleased you asked
+The Dinner Invitation | i | 5-7 | casual | Shoes, seating, second helpings. You're the guest. | being a guest in a home with unfamiliar customs and asking gracefully | Host Mrs. Bekele, friend, f, generous, insists you eat more ; Host Mr. Bekele, friend, m, amused, explains if asked
+Explaining a Holiday | b | 4-6 | casual | “So it's like Christmas?” Not quite. | explaining a festival the user celebrates to curious colleagues. Ask which one first | Colleague Trudy, colleague, f, curious, compares everything ; Colleague Pim, colleague, m, wants to know about the food
+Working for a Boss From Elsewhere | a | 5-8 | office | She expects you to disagree. You were raised not to. | adapting to a manager who wants open disagreement, when the user is used to deferring | Manager Saskia Vries, executive, f, very direct, puzzled by silence
+Moving to a New Country | i | 5-7 | casual | Everything is slightly different, including you. | talking honestly with a fellow newcomer about homesickness and settling in | Newcomer Joaquim, friend, m, homesick, funny about it
+A Joke That Didn't Travel | i | 4-6 | casual | It's hilarious at home. Silence here. | recovering after a harmless joke confuses an international group. Do not invent an offensive joke | Colleague Sunniva, colleague, f, confused, polite ; Colleague Mandla, colleague, m, laughs late, helps you
+Chairing Across Accents | a | 6-8 | conference | Five accents, one decision. Make sure everyone got it. | leading a meeting where people have different levels of English and some hide that they are lost | Engineer Radek, colleague, m, nods, hasn't followed ; Analyst Mei Fong, colleague, f, precise, speaks softly ; Manager Tex, colleague, m, fast, full of idioms
+
+# eq
+Accepting an Apology | i | 4-6 | casual | She means it. You're still angry. | receiving a sincere apology while still hurt, honestly and without punishing | Friend Marielle, friend, f, sorry, wants it to be over
+Comforting a Grieving Friend | a | 5-7 | casual | There's nothing to say. Say something. | sitting with a friend whose father died last week. Gentle, slow, no fixing | Friend Anton, friend, m, numb, talks about small things
+Sharing Your Own Feelings | i | 5-7 | casual | “I'm fine” has stopped working. | telling a close friend honestly that the user has been struggling lately. Warm, and if things sound serious the friend encourages proper support | Friend Bettina, friend, f, kind, notices everything
+Jealousy Between Friends | i | 5-7 | casual | She got the thing you wanted. She's telling you first. | being glad for a friend who got what the user wanted, and honest about it | Friend Carys, friend, f, excited, nervous of your reaction
+Listening Without Fixing | i | 5-7 | casual | He doesn't want a plan. He wants you to hear it. | listening to a friend vent about work without giving advice | Friend Rashid, friend, m, frustrated, snaps at advice
+Rebuilding After a Lie | x | 6-8 | casual | He found out. You should have told him first. | regaining trust after the user hid something from a close friend. Ask what kind of thing first and keep it mild | Friend Leander, friend, m, hurt, asks hard questions
+Reading the Room | i | 4-6 | casual | Something happened before you walked in. | arriving to an odd silence between two friends and handling it with tact | Friend Ottilie, friend, f, too cheerful ; Friend Marcus Webb, friend, m, quiet, staring at his cup
+Saying Thank You Properly | b | 3-5 | casual | He changed your life. He has no idea. | thanking an old teacher or helper for what they did years ago | Old Teacher Mr. Abara, coach, m, modest, moved
+
+# casual
+Talking to Your Barber | b | 3-5 | casual | Forty minutes in the chair. He likes to talk. | easy chat with a barber or hairdresser who has opinions on everything harmless | Barber Enzo, friend, m, chatty, football mad
+The Taxi Ride | b | 3-5 | casual | “Busy day?” It could end there. | a friendly chat with a taxi driver who has a surprising past | Driver Iqbal, friend, m, warm, was once a chess champion
+Meeting the Neighbours | b | 3-5 | outdoor | Bins out, dressing gown on. Hello. | a first chat with a neighbour over the fence | Neighbour Peggy, friend, f, nosy, kind
+A Party Where You Know Nobody | i | 4-6 | casual | The host has vanished. There's a bowl of crisps. | mingling at a party where the user knows only the host | Guest Rhiannon, friend, f, dry, also knows nobody ; Guest Baz, friend, m, loud, generous with introductions
+Talking to Someone's Parents | i | 4-6 | casual | They've heard all about you. All of it. | small talk with a friend's or partner's parents who are quietly assessing the user | Mother Mrs. Salcedo, friend, f, warm, asks personal things ; Father Mr. Salcedo, friend, m, silent, loves fishing
+Keeping a Conversation Alive | b | 4-6 | casual | “Yes.” “No.” “Not really.” Your turn. | talking with someone who gives very short answers until the right topic comes up | Quiet Guest Ned, friend, m, quiet, comes alive about bees
+Reuniting With an Old Friend | b | 4-6 | casual | Nine years. She still has that laugh. | catching up with an old friend without only listing news | Old Friend Zuleika, friend, f, warm, remembers everything
+Talking About the News Without a Row | a | 5-7 | casual | He's brought it up. The food hasn't even arrived. | keeping a chat friendly when a friend raises a divisive topic. Keep the topic local and invented | Friend Corbin, friend, m, opinionated, enjoys a debate ; Friend Sunday, friend, f, wants a quiet meal
+
+# family
+Moving Out | i | 5-7 | casual | You're twenty-four. She's already crying. | telling a parent about moving out, with love and a clear plan | Mum Florence, friend, f, emotional, uses guilt gently
+Introducing Your Partner | a | 5-7 | casual | They'd imagined someone different. | telling parents about a partner they may not have expected. Respectful to everyone, and nobody uses slurs | Mum Adaora, friend, f, surprised, loving ; Dad Benedict, friend, m, stiff, needs time
+A Parent Who Shouldn't Drive | x | 5-8 | casual | The dent in the garage wasn't there last week. | asking an ageing parent to stop driving, with respect | Dad Walter, friend, m, proud, hears it as an ending
+In-Laws | i | 5-7 | casual | She's rearranged your kitchen. | setting a kind limit with a mother-in-law who takes over | Mother-in-Law Rosetta, friend, f, helpful, easily offended
+The Family Business | x | 7-10 | office | Three generations. You don't want to be the fourth. | telling a father and an uncle that the user won't take over the family business | Father Anselmo, friend, m, proud, hurt ; Uncle Pietro, friend, m, practical, asks who then
+Divorced Parents, One Wedding | a | 5-7 | casual | They haven't been in one room since 2011. | asking divorced parents to share the user's wedding day | Mum Gloria, friend, f, dignified, still hurt ; Dad Terrence, friend, m, cheerful, oblivious
+Making Peace With a Sibling | a | 5-8 | casual | It started with a bicycle. It isn't about a bicycle. | repairing a long silence with a brother or sister | Sister Ophelia, friend, f, guarded, misses you
+Telling Children About a Move | i | 5-7 | casual | New city, new school, no garden. | telling two children the family is moving | Son Jude, friend, m, angry, thinks of his team ; Daughter Wren, friend, f, practical, asks about the cat
+
+# dating
+Asking Someone Out | i | 3-5 | casual | Same café, same time, every Thursday. | asking an adult acquaintance on a date, clearly and with an easy way to say no. Respectful and never sexual | Café Regular Tamsyn, friend, f, friendly, unsure at first
+Taking No Well | b | 3-4 | casual | She said no, thank you. Now what? | responding gracefully when an adult turns down a date | Colleague Rowan, friend, f, kind, a bit awkward
+Meeting From an App | i | 5-7 | casual | He looks like his photos. Start with that. | a first meeting between two adults who matched online. Light, respectful and never sexual | Match Emiliano, friend, m, nervous, funny once relaxed
+Talking About the Future | a | 6-8 | casual | Children, cities, whose career. You've avoided it for a year. | a couple of adults discussing whether they want the same future | Partner Vikram, friend, m, thoughtful, afraid of the answer
+The Same Old Argument | a | 6-8 | casual | It's the dishes again. | a couple breaking a repeating argument about housework | Partner Camila, friend, f, tired, keeps score, wants to stop
+Raising Something That Bothers You | i | 4-6 | casual | He's always on his phone. Say it before you shout it. | telling a partner about a small hurt early, without blame | Partner Lucas, friend, m, defensive, then sorry
+Meeting Their Friends | b | 4-6 | casual | They've known her for ten years. You've got one evening. | meeting a partner's close friends, who are protective and funny | Best Friend Gigi, friend, f, protective, teasing ; Friend Moses, friend, m, easy, on your side
+Staying Friends After | a | 5-7 | casual | You share a flat, a dog and a history. | two former partners agreeing how to be friends and share a dog | Former Partner Imke, friend, f, sad, fair, wants the dog at weekends
+
+# boundaries
+Leaving on Time | b | 3-5 | office | Five thirty. “Going already?” | leaving work on time without apologising | Colleague Brenda, colleague, f, pointed, stays late every day
+Not Discussing Your Salary | b | 3-5 | casual | “Go on, how much?” | declining to answer a personal question lightly but firmly | Cousin Maurice, friend, m, nosy, persistent
+A Guest Who Won't Leave | i | 4-6 | casual | It was going to be three nights. It's March. | asking a friend who has overstayed to find somewhere else by a date | Houseguest Felix, friend, m, charming, no plan
+The Work Message at Midnight | i | 4-6 | office | “Quick one!” It's 11:52. | telling a client or boss that late messages will be answered the next day | Manager Rosanna, executive, f, energetic, thinks it's harmless
+Saying No to Hugs | b | 3-4 | casual | She's lovely. She's coming in with both arms. | telling a friendly acquaintance the user prefers not to be hugged | Acquaintance Loretta, friend, f, affectionate, embarrassed, understanding
+When They Get Angry at Your No | a | 4-6 | casual | You were polite. He's furious. | holding a clear no when a relative reacts with anger and guilt. No threats | Cousin Reuben, friend, m, angry, guilt-tripping, tires eventually
+Taking Back a Yes | i | 4-6 | casual | You said you'd do it. You can't. | withdrawing from a promise early and honestly | Organiser Beatrix, friend, f, let down, practical
+The Oversharer | i | 4-6 | office | You're her only friend here. It's three hours a day. | limiting a colleague who shares every personal problem, while staying kind | Colleague Maud, colleague, f, lonely, grateful, unaware
+
+# travel
+Hailing Help in a Station | b | 3-5 | outdoor | Platform four has become platform eleven. | asking station staff for help with a missed connection | Station Guard Didier, interviewer, m, busy, precise
+Lost Luggage | i | 4-6 | office | Black suitcase, wheels. So is everyone's. | reporting lost luggage and asking for essentials | Agent Svetlana, interviewer, f, tired, needs details
+Ordering Abroad | b | 3-5 | casual | No menu in your language, and one allergy. | ordering food abroad with a waiter who speaks simple English, and making an allergy clear | Waiter Stavros, friend, m, enthusiastic, recommends the thing you can't eat
+The Hire Car | i | 4-6 | office | You booked small. He'd love to sell you insurance. | collecting a hire car while an agent pushes extras and skips the damage check | Hire Agent Rico, opponent, m, slick, pushes extras
+Sharing a Train Compartment | b | 4-6 | casual | Seven hours, one stranger, and a bag of oranges. | a long, friendly conversation with a stranger on a train | Passenger Madame Zofia, friend, f, curious, shares food, tells stories
+Travelling With Friends Who Disagree | i | 5-7 | outdoor | He wants museums. She wants the pool. | settling a tired holiday row between two friends | Friend Julian, friend, m, planner, offended ; Friend Petal, friend, f, sunburnt, done with plans
+Missing Documents | a | 5-7 | office | The passport is in the taxi. The taxi is gone. | asking a consulate officer for urgent help with a lost passport | Consular Officer Haugen, interviewer, m, procedural, sympathetic
+Turning Down a Tout | b | 3-4 | outdoor | He's walking next to you now. | firmly and politely declining a persistent street seller | Seller Momo, opponent, m, funny, relentless

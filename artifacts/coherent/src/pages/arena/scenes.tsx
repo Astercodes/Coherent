@@ -1,9 +1,9 @@
-import type { CSSProperties } from "react";
-import { ArrowDown, ArrowRight, Clock, Loader2, MapPin, BarChart3 } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { ArrowDown, ArrowRight, Clock, Loader2, MapPin, BarChart3, PencilLine } from "lucide-react";
 import { Person, restingFace } from "@/components/practice/person";
 import { BackButton, DifficultyMeter } from "@/components/practice/ui";
 import { cn } from "@/lib/utils";
-import type { ArenaCategory, SubScenario } from "./data";
+import { DIFFICULTY_CONFIG, type ArenaCategory, type SubScenario } from "./data";
 import { MeetingSetupPanel } from "./meeting/setup";
 import { agendaMissing, type MeetingPlan } from "./meeting/use-plan";
 import { ModePicker } from "./modes-picker";
@@ -18,15 +18,21 @@ import { VoiceSample } from "./voice/sample";
 
 // ─── Sub-scenario panel ───────────────────────────────────────────────────────
 
-export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onBack }: {
+export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onOwn, onBack }: {
   category: ArenaCategory;
   /** Your past sessions in this arena. */
   saved: SavedSession[];
   onOpenSaved: (session: SavedSession) => void;
   onSelect: (sub: SubScenario) => void;
+  /** To describe a scenario of your own in this arena. */
+  onOwn: () => void;
   onBack: () => void;
 }) {
   const { hue, icon: Icon } = roomLook(category.id);
+  const [level, setLevel] = useState("all");
+  const all = category.subScenarios;
+  const levels = Object.keys(DIFFICULTY_CONFIG).filter((id) => all.some((s) => s.difficulty === id));
+  const shown = all.filter((s) => level === "all" || s.difficulty === level);
   return (
     <div className="space-y-4" style={{ "--hue": hue } as CSSProperties}>
       <header className="ar-flood relative overflow-hidden rounded-[2rem] p-6 text-[#0D0D0D] md:p-10">
@@ -43,14 +49,22 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onBac
         </div>
       </header>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {category.subScenarios.map((sub, i) => (
+      <div className="ar-groups" role="radiogroup" aria-label="Difficulty">
+        {["all", ...levels].map((id) => (
+          <button key={id} type="button" role="radio" aria-checked={level === id} onClick={() => setLevel(id)}>
+            {id === "all" ? "All scenarios" : DIFFICULTY_CONFIG[id].label} <span>{id === "all" ? all.length : all.filter((s) => s.difficulty === id).length}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {shown.map((sub, i) => (
           <button
             type="button"
             key={sub.id}
             onClick={() => onSelect(sub)}
             className="ar-scene ar-rise group flex flex-col overflow-hidden rounded-3xl bg-card text-left"
-            style={{ "--i": i + 2 } as CSSProperties}
+            style={{ "--i": Math.min(i, 8) + 2 } as CSSProperties}
           >
             <Room scene={sub.scene} participants={sub.participants} className="aspect-[16/9] w-full" />
             <span className="flex w-full flex-1 flex-col p-5 md:p-6">
@@ -67,6 +81,11 @@ export function SubScenarioPanel({ category, saved, onOpenSaved, onSelect, onBac
             </span>
           </button>
         ))}
+        <button type="button" onClick={onOwn} className="ar-scene group flex min-h-56 flex-col rounded-3xl bg-[var(--hue)] p-5 text-left text-[#0D0D0D] hover:!bg-white md:p-6">
+          <PencilLine className="h-10 w-10" strokeWidth={1.9} aria-hidden="true" />
+          <span className="mt-auto block pt-8 text-2xl font-bold leading-tight tracking-tight">Something else? Describe your own</span>
+          <span className="mt-2 block text-[15px] font-semibold leading-snug text-pretty">Say what you're facing, and the Arena builds the room and the people in it.</span>
+        </button>
       </div>
 
       <div className="pt-8 empty:hidden"><PastSessions id="past-sessions" title="Previous sessions" sessions={saved} onOpen={onOpenSaved} /></div>

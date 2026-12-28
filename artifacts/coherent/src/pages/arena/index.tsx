@@ -9,8 +9,10 @@ import { CustomScenarioBuilder } from "./custom";
 import { ArenaLibrary } from "./library";
 import { PastSessions, PastSessionScreen, useSavedSessions } from "./past";
 import { repliesIn, SAVED_SESSIONS, saveSession, type SavedSession } from "./saved";
-import { useMeetingPlan } from "./meeting/use-plan";
-import { pitchSetup, useMaterial } from "./pitch/use-material";
+import { MeetingSetupPanel } from "./meeting/setup";
+import { agendaMissing, useMeetingPlan } from "./meeting/use-plan";
+import { PitchSetupPanel } from "./pitch/setup";
+import { notReady, pitchSetup, useMaterial } from "./pitch/use-material";
 import { BriefingScreen, SubScenarioPanel } from "./scenes";
 import { ScorePanel } from "./score";
 import { sceneRequest, ServerSession } from "./server-session";
@@ -23,6 +25,9 @@ import { saveChoices, savedChoices, type Choices } from "./voice/modes";
 
 /** What a conversation needs while it is running, on top of what is saved. */
 type Live = { server: ServerSession; opening: Opening | null; from: { messages: SessionMessage[]; elapsed: number; draft: string } };
+
+/** The scenario you describe yourself has its own agenda, under this name. */
+const OWN = "own";
 
 const newKey = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -72,7 +77,8 @@ export default function Arena() {
       const response = await postJson("/api/arena/start", sceneRequest(config));
       const { sessionId, opening, maxExchanges, ...made } = await response.json() as
         Pick<SessionConfig, "arenaType" | "subScenario" | "scenarioContext" | "scene" | "participants"> & { sessionId: number; opening: Opening; maxExchanges: number };
-      const played = { ...config, ...made };
+      // The AI names its own kind of arena. A scenario you wrote inside one stays there.
+      const played = { ...config, ...made, ...(arenaId !== "custom" && { arenaType: config.arenaType }) };
       const now = Date.now();
       setCurrent({ key: newKey(), arenaId, config: played, messages: [], maxExchanges, elapsed: 0, ended: false, scores: null, startedAt: now, updatedAt: now });
       setLive({ server: new ServerSession(sessionId, played), opening, from: { messages: [], elapsed: 0, draft: "" } });
@@ -198,7 +204,7 @@ export default function Arena() {
         <PastSessionScreen
           key={reviewed.key}
           session={reviewed}
-          backTo={opened.from === "subscenario" && selectedCategory ? selectedCategory.label : opened.from === "custom" ? "Design your scenario" : "All rooms"}
+          backTo={opened.from === "subscenario" && selectedCategory ? selectedCategory.label : opened.from === "custom" ? (selectedCategory ? "Your own scenario" : "Design your scenario") : "All rooms"}
           starting={starting}
           onBack={() => { setPhase(opened.from); setOpened(null); }}
           onContinue={() => continueSession(reviewed)}
@@ -240,26 +246,35 @@ export default function Arena() {
           onOpenSaved={openSaved}
           onBack={() => { setPhase("library"); setSelectedCategory(null); }}
           onSelect={sub => { setSelectedSub(sub); setPhase("briefing"); }}
+          onOwn={() => setPhase("custom")}
         />
       );
     }
 
     if (phase === "custom") {
+      const room = selectedCategory ?? undefined;
+      const pitching = room?.id === "pitch";
+      const meeting = room?.id === "meeting";
       return (
         <CustomScenarioBuilder
-          saved={saved.filter((s) => s.arenaId === "custom")}
+          room={room}
+          setup={pitching ? <PitchSetupPanel {...material} /> : meeting ? <MeetingSetupPanel plan={plan} scene={OWN} /> : undefined}
+          waiting={pitching ? notReady(material.material) : meeting ? agendaMissing(plan.setupFor(OWN)) : null}
+          saved={saved.filter((s) => s.arenaId === (room?.id ?? "custom"))}
           onOpenSaved={openSaved}
           starting={starting}
           choices={choices}
           onChoose={choose}
-          onBack={() => setPhase("library")}
-          onStart={cfg => void startSession("custom", {
-            arenaType: cfg.arenaType ?? "Custom",
+          onBack={() => setPhase(room ? "subscenario" : "library")}
+          onStart={cfg => void startSession(room?.id ?? "custom", {
+            arenaType: room?.label ?? cfg.arenaType ?? "Custom",
             subScenario: cfg.subScenario ?? "Custom",
             scenarioContext: cfg.scenarioContext ?? "",
             scene: cfg.scene ?? "office",
             participants: cfg.participants ?? [],
-            customPrompt: cfg.customPrompt,
+            customPrompt: room ? `${cfg.customPrompt} (This is practice for: ${room.label}.)` : cfg.customPrompt,
+            ...(pitching && { pitch: pitchSetup(material.material) }),
+            ...(meeting && { meeting: plan.setupFor(OWN) }),
           })}
         />
       );
@@ -271,7 +286,7 @@ export default function Arena() {
           saved={saved}
           onSelectCategory={cat => { setSelectedCategory(cat); setPhase("subscenario"); }}
           onSelectScene={openScene}
-          onCustom={() => setPhase("custom")}
+          onCustom={() => { setSelectedCategory(null); setPhase("custom"); }}
         />
         <PastSessions title="Recent sessions" sessions={saved} onOpen={openSaved} />
       </div>

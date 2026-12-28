@@ -1,5 +1,5 @@
 import {
-  Ambulance, AlertTriangle, BadgeCheck, BarChart3, BookOpen, Briefcase, Building2, ClipboardList, Coffee, Compass, DoorOpen,
+  Ambulance, AudioLines, Baby, Church, Code, LogOut, Phone, Scroll, ShoppingBag, Trophy, Video, Volume2, Laptop, AlertTriangle, BadgeCheck, BarChart3, BookOpen, Briefcase, Building2, ClipboardList, Coffee, Compass, DoorOpen,
   Flag, Flame, Gavel, Gift, Globe2, GraduationCap, Hand, Handshake, Headphones, Heart, HeartHandshake, HeartPulse, House,
   KeyRound, Landmark, Laugh, Lightbulb, Link2, Luggage, Medal, Megaphone, MessagesSquare, Mic, Network, PartyPopper,
   Presentation, Puzzle, School, Siren, Sparkles, Sprout, Star, Stethoscope, Swords, Trees, Tv, UserSearch, Users, Wallet, type LucideIcon,
@@ -57,6 +57,18 @@ const ROOMS: Record<string, { hue: string; icon: LucideIcon }> = {
   dating: { hue: "#FF7AA2", icon: Heart },
   boundaries: { hue: "#F2F0E6", icon: Hand },
   travel: { hue: "#4DC9B0", icon: Luggage },
+  calls: { hue: "#58C7FF", icon: Phone },
+  tech: { hue: "#7FE3A1", icon: Code },
+  speakup: { hue: "#FF8468", icon: Volume2 },
+  leaving: { hue: "#C9B8FF", icon: LogOut },
+  freelance: { hue: "#FFB648", icon: Laptop },
+  storytelling: { hue: "#F4A3FF", icon: Scroll },
+  oncamera: { hue: "#FF6D8A", icon: Video },
+  language: { hue: "#8FD0FF", icon: AudioLines },
+  parenting: { hue: "#FFD08A", icon: Baby },
+  consumer: { hue: "#A8E05F", icon: ShoppingBag },
+  sport: { hue: "#FF9640", icon: Trophy },
+  faith: { hue: "#EBD9A0", icon: Church },
 };
 
 export const roomLook = (id?: string) => ROOMS[id ?? ""] ?? { hue: "#FF4D2E", icon: Swords };
