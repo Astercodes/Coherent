@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from "express";
-import { AiNotConfiguredError, askTheWeb } from "@workspace/integrations-openai-ai-server";
+import { AiBusyError, AiNotConfiguredError, askTheWeb } from "@workspace/integrations-openai-ai-server";
 import {
   answerPrompt, answerSchema, clip, deskPrompt, deskSchema, factsPrompt, factsSchema, MAX_TITLE, readAnswer, readBriefing, readDay, readDesk, readEvent, readFacts,
   readWider, shift, system, widerPrompt, widerSchema, type Asked,
@@ -24,6 +24,10 @@ function share(res: Response, day: string) {
 
 function failed(req: Request, res: Response, err: unknown, message: string) {
   if (err instanceof AiNotConfiguredError) throw err;
+  if (err instanceof AiBusyError) {
+    res.status(503).set("Retry-After", "60").json({ error: "A lot of people are asking at once. Please try again in a minute." });
+    return;
+  }
   req.log.error({ err }, "News failed");
   res.status(502).json({ error: message });
 }
