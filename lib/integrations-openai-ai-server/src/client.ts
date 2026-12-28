@@ -71,7 +71,7 @@ export type WebSource = { url: string; title: string };
  * Perplexity's searches by itself (its sonar-pro counts towards the same limit). The other is
  * given a search tool.
  */
-const WEB_MODELS = ["perplexity/sonar", "openai/gpt-4.1-mini"];
+const WEB_MODELS = ["perplexity/sonar", "openai/gpt-4.1"];
 
 /** Every model that could answer has been asked too often in the last minute. */
 export class AiBusyError extends Error {

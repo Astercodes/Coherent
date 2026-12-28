@@ -89,7 +89,7 @@ export function deskPrompt(desk: Desk) {
 PLACE: ${where(desk)}
 ${about ? `SUBJECT: ${about}` : `SUBJECT: ${HALVES[desk.half]}`}
 
-Find up to ${MOST_STORIES} of the most important separate events or developments from ${long(shift(desk.day, -1))} and ${long(desk.day)}, the most important first.${desk.place.kind === "world" ? "" : ` Each must have happened in ${desk.place.name} or directly involve it.`}${about ? " Each must really be about the subject." : ""}
+Find up to ${MOST_STORIES} of the most important separate events or developments from ${long(shift(desk.day, -1))} and ${long(desk.day)}, the most important first.${desk.place.kind === "world" ? "" : ` Each must have happened in ${desk.place.name} or directly involve it.`}${about ? " Each must really be about the subject. The reader may have typed something that isn't happening, so never tie a story to it, or say it is under way, unless a report does. No stories is a good answer." : ""}
 Search several times with different words${desk.place.kind === "country" ? ", including local outlets," : ""} before you answer. If fewer than 5 are that recent, add earlier ones from the ${REACH} days before, with their real dates. Never include anything from after ${long(desk.day)}. One event is one story: don't split it or repeat it.
 
 - overview: the day in 2 or 3 sentences, at most 60 words. Write about the news only, never about your search, the reports you had or how many stories there are.
@@ -115,9 +115,12 @@ const toSource = ({ url, title }: WebSource): Source[] => {
 };
 
 /** The pages a story names, among those the search found. */
+/** Anyone can write one of these under any name. */
+const BLOG = /^https?:\/\/[^/]*\.(blogspot|wordpress|substack|medium|tumblr)\.com\//i;
+
 function backedBy(value: unknown, found: WebSource[], most = 4): Source[] {
   const wanted = new Set((Array.isArray(value) ? value : []).map((v) => (typeof v === "string" ? bare(v) : "")).filter(Boolean));
-  return unique(found.filter((s) => wanted.has(bare(s.url)))).slice(0, most);
+  return unique(found.filter((s) => wanted.has(bare(s.url)) && !BLOG.test(s.url))).slice(0, most);
 }
 
 const unique = (found: WebSource[]) => {

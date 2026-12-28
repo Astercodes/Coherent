@@ -23,7 +23,7 @@ const NEWSROOMS: Record<string, string[]> = {
 
 /** Round-ups, copies and forums. */
 const POOR = [
-  "worldtensionmeter.com", "webfitnews.com", "sheets.works", "urgent.news", "citynewsservice.cn", "tldrdailynews.com", "marketshock.com", "newsboulevard.com", "okaynews.com",
+  "worldtensionmeter.com", "webfitnews.com", "sheets.works", "urgent.news", "citynewsservice.cn", "tldrdailynews.com", "marketshock.com", "newsboulevard.com", "okaynews.com", "mundifact.com",
   "reddit.com", "facebook.com", "x.com", "tiktok.com", "instagram.com", "quora.com", "pinterest.com", "youtube.com",
 ].map((site) => `-${site}`);
 
