@@ -4,6 +4,8 @@ import { Person, restingFace } from "@/components/practice/person";
 import { ARENA_CATEGORIES, ROOM_COUNT, ROOM_GROUPS, type ArenaCategory, type SubScenario } from "./data";
 import { House } from "./house";
 import { roomLook } from "./look";
+import { MixBanner } from "./mix/screen";
+import type { DailyMix } from "./mix/use-mix";
 import type { SavedSession } from "./saved";
 
 const SCENES = ARENA_CATEGORIES.flatMap((category) => category.subScenarios.map((sub) => ({ category, sub })));
@@ -180,13 +182,15 @@ function CustomBanner({ onClick }: { onClick: () => void }) {
   );
 }
 
-export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom, onSubject }: {
+export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom, onSubject, mix, onMix }: {
   saved: SavedSession[];
   onSelectCategory: (cat: ArenaCategory) => void;
   onSelectScene: (cat: ArenaCategory, sub: SubScenario) => void;
   onCustom: () => void;
   /** Drill what they searched for. */
   onSubject: (topic: string) => void;
+  mix: DailyMix;
+  onMix: () => void;
 }) {
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("all");
@@ -197,6 +201,8 @@ export function ArenaLibrary({ saved, onSelectCategory, onSelectScene, onCustom,
   return (
     <div className="space-y-4">
       <Hero search={search} onSearch={setSearch} onOpen={onSelectScene} />
+
+      {(!search || /knowledge|learn|trivia|daily|mix|topic/i.test(search)) && <MixBanner mix={mix} onClick={onMix} />}
 
       {!search && (
         <div className="ar-groups" role="radiogroup" aria-label="Kind of room">

@@ -19,7 +19,7 @@ import {
   type PitchPhase, type PitchSetup,
 } from "../lib/arena-pitch";
 import {
-  MAX_SUBJECT_REPLIES, readSubjectReview, readSubjectSetup, subjectNote, subjectOpening, subjectReview, subjectRules, type SubjectSetup,
+  maxSubjectReplies, readSubjectReview, readSubjectSetup, subjectNote, subjectOpening, subjectReview, subjectRules, type SubjectSetup,
 } from "../lib/arena-subject";
 import { knownVisitor, visitorId } from "../lib/visitor";
 
@@ -258,7 +258,7 @@ router.post("/start", async (req, res): Promise<void> => {
   try {
     const opening = await nextTurn([
       { role: "system", content: systemPrompt },
-      { role: "user", content: pitch ? pitchOpening : meeting ? meetingOpening : subject ? subjectOpening : "(The user walks in. Set the scene, then have one participant open the conversation with something the user has to answer.)" },
+      { role: "user", content: pitch ? pitchOpening : meeting ? meetingOpening : subject ? subjectOpening(subject) : "(The user walks in. Set the scene, then have one participant open the conversation with something the user has to answer.)" },
     ], finalConfig.participants);
     const messages: Message[] = [{ role: "assistant", content: asText(opening.lines), lines: opening.lines }];
 
@@ -274,7 +274,7 @@ router.post("/start", async (req, res): Promise<void> => {
       sessionId: session.id,
       ...finalConfig,
       opening: { scene: opening.scene, lines: opening.lines },
-      maxExchanges: pitch ? MAX_REMARKS : meeting ? MAX_REPLIES : subject ? MAX_SUBJECT_REPLIES : MAX_EXCHANGES,
+      maxExchanges: pitch ? MAX_REMARKS : meeting ? MAX_REPLIES : subject ? maxSubjectReplies(subject) : MAX_EXCHANGES,
     });
   } catch (err) {
     if (err instanceof AiNotConfiguredError) throw err;
@@ -371,7 +371,7 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
   const meeting = plan && board && meetingTurn(plan, board, at, req.body.pressure, history);
   const subject = readSubjectSetup(req.body.subject);
   const exchanges = history.filter((m) => m.role === "user").length + 1;
-  const final = pitch ? pitch.closing : meeting ? meeting.closing : exchanges >= (subject ? MAX_SUBJECT_REPLIES : MAX_EXCHANGES);
+  const final = pitch ? pitch.closing : meeting ? meeting.closing : exchanges >= (subject ? maxSubjectReplies(subject) : MAX_EXCHANGES);
   const spoken: UserMessage = {
     role: "user", content: userMessage.trim(), ...(typeof seconds === "number" && seconds > 0 && { seconds }),
     ...(turn && { phase: turn.phase, ...slideOf(turn.slide), at: turn.elapsed, ...(turn.answering && { answering: true }) }),
@@ -380,7 +380,7 @@ router.post("/:id/respond", async (req, res): Promise<void> => {
 
   const notes = [
     cutOff && "The user cut in before the last speaker had finished. React to being interrupted if that person would.",
-    pitch ? pitch.note : meeting ? meeting.note : subject ? subjectNote(subject, final) : final && "This is the last exchange. Close the scene with a verdict or decision, and set done to true.",
+    pitch ? pitch.note : meeting ? meeting.note : subject ? subjectNote(subject, exchanges) : final && "This is the last exchange. Close the scene with a verdict or decision, and set done to true.",
   ].filter(Boolean).join(" ");
 
   try {

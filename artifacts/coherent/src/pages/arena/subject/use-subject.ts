@@ -13,7 +13,7 @@ export function useSubject(): SubjectChoice {
 }
 
 const WAYS: Record<string, Way> = {
-  "subject-discuss": "discuss", "subject-explain": "explain", "subject-exam": "exam", "subject-defend": "defend",
+  "subject-learn": "learn",  "subject-discuss": "discuss", "subject-explain": "explain", "subject-exam": "exam", "subject-defend": "defend",
 };
 
 const TITLE = 80;

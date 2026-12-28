@@ -10,6 +10,9 @@ import { SUBJECT_ROOM } from "./more-rooms";
 import { ArenaLibrary } from "./library";
 import { PastSessions, PastSessionScreen, useSavedSessions } from "./past";
 import { repliesIn, SAVED_SESSIONS, saveSession, type SavedSession } from "./saved";
+import { MixScreen } from "./mix/screen";
+import type { MixItem } from "./mix/plan";
+import { mixScene, mixSession, useMix } from "./mix/use-mix";
 import { MeetingSetupPanel } from "./meeting/setup";
 import { agendaMissing, useMeetingPlan } from "./meeting/use-plan";
 import { PitchSetupPanel } from "./pitch/setup";
@@ -48,6 +51,9 @@ export default function Arena() {
   /** The past session you're looking at, and the step you opened it from. */
   const [opened, setOpened] = useState<{ key: string; from: Phase } | null>(null);
   const saved = useSavedSessions();
+  const mix = useMix(saved);
+  /** The topic from the daily mix that you're on. */
+  const [mixItem, setMixItem] = useState<MixItem | null>(null);
   const reviewed = saved.find((s) => s.key === opened?.key);
   const qc = useQueryClient();
 
@@ -134,7 +140,9 @@ export default function Arena() {
   };
 
   const reset = () => {
-    setPhase("library");
+    // From the mix, you go back to what's left of it.
+    setPhase(mixItem || (opened?.from === "mix" && phase !== "mix") ? "mix" : "library");
+    setMixItem(null);
     setSelectedCategory(null);
     setSelectedSub(null);
     setCurrent(null);
@@ -196,7 +204,7 @@ export default function Arena() {
     if (phase === "score" && current?.scores) {
       return (
         <div className="space-y-4">
-          <ScorePanel scores={current.scores} config={current.config} onRestart={reset} />
+          <ScorePanel scores={current.scores} config={current.config} again={mixItem || opened?.from === "mix" ? "Back to today's mix" : undefined} onRestart={reset} />
           <Transcript messages={current.messages} config={current.config} />
         </div>
       );
@@ -207,7 +215,7 @@ export default function Arena() {
         <PastSessionScreen
           key={reviewed.key}
           session={reviewed}
-          backTo={opened.from === "subscenario" && selectedCategory ? selectedCategory.label : opened.from === "custom" ? (selectedCategory ? "Your own scenario" : "Design your scenario") : "All rooms"}
+          backTo={opened.from === "subscenario" && selectedCategory ? selectedCategory.label : opened.from === "custom" ? (selectedCategory ? "Your own scenario" : "Design your scenario") : opened.from === "mix" ? "Today's mix" : "All rooms"}
           starting={starting}
           onBack={() => { setPhase(opened.from); setOpened(null); }}
           onContinue={() => continueSession(reviewed)}
@@ -227,8 +235,9 @@ export default function Arena() {
           onChoose={choose}
           material={selectedCategory.id === "pitch" ? material : undefined}
           plan={selectedCategory.id === "meeting" ? plan : undefined}
-          subject={selectedCategory.id === "subject" ? subject : undefined}
-          onBack={() => setPhase("subscenario")}
+          subject={selectedCategory.id === "subject" && !mixItem ? subject : undefined}
+          back={mixItem ? "Today's mix" : undefined}
+          onBack={() => { setPhase(mixItem ? "mix" : "subscenario"); setMixItem(null); }}
           onStart={() => void startSession(selectedCategory.id, {
             arenaType: selectedCategory.label,
             subScenario: selectedSub.label,
@@ -237,8 +246,26 @@ export default function Arena() {
             participants: selectedSub.participants,
             ...(selectedCategory.id === "pitch" && { pitch: pitchSetup(material.material) }),
             ...(selectedCategory.id === "meeting" && { meeting: plan.setupFor(selectedSub.id) }),
-            ...(selectedCategory.id === "subject" && subjectScene(subject, selectedSub)),
+            ...(selectedCategory.id === "subject" && (mixItem ? mixSession(mixItem) : subjectScene(subject, selectedSub))),
           })}
+        />
+      );
+    }
+
+    if (phase === "mix") {
+      return (
+        <MixScreen
+          mix={mix}
+          onBack={reset}
+          onOwn={() => { subject.change({ topic: "", level: "new" }); setSelectedCategory(SUBJECT_ROOM); setSelectedSub(SUBJECT_ROOM.subScenarios[0]); setPhase("briefing"); }}
+          onOpen={(item) => {
+            const past = item.open ?? (item.done && saved.find((s) => s.scores && s.config.subject?.topic.toLowerCase() === item.topic.toLowerCase()));
+            if (past) { openSaved(past); return; }
+            setMixItem(item);
+            setSelectedCategory(SUBJECT_ROOM);
+            setSelectedSub(mixScene(item));
+            setPhase("briefing");
+          }}
         />
       );
     }
@@ -292,6 +319,8 @@ export default function Arena() {
           onSelectCategory={cat => { setSelectedCategory(cat); setPhase("subscenario"); }}
           onSelectScene={openScene}
           onCustom={() => { setSelectedCategory(null); setPhase("custom"); }}
+          mix={mix}
+          onMix={() => setPhase("mix")}
           onSubject={(topic) => { subject.change({ topic }); setSelectedCategory(SUBJECT_ROOM); setPhase("subscenario"); }}
         />
         <PastSessions title="Recent sessions" sessions={saved} onOpen={openSaved} />
