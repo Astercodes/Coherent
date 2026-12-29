@@ -1,6 +1,6 @@
 import {
   BookOpen, Compass, Flame, FolderKanban, LayoutDashboard, Library,
-  MessageSquare, Microscope, Swords, Target, Telescope, Users, type LucideIcon,
+  MessageSquare, Microscope, Swords, Target, Telescope, Triangle, Users, type LucideIcon,
 } from "lucide-react";
 
 export type NavItem = { href: string; icon: LucideIcon; label: string };
@@ -28,6 +28,7 @@ export const NAV_GROUPS: { label?: string; items: NavItem[] }[] = [
   {
     label: "Grow",
     items: [
+      { href: "/prism", icon: Triangle, label: "Prism" },
       { href: "/vault", icon: Library, label: "Vault" },
       { href: "/goals", icon: Flame, label: "Goal Engine" },
       { href: "/portfolio", icon: FolderKanban, label: "Portfolio" },

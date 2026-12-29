@@ -35,6 +35,9 @@
       "path": "../../lib/api-client-react"
     },
     {
+      "path": "../../lib/lenses"
+    },
+    {
       "path": "../../lib/world-desks"
     },
     {
