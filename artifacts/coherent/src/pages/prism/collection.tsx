@@ -9,7 +9,7 @@ import { Panel } from "./parts";
 import type { Thought } from "./saved";
 
 /** How many cards a column shows until you open it. */
-const FIRST = 8;
+const FIRST = 5;
 
 function Card({ lens, used, picked, onOpen }: { lens: Lens; used: boolean; picked: boolean; onOpen: () => void }) {
   const Icon = iconOf(lens.id);

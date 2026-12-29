@@ -63,7 +63,12 @@ router.post("/open", async (req, res): Promise<void> => {
   const depth = (DEPTHS as readonly number[]).includes(body.depth as number) ? body.depth as number : 5;
   const chosen = [...new Set(Array.isArray(body.lensIds) ? body.lensIds : [])].flatMap((id) => findLens(id) ?? []).slice(0, depth);
 
-  const catalogue = FAMILIES.map((f) => `${f.name}\n${LENSES.filter((l) => l.family === f.id).map((l) => `- ${l.id}: ${l.idea}`).join("\n")}`).join("\n\n");
+  // A different half each time. It keeps the list short, and the same question meets new models.
+  const some = (family: string) => {
+    const all = LENSES.filter((l) => l.family === family).map((l) => ({ l, by: chosen.includes(l) ? -1 : Math.random() })).sort((a, b) => a.by - b.by);
+    return all.slice(0, Math.max(all.length / 2, all.filter((x) => x.by < 0).length)).map((x) => x.l);
+  };
+  const catalogue = FAMILIES.map((f) => `${f.name}\n${some(f.id).map((l) => `- ${l.id}: ${l.idea}`).join("\n")}`).join("\n\n");
   const result = await ask(`${describe({ ...given, looks: [] })}
 
 The mental models you have, by id:
