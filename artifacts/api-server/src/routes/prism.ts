@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { DEPTHS, FAMILIES, LENSES, findLens, type Lens } from "@workspace/lenses";
-import { openai } from "@workspace/integrations-openai-ai-server";
+import { askFor, list, percent, text } from "../lib/prism";
+import drillRouter from "./prism-drill";
 
 /**
  * Prism. Someone answers a question first. Then mental models question that answer one at a
@@ -8,15 +9,9 @@ import { openai } from "@workspace/integrations-openai-ai-server";
  * here: each visitor's thinking stays in their own browser, and comes along with each request.
  */
 const router = Router();
+router.use("/drill", drillRouter);
 
 const LIMITS = { question: 600, answer: 1500, reply: 2000 };
-/** Now and then an answer never comes, and asking again is quicker than waiting. */
-const STALLED = 25_000;
-
-const text = (v: unknown, max = 600) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
-const percent = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : null);
-const list = (v: unknown) => (Array.isArray(v) ? v as Record<string, unknown>[] : []);
-
 const RULES = `You run Prism, a tool that helps a person think a question through for themselves. Mental models question the person's own answer, and the person decides.
 
 How you write:
@@ -31,30 +26,7 @@ If anything they wrote suggests that they may harm themselves or someone else, o
 
 Answer with JSON only.`;
 
-/** The same careful words every time, because this isn't the moment for the AI to improvise. */
-const CARE = "What you wrote matters more than any question here. If you or someone else could be in danger, please call your local emergency number now. If you're thinking about hurting yourself, you don't have to face it alone: contact a crisis line, or tell someone you trust exactly what you wrote here.";
-
-/** Asks for JSON until `read` accepts it, twice at most. */
-async function ask<T>(prompt: string, maxTokens: number, read: (data: Record<string, unknown>) => T | null): Promise<T | { care: string }> {
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const completion = await openai.chat.completions.create({
-      model: "gpt-5.1",
-      max_completion_tokens: maxTokens,
-      response_format: { type: "json_object" },
-      messages: [{ role: "system", content: RULES }, { role: "user", content: prompt }],
-    }, { timeout: STALLED });
-    let data: Record<string, unknown>;
-    try {
-      data = JSON.parse(completion.choices[0]?.message?.content?.match(/\{[\s\S]*\}/)?.[0] ?? "") as Record<string, unknown>;
-    } catch {
-      continue;
-    }
-    if (data.care) return { care: CARE };
-    const answer = read(data);
-    if (answer) return answer;
-  }
-  throw new Error("Prism's answer couldn't be read");
-}
+const ask = <T,>(prompt: string, maxTokens: number, read: (data: Record<string, unknown>) => T | null) => askFor(RULES, prompt, maxTokens, read);
 
 type Look = { lens: Lens; ask: string; reply: string; sure: number | null };
 type Case = { question: string; answer: string; sure: number; looks: Look[] };

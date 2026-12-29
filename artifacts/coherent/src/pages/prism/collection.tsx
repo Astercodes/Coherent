@@ -1,6 +1,8 @@
 import { useDeferredValue, useState, type CSSProperties } from "react";
 import { FAMILIES, LENSES, type FamilyId, type Lens } from "@workspace/lenses";
-import { Check, Search } from "lucide-react";
+import { Check, Mic, Search } from "lucide-react";
+import { Link } from "wouter";
+import { useKnown } from "./drill/data";
 import { iconOf } from "./icons";
 import { FAMILY_HUES } from "./look";
 import { Panel } from "./parts";
@@ -28,7 +30,8 @@ export function Collection({ thoughts, picked, onToggle, onChosen }: { thoughts:
   const [open, setOpen] = useState<Lens | null>(null);
   const [whole, setWhole] = useState<FamilyId[]>([]);
   const wanted = useDeferredValue(search).trim().toLowerCase();
-  const used = new Set(thoughts.flatMap((t) => t.looks.filter((l) => l.reply).map((l) => l.id)));
+  const known = useKnown();
+  const used = new Set([...thoughts.flatMap((t) => t.looks.filter((l) => l.reply).map((l) => l.id)), ...Object.keys(known).filter((id) => known[id].got)]);
   const groups = FAMILIES.map((f) => ({ ...f, lenses: LENSES.filter((l) => l.family === f.id && (!wanted || `${l.name} ${l.idea} ${l.ask}`.toLowerCase().includes(wanted))) })).filter((f) => f.lenses.length);
   const choose = (lens: Lens) => {
     const adding = !picked.includes(lens.id);
@@ -42,7 +45,7 @@ export function Collection({ thoughts, picked, onToggle, onChosen }: { thoughts:
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div>
           <h2 className="pr-head">{LENSES.length} models and frameworks</h2>
-          <p className="pr-body mt-3">{used.size ? `You've used ${used.size}. They stay lit.` : "Open one to see what it asks. The ones you use stay lit."}</p>
+          <p className="pr-body mt-3">{used.size ? `${used.size} lit. You've used them, or got them right in a drill.` : "They light up as you use them, or get them right in a drill."}</p>
         </div>
         <label className="pr-search"><Search className="h-[18px] w-[18px] shrink-0 opacity-60" aria-hidden="true" /><input type="search" aria-label="Search the models" placeholder="Search" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
       </div>
@@ -71,6 +74,7 @@ export function Collection({ thoughts, picked, onToggle, onChosen }: { thoughts:
             <div><dt className="font-semibold">Where it misleads</dt><dd className="text-white/75">{open.trap}</dd></div>
           </dl>
           <button type="button" className="pr-go mt-9 w-full" onClick={() => choose(open)}>{picked.includes(open.id) ? "Don't use it" : "Use it on my question"}</button>
+          <Link href={`/prism/drill?model=${open.id}`} className="pr-quiet mt-2 flex w-full items-center justify-center gap-2"><Mic className="h-[18px] w-[18px]" aria-hidden="true" />Drill me on it</Link>
         </Panel>
       )}
     </section>

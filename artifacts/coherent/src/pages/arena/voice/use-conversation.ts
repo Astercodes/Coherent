@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@/hooks/use-toast";
-import { blobToBase64, postJson } from "@/lib/api";
 import type { EmotionState } from "../data";
 import type { Board } from "../meeting/types";
 import { lookUp } from "../news/use-news";
@@ -8,9 +7,10 @@ import type { ServerSession } from "../server-session";
 import type { FloatingReaction, Line, Opening, ParticipantEmotion, SessionConfig, SessionMessage, UserMessage } from "../types";
 import { castVoices } from "./cast";
 import { Listener, SHORTEST, type Recording } from "./listener";
-import { closeMic, openMic, toWav } from "./mic";
+import { closeMic, openMic } from "./mic";
 import type { Ending, TalkMode } from "./modes";
 import { Performer } from "./performer";
+import { readAll, writeDown, type Part } from "./write-down";
 
 /**
  * waiting: your turn. hearing: you're talking. transcribing, thinking: the app is on it.
@@ -33,36 +33,10 @@ const FINISHED = "That's my pitch. I'm happy to take your questions.";
 /** People go on talking for a moment after someone cuts in. */
 const TALKED_OVER = 1800;
 
-/** Some of what you're saying, being written down while you go on. The text is null when that failed. */
-type Part = { recording: Recording; text: Promise<string | null> };
 /** What someone wants to say to you as you present, and whether it ends the presentation. */
 type Question = { lines: Line[]; opensFloor: boolean };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function writeDown({ chunks, rate }: Recording): Promise<string | null> {
-  try {
-    const audio = await blobToBase64(toWav(chunks, rate));
-    const response = await postJson("/api/arena/transcribe", { audio }, { quiet: true });
-    return ((await response.json()) as { text: string }).text.trim();
-  } catch { return null; }
-}
-
-/** Everything in these parts as one text. What couldn't be written down is tried once more. */
-async function readAll(parts: Part[]) {
-  const texts: string[] = [];
-  for (const part of parts) {
-    let text = await part.text;
-    if (text === null) {
-      await sleep(3000);
-      part.text = writeDown(part.recording);
-      text = await part.text;
-    }
-    if (text === null) throw new Error("Speech couldn't be written down.");
-    texts.push(text);
-  }
-  return { text: texts.filter(Boolean).join(" "), seconds: parts.reduce((sum, p) => sum + p.recording.seconds, 0) };
-}
 
 const words = (text: string) => text.toLowerCase().match(/[a-z0-9']+/g) ?? [];
 
