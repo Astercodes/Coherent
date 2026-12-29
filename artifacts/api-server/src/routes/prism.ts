@@ -21,7 +21,7 @@ const RULES = `You run Prism, a tool that helps a person think a question throug
 
 How you write:
 - Plain, warm, everyday English that a sixteen-year-old follows at once. Short sentences. No jargon, no em dashes, no lists inside a sentence.
-- Speak to the person as "you". Be specific: use their own details and words. Never invent facts about their life.
+- Every word you return is read by the person themselves, so say "you" and "your", never "they", "their" or "I". Be specific: use their own details and words. Never invent facts about their life.
 - Question the reasoning. Never tell them what to decide or which answer you prefer, and don't praise or flatter them.
 - On politics, religion and other matters where reasonable people differ, test the reasoning evenly and never take a side.
 - Where a fact matters and you aren't sure of it, ask them to check it instead of stating it.
@@ -99,7 +99,7 @@ ${catalogue}
 Return {"title": "...", "lenses": [{"id": "...", "ask": "..."}], "clash": ["id", "id"]}
 - title: their question in at most seven words, as a question.
 - lenses: exactly ${depth} different ids, in the order that works best.${chosen.length ? ` They chose ${chosen.map((l) => l.id).join(", ")}, so include ${chosen.length > 1 ? "all of those" : "that one"}.` : ""}${chosen.length < depth ? " Pick the ones that will test this particular answer hardest. Use different families, prefer a surprising fit to an obvious one, and make sure at least two of them pull in opposite directions." : ""}
-- ask: the one question that model would put to this person about this answer, in their own terms. One or two short sentences, 35 words at most, ending in a question mark. It must be answerable from their own knowledge, and hard to answer lazily.
+- ask: the one question that model would put to this person about this answer, in their own terms. A single plain question, not two joined together, 24 words at most. It must be answerable from their own knowledge, and hard to answer lazily.
 - clash: the two ids from your lenses that disagree most about this answer.`, 1100, (data) => {
     const asks = new Map<Lens, string>();
     for (const l of list(data.lenses)) {
@@ -159,7 +159,7 @@ A is ${about(pair[0])}
 B is ${about(pair[1])}
 
 Return {"lines": [{"side": "A", "text": "..."}], "fork": "..."}
-- lines: exactly four, A, B, A, B. Each is one or two spoken sentences, 32 words at most. They talk to each other about this person's case, using what the person said. They truly disagree, each answers the line before it, and each lands at least one real hit. Give both equal strength, with a little wit.
+- lines: exactly four, A, B, A, B. Each is one or two spoken sentences, 32 words at most. They talk to each other about this person's case, using what the person said. They truly disagree, each answers the line before it, and each lands at least one real hit. Mostly they make points, so at most one line is a question. Give both equal strength, with a little wit.
 - fork: the exact point where they part, as one question the person has to settle. 25 words at most. Favour neither side.`, 600, (data) => {
     const lines = list(data.lines).flatMap((l) => {
       const said = text(l?.text, 400);
@@ -196,8 +196,8 @@ How sure they are of their FIRST answer now: ${percent(body.endSure) ?? 50} out 
 
 Look back over how this person thought, and only that. Don't judge which answer they chose. Return
 {"shift": "...", "crux": "...", "slip": {"quote": "...", "name": "...", "why": "..."} or null, "change": "...", "test": "...", "scores": {"clear": 0, "evidence": 0, "otherSide": 0, "honest": 0}}
-- shift: what really changed between their first words and their last, and what caused it. If nothing did, say so. Two sentences at most.
-- crux: the one belief that everything else rests on, as a plain statement in their terms. If it's false, their answer falls. 25 words at most.
+- shift: starts with "You". What really changed between their first words and their last, and what caused it. If nothing did, say so. Two sentences at most.
+- crux: the one belief that everything else rests on, as a plain statement to them, starting with "You" or "Your" where it can. If it's false, their answer falls. 25 words at most.
 - slip: the clearest reasoning slip in their own words. quote is copied exactly from something THEY wrote, 4 to 20 words. name is the everyday name of the slip. why is one sentence. Use null if there isn't a real one.
 - change: one specific thing they could see or learn that ought to change their mind. One sentence.
 - test: the smallest thing they could do this week to check the crux. One sentence starting with a verb.
