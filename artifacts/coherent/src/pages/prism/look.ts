@@ -3,8 +3,10 @@ import type { Thought } from "./saved";
 
 /** In the order the light comes apart. */
 export const FAMILY_HUES: Record<FamilyId, string> = {
-  basics: "#FF6A55", ahead: "#FF8A3D", odds: "#FFB52C", evidence: "#F5DC4B", mind: "#A6E84F",
-  tradeoffs: "#4ADE80", systems: "#2DD4BF", people: "#45BFFF", values: "#8C9BFF", invent: "#CB86FF",
+  basics: "#FF5A5F", logic: "#FF6F4E", evidence: "#FF8A3D", odds: "#FFA234", numbers: "#FFB92E",
+  mind: "#FAD03F", feel: "#E6E04A", ahead: "#C4E64C", tradeoffs: "#98E557", doing: "#66E07A",
+  learning: "#3FDB9C", systems: "#2DD4BF", science: "#36CDE0", money: "#45BFFF", strategy: "#6FACFF",
+  people: "#8C9BFF", persuasion: "#A98EFF", outside: "#CB86FF", values: "#E981EE", invent: "#FF86C3",
 };
 export const hueOf = (lens: Lens | undefined) => (lens ? FAMILY_HUES[lens.family] : "#FFFFFF");
 

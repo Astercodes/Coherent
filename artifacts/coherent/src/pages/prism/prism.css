@@ -199,10 +199,11 @@
 .pr-chip-big[aria-pressed="true"] { border-color: var(--hue); background: var(--hue); }
 .pr-choose { width: 100%; max-width: 68rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; animation: pr-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
 @media (min-width: 48rem) { .pr-choose { padding: 4rem 2.5rem 2.5rem; } }
-.pr-areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; margin-top: 2.5rem; }
-.pr-areas button:first-child { grid-column: span 2; }
+.pr-areas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.625rem; margin-top: 2.5rem; }
+@media (max-width: 64rem) { .pr-areas { grid-template-columns: repeat(4, 1fr); } }
+.pr-areas button:first-child { grid-column: 1 / -1; min-height: 4.25rem; }
 @media (max-width: 40rem) { .pr-areas { grid-template-columns: 1fr 1fr; } }
-.pr-areas button { --hue: #fff; display: flex; min-height: 6.5rem; flex-direction: column; justify-content: space-between; gap: 0.75rem; border-radius: 1.125rem; padding: 0.875rem 1rem; background: radial-gradient(130% 110% at 100% 0, color-mix(in srgb, var(--hue) 20%, transparent), transparent), #111114; text-align: left; transition: background-color 0.25s, color 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.pr-areas button { --hue: #fff; display: flex; min-height: 6rem; flex-direction: column; justify-content: space-between; gap: 0.75rem; border-radius: 1.125rem; padding: 0.875rem 1rem; background: radial-gradient(130% 110% at 100% 0, color-mix(in srgb, var(--hue) 20%, transparent), transparent), #111114; text-align: left; transition: background-color 0.25s, color 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 .pr-areas button:hover { transform: translateY(-3px); }
 .pr-areas b { color: var(--hue); font-size: 1.125rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .pr-areas small { color: rgb(255 255 255 / 0.7); font-size: 0.875rem; font-weight: 500; line-height: 1.25; }

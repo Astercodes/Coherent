@@ -31,10 +31,10 @@ function Choose({ setup, model, change, onStart, onLeave }: { setup: Setup; mode
       </header>
       {!model && (
         <div className="pr-areas" role="group" aria-label="Area">
-          <button type="button" aria-pressed={!areas.length} onClick={() => change({ areas: [] })}><b>Everything</b><small>All ten areas, mixed</small></button>
+          <button type="button" aria-pressed={!areas.length} onClick={() => change({ areas: [] })}><b>Everything</b><small>All {FAMILIES.length} areas, mixed</small></button>
           {FAMILIES.map((f) => {
             const ids = Object.keys(known).filter((id) => known[id].got && findLens(id)?.family === f.id).length;
-            return <button key={f.id} type="button" aria-pressed={areas.includes(f.id)} style={{ "--hue": FAMILY_HUES[f.id] } as CSSProperties} onClick={() => toggle(f.id)}><b>{f.name}</b><small>{ids ? `${ids} of 20 known` : f.about}</small></button>;
+            return <button key={f.id} type="button" aria-pressed={areas.includes(f.id)} style={{ "--hue": FAMILY_HUES[f.id] } as CSSProperties} onClick={() => toggle(f.id)}><b>{f.name}</b><small>{ids ? `${ids} known` : f.about}</small></button>;
           })}
         </div>
       )}
