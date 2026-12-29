@@ -1,0 +1,42 @@
+import {
+  Accessibility, Activity, AlarmClock, Anchor, AppWindow, ArrowLeftRight, Atom, BadgeCheck, Ban, Bath, BatteryLow, BellRing, Bike, Bird,
+  Blocks, Bone, BookOpen, BookText, Brain, BrickWall, Briefcase, Brush, Bug, Calculator, CalendarClock, CalendarSync, Car, ChartColumnStacked,
+  ChartNoAxesCombined, ChartPie, ChartScatter, ChartSpline, ChevronsUpDown, Church, CircleDot, CircleHelp, CircleUser, ClipboardList, Clock, CloudFog, CloudLightning, CloudRain,
+  Clover, Coins, Combine, Compass, Cookie, Copy, Crosshair, Crown, Dices, Diff, DoorOpen, Drama, Drill, Dumbbell,
+  Egg, Equal, Eye, EyeOff, Factory, Feather, Fence, FileSignature, Filter, Flame, FlaskConical, Footprints, Frame, Fuel,
+  Gavel, Gem, Gift, GitBranch, GitFork, Glasses, Globe, Goal, Grid2x2, Hammer, Hand, HandCoins, HandHeart, Handshake,
+  HardHat, HatGlasses, Heart, HeartHandshake, HeartPulse, History, Hourglass, ImageOff, Infinity as Forever, Key, KeyRound, Landmark, Layers, LayoutGrid,
+  Leaf, LifeBuoy, Lightbulb, Link, ListChecks, ListOrdered, ListPlus, ListTodo, LoaderPinwheel, Locate, Lock, Magnet, Map as MapIcon, MapPin,
+  MapPinned, Megaphone, Menu, Merge, MessageCircleQuestion, MessageSquareText, MessagesSquare, Mountain, MountainSnow, Network, Newspaper, Orbit, PackageMinus, PanelRightOpen,
+  PartyPopper, PencilRuler, Percent, PhoneOff, Pill, Pizza, Plug, Puzzle, Pyramid, Quote, Radio, Receipt, RefreshCw, Repeat,
+  Rewind, Rocket, RotateCcw, Route, Ruler, RulerDimensionLine, Scale, ScanEye, ScanSearch, School, Scissors, Search, Shield, ShieldAlert,
+  Shuffle, Sigma, Signpost, Siren, Skull, Slice, Smile, Snowflake, Spade, Sparkles, Spline, Split, Spotlight, Sprout,
+  Stamp, Star, Store, Sun, Sunrise, Swords, Table2, Target, Tent, Thermometer, ThermometerSun, Ticket, Timer, TrafficCone,
+  TreePine, TrendingDown, Triangle, TriangleAlert, Trophy, Umbrella, Undo2, Users, UsersRound, VenetianMask, Vote, Wand, Waves, Weight,
+  Wind, Wine, Workflow, Wrench, Zap, type LucideIcon,
+} from "lucide-react";
+
+const ICONS: Record<string, LucideIcon> = {
+  "first-principles": Blocks, inversion: RotateCcw, "five-whys": CircleHelp, "occams-razor": Scissors, "map-and-territory": MapIcon, steelman: Shield, "issue-tree": GitFork, reframing: ScanSearch, "circle-of-competence": CircleDot, falsification: FlaskConical,
+  "second-order-thinking": Footprints, premortem: Skull, "10-10-10": Clock, "regret-minimisation": Hourglass, "one-way-and-two-way-doors": DoorOpen, "opportunity-cost": Signpost, compounding: ChartNoAxesCombined, backcasting: CalendarClock, "scenario-planning": GitBranch, "chestertons-fence": Fence,
+  "base-rates": Users, "bayesian-updating": RefreshCw, "expected-value": Dices, "margin-of-safety": HardHat, "black-swan": Bird, "regression-to-the-mean": TrendingDown, "asymmetric-bets": Rocket, "kelly-criterion": Coins, "survivorship-bias": EyeOff, "fermi-estimate": Calculator,
+  "humes-razor": Scale, "correlation-and-causation": Link, "control-group": Grid2x2, "source-check": BadgeCheck, triangulation: TriangleAlert, "goodharts-law": Target, "signal-and-noise": Radio, "absence-of-evidence": Search, "thought-experiment": Brain, "socratic-questioning": MessageCircleQuestion,
+  "confirmation-bias": Eye, "sunk-cost": Ticket, "loss-aversion": BatteryLow, availability: CloudLightning, anchoring: Anchor, "dunning-kruger-effect": Mountain, "status-quo-bias": BrickWall, "planning-fallacy": TrafficCone, "fundamental-attribution-error": Drama, "hot-and-cold-states": ThermometerSun,
+  "pareto-principle": ChartScatter, "marginal-thinking": Ruler, "diminishing-returns": Wine, satisficing: Gavel, "eisenhower-matrix": AlarmClock, "comparative-advantage": Hammer, "skin-in-the-game": Flame, "theory-of-constraints": Crosshair, "weighted-decision-matrix": ClipboardList, "hell-yes-or-no": Vote,
+  "feedback-loops": Repeat, "leverage-points": Wrench, bottlenecks: Weight, emergence: Sparkles, "critical-mass": Atom, "unintended-consequences": Shuffle, entropy: Wind, antifragility: Activity, "network-effects": Network, "iceberg-model": MountainSnow,
+  incentives: HandCoins, "prisoners-dilemma": Split, "hanlons-razor": Feather, "win-win-negotiation": Handshake, batna: ShieldAlert, "social-proof": UsersRound, signalling: Megaphone, reciprocity: HeartHandshake, "tragedy-of-the-commons": Globe, "ladder-of-inference": Layers,
+  "veil-of-ignorance": HatGlasses, "golden-mean": Magnet, "categorical-imperative": Landmark, "greatest-good": PartyPopper, "dichotomy-of-control": Accessibility, "front-page-test": Newspaper, ikigai: Orbit, "eulogy-virtues": Quote, "precautionary-principle": Ban, ubuntu: HandHeart,
+  "lateral-thinking": Lightbulb, analogy: Puzzle, "minimum-viable-test": Sprout, "six-thinking-hats": Brush, scamper: Combine, "via-negativa": PackageMinus, "third-option": Star, "ooda-loop": Forever, "constraint-as-fuel": Fuel, "hegelian-dialectic": Merge,
+  "feynman-technique": School, "abstraction-ladder": ChevronsUpDown, "pyramid-principle": Pyramid, "five-ws-and-one-h": ListChecks, "cynefin-framework": LayoutGrid, "is-and-is-not": Equal, "assumption-mapping": MapPinned, "operational-definition": RulerDimensionLine, "necessary-and-sufficient": KeyRound, "toulmin-model": Workflow,
+  "real-options": Key, "lindy-effect": BookOpen, "path-dependence": Route, "s-curve": Spline, "woop": Goal, "tripwire": Siren, "three-horizons": Sunrise, "ulysses-pact": Lock, "futures-wheel": LoaderPinwheel, "cathedral-thinking": Church,
+  "law-of-large-numbers": Sigma, "gamblers-fallacy": Spade, "conjunction-fallacy": ListPlus, "fat-tails": ChartSpline, "risk-and-uncertainty": CloudFog, "explore-and-exploit": Compass, "37-rule": Percent, "resulting": Clover, "diversification": ChartPie, "barbell-strategy": Dumbbell,
+  "simpsons-paradox": ChartColumnStacked, "reverse-causality": ArrowLeftRight, "selection-bias": Filter, "texas-sharpshooter": Locate, "replication": Copy, "false-positives": BellRing, "burden-of-proof": Stamp, "hierarchy-of-evidence": ListOrdered, "blind-test": Glasses, "natural-experiment": Leaf,
+  "hindsight-bias": Rewind, "halo-effect": Sun, "framing-effect": Frame, "negativity-bias": CloudRain, "recency-bias": History, "system-1-and-system-2": Zap, "bias-blind-spot": ScanEye, "narrative-fallacy": BookText, "present-bias": Cookie, "spotlight-effect": Spotlight,
+  "cost-benefit-analysis": Receipt, "rice-scoring": Trophy, "franklins-moral-algebra": Diff, "moscow-method": ListTodo, "paradox-of-choice": Menu, "parkinsons-law": Timer, "law-of-triviality": Bike, "iron-triangle": Triangle, "wrap-framework": Gift, "kano-model": Smile,
+  "stocks-and-flows": Bath, "homeostasis": Thermometer, "redundancy": LifeBuoy, "swiss-cheese-model": Pizza, "red-queen-effect": Crown, "jevons-paradox": Car, "galls-law": Store, "butterfly-effect": Snowflake, "economies-of-scale": Factory, "five-forces": Hand,
+  "principal-agent-problem": Briefcase, "schelling-point": MapPin, "information-asymmetry": VenetianMask, "groupthink": MessagesSquare, "bystander-effect": PhoneOff, "maslows-hierarchy": Tent, "tit-for-tat": Swords, "zero-sum-thinking": Slice, "johari-window": AppWindow, "jobs-to-be-done": Drill,
+  "golden-rule": Heart, "social-contract": FileSignature, "double-effect": Pill, "ethics-of-care": HeartPulse, "memento-mori": Bone, "negative-visualisation": ImageOff, "eternal-return": CalendarSync, "experience-machine": Plug, "seventh-generation": TreePine, "moral-circle": CircleUser,
+  "design-thinking": PencilRuler, "working-backwards": Undo2, "blue-ocean-strategy": Waves, "how-might-we": MessageSquareText, "morphological-box": Table2, "triz": Umbrella, "adjacent-possible": PanelRightOpen, "biomimicry": Bug, "incubation": Egg, "disney-method": Wand,
+};
+
+export const iconOf = (id: string): LucideIcon => ICONS[id] ?? Gem;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Choices, FeatureLink, SectionTitle } from "./ui";
 
-/** One question on its way through three of the hundred models. */
+/** One question on its way through three of the models. */
 const LENSES = [
   { name: "Inversion", hue: "#5AA2FF", asks: "If you wanted to hate that new job within a year, what would you do?", moved: 64 },
   { name: "Base Rates", hue: "#FFC72C", asks: "Of the people you know who made this move, how many would do it again?", moved: 41 },
