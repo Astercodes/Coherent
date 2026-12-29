@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Person, type Expression } from "@/components/practice/person";
 import { cog } from "@/pages/goals/gears";
 
-export type SceneId = "simulations" | "arena" | "missions" | "scenario" | "dissector" | "observatory" | "library" | "models" | "vault" | "goals" | "portfolio";
+export type SceneId = "simulations" | "arena" | "missions" | "scenario" | "dissector" | "observatory" | "library" | "models" | "prism" | "vault" | "goals" | "portfolio";
 
 /** Someone in a room. `size` is their width, and `x` and `y` are where their shoulders meet the floor. */
 function Someone({ x, y = 120, size, color, index, emotion, talking }: { x: number; y?: number; size: number; color: string; index: number; emotion?: Expression; talking?: boolean }) {
@@ -103,6 +103,14 @@ export const SCENES: Record<SceneId, (lit: boolean) => ReactNode> = {
           <Someone x={x} y={98} size={38} color={color} index={index} emotion={lit ? face : "bored"} />
         </g>
       ))}
+    </>
+  ),
+  prism: (lit) => (
+    <>
+      <path d="M58 82 114 66" stroke="var(--pale)" strokeWidth="7" strokeLinecap="round" />
+      {["#FF5C3D", "#FFC72C", "#5AA2FF", "#FF7AB8", "#B98CFF"].map((hue, i) => <path key={hue} d={`M132 ${58 + i * 5}L250 ${4 + i * 23}V${27 + i * 23}L132 ${63 + i * 5}Z`} fill={hue} className="db-ray" style={at(i)} />)}
+      <path d="M126 30 158 100H94Z" fill="var(--ink)" stroke="var(--ink)" strokeWidth="10" strokeLinejoin="round" />
+      <Someone x={36} size={56} color="#FFC72C" index={1} emotion={lit ? "impressed" : "bored"} />
     </>
   ),
   vault: () => (

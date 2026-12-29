@@ -7,9 +7,10 @@ import { Person } from "@/components/practice/person";
 import { useCountUp, useWatchPointer } from "@/components/practice/ui";
 import { readStored } from "@/lib/stored";
 import { ownFace } from "@/pages/portfolio/pass";
+import { finishedThoughts } from "@/pages/prism/saved";
 import { PLANS_KEY } from "@/pages/scenario/plans";
-import { FLOORS, ROOMS, floorOf, isNew, signFor, type Room } from "./look";
-import { SCENES } from "./scenes";
+import { FLOORS, ROOMS, floorOf, isNew, signFor, type Kept, type Room } from "./look";
+import { SCENES, type SceneId } from "./scenes";
 
 /** Takes you to a section further down the page. */
 const jumpTo = (id: string) => ({
@@ -42,9 +43,9 @@ function Window({ room, index, sign, lit, onEnter }: { room: Room; index: number
 export function Building({ summary }: { summary: DashboardSummary }) {
   const ref = useRef<HTMLElement>(null);
   useWatchPointer(ref);
-  const [plans] = useState(() => readStored(PLANS_KEY, 0));
+  const [kept] = useState<Kept>(() => ({ scenario: readStored(PLANS_KEY, 0), prism: finishedThoughts() }));
   const areas = new Map(summary.areas.map((a) => [a.area as string, a]));
-  const isLit = (id: string) => (id === "scenario" ? plans > 0 : !!areas.get(id)?.used);
+  const isLit = (id: string) => (id in kept ? !!kept[id as SceneId] : !!areas.get(id)?.used);
   const lights = ROOMS.filter((r) => isLit(r.id)).length;
 
   // You wait on the floor you used last.
@@ -88,7 +89,7 @@ export function Building({ summary }: { summary: DashboardSummary }) {
           <section key={label} className="db-floor" aria-label={label}>
             <h2 className="db-slab">{label}</h2>
             <div className="db-rooms" style={{ "--rooms": rooms.length } as CSSProperties}>
-              {rooms.map((room) => <Window key={room.id} room={room} index={ROOMS.indexOf(room)} lit={isLit(room.id)} sign={signFor(room.id, areas.get(room.id), plans)} onEnter={() => setFloor(i)} />)}
+              {rooms.map((room) => <Window key={room.id} room={room} index={ROOMS.indexOf(room)} lit={isLit(room.id)} sign={signFor(room.id, areas.get(room.id), kept)} onEnter={() => setFloor(i)} />)}
             </div>
           </section>
         ))}

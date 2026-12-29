@@ -11,6 +11,7 @@ Practice the conversation before it counts. Coherent plays the other person in a
 | `lib/db` | Database tables and migrations (Postgres, Drizzle) |
 | `lib/api-spec` | The API description. `pnpm --filter @workspace/api-spec codegen` regenerates `lib/api-zod` and `lib/api-client-react` |
 | `lib/integrations-openai-ai-*` | AI text and voice |
+| `lib/lenses` | The 100 mental models and frameworks Prism uses |
 | `lib/world-desks` | Every place and topic World News covers |
 | `scripts` | Database setup, starter content, and the Vercel build |
 
@@ -40,5 +41,6 @@ pnpm dev               # http://localhost:5173
 
 - One deployment is one workspace. Everyone who can open it shares the same Vault, goals and scores.
 - Arena sessions are the exception. Each visitor's are kept in their own browser, so they are private and outlast the server, but don't follow anyone to another device.
+- So is Prism. What people think through is kept only in their own browser. The server gets it with each request, for the AI, and stores none of it.
 - World News (in the Arena) opens on the day's news for any place or sector, found on the live web through the AI Gateway. Vercel keeps each search for three hours, so everyone who asks for the same news shares it. When you ask the people in the room something they weren't briefed on, they look it up while you talk.
 - Uploads are kept in the database, up to 25 MB each.

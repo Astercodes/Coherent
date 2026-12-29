@@ -6,6 +6,7 @@ import { FEATURES } from "./content";
 import { Hero } from "./hero";
 import { Loop } from "./loop";
 import { Practice } from "./practice";
+import { PrismSection } from "./prism";
 import { Progress } from "./progress";
 import { Study } from "./study";
 import { OpenApp, SectionTitle } from "./ui";
@@ -15,6 +16,7 @@ const SECTIONS = [
   { href: "#how", label: "How it works" },
   { href: "#practice", label: "Practice" },
   { href: "#study", label: "Study" },
+  { href: "#prism", label: "Prism" },
   { href: "#vault", label: "Vault" },
   { href: "#progress", label: "Progress" },
 ];
@@ -103,6 +105,7 @@ export default function Landing() {
         <Loop />
         <Practice />
         <Study />
+        <PrismSection />
         <Vault />
         <Progress />
         <AiJobs />

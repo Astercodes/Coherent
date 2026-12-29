@@ -8,7 +8,7 @@ export type Room = NavItem & { id: SceneId; hue: string };
 const HUES: Record<SceneId, string> = {
   simulations: "#5AA2FF", arena: "#FF4D2E", missions: "#FFC72C", scenario: "#35D4EE",
   dissector: "#FFFFFF", observatory: "#B98CFF", library: "#2DD4BF", models: "#FF7AB8",
-  vault: "#FFC72C", goals: "#FF8A3D", portfolio: "#FF4D2E",
+  prism: "#4ADE80", vault: "#FFC72C", goals: "#FF8A3D", portfolio: "#FF4D2E",
 };
 
 /** The menu, as a building: every group is a floor, and every screen is a room on it. */
@@ -24,9 +24,13 @@ export const floorOf = (id: string) => Math.max(0, FLOORS.findIndex((f) => f.roo
 
 const some = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
+/** What only this browser keeps count of: plans made, and questions thought through. */
+export type Kept = Partial<Record<SceneId, number>>;
+
 /** What the sign on each room says. Before you've done anything there, most of them invite you in. */
-export function signFor(id: SceneId, area: AreaSummary | undefined, plans: number): string {
-  if (id === "scenario") return plans ? some(plans, "plan") : "Plan one";
+export function signFor(id: SceneId, area: AreaSummary | undefined, kept: Kept): string {
+  if (id === "scenario") return kept.scenario ? some(kept.scenario, "plan") : "Plan one";
+  if (id === "prism") return kept.prism ? some(kept.prism, "question") : "Think one through";
   const n = area?.count ?? 0;
   const of = area?.total ?? 0;
   switch (id) {

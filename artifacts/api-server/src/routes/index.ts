@@ -12,6 +12,7 @@ import newsRouter from "./news";
 import observatoryRouter from "./observatory";
 import profilesRouter from "./profiles";
 import libraryRouter from "./library";
+import prismRouter from "./prism";
 import filesRouter from "./files";
 
 const router: IRouter = Router();
@@ -29,6 +30,7 @@ router.use("/news", newsRouter);
 router.use("/observatory", observatoryRouter);
 router.use("/models", profilesRouter);
 router.use("/library", libraryRouter);
+router.use("/prism", prismRouter);
 router.use("/files", filesRouter);
 
 export default router;

@@ -13,6 +13,7 @@
     "@workspace/api-zod": "workspace:*",
     "@workspace/db": "workspace:*",
     "@workspace/integrations-openai-ai-server": "workspace:*",
+    "@workspace/lenses": "workspace:*",
     "@workspace/world-desks": "workspace:*",
     "cheerio": "^1.2.0",
     "drizzle-orm": "catalog:",
