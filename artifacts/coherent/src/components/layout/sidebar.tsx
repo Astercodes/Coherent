@@ -13,7 +13,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="px-6 pb-4 pt-6">
-        <Link href="/dashboard" onClick={onNavigate} className="inline-block rounded-lg">
+        <Link href="/" onClick={onNavigate} className="inline-block rounded-lg">
           <Logo />
         </Link>
       </div>

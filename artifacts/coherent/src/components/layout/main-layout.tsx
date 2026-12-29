@@ -24,7 +24,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       </aside>
 
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-4 lg:hidden print:hidden">
-        <Link href="/dashboard" className="rounded-lg">
+        <Link href="/" className="rounded-lg">
           <Logo className="text-lg" />
         </Link>
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
