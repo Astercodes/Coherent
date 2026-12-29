@@ -6,8 +6,8 @@ import { useBusy } from "@/components/practice/workbench";
 import { postJson } from "@/lib/api";
 import { Care } from "./care";
 import { Collection } from "./collection";
-import { hueOf, movesOf, stopsOf } from "./look";
-import { Certainty, Curve, Go, Moment, Panel, Write } from "./parts";
+import { hueOf, movesOf } from "./look";
+import { Certainty, Go, Moment, Panel, Write } from "./parts";
 import { deleteThought, isDue, niceDay, saveThought, useThoughts, type Outcome, type Thought } from "./saved";
 import { Stage } from "./stage";
 import { STARTERS } from "./starters";
@@ -16,52 +16,49 @@ const OUTCOMES: { id: Outcome; label: string }[] = [{ id: "right", label: "I was
 const QUESTIONS = STARTERS.flatMap((s) => s.questions);
 const draw = (n: number) => { const from = [...QUESTIONS]; return Array.from({ length: n }, () => from.splice(Math.floor(Math.random() * from.length), 1)[0]); };
 
-/** A decision whose day has come. */
-function Due({ thought }: { thought: Thought }) {
-  return (
-    <section className="pr-section" aria-label="Time to look back">
-      <p className="pr-kicker">Time to look back</p>
-      <h2 className="pr-head mt-3">{thought.title}</h2>
-      <p className="pr-body mt-4 max-w-2xl">You landed on “{thought.ending}” How did it turn out?</p>
-      <div className="mt-7 flex flex-wrap gap-2.5">{OUTCOMES.map(({ id, label }) => <button key={id} type="button" className="pr-chip" onClick={() => saveThought({ ...thought, outcome: id })}>{label}</button>)}</div>
-    </section>
-  );
-}
+const noteOf = (t: Thought) => {
+  const [biggest] = movesOf(t);
+  if (t.outcome) return OUTCOMES.find((o) => o.id === t.outcome)!.label;
+  if (!t.verdict) return "Not finished";
+  return t.checkOn ? `Look back on ${niceDay(t.checkOn)}` : biggest ? `${biggest.stop.name} moved you most` : "Nothing moved you";
+};
 
-function Past({ thoughts }: { thoughts: Thought[] }) {
-  const [all, setAll] = useState(false);
-  const [removing, setRemoving] = useState<Thought | null>(null);
+/** What you've thought through before. It stays shut until you ask for it. */
+function Past({ thoughts, onClose }: { thoughts: Thought[]; onClose: () => void }) {
+  const [removing, setRemoving] = useState<string | null>(null);
   const checked = thoughts.filter((t) => t.outcome);
-  const shown = all ? thoughts : thoughts.slice(0, 5);
   return (
-    <section className="pr-section">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-        <h2 className="pr-head">Your thinking</h2>
-        {checked.length > 0 && <p className="pr-body">Right {checked.filter((t) => t.outcome === "right").length} of {checked.length} so far</p>}
-      </div>
-      <ul className="mt-8">
-        {shown.map((t) => {
-          const [biggest] = movesOf(t);
-          const note = t.outcome ? OUTCOMES.find((o) => o.id === t.outcome)!.label : !t.verdict ? "Not finished" : t.checkOn ? `Look back on ${niceDay(t.checkOn)}` : biggest ? `${biggest.stop.name} moved you most` : "Nothing moved you";
-          return (
-            <li key={t.id} className="pr-row">
-              <Link href={`/prism/${t.id}`}>
-                <span className="min-w-0 flex-1"><span className="pr-row-title">{t.title}</span><span className="pr-row-note">{note}</span></span>
-                <Curve small stops={stopsOf(t)} className="hidden sm:block" />
-              </Link>
-              <button type="button" className="pr-x" aria-label={`Delete ${t.title}`} onClick={() => setRemoving(t)}><Trash2 className="h-[18px] w-[18px]" /></button>
-            </li>
-          );
-        })}
+    <Panel title="Your thinking" onClose={onClose}>
+      {checked.length > 0 && <p className="pr-body mt-2">Right {checked.filter((t) => t.outcome === "right").length} of {checked.length} so far</p>}
+      {thoughts.filter(isDue).map((t) => (
+        <div key={t.id} className="mt-6 rounded-2xl bg-white/[0.07] p-5">
+          <p className="pr-kicker">Time to look back</p>
+          <p className="mt-1 text-xl font-semibold leading-tight">{t.title}</p>
+          <p className="pr-body mt-2 text-base!">You landed on “{t.ending}” How did it turn out?</p>
+          <div className="mt-4 flex flex-wrap gap-2">{OUTCOMES.map(({ id, label }) => <button key={id} type="button" className="pr-chip" onClick={() => saveThought({ ...t, outcome: id })}>{label}</button>)}</div>
+        </div>
+      ))}
+      <ul className="mt-4">
+        {thoughts.map((t) => (
+          <li key={t.id} className="pr-row">
+            {removing === t.id ? (
+              <div className="flex min-h-[4.5rem] flex-1 flex-wrap items-center justify-between gap-2 py-2">
+                <p className="font-semibold">Delete this for good?</p>
+                <div className="flex gap-2"><button type="button" autoFocus className="pr-chip" onClick={() => { deleteThought(t.id); setRemoving(null); }}>Delete</button><button type="button" className="pr-chip" onClick={() => setRemoving(null)}>Keep</button></div>
+              </div>
+            ) : (
+              <>
+                <Link href={`/prism/${t.id}`}>
+                  <span className="min-w-0 flex-1"><span className="pr-row-title">{t.title}</span><span className="pr-row-note">{noteOf(t)}</span></span>
+                </Link>
+                <button type="button" className="pr-x" aria-label={`Delete ${t.title}`} onClick={() => setRemoving(t.id)}><Trash2 className="h-[18px] w-[18px]" /></button>
+              </>
+            )}
+          </li>
+        ))}
       </ul>
-      {thoughts.length > shown.length && <button type="button" className="pr-quiet mt-4" onClick={() => setAll(true)}>Show all {thoughts.length}</button>}
-      {removing && (
-        <Panel title="Delete this one?" onClose={() => setRemoving(null)}>
-          <p className="pr-body mt-5">“{removing.title}” and everything you wrote about it will be gone from this browser.</p>
-          <div className="mt-8 flex flex-wrap gap-3"><button type="button" className="pr-go" onClick={() => { deleteThought(removing.id); setRemoving(null); }}>Delete it</button><button type="button" className="pr-quiet" onClick={() => setRemoving(null)}>Keep it</button></div>
-        </Panel>
-      )}
-    </section>
+      {thoughts.length === 0 && <p className="pr-body mt-4">Nothing here now.</p>}
+    </Panel>
   );
 }
 
@@ -78,6 +75,7 @@ export function Home() {
   const [depth, setDepth] = useState<number>(5);
   const [picked, setPicked] = useState<string[]>([]);
   const [ideas, setIdeas] = useState(() => draw(3));
+  const [looking, setLooking] = useState(false);
   const [care, setCare] = useState("");
   const [busy, run] = useBusy();
 
@@ -112,6 +110,11 @@ export function Home() {
       <section className="pr-stage">
         <Stage light={light} />
         <div className="pr-floor" aria-hidden="true" />
+        {thoughts.length > 0 && (
+          <div className="pr-corner">
+            <button type="button" className="pr-chip" data-due={thoughts.some(isDue) || undefined} onClick={() => setLooking(true)}>Your thinking<span>{thoughts.length}</span>{thoughts.some(isDue) && <span className="sr-only">, time to look back</span>}</button>
+          </div>
+        )}
         <Moment key={part} focus={moved} className={part === "sure" ? "pr-front pr-front-sure" : "pr-front"}>
           {part === "question" && (
             <form className="contents" onSubmit={(e) => { e.preventDefault(); if (typed) go("answer"); }}>
@@ -158,10 +161,9 @@ export function Home() {
         </Moment>
       </section>
       <div className="pr-below">
-        {thoughts.filter(isDue).map((t) => <Due key={t.id} thought={t} />)}
-        {thoughts.length > 0 && <Past thoughts={thoughts} />}
         <Collection thoughts={thoughts} picked={picked} onToggle={toggle} onChosen={() => document.querySelector(".pr-stage")?.scrollIntoView({ behavior: "smooth" })} />
       </div>
+      {looking && <Past thoughts={thoughts} onClose={() => setLooking(false)} />}
       {care && <Care message={care} onClose={() => setCare("")} />}
     </div>
   );

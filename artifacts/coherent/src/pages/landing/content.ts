@@ -200,7 +200,7 @@ export const FEATURES = [
     group: "Grow",
     items: [
       { name: "Dashboard", href: "/dashboard", text: "Your six scores, your streak and what to do next" },
-      { name: "Prism", href: "/prism", text: "Answer a question, then let 100 mental models try to change your mind" },
+      { name: "Prism", href: "/prism", text: "Answer a question, then let 200 mental models try to change your mind" },
       { name: "Vault", href: "/vault", text: "Every pattern and phrase you've kept, ready to drill" },
       { name: "Goal Engine", href: "/goals", text: "Goals from today to this year, with a diagnosis" },
       { name: "Portfolio", href: "/portfolio", text: "Your progress as a record you can save as a PDF" },

@@ -1,14 +1,32 @@
 import { useDeferredValue, useState, type CSSProperties } from "react";
-import { FAMILIES, LENSES, type Lens } from "@workspace/lenses";
+import { FAMILIES, LENSES, type FamilyId, type Lens } from "@workspace/lenses";
 import { Check, Search } from "lucide-react";
+import { iconOf } from "./icons";
 import { FAMILY_HUES } from "./look";
 import { Panel } from "./parts";
 import type { Thought } from "./saved";
 
-/** Every model, as an index. The ones you've used are lit. */
+/** How many cards a column shows until you open it. */
+const FIRST = 8;
+
+function Card({ lens, used, picked, onOpen }: { lens: Lens; used: boolean; picked: boolean; onOpen: () => void }) {
+  const Icon = iconOf(lens.id);
+  return (
+    <li>
+      <button type="button" className="pr-card" data-used={used || undefined} data-picked={picked || undefined} onClick={onOpen}>
+        <span className="pr-card-icon"><Icon aria-hidden="true" /></span>
+        <span className="min-w-0 flex-1">{lens.name}</span>
+        {picked ? <><Check className="h-4 w-4 shrink-0" strokeWidth={3} aria-hidden="true" /><span className="sr-only">, chosen</span></> : used && <span className="sr-only">, used</span>}
+      </button>
+    </li>
+  );
+}
+
+/** Every model, as a board with a column for each family. The ones you've used are lit. */
 export function Collection({ thoughts, picked, onToggle, onChosen }: { thoughts: Thought[]; picked: string[]; onToggle: (id: string) => void; onChosen: () => void }) {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState<Lens | null>(null);
+  const [whole, setWhole] = useState<FamilyId[]>([]);
   const wanted = useDeferredValue(search).trim().toLowerCase();
   const used = new Set(thoughts.flatMap((t) => t.looks.filter((l) => l.reply).map((l) => l.id)));
   const groups = FAMILIES.map((f) => ({ ...f, lenses: LENSES.filter((l) => l.family === f.id && (!wanted || `${l.name} ${l.idea} ${l.ask}`.toLowerCase().includes(wanted))) })).filter((f) => f.lenses.length);
@@ -23,28 +41,26 @@ export function Collection({ thoughts, picked, onToggle, onChosen }: { thoughts:
     <section id="models" className="pr-section">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div>
-          <h2 className="pr-head">{LENSES.length} ways to see it</h2>
+          <h2 className="pr-head">{LENSES.length} models and frameworks</h2>
           <p className="pr-body mt-3">{used.size ? `You've used ${used.size}. They stay lit.` : "Open one to see what it asks. The ones you use stay lit."}</p>
         </div>
         <label className="pr-search"><Search className="h-[18px] w-[18px] shrink-0 opacity-60" aria-hidden="true" /><input type="search" aria-label="Search the models" placeholder="Search" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
       </div>
       {groups.length === 0 && <p className="pr-body mt-12">No model matches “{search}”.</p>}
-      <div className="pr-index">
-        {groups.map((f) => (
-          <div key={f.id} style={{ "--hue": FAMILY_HUES[f.id] } as CSSProperties}>
-            <h3>{f.name}</h3>
-            <ul>
-              {f.lenses.map((lens) => (
-                <li key={lens.id}>
-                  <button type="button" data-used={used.has(lens.id) || undefined} data-picked={picked.includes(lens.id) || undefined} onClick={() => setOpen(lens)}>
-                    {lens.name}
-                    {picked.includes(lens.id) ? <><Check className="ml-1.5 inline h-4 w-4" strokeWidth={3} aria-hidden="true" /><span className="sr-only">, chosen</span></> : used.has(lens.id) && <span className="sr-only">, used</span>}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <div className="pr-board">
+        {groups.map((f) => {
+          const all = Boolean(wanted) || whole.includes(f.id);
+          const shown = all ? f.lenses : f.lenses.slice(0, FIRST);
+          return (
+            <div key={f.id} className="pr-column" style={{ "--hue": FAMILY_HUES[f.id] } as CSSProperties}>
+              <h3>{f.name}<span>{f.lenses.length}</span></h3>
+              <ul>{shown.map((lens) => <Card key={lens.id} lens={lens} used={used.has(lens.id)} picked={picked.includes(lens.id)} onOpen={() => setOpen(lens)} />)}</ul>
+              {!wanted && f.lenses.length > FIRST && (
+                <button type="button" className="pr-column-more" aria-expanded={all} onClick={() => setWhole((w) => (all ? w.filter((id) => id !== f.id) : [...w, f.id]))}>{all ? "Show fewer" : `${f.lenses.length - FIRST} more`}</button>
+              )}
+            </div>
+          );
+        })}
       </div>
       {open && (
         <Panel title={open.name} hue={FAMILY_HUES[open.family]} onClose={() => setOpen(null)}>

@@ -11,7 +11,7 @@ Practice the conversation before it counts. Coherent plays the other person in a
 | `lib/db` | Database tables and migrations (Postgres, Drizzle) |
 | `lib/api-spec` | The API description. `pnpm --filter @workspace/api-spec codegen` regenerates `lib/api-zod` and `lib/api-client-react` |
 | `lib/integrations-openai-ai-*` | AI text and voice |
-| `lib/lenses` | The 100 mental models and frameworks Prism uses |
+| `lib/lenses` | The 200 mental models and frameworks Prism uses |
 | `lib/world-desks` | Every place and topic World News covers |
 | `scripts` | Database setup, starter content, and the Vercel build |
 
