@@ -1,7 +1,7 @@
 /* Prism. A dark room, one question at a time, and light that comes apart as you think. */
 
 .pr-room { --hue: #fff; position: relative; min-height: 100%; background: #08080a; color: #fff; }
-.pr-stage { position: relative; display: flex; min-height: max(100%, 46rem); flex-direction: column; overflow: hidden; isolation: isolate; }
+.pr-stage { position: relative; display: flex; min-height: max(100%, 46rem); flex-direction: column; overflow: clip; isolation: isolate; }
 .pr-room:has(> .pr-stage) { display: flex; flex-direction: column; }
 .pr-room > .pr-stage { min-height: max(100dvh, 46rem); }
 @media (max-width: 63.99rem) { .pr-room > .pr-stage { min-height: max(calc(100dvh - 3.5rem), 42rem); } }
@@ -192,6 +192,69 @@
 .pr-panel .pr-row:first-child { border-top: 0; }
 .pr-panel .pr-row-title { font-size: 1.125rem; }
 .pr-panel .pr-row a { min-height: 4.5rem; }
+
+/* ── Drills: choosing ── */
+.pr-chip[aria-pressed="true"], .pr-chip[data-on] { border-color: #fff; background: #fff; color: #08080a; }
+.pr-chip[aria-pressed="true"] span { color: rgb(8 8 10 / 0.7); }
+.pr-chip-big[aria-pressed="true"] { border-color: var(--hue); background: var(--hue); }
+.pr-choose { width: 100%; max-width: 68rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; animation: pr-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (min-width: 48rem) { .pr-choose { padding: 4rem 2.5rem 2.5rem; } }
+.pr-areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; margin-top: 2.5rem; }
+.pr-areas button:first-child { grid-column: span 2; }
+@media (max-width: 40rem) { .pr-areas { grid-template-columns: 1fr 1fr; } }
+.pr-areas button { --hue: #fff; display: flex; min-height: 6.5rem; flex-direction: column; justify-content: space-between; gap: 0.75rem; border-radius: 1.125rem; padding: 0.875rem 1rem; background: radial-gradient(130% 110% at 100% 0, color-mix(in srgb, var(--hue) 20%, transparent), transparent), #111114; text-align: left; transition: background-color 0.25s, color 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.pr-areas button:hover { transform: translateY(-3px); }
+.pr-areas b { color: var(--hue); font-size: 1.125rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.pr-areas small { color: rgb(255 255 255 / 0.7); font-size: 0.875rem; font-weight: 500; line-height: 1.25; }
+.pr-areas button[aria-pressed="true"] { background: var(--hue); }
+.pr-areas button[aria-pressed="true"] :is(b, small) { color: #08080a; }
+.pr-pick { margin-top: 2.25rem; }
+.pr-pick legend { color: rgb(255 255 255 / 0.68); font-size: 1.0625rem; font-weight: 500; }
+.pr-pick > div { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.pr-own { min-height: 2.75rem; width: 17rem; max-width: 100%; border: 1px solid #fff; border-radius: 99px; padding: 0 1.125rem; background: transparent; font-weight: 500; outline: none; }
+.pr-own::placeholder { color: rgb(255 255 255 / 0.55); }
+.pr-chip input[type="number"] { appearance: textfield; }
+.pr-chip input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+.pr-start { position: sticky; bottom: 0; z-index: 2; display: flex; margin: 1.5rem -1.25rem 0; padding: 1.5rem 1.25rem 1.25rem; background: linear-gradient(transparent, #08080a 40%); }
+@media (min-width: 48rem) { .pr-start { margin-inline: -2.5rem; padding-inline: 2.5rem; } }
+@media (max-width: 40rem) { .pr-start .pr-go { width: 100%; } }
+
+/* ── Drills: the scene ── */
+.pr-drill { display: flex; width: 100%; max-width: 54rem; flex: 1; flex-direction: column; margin: 0 auto; padding: 6rem 1.25rem 0; outline: none; }
+.pr-setting { color: rgb(255 255 255 / 0.7); font-size: 1.125rem; font-weight: 500; line-height: 1.4; text-align: center; text-wrap: balance; animation: pr-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.pr-lights { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.pr-light { display: flex; min-width: 0; align-items: center; gap: 1rem; transition: opacity 0.4s; }
+.pr-light:last-child { flex-direction: row-reverse; text-align: right; }
+.pr-light b { display: block; color: var(--hue); font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.pr-light small { display: block; margin-top: 0.1875rem; color: rgb(255 255 255 / 0.68); font-size: 1rem; line-height: 1.2; }
+.pr-orb, .pr-waiting i { position: relative; width: 4.75rem; height: 4.75rem; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff, var(--hue) 42%, color-mix(in srgb, var(--hue) 35%, #08080a) 100%); opacity: 0.55; transition: opacity 0.4s, scale 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s; }
+@media (max-width: 40rem) { .pr-light { flex-direction: column; align-items: flex-start; gap: 0.75rem; } .pr-light:last-child { flex-direction: column; align-items: flex-end; } .pr-orb { width: 3.75rem; height: 3.75rem; } }
+.pr-orb i { position: absolute; inset: 0; border: 2px solid var(--hue); border-radius: 50%; opacity: 0; }
+.pr-light[data-on] .pr-orb { opacity: 1; scale: 1.12; box-shadow: 0 0 70px 6px color-mix(in srgb, var(--hue) 60%, transparent); }
+.pr-light[data-on] .pr-orb i { animation: pr-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.pr-light[data-on] .pr-orb i:last-child { animation-delay: 0.6s; }
+@keyframes pr-ring { from { opacity: 0.8; } to { opacity: 0; transform: scale(1.75); } }
+.pr-waiting { display: flex; gap: 1.5rem; }
+.pr-waiting i { --hue: #45bfff; animation: pr-breathe 1.8s ease-in-out infinite; }
+.pr-waiting i:last-child { --hue: #ff8a3d; animation-delay: 0.5s; }
+.pr-talk { gap: 1.5rem; margin-top: 2.5rem; }
+.pr-talk li { max-width: 34rem; font-size: clamp(1.125rem, 1.8vw, 1.3125rem); animation-delay: 0s; }
+.pr-talk li[data-ask] { font-size: clamp(1.375rem, 2.6vw, 1.875rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; }
+.pr-talk li[data-side="you"] { align-self: center; max-width: 38rem; border: 0; padding: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-style: italic; text-align: center; }
+.pr-dock { position: sticky; bottom: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: auto; padding: 3rem 0 1.25rem; background: linear-gradient(transparent, #08080a 32%); }
+.pr-mic { --level: 0; display: inline-flex; min-height: 4.25rem; min-width: 11rem; align-items: center; justify-content: center; gap: 0.75rem; border-radius: 99px; padding: 0 2rem; background: #fff; color: #08080a; font-size: 1.25rem; font-weight: 600; box-shadow: 0 0 0 calc(var(--level) * 1.5rem) rgb(255 255 255 / 0.16); transition: box-shadow 0.09s linear, background-color 0.3s; }
+.pr-mic[data-on] { background: linear-gradient(90deg, #ff8a3d, #ffb52c, #4ade80, #45bfff); }
+.pr-tool { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.5rem; padding: 0 0.875rem; color: rgb(255 255 255 / 0.75); font-weight: 500; transition: color 0.2s; }
+.pr-tool:hover { color: #fff; }
+.pr-tool svg { width: 1.125rem; height: 1.125rem; }
+.pr-answer { margin-top: 3rem; border-top: 2px solid var(--hue); padding: 1.75rem 0 4rem; animation: pr-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.pr-answer .pr-mover { font-size: clamp(2rem, 5vw, 3.75rem); }
+.pr-marked { border-top: 1px solid rgb(255 255 255 / 0.12); }
+.pr-marked summary { display: flex; min-height: 5.25rem; cursor: pointer; align-items: center; gap: 1rem; list-style: none; }
+.pr-marked summary::-webkit-details-marker { display: none; }
+.pr-marked b { display: block; color: var(--hue); font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.pr-marked small { color: rgb(255 255 255 / 0.68); font-size: 1rem; font-weight: 500; }
+.pr-mark { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 
 /* ── A panel over the dark ── */
 .pr-veil { position: fixed; inset: 0; z-index: 50; background: rgb(4 4 6 / 0.72); backdrop-filter: blur(14px); animation: pr-lit 0.3s; }

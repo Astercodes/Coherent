@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { DEPTHS, findLens } from "@workspace/lenses";
-import { ArrowLeft, Shuffle, Trash2, X } from "lucide-react";
+import { ArrowLeft, Mic, Shuffle, Trash2, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useBusy } from "@/components/practice/workbench";
 import { postJson } from "@/lib/api";
@@ -110,11 +110,12 @@ export function Home() {
       <section className="pr-stage">
         <Stage light={light} />
         <div className="pr-floor" aria-hidden="true" />
-        {thoughts.length > 0 && (
-          <div className="pr-corner">
+        <div className="pr-corner">
+          <Link href="/prism/drill" className="pr-chip"><Mic className="h-[18px] w-[18px]" aria-hidden="true" />Drill yourself</Link>
+          {thoughts.length > 0 && (
             <button type="button" className="pr-chip" data-due={thoughts.some(isDue) || undefined} onClick={() => setLooking(true)}>Your thinking<span>{thoughts.length}</span>{thoughts.some(isDue) && <span className="sr-only">, time to look back</span>}</button>
-          </div>
-        )}
+          )}
+        </div>
         <Moment key={part} focus={moved} className={part === "sure" ? "pr-front pr-front-sure" : "pr-front"}>
           {part === "question" && (
             <form className="contents" onSubmit={(e) => { e.preventDefault(); if (typed) go("answer"); }}>
