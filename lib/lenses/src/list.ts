@@ -26,6 +26,11 @@ Assumption Mapping | List what must be true, and check the shakiest important th
 Operational Definition | Say how you'd measure a word before you argue about it. | How would a stranger check whether this had happened? | "Fit" could mean running five kilometres without stopping. | Some things worth having don't fit on a ruler.
 Necessary and Sufficient | Some things you must have. Others are enough alone. Few are both. | Is this enough by itself, or only one of the things you need? | You need flour for bread, and flour alone won't make any. | Life has more "usually" than "always".
 Toulmin Model | A good argument has a claim, a reason, and a link between them that can be tested. | Why does your reason lead to your answer, and when wouldn't it? | "It's raining, so take the car" assumes the car is quicker in the rain. | You can test every joint of an argument and still have asked the wrong question.
+Fishbone Diagram | Sort every possible cause by kind: people, tools, method, materials, place. | Which kind of cause haven't you looked at yet? | Burnt bread: the oven, the recipe, the flour, or the new baker? | It lists what could be wrong, and not what is.
+Levels of Explanation | One event can have several true explanations at different depths. | Are you explaining how it happened, or why it was there to happen? | The kettle boils because of the heat, and because you want tea. | Two people can argue for hours and both be right on different levels.
+Fact and Opinion | Facts can be checked. Opinions can only be argued for. | Which parts of your answer could a stranger look up? | "It's three miles away" and "it's too far". | A lot of what matters sits between the two.
+KWL Chart | Write what you know, what you want to know, and later what you learned. | What do you still need to find out before you can answer? | Before a trip: what you've heard about the place, and what you haven't. | You can't list the questions you don't know to ask.
+Problem Statement | A problem put clearly in one sentence is already half solved. | Can you say the problem in one sentence with no answer hidden in it? | "We need an app" is an answer. "Guests can't find the door" is a problem. | Polish the sentence too long, and nobody starts on the problem.
 `,
   ahead: `
 Second-Order Thinking | Every result has results of its own. Ask what happens next, and then what. | And then what? And after that? | A discount wins customers this month, and teaches them to wait for the next one. | Go far enough and you're writing fiction.
@@ -48,6 +53,11 @@ Three Horizons | Look after today, build what's next, and plant what comes after
 Ulysses Pact | Tie your own hands now, because you know you'll be tempted later. | What could you do today that would make it hard to back out? | Money moved into savings on payday, before you see it. | The person who ties the knot may know less than the one who's stuck in it.
 Futures Wheel | Put the change in the middle, and draw what follows from it on every side. | What does this change for your time, your money, your health and the people near you? | A longer journey to work changes dinner, sleep and who collects the children. | Everything touches everything, so you have to stop drawing somewhere.
 Cathedral Thinking | Some work is worth starting even if you won't see it finished. | Would this still be worth doing if you never saw the result? | People plant oaks they'll never sit under. | The builders still needed paying every Friday.
+Leading and Lagging Indicators | Some signs come before the result, and some only after. | What could you see this week that tells you where this is going? | Weight is the late sign. What you cook is the early one. | Early signs are easy to see and easy to misread.
+Red Flags and Green Flags | Decide early which signs mean stop, and which mean go. | What have you already noticed that you're telling yourself is fine? | A landlord who won't put it in writing. | Look only for red ones, and you'll never say yes.
+Reversibility Test | If you'd turn down more of it and also less of it, ask why today's amount is so perfect. | If you don't want more and don't want less, is it right, or only familiar? | You wouldn't work longer hours, and you're against shorter ones too. | Sometimes things have settled in the right place.
+Time Horizon | The right choice for a month may be wrong for ten years. | How long are you choosing for? | Renting a sofa makes sense for a summer. | People can hide from a hard month inside a ten-year plan.
+Early Adopter Curve | A few try it first, then many, then the ones who have no choice. | Who has taken this up so far, and who comes next? | First the enthusiasts, then your boss, then your grandmother. | Many new things never get past the enthusiasts.
 `,
   odds: `
 Base Rates | Start with how often this happens to people in general. Then adjust for you. | Out of a hundred people who tried this, how many got what they wanted? | Most new restaurants struggle. Begin there, then ask why yours is different. | Choose the wrong hundred people, and the number means nothing.
@@ -70,6 +80,11 @@ Explore and Exploit | Try new things while there's time to use what you learn. L
 Resulting | A good choice can end badly, and a bad one can end well. | Was it a bad choice, or bad luck? | You drove home tired and nothing happened. It was still a bad idea. | Blame luck every time, and you'll never learn.
 Diversification | Don't let one failure take everything with it. | If this one thing fails, what do you have left? | Three small clients are safer than one big one. | Spread too thin, nothing gets enough of you to work.
 Barbell Strategy | Be very safe with most of it and very bold with a little. Skip the middle. | Which part must stay safe, and which part could you gamble? | A steady job, and a wild novel at the weekend. | It takes something to keep safe in the first place.
+Independent Events | Multiply the odds only when one thing doesn't affect the other. | If the first went wrong, would the second be more likely to go wrong too? | Two alarms on the same plug fail together. | Few things in life are fully independent.
+Conditional Probability | The odds change once you know something else is true. | How likely is it, given what you already know? | Rain is rare here, but not when the sky has gone black. | "If A then usually B" doesn't mean "if B then usually A".
+Monty Hall Problem | When someone who knows the answer gives you a hint, your odds change. | Does the person helping you know something, and what does their move tell you? | Three doors, the host opens a bad one, and it pays to switch. | It only works if the host knew, and always opens a losing door.
+Risk of Ruin | A small chance of losing everything, taken often enough, becomes near certain. | How many times will you do this, and can you survive it going wrong once? | Texting at the wheel is fine, until the once. | Fear of ruin can stop you taking risks that couldn't ruin you.
+Overround | The house builds its cut into the odds. | Who set these odds, and what do they earn whatever happens? | Add up a bookmaker's chances, and they come to more than a hundred per cent. | You might still pay for the fun, and that's all right.
 `,
   evidence: `
 Hume's Razor | The bigger the claim, the stronger the proof it needs. | How surprising is this, and is your evidence as strong as that? | "I ate lunch" needs no proof. "I met a ghost at lunch" does. | Held too tightly, it lets you ignore anything new.
@@ -92,6 +107,11 @@ Burden of Proof | Whoever makes the claim has to back it up. | Whose job is it t
 Hierarchy of Evidence | Some kinds of proof are stronger than others. | Is this a story, a survey or a proper test? | "It worked for my cousin" sits a long way below a trial with a thousand people. | A weak kind of proof can be right, and a strong kind badly done.
 Blind Test | Judge the thing without knowing whose it is. | Would you say the same if you didn't know who it came from? | Orchestras that hear players from behind a screen. | Sometimes who it comes from is worth knowing.
 Natural Experiment | Look for places where the thing already happened by chance. | Who has already lived through what you're thinking of doing? | Two towns alike in every way, until one of them got a railway. | No two towns are quite alike.
+Reasons to Doubt | Doubt needs a reason too, not only belief. | What exactly makes you doubt it, and would you doubt it if you liked it? | You check the bill only when it's higher than you hoped. | People who sell lies like to say they're only asking questions.
+Publication Bias | Surprising results get printed, and dull ones stay in a drawer. | How many tries found nothing, and who heard about them? | One study says chocolate helps you think. Nine that found nothing never came out. | It's a reason to look harder, not to throw out all research.
+Confounding Variable | A third thing may be behind both of the things you're looking at. | What else is different about these people? | Coffee drinkers got ill more often. They also smoked more. | You can always imagine one more hidden cause.
+Meta-Analysis | Put many studies together, and see what they say as one. | What do all the studies say, not just the one in the news? | Forty small trials give a steadier answer than the loudest one. | Add up bad studies, and you get a big bad study.
+Eyewitness Memory | A memory is rebuilt each time, and it can be sure and wrong. | Did you see it, or have you heard it told so often that you feel you did? | Two people at the same crash, and two colours for the car. | Memory is often good enough, and sometimes it's all there is.
 `,
   mind: `
 Confirmation Bias | You notice what agrees with you, and explain away what doesn't. | What have you seen that doesn't fit, and what did you tell yourself about it? | Once you want the car, every review seems to praise it. | Knowing its name doesn't make you immune.
@@ -114,6 +134,11 @@ Bias Blind Spot | It's easier to see everyone else's mistakes than your own. | I
 Narrative Fallacy | We turn a heap of events into a tidy story, and then believe the story. | If you took out the word "because", what would be left? | "They left school, so they became an inventor." Many left school and didn't. | People need stories, and some of them are true.
 Present Bias | Now feels bigger than later, even when later matters more. | Would you choose the same if both options were a year away? | The diet that starts on Monday. | Putting everything off until later is a mistake too.
 Spotlight Effect | People notice you much less than you think. | Who will still be thinking about this next week, apart from you? | You remember the stain on your shirt. Nobody else saw it. | Some people are watching, and at times it matters.
+Overconfidence Effect | We're surer than we're right. | Of the last ten things you were certain of, how many came true? | Most drivers think they're better than most drivers. | Some things only get done because somebody was too sure.
+Cognitive Dissonance | When what we do and what we believe clash, we often change the belief. | Did you change your mind, or are you making peace with what you did? | You paid a lot for the course, so it must have been good. | That uneasy feeling can also push you to do better.
+Illusion of Control | We feel we steer things that are really up to chance. | Would the result have been any different if you'd done nothing? | Blowing on the dice. | A little of it keeps people trying.
+Choice-Supportive Bias | Once you've chosen, your choice starts to look better than it did. | What did you dislike about it before you bought it? | The phone you nearly didn't get is now clearly the best. | It helps you enjoy what you have.
+Contrast Effect | Things look better or worse depending on what you saw just before. | Would it look this good if you'd seen it on its own? | After three awful flats, the plain one looks like a palace. | Comparing is also how we learn what good is.
 `,
   tradeoffs: `
 Pareto Principle | A few causes usually make most of the difference. | Which small part of this matters most? | Two of your ten customers bring in most of the money. | The other part may be what keeps the first one working.
@@ -136,6 +161,11 @@ Law of Triviality | People argue longest about what matters least, because every
 Iron Triangle | Fast, cheap or good. You can fix two of them, and the third will move. | Which are you willing to give up: speed, cost or quality? | A quick, beautiful kitchen costs a lot. | Doing less gets you all three more often than people think.
 WRAP Framework | Widen your options, test them for real, get some distance, and prepare to be wrong. | Which have you skipped: more options, a real test, some distance or a plan for being wrong? | Ask what you'd tell your best friend to do. | Four careful steps are too many for choosing lunch.
 Kano Model | Some things are expected, some please people more the more you add, and some delight. | Is this something people would miss, or something they'd love? | Nobody praises a hotel for having hot water. | Today's delight is what everyone expects tomorrow.
+Zero-Based Thinking | Knowing what you know now, would you start this today? | If you weren't already doing this, would you begin? | A subscription you'd never sign up for again. | Things you're halfway through can be worth more finished than fresh.
+Pugh Matrix | Choose one option as the standard, and mark the others better, same or worse. | Next to what you have now, is each one better, the same or worse? | Three flats, each compared with the one you're in. | Ten small betters can hide one big worse.
+Dominated Option | If one choice is worse in every way, cross it out. | Is any of these beaten on everything by another? | Dearer, slower and further away. Gone. | It rarely leaves you with only one.
+Decoy Effect | A poor third option can be there just to make another look good. | Would you still choose this if the worst option weren't on the list? | A medium popcorn that costs nearly as much as the large. | Not every odd price is a trick.
+Buridan's Donkey | Between two equal choices, the worst thing is never to choose. | If they're this close, does it matter which one you take? | A donkey starves between two piles of hay. | Being stuck can mean there's something you haven't said out loud.
 `,
   systems: `
 Feedback Loops | What comes out goes back in, and things grow, shrink or settle. | What does this make more of, which then makes more of this? | Fewer passengers, so fewer buses, so fewer passengers. | Loops run out of road, so few grow for ever.
@@ -158,6 +188,11 @@ Gall's Law | Big systems that work grew out of small ones that worked. | What sm
 Butterfly Effect | In some systems, a tiny difference at the start becomes a huge one later. | How much of this plan depends on things you can't see yet? | One missed train, and a different life. | Most small things stay small.
 Economies of Scale | Doing more of the same thing can make each one cheaper. | Does this get easier or harder as it grows? | A pot of soup for ten isn't ten times the work. | Past a certain size, just talking to each other costs more than you save.
 Five Forces | How well you do depends on rivals, newcomers, substitutes, suppliers and buyers. | Who has the power here, and could they squeeze you? | A great café next to a landlord who can double the rent. | It shows today's field, and the next threat may come from outside it.
+Requisite Variety | To handle something, you need at least as many answers as it has surprises. | What could happen here that you have no answer for? | A help desk with one script and a hundred kinds of caller. | Prepare for everything, and you can't carry it all.
+Tipping Point | One more small push, and it doesn't come back to where it was. | Is there a point here after which you can't go back? | One more guest on the boat. | People announce tipping points that never come.
+Cobra Effect | A reward for solving a problem can pay people to make more of it. | How could someone win this reward without fixing anything? | A bounty on snakes, and soon a snake farm. | Badly made rewards fail. That doesn't mean all rewards do.
+Conway's Law | What a group makes ends up shaped like the group. | What does the way you're organised force this to look like? | Four teams, and a website with four menus. | Change the team chart, and the product won't change overnight.
+Coupling | The tighter two things are tied, the faster trouble travels between them. | If this one stops, what stops with it? | One late plane, and forty late planes. | Cut every tie, and nothing works together.
 `,
   people: `
 Incentives | Show me what people are rewarded for, and I'll show you what they'll do. | What does everyone here gain, including you? | Someone paid per sale will sell you more than you need. | People also act out of love, pride and habit.
@@ -180,6 +215,11 @@ Tit for Tat | Start kind, answer in kind, and forgive quickly. | Who made the la
 Zero-Sum Thinking | Not every gain has to be someone else's loss. | Does one of you have to lose for the other to win? | Two cafés on one street can turn it into the place for coffee. | Some things really are a fixed cake, like one job and two people.
 Johari Window | Some things about you are plain to others and hidden from you. | What would people who know you well say about this that you wouldn't? | Everyone knows you hate the job. You think you hide it well. | What others see in you is partly about them.
 Jobs to Be Done | People don't want the thing. They want what it does for them. | What are you really hoping this will do for you? | Nobody wants a drill. They want a shelf up by lunch. | Sometimes people simply like the thing.
+Attachment Styles | How we were cared for early on shapes how we act when we're close to someone. | When you feel unsure of someone, do you hold on, or pull away? | One texts six times, and the other turns off the phone. | It describes a habit. It isn't a life sentence.
+Pygmalion Effect | People often rise or fall to what you expect of them. | What do you expect from this person, and can they tell? | Told that a child is gifted, the teacher waits longer for the answer. | The effect is real and often small. Belief isn't a plan.
+In-Group Bias | We go easier on our own. | Would you forgive this in someone from the other side? | Our fans are lively. Theirs are hooligans. | Being loyal to your people isn't wrong by itself.
+Karpman Drama Triangle | Victim, rescuer, persecutor. People swap parts, and nothing gets solved. | Which part are you playing, and what would you do if you put it down? | You step in to help, and end up being shouted at by both. | Some people really are victims, and need help and not a theory.
+Trust Equation | Trust grows with being believable, reliable and close, and shrinks with self-interest. | Do they seem to be doing this for you, or for themselves? | The plumber who says, "You don't need me for that." | It looks like a sum, but nobody can really add it up.
 `,
   values: `
 Veil of Ignorance | Choose the rules before you know who you'll be. | Would you still call this fair if you might be anyone involved? | One child cuts the cake, and the other chooses the slice. | You always do know who you are, however hard you pretend.
@@ -202,6 +242,11 @@ Eternal Return | Live as if you'd have to live this same life again, for ever. |
 Experience Machine | Would you plug into a machine that only made you feel you had it? | Do you want to do this, or to feel as if you had? | The summit photo, without the climb. | Feeling good counts for something too.
 Seventh Generation | Ask what your choice does to people who aren't born yet. | What will people a hundred years from now think of this? | A forest cut slowly enough to last. | You can't know what they'll want, and people alive today need things too.
 Moral Circle | Notice who you're counting, and who you've left out. | Whose interests haven't you thought about at all? | A cheap shirt, and the person who sewed it. | Try to count everyone equally, and you may do nothing for anyone.
+Trolley Problem | Is it worse to cause harm than to let it happen? | Would you still do it if you had to do it with your own hands? | Pulling a lever feels different from giving a push. | Real life seldom gives you two tracks and perfect knowledge.
+Moral Luck | We judge people by results that weren't all up to them. | Would you judge this the same if it had turned out fine? | Two people drive home drunk. One of them meets a child. | Results do matter to those who were hurt.
+Capability Approach | Ask what people are really able to do and be, not just what they've been given. | What can they really do with this? | A bicycle is no freedom to someone who can't ride. | It doesn't say which abilities matter most.
+Supererogation | Some good acts go beyond duty. Nobody can demand them. | Is this something you owe, or a gift? | Giving a kidney to a stranger. | Calling a duty a gift is a comfortable way to skip it.
+Ring of Gyges | If nobody could ever find out, what would you do? | Would you do the same if you were invisible? | The wallet on an empty street. | People act better when they're seen, and that isn't all bad.
 `,
   invent: `
 Lateral Thinking | Leave the obvious road on purpose, and come back from somewhere odd. | What's the most ridiculous answer, and what's useful about it? | A hotel with no front desk began as a silly idea. | Most odd ideas are only odd.
@@ -224,6 +269,11 @@ Adjacent Possible | New things grow at the edge of what already exists. | What h
 Biomimicry | Ask how nature already does it. | What in nature deals with the same problem? | A train's nose shaped like a kingfisher's beak, to make less noise. | Nature had millions of years, and settles for good enough.
 Incubation | Work hard on it, then leave it alone and let your mind carry on. | When did you last stop thinking about this for a whole day? | The answer that turns up in the shower. | It only works if you did the hard part first.
 Disney Method | Dream it, then plan it, then pick holes in it, and never all at once. | Who are you being right now: the dreamer, the planner or the critic? | One room for wild ideas, and another for the doubts. | The critic tends to arrive early and stay late.
+Random Word Method | Pick any word, and force it to say something about your problem. | What does the third thing you can see have to do with this? | "Umbrella" plus "waiting room" gives you a chair with its own little roof. | Most of what it gives you goes in the bin.
+Worst Possible Idea | Think up the worst answer you can, then turn it over. | What would be a truly terrible way to do this, and what's its opposite? | "Make guests queue in the rain" leads to "seat them the moment they arrive". | The opposite of a bad idea can be another bad idea.
+Brainwriting | Everyone writes ideas in silence first, then passes them on. | What would the quietest person here have said? | Six sheets of paper, and no loudest voice. | You lose the fun of building on each other out loud.
+Kill Your Darlings | Cut the clever bit you love, if it doesn't help. | Which part are you keeping only because you're proud of it? | The best joke in the speech, and it has nothing to do with the bride. | Now and then the darling is the best thing in it.
+Crazy Eights | Eight sketches in eight minutes. The first few are what anyone would do. | What's your eighth idea? | Fold the paper into eight boxes, and set a timer. | Fast ideas need slow checking.
 `,
   logic: `
 Deduction | If the starting facts are true and the steps are sound, the answer has to be true. | Which facts would make your answer certain, and are you sure of every one? | All the shops shut at six, and it's seven, so the shop is shut. | Perfect steps from a false start still end in the wrong place.
@@ -246,6 +296,11 @@ Tu Quoque | "You do it too" isn't an answer. | Would the point still stand if th
 Reductio ad Absurdum | Follow the idea all the way, and see if it ends somewhere impossible. | If you applied this everywhere, where would it end up? | "Never lie" means telling the gunman where your friend is hiding. | An odd ending isn't always an impossible one.
 Composition and Division | What's true of the parts may not be true of the whole, or the other way round. | Are you talking about each one, or about all of them together? | Eleven great players can make a poor team. | Sometimes the parts do pass it on. A wall of red bricks is red.
 Paradox | Two things that both seem true can't both be. One of your assumptions has to go. | What are you assuming that makes these two clash? | The more you chase sleep, the further it goes. | Some puzzles are only tricks with words.
+Post Hoc Fallacy | It came after, so it was caused by it. Often it wasn't. | Would it have happened anyway? | You wore the lucky socks, and the team won. | Causes do come first, so timing is still worth noticing.
+Moving the Goalposts | Each time the proof arrives, they ask for a different one. | Did you say beforehand what would settle this? | "Show me one example." You do. "Well, that one doesn't count." | It's fair to ask for more when the first proof was thin.
+Middle Ground Fallacy | Halfway between two claims isn't always where the truth is. | What if one side is simply right? | One says the bridge is safe, one says it will fall. Half safe won't do. | Between two people who want things, halfway is often the fair answer.
+Cherry Picking | Show only the cases that agree with you, and you can prove anything. | What did you leave out, and why? | Three good reviews on the poster, out of three hundred. | Everyone has to choose examples. Say how you chose yours.
+Naturalistic Fallacy | How things are doesn't tell you how they should be. | Is it good, or is it only normal or natural? | "People have always done it" was once said about slavery. | How things are still limits what we can fairly ask of people.
 `,
   numbers: `
 Order of Magnitude | Get the number of zeros right before you worry about the digits. | Is this nearer to ten, a thousand or a million? | A million seconds is twelve days. A billion is thirty-two years. | Close enough isn't always close enough. Ask a pharmacist.
@@ -268,6 +323,11 @@ Significant Figures | A number can't be more exact than the way you got it. | Do
 Pigeonhole Principle | More things than places means someone has to share. | Do the numbers even allow what you're hoping for? | Thirteen people in a room, and two share a birth month. | It tells you there is one, and never which one.
 Sensitivity Analysis | Nudge each number, and see which one changes the answer. | Which of your guesses, if it were a little off, would flip your answer? | The holiday budget barely moves with meals, and hangs on the flight. | Numbers often move together, not one at a time.
 Benchmarking | A number means nothing until it stands beside another. | Compared with what? | Ten thousand steps, next to the three thousand you did last week. | Choose a low enough bar, and anyone looks good.
+Regression Line | A line through the dots shows the trend, and hides the spread. | How far are the real dots from the line? | Taller people weigh more on average, and plenty don't. | Follow the line past the last dot, and you're guessing.
+Extrapolation | What has gone on for a while may not go on. | What would have to stay the same for this to continue? | A baby doubles in weight in five months. Nobody expects a ten-ton child. | Without any looking ahead, you can't plan at all.
+Sample Size | Small groups swing wildly. Big ones settle down. | How many people was this really based on? | "Two out of three dentists" may have been three dentists. | A huge sample of the wrong people is still wrong.
+Index Numbers | Set one year to a hundred, and you can compare things that were never alike. | What was this at the start, and who chose the start? | Bread at 140 and wages at 120, both from the same year. | Pick a strange starting year, and you can show anything.
+Benford's Law | In many real lists of numbers, the first digit is a one far more often than a nine. | Do these numbers look counted, or made up? | Invented expenses often start with too many sevens. | Plenty of honest lists don't follow it.
 `,
   feel: `
 ABC Model | It isn't the event that upsets you so much as what you tell yourself about it. | What did you tell yourself between what happened and how you felt? | They didn't wave. "They hate me." Or, "They didn't have their glasses on." | Some events are simply painful, whatever you tell yourself.
@@ -290,6 +350,11 @@ Flow | You lose yourself in a task that's hard enough to stretch you, and not so
 Peak-End Rule | You remember the strongest moment and the last one, and not the hours in between. | How does it end, and is that what you'd want to remember? | A lovely holiday, recalled as a missed flight home. | What you live through counts, even if you forget it.
 Emotional Contagion | Moods spread between people without a word. | Is this feeling yours, or did you catch it from someone? | One person walks in cross, and soon the whole room is. | It can be an excuse to avoid people who are having a hard time.
 Values Clarification | When feelings pull in every direction, ask what you want to stand for. | Which choice would you be proud of, even if it went badly? | You'd rather be honest than liked, so you say it. | Values clash too. Naming them doesn't choose between them.
+Fight, Flight, Freeze | Under threat, the body chooses before you do. | Is there real danger here, or does your body only think so? | Your mind goes blank when the teacher says your name. | Sometimes the body is right, and quicker than you.
+RAIN | Recognise the feeling, allow it, look into it, and be kind to it. | What happens if you let this feeling be there for a minute? | "This is envy. It's here. It wants what she has. All right." | Sitting with a feeling doesn't replace fixing its cause.
+Personalising | Taking the blame for things that weren't about you. | What else could explain it that has nothing to do with you? | Two friends whisper, so you must have done something. | Now and then it was about you, and it's worth asking.
+Should Statements | "I should" and "they should" turn wishes into laws, and then into anger. | Whose rule is this, and what if it were only a preference? | "People should reply within the hour." | Some shoulds are real duties.
+Emotional Bank Account | Small kindnesses are paid in, and hurts are taken out. | What have you paid in lately with this person? | After a year of showing up, one missed birthday is forgiven. | Count every coin, and it stops being love.
 `,
   doing: `
 SMART Goals | Say exactly what, how much and by when. | How will you know, on what day, that you've done it? | "Get fit" becomes "run five kilometres by the first of May". | It favours what's easy to measure over what matters.
@@ -312,6 +377,11 @@ Delegation Ladder | You can hand over a task a little or a lot. Say which. | Are
 RACI Matrix | For each task, one person answers for it, and everyone knows who. | If this doesn't happen, whose name is on it? | Four people thought someone else had booked the hall. | A big chart can be a way to share out blame.
 After-Action Review | What did we expect, what happened, why, and what next time? | What would you do the same way again, and what wouldn't you? | Ten honest minutes after the party, while the plates are still out. | In a room where people get punished, it's only theatre.
 Done Is Better Than Perfect | Something finished can be used, and something perfect is always next week. | Who is waiting for this while you polish it? | A plain birthday cake on the day beats a masterpiece on Thursday. | Don't say it about brakes, bridges or medicine.
+Ivy Lee Method | Tonight, write tomorrow's six tasks in order. Start with the first and don't skip. | What are the six things for tomorrow, and which comes first? | One card by the bed, and no choosing in the morning. | A day full of surprises laughs at the list.
+Two Lists | Write twenty-five goals, circle five, and avoid the other twenty. | Which good thing are you willing to drop for a better one? | Not the guitar this year, so the book gets written. | It's a story told about Buffett, and he may never have said it.
+Batching | Do similar small tasks together, so you only switch once. | Which jobs keep pulling you away one at a time? | All the calls between three and four. | Some messages can't wait for the batch.
+Accountability Partner | It's harder to let yourself down when somebody is expecting you. | Who will ask you on Friday whether you did it? | A friend waiting at the pool at seven. | Do it only for them, and you stop when they do.
+Definition of Done | Agree what "finished" means before you start. | What exactly must be true before you can call it finished? | Dinner isn't done until the pans are. | Some things are never finished, only handed over.
 `,
   learning: `
 Deliberate Practice | Practise the part you can't do, slowly, with someone to tell you how it went. | Which small part goes wrong every time? | The four hard bars, twenty times, and not the whole song. | It's tiring, and it can take the joy out of a thing you love.
@@ -334,6 +404,11 @@ Curse of Knowledge | Once you know something, it's hard to remember not knowing 
 Kolb's Learning Cycle | Do it, think about it, find the idea in it, and try that out. | Which of those four do you usually skip? | A bad interview, an evening thinking, one idea, and the next interview. | Real learning is messier than four neat steps.
 Unlearning | Sometimes an old skill has to go before a new one can come. | What did you use to know that's no longer true? | Driving on the other side of the road. | Drop the old way too soon, and you've got neither.
 Learning by Teaching | Get ready to teach it, and you'll find out what you don't know. | Which question would you be afraid a student might ask? | You understood it perfectly, until your sister asked why. | You can teach something wrong with great confidence.
+Four Stages of Competence | You don't know that you can't, then you do, then you can with effort, then without thinking. | Which stage are you at, and how do you know? | From "how hard can driving be?" to not remembering the journey. | Do it without thinking for years, and mistakes creep back.
+Mastery Learning | Don't move on until the last step is solid. | Which earlier step are you still shaky on? | Fractions first, or algebra will always hurt. | Wait for perfect, and you'll never leave chapter one.
+Mnemonics | Hang a hard thing on something easy to remember. | What picture, rhyme or silly sentence would make this stick? | Thirty days hath September. | You can remember the rhyme and forget what it was for.
+Feedforward | Ask what to do next time, not only what went wrong. | What's one thing you could try next time? | "Next time, start with the story", and not "Your opening was dull". | Skip what went wrong altogether, and it comes back.
+T-Shaped Skills | Know one thing deeply, and a little about many. | Where do you go deep, and where do you only need enough to talk to people? | A nurse who also understands the money and the software. | A wide top with no stem is just a list of hobbies.
 `,
   science: `
 Scientific Method | Guess, say what the guess predicts, test it, and let the test win. | What does your idea predict that you could check? | "It's the battery." Swap it, and see. | Plenty that matters can't be put in a lab.
@@ -356,6 +431,11 @@ Limiting Factor | Growth stops at whatever runs out first. | What will you run o
 Exaptation | Something made for one job turns out to be good for another. | What do you already have that could do this? | Feathers kept animals warm before anything flew. | Making do can keep you from getting the right tool.
 Conservation | Things don't vanish. They go somewhere. | If it's gone from here, where did it go? | The app saved the company an hour, and gave it to the customers. | Trust, time and goodwill can be lost for good.
 Paradigm Shift | Sometimes the facts stay the same and the whole picture turns over. | Which odd facts keep getting explained away? | The planets behaved much better once the sun was in the middle. | Most odd facts are only mistakes.
+Information Value | News is worth what it tells you that you didn't expect. | What did you learn from this that you couldn't have guessed? | "The sun rose" isn't news. "The sun didn't rise" is. | Surprising isn't the same as true, or useful.
+Control of Variables | Change one thing at a time, or you won't know what did it. | How many things did you change at once? | New pillow, no coffee and an early night. Which one helped? | Life rarely holds still while you change one thing.
+Placebo Effect | Expecting to feel better can make you feel better. | How much of this comes from believing in it? | A sugar pill, a kind doctor and less pain. | It can ease how you feel, and it won't mend a broken leg.
+Square-Cube Law | Make something bigger, and its weight grows faster than its strength. | What breaks if this gets ten times bigger? | An ant the size of a horse couldn't stand up. | People and companies don't scale like bones.
+Carrying Capacity | Every place can only support so many. | How many can this hold before it starts to break? | Ten sheep keep the field green. Fifty eat it bare. | People can raise the limit, and have done again and again.
 `,
   money: `
 Supply and Demand | Prices rise when many want what few have, and fall when it's the other way round. | Who else wants this, and how much of it is there? | Umbrellas cost more outside the station when it rains. | Pay, rent and medicine also depend on power and rules.
@@ -378,6 +458,11 @@ Loss Leader | Sell one thing cheaply to bring people in for the rest. | What are
 Pay Yourself First | Save before you spend, because nothing is ever left at the end. | What would happen if it left your account on payday? | Fifty pounds gone before you've seen it. | It needs a wage that covers the rent first.
 Total Cost of Ownership | The price is only the first payment. | What will this cost you to run, fix and get rid of? | A free puppy. | Count every last cost, and you'll never have a dog.
 Lifestyle Creep | Spending grows to meet whatever you earn. | Which of your needs was a treat two years ago? | A better job, and still nothing left on the thirtieth. | Earning more so as to live better is part of the point.
+Marginal Tax Rate | Only the money above the line is taxed at the higher rate. | What do you keep out of the next pound, not out of all of them? | A raise into a higher band still leaves you with more. | Lose a benefit at the same time, and the raise really can cost you.
+Purchasing Power | What counts is what the money buys where you live. | What would this wage buy you there? | Half the pay in a town where rent is a third. | Some things, like a phone or a flight, cost much the same everywhere.
+Economic Profit | Count what you gave up, and a profit can turn into a loss. | What would you have earned doing something else? | The shop makes twenty thousand a year. Your old job paid thirty. | You may be getting something from it that isn't money.
+Emergency Fund | A few months of costs, set aside, turns a disaster into a nuisance. | How long could you last if the money stopped today? | The boiler dies, and you're annoyed instead of ruined. | Money that only waits for trouble slowly loses value.
+Mental Accounting | We treat the same pound differently depending on where it came from. | Would you spend it this way if it had been wages? | Birthday money goes on shoes, while the card debt grows. | Pots with names on them help plenty of people save.
 `,
   strategy: `
 SWOT Analysis | Strengths and weaknesses are inside. Opportunities and threats are outside. | What could go wrong out there that would hit you where you're weakest? | A great cook, a tiny kitchen, a new office block, and a rival next door. | Four full boxes aren't a plan.
@@ -400,6 +485,11 @@ Balanced Scorecard | Money is one dial. Watch customers, how you work and what y
 Scenario War Game | Play it out, with someone doing their best to beat you. | If you were them, how would you beat this plan? | A friend plays the angry customer before the real one calls. | People play enemies the way they imagine them.
 Good Strategy Kernel | Say what the problem is, choose an approach, and pick actions that fit together. | What's the real difficulty here, in one sentence? | "People leave because of the wait, so we fix the wait, and nothing else this year." | A clear answer to the wrong problem is still clear.
 Disruptive Innovation | The small, cheap, worse thing gets better, and eats the big one from below. | What are you laughing at that improves every year? | Phone cameras, and then no cameras. | Most cheap, bad things stay cheap and bad.
+Porter's Generic Strategies | Be the cheapest, be different, or serve a small corner well. | Which one are you, in one word? | The budget airline, the grand hotel and the shop for left-handers. | A few manage to be both cheap and different, and they do very well.
+Value Chain | Follow each step from raw thing to happy customer, and see where the worth is added. | Which step would people pay you for, and which would they never miss? | Beans cost pennies. The roasting and the corner table don't. | It shows what you do now, and not what you could do.
+Wardley Map | Everything moves from new and strange to cheap and ordinary. Know where each part is. | Which part of this are you building that you could simply buy? | Nobody makes their own electricity to run a café. | A map takes a long time to draw, and is soon out of date.
+Ansoff Matrix | You can grow with old or new things, sold to old or new people. New and new is the riskiest. | Are you changing what you sell, who you sell to, or both at once? | Selling your bread in the next town, or cakes in this one. | The safest box can be the one that slowly shrinks.
+Second-Mover Advantage | Let someone else make the first mistakes, then do it better. | What can you learn by watching the first ones? | The second mouse gets the cheese. | Wait too long, and there's nothing left to be second at.
 `,
   persuasion: `
 Ethos, Pathos, Logos | People are moved by who you are, how it feels, and whether it makes sense. | Which of the three is missing from what you're saying? | "I've been a nurse for twenty years. Let me tell you about one night. Now look at the numbers." | All three can be used to sell a lie.
@@ -422,6 +512,11 @@ Burden and Benefit | People weigh what they get against the trouble it takes. Cu
 Know Your Audience | The same truth needs different words for different people. | What do they already know, want and worry about? | A tax change, told to a baker and to a banker. | Change the words, not the truth.
 Rule of Three | Three points stick. The fourth pushes one out. | If they could remember only three things, which would they be? | "Stop, look, listen." | Life doesn't always come in threes. Don't invent the third.
 Concrete Over Abstract | People remember what they can see, touch or count. | What would someone see if they were standing there? | Not "significant waste", but "a bin lorry of bread every day". | One vivid case can hide what usually happens.
+Outrage and Sharing | What spreads is what stirs people, and that isn't the same as what's true. | What did this make you feel just before you wanted to share it? | A furious headline shared by people who never opened it. | Good things spread that way too.
+Framing the Question | Whoever sets the question has half won the answer. | What does this question take for granted? | "Which one shall we buy?" when you hadn't decided to buy. | Every question takes something for granted.
+Inoculation | Warn people about a bad argument, and it works less well on them later. | What will the other side say, and have you told them first? | "They'll tell you it's free. Ask what it costs in March." | Warn about everything, and people trust nothing.
+Chekhov's Gun | If it doesn't matter to the story, leave it out. | What could you cut that nobody would miss? | A ten-minute talk with two minutes on the traffic. | A small useless detail is often what makes it feel true.
+Socratic Persuasion | People believe what they work out for themselves. Ask, don't tell. | What question would lead them to see it? | "What happens to the plants while we're away?" | It becomes a trick when you already know the only answer you'll take.
 `,
   outside: `
 Perspective Taking | Stand where they stand, with what they know and what they want. | What does this look like on an ordinary day in their life? | To you, a small delay. To them, the last bus. | You're still guessing. Asking works better.
@@ -444,5 +539,10 @@ Ideological Turing Test | Can you argue the other side so well that they'd take 
 Double Standards | Swap the people, keep the facts, and see if your judgement stays. | Would you say the same if your own side had done it? | He's a leader, she's bossy, and it was the same sentence. | Sometimes the difference between the cases is real.
 Longue Durée | Look at centuries, and today's news turns into weather. | What has been slowly changing here for a hundred years? | A river moves a city more than any mayor does. | People live in years, not in centuries.
 Children's Eyes | Explain it to a child, and listen to what they ask. | What would a six-year-old find strange about this? | "Why do you go there if you don't like it?" | Some things are complicated, and a child won't see why.
+Fresh Eyes Test | Imagine someone new took over today. What would they change first? | If you were replaced this morning, what would the new person do? | They'd cancel the Thursday report, so cancel it. | A new person doesn't yet know why things are as they are.
+Emic and Etic | There's the view from inside a group, and the view from outside. You need both. | Would the people you're describing recognise themselves? | To a visitor it's a dance. To them it's a prayer. | The two views don't always fit together.
+Limits of Language | The words you have make some thoughts easy and others hard. | Is there a word for this in another language that fits better? | Some languages have one word for the joy of someone else's bad luck. | People can still think what they have no word for.
+Counterfactual History | Ask how it might have gone, and you see what really mattered. | If one thing had gone differently, would the rest have changed? | No rain that day, and perhaps a different king. | Nobody can check your answer.
+Third-Party View | Picture someone who wishes you both well, watching. | What would a kind stranger say about both of you? | "They're both tired, and they both want the holiday to go well." | When one side is being hurt, neutral isn't kind.
 `,
 };
