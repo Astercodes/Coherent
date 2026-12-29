@@ -2,7 +2,6 @@
  * The mental models and frameworks behind Prism. One line each:
  *   Name | what it says | what it asks you | an example | where it misleads
  * A lens is known by its name, so renaming one drops it from what people have saved.
- * Give a new one an icon in the app's pages/prism/icons.ts.
  */
 export const LIST: Record<string, string> = {
   basics: `

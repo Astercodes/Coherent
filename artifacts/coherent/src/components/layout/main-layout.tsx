@@ -3,12 +3,15 @@ import { Link, useLocation } from "wouter";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import { currentItem } from "./nav";
 import { SidebarContent } from "./sidebar";
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  // Prism is one dark room, so it goes right to the edges.
+  const bleed = /^\/prism(\/|$)/.test(location);
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -39,8 +42,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </Sheet>
       </header>
 
-      <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8 print:overflow-visible print:p-0">
-        <div className="mx-auto h-full w-full max-w-6xl print:h-auto">{children}</div>
+      <main ref={mainRef} className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto print:overflow-visible print:p-0", !bleed && "p-4 md:p-8")}>
+        <div className={cn("mx-auto h-full w-full print:h-auto", !bleed && "max-w-6xl")}>{children}</div>
       </main>
     </div>
   );

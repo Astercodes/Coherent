@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { findLens } from "@workspace/lenses";
+import { X } from "lucide-react";
 import { useLocation } from "wouter";
-import { Person } from "@/components/practice/person";
-import { BackButton } from "@/components/practice/ui";
-import { Do, Field, Less, useBusy } from "@/components/practice/workbench";
+import { useBusy } from "@/components/practice/workbench";
 import { postJson } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Care } from "./care";
-import { HUE, hueOf, stopsOf } from "./look";
-import { Beam, LensDisc, Needle, Step } from "./parts";
+import { hueOf, stopsOf } from "./look";
+import { Certainty, Go, Moment, Write } from "./parts";
 import { saveThought, type Thought, type Verdict } from "./saved";
+import { Stage } from "./stage";
 
 type StepProps = {
   thought: Thought;
@@ -20,6 +20,7 @@ type StepProps = {
   ask: <T>(path: string, body: object) => Promise<T | null>;
 };
 
+const STILL_SURE = "Still sure of your first answer?";
 const caseOf = (t: Thought) => ({ question: t.question, answer: t.answer, sure: t.sure, looks: t.looks.map(({ id, ask, reply, sure }) => ({ id, ask, reply, sure })) });
 
 /** One mental model questions you. */
@@ -29,51 +30,35 @@ function LensStep({ thought, before, sure, setSure, ask, index }: StepProps & { 
   const [reply, setReply] = useState("");
   const [busy, run] = useBusy();
   const update = (changes: Partial<typeof look>) => saveThought({ ...thought, looks: thought.looks.map((l, i) => (i === index ? { ...l, ...changes } : l)) });
-
   const answer = () => run(async () => {
     const said = reply.trim();
+    if (!said) return;
     const looks = thought.looks.slice(0, index + 1).map((l, i) => (i === index ? { ...l, reply: said } : l));
     const d = await ask<{ sees: string; doubt: string }>("look", caseOf({ ...thought, looks }));
     if (d) update({ reply: said, sees: d.sees, doubt: d.doubt });
   });
 
+  if (!look.sees) {
+    return (
+      <Moment key="ask" className="pr-front">
+        <div><h1 className="pr-lens-name">{lens.name}</h1><p className="pr-body mx-auto mt-2 max-w-xl">{lens.idea}</p></div>
+        <p className="pr-question">{look.ask}</p>
+        <div className="pr-ask-line"><Write label="Your answer" maxLength={2000} readOnly={busy} placeholder="Be honest" value={reply} onChange={(e) => setReply(e.target.value)} onSend={answer} /></div>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Go busy={busy && "Looking at it"} disabled={!reply.trim()} onClick={answer}>Answer</Go>
+          <Go quiet disabled={busy} onClick={() => update({ sure: before })}>Skip</Go>
+        </div>
+      </Moment>
+    );
+  }
   return (
-    <Step hue={hueOf(lens)}>
-      <div className="grid gap-8 lg:grid-cols-[4fr_6fr] lg:gap-12">
-        <div>
-          <LensDisc lens={lens} className="pr-disc-big" />
-          <p className="mt-6 font-bold">Model {index + 1} of {thought.looks.length}</p>
-          <h1 className="mt-1 text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-balance md:text-5xl">{lens.name}</h1>
-          <p className="mt-4 max-w-sm text-lg font-semibold leading-snug text-pretty">{lens.idea}</p>
-          <details className="mt-4 max-w-sm font-medium leading-snug">
-            <summary className="w-fit cursor-pointer py-2 font-bold underline decoration-2 underline-offset-4">When it misleads</summary>
-            <p>{lens.trap}</p>
-          </details>
-        </div>
-        <div className="space-y-5">
-          <p className="pr-ask">{look.ask}</p>
-          {!look.sees ? (
-            <>
-              <Field label="Your answer" rows={5} maxLength={2000} readOnly={busy} placeholder="Be honest. That is how you find out." value={reply} onChange={(e) => setReply(e.target.value)} />
-              <Do busy={busy} busyLabel="Looking at it…" disabled={!reply.trim()} onClick={answer}>Answer</Do>
-              <Less className="w-full" disabled={busy} onClick={() => update({ sure: before })}>Skip this one</Less>
-            </>
-          ) : (
-            <>
-              <p className="ar-say-me ml-auto w-fit max-w-[90%] whitespace-pre-wrap break-words rounded-3xl rounded-br-md bg-[#0D0D0D] px-5 py-4 font-semibold leading-snug text-white">{look.reply}</p>
-              <div className="ar-rise space-y-3 rounded-3xl bg-white p-5 md:p-6" aria-live="polite">
-                <p className="text-lg font-semibold leading-snug text-pretty">{look.sees}</p>
-                <p className="text-xl font-bold leading-snug tracking-tight text-pretty">{look.doubt}</p>
-              </div>
-              <div className="ar-rise space-y-5 rounded-3xl bg-white p-5 md:p-6">
-                <Needle label="Still sure of your first answer?" value={sure} start={before} onChange={setSure} />
-                <Do onClick={() => update({ sure })}>{index + 1 < thought.looks.length ? "Next model" : "Hear two of them argue"}</Do>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-    </Step>
+    <Moment key="reply" className="pr-front pr-front-tight">
+      <h1 className="pr-lens-name">{lens.name}</h1>
+      <div><p className="pr-yours">{look.reply}</p><p className="pr-body mx-auto mt-6 max-w-2xl text-white/85!">{look.sees}</p></div>
+      <p className="pr-question">{look.doubt}</p>
+      <Certainty label={STILL_SURE} value={sure} start={before} onChange={setSure} />
+      <Go onClick={() => update({ sure })}>{index + 1 < thought.looks.length ? "Next model" : "Hear two of them argue"}</Go>
+    </Moment>
   );
 }
 
@@ -86,7 +71,6 @@ function ClashStep({ thought, before, sure, setSure, ask }: StepProps) {
   const [busy, run] = useBusy();
   const [failed, setFailed] = useState(false);
   const started = useRef(false);
-
   const load = () => run(async () => {
     setFailed(false);
     try {
@@ -102,47 +86,36 @@ function ClashStep({ thought, before, sure, setSure, ask }: StepProps) {
   }, []);
 
   return (
-    <Step hue="#FFFFFF" className="pr-clash">
-      <h1 className="text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-balance md:text-6xl">They don't agree about you.</h1>
-      <div className="mt-8 grid grid-cols-2 gap-3 md:gap-5" style={{ "--gy": 0 } as CSSProperties}>
-        {sides.map((lens, i) => (
-          <div key={lens.id} className="flex min-w-0 flex-col items-center overflow-hidden rounded-3xl px-3 pt-5 text-center" style={{ background: hueOf(lens), "--gx": i ? -0.9 : 0.9 } as CSSProperties}>
-            <p className="mb-3 text-lg font-bold leading-tight tracking-tight md:text-2xl">{lens.name}</p>
-            <svg viewBox="0 0 100 128" className="mt-auto h-32 md:h-44" overflow="hidden" aria-hidden="true"><Person bust color="#FFFFFF" index={i ? 3 : 2} emotion={busy ? "hostile" : i ? "skeptical" : "resolute"} speaking={busy} /></svg>
-          </div>
-        ))}
-      </div>
+    <Moment className="pr-argue">
+      <h1 className="sr-only">{sides[0].name} and {sides[1].name} argue</h1>
+      <div className="pr-versus" aria-hidden="true">{sides.map((l) => <span key={l.id} style={{ "--hue": hueOf(l) } as CSSProperties}>{l.name}</span>)}</div>
       {!clash.lines ? (
-        <div className="mt-6 flex min-h-32 items-center justify-center text-center text-xl font-bold" role="status">
-          {failed && !busy ? <div className="w-full max-w-sm"><p className="mb-4">The argument didn't come through.</p><Do onClick={load}>Try again</Do></div> : "They're reading what you said…"}
+        <div className="flex min-h-64 items-center justify-center text-center" role="status">
+          {failed && !busy ? <div className="space-y-6"><p className="pr-body">The argument didn't come through.</p><Go onClick={load}>Try again</Go></div> : <p className="pr-body pr-breathe">They're reading what you said</p>}
         </div>
       ) : (
         <>
-          <ol className="mt-5 space-y-2.5" aria-label="The argument">
-            {clash.lines.map((l, i) => (
-              <li key={i} className={cn("ar-rise flex", l.side === 1 && "justify-end")} style={{ "--i": i * 9 } as CSSProperties}>
-                <p className={cn("max-w-[88%] rounded-3xl px-5 py-4 text-lg font-semibold leading-snug text-pretty md:max-w-[70%]", l.side ? "rounded-br-md" : "rounded-bl-md")} style={{ background: hueOf(sides[l.side]) }}><span className="sr-only">{sides[l.side].name}: </span>{l.text}</p>
-              </li>
-            ))}
+          <ol className="pr-lines">
+            {clash.lines.map((l, i) => <li key={i} data-side={l.side} style={{ "--hue": hueOf(sides[l.side]), "--i": i } as CSSProperties}><span className="sr-only">{sides[l.side].name}: </span>{l.text}</li>)}
           </ol>
-          <div className="ar-rise mt-8 space-y-5 border-t-2 border-black/10 pt-8" style={{ "--i": 30 } as CSSProperties}>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-balance">{clash.fork}</h2>
-            <div className="grid gap-2 md:grid-cols-3" role="group" aria-label="Your ruling">
-              {[...sides.map((l) => ({ name: l.name, hue: hueOf(l) })), { name: "Neither, quite", hue: "#FFC72C" }].map((o, i) => (
-                <button key={o.name} type="button" className="pr-side" aria-pressed={pick === i} style={{ "--hue": o.hue } as CSSProperties} onClick={() => setPick(i)}>{o.name}</button>
+          <div className="pr-rule">
+            <h2 className="pr-question">{clash.fork}</h2>
+            <div className="flex flex-wrap justify-center gap-2.5" role="group" aria-label="Your ruling">
+              {[...sides.map((l) => ({ name: l.name, hue: hueOf(l) })), { name: "Neither", hue: "#FFFFFF" }].map((o, i) => (
+                <button key={o.name} type="button" className="pr-chip pr-chip-big" aria-pressed={pick === i} style={{ "--hue": o.hue } as CSSProperties} onClick={() => setPick(i)}>{o.name}</button>
               ))}
             </div>
             {pick !== null && (
-              <div className="ar-rise space-y-5">
-                <textarea className="ar-field" rows={3} maxLength={2000} aria-label="Why" autoFocus placeholder={pick === 2 ? "What did they both miss?" : `Why does ${sides[pick].name} win this one?`} value={why} onChange={(e) => setWhy(e.target.value)} />
-                <Needle label="Still sure of your first answer?" value={sure} start={before} onChange={setSure} />
-                <Do disabled={!why.trim()} onClick={() => saveThought({ ...thought, clash: { ...clash, pick: sides[pick]?.id ?? null, why: why.trim(), sure } })}>That's my ruling</Do>
+              <div className="pr-more">
+                <div className="pr-ask-line"><Write label="Why" maxLength={2000} autoFocus placeholder={pick === 2 ? "What did they both miss?" : "Why?"} value={why} onChange={(e) => setWhy(e.target.value)} /></div>
+                <Certainty label={STILL_SURE} value={sure} start={before} onChange={setSure} />
+                <Go disabled={!why.trim()} onClick={() => saveThought({ ...thought, clash: { ...clash, pick: sides[pick]?.id ?? null, why: why.trim(), sure } })}>That's my ruling</Go>
               </div>
             )}
           </div>
         </>
       )}
-    </Step>
+    </Moment>
   );
 }
 
@@ -157,21 +130,14 @@ function EndStep({ thought, before, sure, setSure, ask }: StepProps) {
     if (verdict) saveThought({ ...thought, ending: said, endSure: sure, verdict });
   });
   return (
-    <Step hue={HUE}>
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div>
-          <h1 className="text-5xl font-bold leading-[0.9] tracking-[-0.045em] text-balance md:text-7xl">So where do you stand?</h1>
-          <p className="mt-6 font-bold">You started with</p>
-          <p className="mt-1 whitespace-pre-wrap break-words text-xl font-semibold leading-snug">“{thought.answer}”</p>
-        </div>
-        <div className="space-y-5">
-          <Field label="Your answer now" rows={6} maxLength={1500} readOnly={busy} placeholder="What do you think now, and why?" value={ending} onChange={(e) => setEnding(e.target.value)} />
-          <div className="rounded-3xl bg-white p-5 md:p-6"><Needle label="Still sure of your first answer?" value={sure} start={before} onChange={setSure} /></div>
-          <Do busy={busy} busyLabel="Looking back over your thinking…" disabled={!ending.trim()} onClick={finish}>Show me how I thought</Do>
-          {!ending.trim() && <Less className="w-full" onClick={() => setEnding(thought.answer)}>I'd say the same again</Less>}
-        </div>
-      </div>
-    </Step>
+    <Moment className="pr-front">
+      <div><p className="pr-body">You started with</p><p className="pr-yours mt-2">{thought.answer}</p></div>
+      <h1 className="pr-title">What's your answer now?</h1>
+      <div className="pr-ask-line"><Write label="Your answer now" maxLength={1500} readOnly={busy} placeholder="In your own words" value={ending} onChange={(e) => setEnding(e.target.value)} /></div>
+      {!ending.trim() && <button type="button" className="pr-link -mt-3" onClick={() => setEnding(thought.answer)}>I'd say the same again</button>}
+      <Certainty label={STILL_SURE} value={sure} start={before} onChange={setSure} />
+      <Go busy={busy && "Looking back over it"} disabled={!ending.trim()} onClick={finish}>Show me how I thought</Go>
+    </Moment>
   );
 }
 
@@ -193,17 +159,23 @@ export function Run({ thought }: { thought: Thought }) {
     return null;
   };
   const props: StepProps = { thought, before, sure, setSure, ask };
-  // The beam follows the needle while you move it.
-  const live = stops.map((s, i) => (i === at && sure !== before ? { ...s, sure } : s));
+  const arguing = at === thought.looks.length + 1;
+  // Each model lets only its own colour through.
+  const only = next >= 0 ? stops[at].hue : undefined;
+  const light = useMemo(() => ({ beam: 0.9, colours: only ? 1.1 : 0.9, spread: 1 - sure / 100, only, x: 0.5, y: 0.2, size: 0.1 }), [only, sure]);
 
   return (
-    <div className="space-y-4 pb-12">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-        <BackButton onClick={() => navigate("/prism")}>Prism</BackButton>
-        <p className="min-w-0 break-words text-xl font-bold tracking-tight md:text-2xl">{thought.title}</p>
-      </div>
-      <Beam stops={live} at={at} className="h-52 md:h-64" />
-      {next >= 0 ? <LensStep key={next} index={next} {...props} /> : at === thought.looks.length + 1 ? <ClashStep key="clash" {...props} /> : <EndStep key="end" {...props} />}
+    <div className={cn("pr-room", arguing && "pr-two")} style={{ "--hue": only ?? "#FFFFFF", "--a": hueOf(findLens(thought.clash.pair[0])), "--b": hueOf(findLens(thought.clash.pair[1])) } as CSSProperties}>
+      <section className="pr-stage pr-stage-run">
+        {!arguing && <div className="pr-sky"><Stage light={light} /><div className="pr-floor" aria-hidden="true" /></div>}
+        <header className="pr-bar">
+          <ol aria-label={`Step ${at} of ${stops.length - 1}`}>
+            {stops.slice(1).map((s, i) => <li key={s.key} data-on={i + 1 <= at || undefined} data-at={i + 1 === at || undefined} style={{ "--hue": s.hue } as CSSProperties} />)}
+          </ol>
+          <button type="button" className="pr-x" aria-label="Leave. You can carry on later" onClick={() => navigate("/prism")}><X className="h-5 w-5" /></button>
+        </header>
+        {next >= 0 ? <LensStep key={next} index={next} {...props} /> : arguing ? <ClashStep key="clash" {...props} /> : <EndStep key="end" {...props} />}
+      </section>
       {care && <Care message={care} onClose={() => { setCare(""); navigate("/prism"); }} />}
     </div>
   );
