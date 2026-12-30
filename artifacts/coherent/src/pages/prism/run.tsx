@@ -43,7 +43,7 @@ function LensStep({ thought, before, sure, setSure, ask, index }: StepProps & { 
       <Moment key="ask" className="pr-front">
         <div><h1 className="pr-lens-name">{lens.name}</h1><p className="pr-body mx-auto mt-2 max-w-xl">{lens.idea}</p></div>
         <p className="pr-question">{look.ask}</p>
-        <div className="pr-ask-line"><Write label="Your answer" maxLength={2000} readOnly={busy} placeholder="Be honest" value={reply} onChange={(e) => setReply(e.target.value)} onSend={answer} /></div>
+        <div className="pr-box"><Write label="Your answer" maxLength={2000} readOnly={busy} placeholder="Be honest" value={reply} onChange={(e) => setReply(e.target.value)} onSend={answer} /></div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Go busy={busy && "Looking at it"} disabled={!reply.trim()} onClick={answer}>Answer</Go>
           <Go quiet disabled={busy} onClick={() => update({ sure: before })}>Skip</Go>
@@ -107,7 +107,7 @@ function ClashStep({ thought, before, sure, setSure, ask }: StepProps) {
             </div>
             {pick !== null && (
               <div className="pr-more">
-                <div className="pr-ask-line"><Write label="Why" maxLength={2000} autoFocus placeholder={pick === 2 ? "What did they both miss?" : "Why?"} value={why} onChange={(e) => setWhy(e.target.value)} /></div>
+                <div className="pr-box"><Write label="Why" maxLength={2000} autoFocus placeholder={pick === 2 ? "What did they both miss?" : "Why?"} value={why} onChange={(e) => setWhy(e.target.value)} /></div>
                 <Certainty label={STILL_SURE} value={sure} start={before} onChange={setSure} />
                 <Go disabled={!why.trim()} onClick={() => saveThought({ ...thought, clash: { ...clash, pick: sides[pick]?.id ?? null, why: why.trim(), sure } })}>That's my ruling</Go>
               </div>
@@ -133,7 +133,7 @@ function EndStep({ thought, before, sure, setSure, ask }: StepProps) {
     <Moment className="pr-front">
       <div><p className="pr-body">You started with</p><p className="pr-yours mt-2">{thought.answer}</p></div>
       <h1 className="pr-title">What's your answer now?</h1>
-      <div className="pr-ask-line"><Write label="Your answer now" maxLength={1500} readOnly={busy} placeholder="In your own words" value={ending} onChange={(e) => setEnding(e.target.value)} /></div>
+      <div className="pr-box"><Write label="Your answer now" maxLength={1500} readOnly={busy} placeholder="In your own words" value={ending} onChange={(e) => setEnding(e.target.value)} /></div>
       {!ending.trim() && <button type="button" className="pr-link -mt-3" onClick={() => setEnding(thought.answer)}>I'd say the same again</button>}
       <Certainty label={STILL_SURE} value={sure} start={before} onChange={setSure} />
       <Go busy={busy && "Looking back over it"} disabled={!ending.trim()} onClick={finish}>Show me how I thought</Go>
