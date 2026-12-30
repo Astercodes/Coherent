@@ -81,7 +81,7 @@
 @keyframes wr-at-work { 50% { transform: translateY(8px) rotate(-5deg); } }
 
 /* ── The page, marked ── */
-.wr-sheet-study { padding: 1.5rem 1.25rem 2rem; }
+.wr-sheet-study { align-self: start; padding: 1.5rem 1.25rem 2rem; }
 .wr-prose { white-space: pre-wrap; font-size: 1.1875rem; line-height: 1.75; overflow-wrap: anywhere; }
 .wr-part > header { display: flex; gap: 0.625rem; margin-bottom: 0.625rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: rgb(0 0 0 / 0.68); }
 .wr-part > header b { color: #0d0d0d; }
@@ -104,6 +104,7 @@
 .wr-take-group li:hover { background: hsl(var(--muted)); }
 .wr-take-group li > button:first-child { min-width: 0; flex: 1; border-radius: 1rem; padding: 0.625rem 0 0.625rem 1rem; text-align: left; line-height: 1.3; }
 .wr-take-group li b { display: block; }
+.wr-take-group li span::first-letter { text-transform: uppercase; }
 .wr-take-group li span { display: block; font-size: 0.875rem; color: hsl(var(--muted-foreground)); }
 .wr-keep { display: flex; width: 2.75rem; height: 2.75rem; flex: none; align-items: center; justify-content: center; border-radius: 50%; color: hsl(var(--muted-foreground)); transition: color 0.2s, transform 0.3s cubic-bezier(0.34, 1.6, 0.64, 1); }
 .wr-keep:hover { color: var(--hue); transform: scale(1.12); }
