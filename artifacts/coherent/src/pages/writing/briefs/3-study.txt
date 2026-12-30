@@ -1,0 +1,97 @@
+# essays | Essays | Think on paper, and take a reader with you.
+Paragraph with one point | b | 130 | A teacher who writes "so what?" in margins | Make a claim, prove it, explain why it matters.
+Thesis statement | b | 50 | A marker reading eighty essays | Say something a sensible person could dispute.
+Introduction that earns the next page | b | 160 | A tired examiner | Go from the question to your answer without clearing your throat.
+Compare and contrast | i | 350 | A teacher who has read both books | Compare by idea, not one then the other.
+Argue for a position | i | 400 | A reader who leans the other way | Meet their best argument, not their worst.
+Cause and effect | i | 350 | Someone who thinks it had one cause | Separate what set it off from what made it likely.
+Analyse a poem or passage | i | 350 | Someone who likes it and can't say why | Stay close to the words.
+Conclusion that doesn't repeat | i | 130 | A reader who remembers the introduction | Leave them with what follows from it.
+Discuss both sides | i | 400 | An examiner who wants a judgement | Weigh them, then come down somewhere.
+Answer a critic | a | 350 | A scholar who disagrees with you | Concede what's right and keep what's yours.
+Reflective essay | a | 400 | A tutor who has read many that say nothing | Show your mind changing, and what changed it.
+Essay on an idea with no right answer | x | 500 | A thoughtful stranger | Explore what we owe people we'll never meet.
+
+# research | Academic papers | Precise, careful writing for people who will check it.
+Research question | b | 60 | A supervisor who says it's too broad | Narrow it until it could be answered this year.
+Paraphrase a source fairly | b | 120 | A marker with the original open | Put it in your own words and structure, and cite it.
+Abstract | i | 200 | A researcher deciding whether to read on | Problem, method, result, meaning.
+Literature review paragraph | i | 260 | An expert who knows the papers | Group them by what they argue, not by author.
+Methods section | i | 280 | Someone who wants to repeat it | Leave nothing out and nothing in.
+Describe a graph | i | 180 | A reader who can also see it | Tell them what to notice.
+Introduction to a paper | a | 350 | Readers in the next field over | Known, unknown, and what you did about it.
+Discussion section | a | 350 | A sceptical reviewer | Say what the result means and how far it goes.
+Limitations | a | 160 | A reviewer looking for what you've hidden | Be frank without sinking the paper.
+Reply to reviewers | a | 300 | Reviewer two | Thank, answer and hold your ground where you should.
+Thesis summary for the public | x | 260 | Your grandmother and a journalist | Keep it true with none of the jargon.
+Position paper | x | 500 | A field that's settled on the other view | Reopen the question with care.
+
+# admissions | Admissions and scholarships | Let a stranger see who you are in one page.
+About you in 100 words | b | 100 | A summer school choosing thirty | Pick one thing and make it vivid.
+Why this course | b | 200 | A tutor who teaches it | Show curiosity with evidence of it.
+Personal statement | i | 500 | A tutor who reads forty a day | Build it on what you've done with your interest.
+Scholarship essay | i | 400 | A committee with one award | Join your past to what you'd do with it.
+A challenge you faced | i | 350 | A reader who's seen many sad stories | Spend most of it on what you did.
+Someone who shaped you | i | 350 | A reader who wants to know you, not them | Keep yourself in the picture.
+A small thing that says a lot | a | 350 | An admissions officer at the end of the pile | Write about something ordinary, and make it matter.
+Leadership without a title | a | 300 | A fellowship panel | Show people choosing to follow.
+Research statement | a | 450 | A professor deciding who joins the lab | Say what you'd ask, and why you can.
+Explain a bad grade | a | 150 | A careful admissions officer | Facts, then what changed.
+Letter after being put on a waiting list | i | 160 | An office with too many good people | Add news, not pressure.
+Motivation letter for a master's abroad | x | 450 | A foreign university and a visa officer | Make the country, the course and the plan fit.
+
+# exams | Exam writing | Plan fast, write clean and finish on time.
+Describe a chart in an English exam | b | 150 | An examiner with a marking scheme | Report the main features and compare, with no opinions.
+Opinion essay | i | 250 | An examiner marking your structure | Give a clear view and hold it to the end.
+Informal letter | b | 150 | A friend who has invited you | Cover every point asked for, in a friendly voice.
+Formal letter of complaint | i | 160 | A travel company | Cover each point in the right register.
+Discuss both views | i | 260 | An examiner who counts linking words | Balance them and give your own.
+Problem and solution essay | i | 260 | An examiner reading fast | Pair each solution with its problem.
+Summary in your own words | i | 120 | A marker holding the passage | Keep the ideas and drop the wording.
+Report on a school facility | b | 180 | A head teacher | Use headings, findings and recommendations.
+Story from a first line | i | 300 | A marker who has read ninety | Begin "The door was already open" and keep it small.
+Timed essay plan | b | 90 | You, in five minutes' time | Turn a question into a claim and three points.
+Document-based answer | a | 400 | A history examiner | Use the sources as evidence, not decoration.
+Top-band essay on a hard topic | x | 300 | An examiner looking for a reason to give full marks | Argue with precision about whether progress makes us happier.
+
+# science | Explaining science and ideas | Make hard things clear without making them wrong.
+Explain it to a ten-year-old | b | 130 | A ten-year-old who asks why | Tell them why the sky is blue.
+Analogy that holds | b | 100 | Someone who has never studied it | Explain electricity, and say where the comparison breaks.
+How something works | b | 220 | Someone who uses one daily | Take them inside a fridge, step by step.
+Museum label | i | 70 | A family standing in front of it | One surprise and one fact.
+Explain a study in the news | i | 280 | Someone worried by the headline | Say what it found and what it didn't.
+Bust a myth | i | 220 | Someone who believes it | Replace it with something just as easy to remember.
+Explain a big number | i | 130 | People who glaze over at billions | Give them something to hold it against.
+Explain risk honestly | a | 220 | A patient choosing a treatment | Use numbers they can picture.
+History of an idea | a | 400 | Readers who think it was always obvious | Follow it through the people who got it wrong.
+Explain an economic idea | a | 300 | Someone at a bus stop | Make inflation make sense without a formula.
+Explain what nobody knows yet | x | 350 | Readers who like certainty | Make an open question exciting.
+Two theories, one mystery | x | 400 | Curious adults | Give each its due and show what would settle it.
+
+# technical | Technical writing | Instructions and documents that work at first reading.
+Quick start guide | b | 200 | Someone who's just opened the box | Get them to the first success in five steps.
+Error message | b | 40 | A user who's already annoyed | What happened, and what to do now.
+Bug report | b | 150 | A developer who can't see your screen | Steps, what you expected, what you got.
+Recipe-style instructions | b | 200 | A beginner with their hands full | One action a step, with nothing missing.
+README | i | 300 | A developer deciding in a minute | What it is, why, and how to run it.
+Release notes | i | 180 | Users who want to know what's changed | Put it in terms of what they can now do.
+Explain a system to a new engineer | i | 350 | Someone on day two | Big picture first, then the path of one request.
+API reference entry | a | 220 | A developer at two in the morning | Exact, complete and with an example.
+Design document | a | 500 | Senior engineers who'll pick holes | Show the options you rejected, and why.
+Safety procedure | a | 260 | A technician wearing gloves | Put each warning before the step it's about.
+Post-mortem without blame | a | 400 | The whole company | Explain how sensible people got there.
+Explain a technical risk to the board | x | 220 | Directors who don't code | Put it in money, time and likelihood.
+
+# summaries | Summaries and notes | Say the same thing in fewer words, and keep it true.
+Sum up an article in three sentences | b | 60 | A friend with no time | The claim, the reason and the catch.
+One-sentence summary | b | 25 | Someone in a lift | Find the sentence everything else hangs from.
+Notes to revise from | b | 220 | You, the night before | Turn a chapter into questions and answers.
+Sum up a long meeting | i | 160 | Someone who's never met these people | Say what changed because of it.
+Book summary | i | 300 | Someone deciding whether to read it | Give the argument, not the contents page.
+Cut it by half | i | 150 | An editor with no room | Take a wordy page and lose nothing that matters.
+Cut it by half again | a | 75 | The same editor | Choose what the piece is really about.
+Briefing note | i | 260 | A minister in a moving car | What it is, why now, what to say.
+Annotated bibliography entry | i | 130 | A supervisor checking your reading | Sum up, judge and say how you'll use it.
+Combine three sources | a | 300 | A reader who has read none | Write one account, not three.
+Explain a contract in plain words | a | 260 | Someone about to sign it | Say what they're promising and what happens if they don't.
+Sum up a debate fairly | x | 320 | People on both sides | Each side should say "yes, that's what we think".

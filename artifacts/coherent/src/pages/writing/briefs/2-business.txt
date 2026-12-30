@@ -1,0 +1,83 @@
+# sales | Sales writing | Words that move someone from interest to yes.
+One-line pitch | b | 30 | Someone who asks what you sell | Say who it's for and what changes for them.
+Cold email that gets a reply | i | 90 | A manager who has never heard of you | Open with their world, not yours.
+Sales page for a small product | i | 350 | A visitor who's nearly convinced | Move from their problem to proof to the button.
+Handle an objection in writing | i | 150 | A buyer who says it's too expensive | Agree with what's true, then change the comparison.
+Case study | i | 350 | A buyer in the same industry | Tell the customer's story with them as the hero.
+Follow a demo | b | 140 | A buyer who said "send me something" | Repeat their words back and ask for one next step.
+Sell a service you can't show | i | 260 | A parent looking for a tutor | Make something invisible easy to picture.
+Property listing | b | 160 | A couple scrolling through fifty flats | Sell the light and admit the stairs.
+Car boot and marketplace ad | b | 80 | Someone deciding whether to message you | Be so honest that they trust the price.
+Letter to a lapsed donor or buyer | a | 220 | Someone who bought once, three years ago | Remember them properly and ask again.
+Long sales letter | a | 600 | A reader with doubts and no hurry | Answer each doubt just before they think it.
+Sell without hype | x | 250 | An engineer who distrusts adjectives | Persuade with facts and what they add up to.
+
+# marketing | Marketing copy | Headlines, pages and campaigns people remember.
+Ten headlines for one idea | b | 100 | Someone scrolling past | Try ten different angles, not ten versions of one.
+Product description | b | 110 | A shopper comparing two mugs | Say what it's like to own it.
+Poster for a local event | b | 60 | Someone walking past in the rain | Get what, when and why across at a glance.
+Homepage opening | i | 90 | A visitor who'll leave in five seconds | Say what this is and why it matters to them.
+Brand story | i | 260 | Customers who like to know who made it | Tell how it began without a single cliche.
+Product launch email | i | 180 | People who already like you | Build it around one new thing they can do.
+Name and tagline | i | 80 | Someone hearing it for the first time | Offer three, with the reason for each.
+Brochure | i | 350 | A visitor who takes it home | Make it make sense from any page.
+Tone of voice guide | a | 320 | Everyone who'll write for the brand | Show the voice with before-and-after lines.
+Write for people who dislike adverts | a | 160 | Students who skip everything | Be useful or funny before you sell.
+Campaign for a dull product | a | 220 | People who never think about insurance | Find the one human moment in it.
+Reposition an old brand | x | 350 | Loyal buyers and their grandchildren | Win the second without losing the first.
+
+# fundraising | Fundraising and grants | Ask for support so that people are proud to give it.
+Thank a donor | b | 110 | Someone who gave a small sum | Show them what their money did.
+Crowdfunding page | i | 350 | Friends of friends | Make one person's story stand for the need.
+Ask your workplace to sponsor you | b | 130 | Colleagues who get asked a lot | Be specific about where the money goes.
+Appeal letter | i | 300 | A supporter reading at breakfast | Open on one person, one place, one problem.
+Letter to a local business | i | 200 | A shop owner asked every week | Offer something in return that they'd want.
+Community grant application | i | 400 | A panel funding six of sixty | Prove the need, the plan and that you'll finish.
+Annual report opening | i | 280 | Donors deciding whether to give again | Share one failure beside the successes.
+Impact story | a | 320 | Someone who thinks charity doesn't work | Let the change speak, and guard the person's dignity.
+Investor summary | a | 350 | An investor who reads two hundred a month | Problem, proof, market, money, ask, on one page.
+Letter to investors after a bad quarter | a | 350 | People whose money you hold | Give the truth before the plan.
+Ask for a very large gift | x | 300 | A donor who has given for years | Ask for the exact sum without apology.
+Emergency appeal | x | 180 | People watching it on the news | Be urgent, exact and never manipulative.
+
+# newsletters | Newsletters | Something people open because it's from you.
+Welcome issue | b | 200 | Someone who just subscribed | Promise what they'll get and how often, then give them some.
+Subject lines worth opening | b | 60 | A crowded inbox | Write eight, each true to what's inside.
+Round-up of the week | b | 220 | Busy people in your field | Choose five things and say why each matters.
+School or club newsletter | b | 260 | Parents reading at the gate | Put the dates where they can't be missed.
+One idea, well told | i | 350 | Readers who like to think on a Sunday | Take a small thing you noticed somewhere big.
+Interview write-up | i | 400 | Readers who've never heard of the guest | Cut an hour of talk to its five best minutes.
+Company update people read | i | 260 | Staff who delete these | Lead with what affects them.
+Personal essay for subscribers | i | 400 | People who came for you, not the topic | Be open without spilling.
+Explain a trend | a | 400 | Readers who've heard the word and nodded | Say what's really new and what's noise.
+Recommend something you love | b | 160 | Readers who trust your taste | Make them want it without calling it amazing.
+Ask readers to pay | a | 260 | Readers who've had it free for a year | Value the work out loud and stay friendly.
+Say goodbye to a newsletter | x | 260 | People who read it for six years | End it better than most things end.
+
+# press | Press and public relations | Say it once so that others repeat it correctly.
+Press release for an opening | b | 260 | A local reporter with an empty page | Put the news in the first sentence.
+Event invitation for the press | b | 130 | An editor with one photographer | Show the picture they'd get.
+Boilerplate | b | 70 | Anyone writing about you | Describe the organisation so it can be pasted anywhere.
+Pitch a story to a journalist | i | 140 | A reporter who gets a hundred a day | Offer them a story, not a company.
+Quote that sounds human | i | 60 | A journalist who'll cut it to one line | Say something only this person would say.
+Questions and answers for a launch | i | 320 | Spokespeople who'll be asked hard ones | Write the awkward questions too.
+Product recall notice | a | 200 | Parents who own the toy | Danger first, then what to do, then sorry.
+Statement when you're criticised | a | 180 | A public that has already seen the video | Respond to what people are upset about.
+Correct a false story | a | 180 | Readers who believed it | Give the truth without repeating the lie as a headline.
+Announce that a leader is leaving | a | 220 | Staff, customers and rivals at once | Be warm, short and leave no mystery.
+Holding statement | x | 90 | Reporters at the door before you know the facts | Say what you can stand behind tomorrow.
+Public apology | x | 260 | People you've harmed | Name it, own it, say what changes, and don't ask for forgiveness.
+
+# social | Social posts | Short writing that earns its place in the feed.
+Caption for a photo | b | 40 | Friends and a few strangers | Add what the picture can't say.
+Share a small win | b | 120 | People you've worked with | Be glad without bragging.
+Post about something you learned | b | 180 | People a step behind you | Give away the lesson and the mistake.
+Hook in the first line | i | 50 | A thumb already moving | Write six openings that are true and hard to pass.
+Thread that explains something | i | 300 | Curious people with no background | One idea a post, each worth reading alone.
+Short video script | i | 160 | Someone who'll swipe in two seconds | Start in the middle.
+Start a real discussion | i | 90 | People who disagree politely | Ask something you don't know the answer to.
+Post a job people share | i | 160 | Good people who aren't looking | Say what the day is like and what it pays.
+Tell a story in 100 words | a | 100 | Anyone | A beginning, a turn and a last line that lands.
+Unpopular opinion, well argued | a | 200 | People ready to be annoyed | Be fair to the other side first.
+Reply to a public complaint | a | 60 | The person, and everyone watching | Fix it in public and finish in private.
+Speak after a hard week in the news | x | 140 | A shaken community | Know whether you've something to add, then add only that.

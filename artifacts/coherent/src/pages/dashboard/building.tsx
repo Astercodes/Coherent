@@ -9,6 +9,7 @@ import { readStored } from "@/lib/stored";
 import { ownFace } from "@/pages/portfolio/pass";
 import { finishedThoughts } from "@/pages/prism/saved";
 import { PLANS_KEY } from "@/pages/scenario/plans";
+import { piecesWritten } from "@/pages/writing/saved";
 import { FLOORS, ROOMS, floorOf, isNew, signFor, type Kept, type Room } from "./look";
 import { SCENES, type SceneId } from "./scenes";
 
@@ -43,7 +44,7 @@ function Window({ room, index, sign, lit, onEnter }: { room: Room; index: number
 export function Building({ summary }: { summary: DashboardSummary }) {
   const ref = useRef<HTMLElement>(null);
   useWatchPointer(ref);
-  const [kept] = useState<Kept>(() => ({ scenario: readStored(PLANS_KEY, 0), prism: finishedThoughts() }));
+  const [kept] = useState<Kept>(() => ({ scenario: readStored(PLANS_KEY, 0), prism: finishedThoughts(), writing: piecesWritten() }));
   const areas = new Map(summary.areas.map((a) => [a.area as string, a]));
   const isLit = (id: string) => (id in kept ? !!kept[id as SceneId] : !!areas.get(id)?.used);
   const lights = ROOMS.filter((r) => isLit(r.id)).length;

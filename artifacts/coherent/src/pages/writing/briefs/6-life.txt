@@ -1,0 +1,69 @@
+# memoir | Memoir | Your own life, shaped for someone else.
+One clear memory | b | 200 | Someone who wasn't there | Stay inside ten minutes of it.
+A photograph and what's outside it | b | 220 | A grandchild | Say what the camera missed.
+A meal from childhood | b | 220 | Someone from another country | Put the people round the table.
+The house you grew up in | i | 350 | Someone who'll never visit | Walk us through it, and stop at one door.
+The day something changed | i | 400 | A reader who doesn't know it's coming | Don't warn them.
+Portrait of a parent | i | 400 | Someone who never met them | Love and honesty, both.
+Two of you: then and now | a | 400 | A reader who's changed as well | Let the older one question the younger.
+Something you were wrong about | a | 350 | People who are still sure | Be harder on yourself than on others.
+Write about someone still alive | a | 350 | Them, one day | Be fair enough to show them.
+A place you had to leave | a | 450 | Someone who's never moved | Use what you carried with you.
+Family story you only half know | a | 400 | Cousins who heard it differently | Be open about the gaps.
+First chapter of your life story | x | 600 | A stranger in a bookshop | Don't begin at birth.
+
+# travel | Travel, food and nature | Take a reader with you.
+Postcard with something in it | b | 50 | A friend at a desk | Skip the weather.
+First hour in a new city | b | 220 | Someone about to go | What hits you before you've understood anything.
+Meal in a place you didn't plan to stop | b | 260 | A hungry reader | Give us the cook as well.
+Recipe with a story | b | 280 | Someone who'll cook it tonight | The story earns the recipe, and the recipe works.
+Walk | i | 350 | Someone who can't walk far | Move at walking pace.
+Journey by bus, train or boat | i | 400 | An armchair traveller | Make the people the scenery.
+Market | i | 280 | A reader with no sense of smell | Follow one thing from stall to bag.
+Watch one animal | i | 280 | Someone who sees pigeons every day | Look for ten minutes and write what it did.
+A place that wasn't what you expected | i | 350 | Someone who's read the brochure | Be fair to it.
+Guide to eating like a local | i | 350 | A nervous visitor | Tell them what to say and what to order.
+A changed landscape | a | 450 | People who remember it | Let the evidence carry the feeling.
+Be a guest on the page | x | 500 | People who live there | Write about them so they'd recognise it.
+
+# letters | Personal letters | Letters worth keeping.
+Thank-you letter | b | 130 | Someone who gave you more than a gift | Tell them what you did with it.
+Letter to an old friend | b | 220 | A friend you lost touch with | Start again without a long apology.
+Birthday letter | b | 160 | Someone turning a big number | Say what you've noticed about them.
+Letter home | b | 260 | Family who worry | Tell the truth and still be a comfort.
+Letter to a new baby | i | 260 | Them, at eighteen | Say what the world is like today.
+Love letter | i | 220 | Someone who knows you well | Be particular. Leave the moon out of it.
+Letter to your younger self | i | 300 | You, at fifteen | Don't spoil it for them.
+Letter to a teacher | i | 200 | Someone who may not remember you | Tell them what lasted.
+Good luck letter | b | 110 | Someone leaving for a new country | Give them something to read on the plane.
+Letter to someone in prison or hospital | a | 260 | Someone with long afternoons | Bring them outside for a page.
+Letter to someone who has died | a | 280 | You, really | Say what there wasn't time for.
+Letter to be opened in twenty years | x | 400 | Whoever you all become | Guess wrong on purpose once.
+
+# hardwords | Hard things to say | When it matters too much to get wrong.
+Apologise properly | b | 130 | A friend you let down | No "if", no "but".
+Condolence note | b | 90 | Someone who's lost a parent | Say something true about them.
+Forgive someone | i | 180 | Someone who has asked | Don't pretend it was nothing.
+Tell a friend they hurt you | i | 200 | A friend who doesn't know | Say what happened and what you'd like.
+Set a boundary in writing | i | 160 | A relative who crosses it | Be kind, and don't leave a gap.
+Ask for a loan back | i | 110 | A friend who's gone quiet | Keep both the money and the friend.
+End a relationship kindly | a | 240 | Someone who didn't see it coming | Be clear enough that they don't hope.
+Come clean about a mistake | a | 220 | Someone who trusted you | Tell them all of it at once.
+Repair a family rift | a | 300 | A brother you haven't spoken to | Go first, and don't keep score.
+Tell people about an illness | a | 220 | Friends who won't know what to say | Tell them how to help.
+Say something difficult to a teenager | a | 260 | Someone who rolls their eyes | Respect them on every line.
+Tell your family what you want when you're old | x | 400 | Children who'd rather not talk about it | Be clear and calm, with a little humour.
+
+# tributes | Toasts, vows and tributes | Words for the days people remember.
+Toast in one minute | b | 120 | A room holding glasses | One story, one wish, sit down.
+Card for a colleague leaving | b | 60 | Someone you sat next to for years | Be specific or be funny.
+Best man or maid of honour speech | i | 450 | Two families | Embarrass them a little, love them a lot.
+Wedding vows | i | 180 | One person, with everyone listening | Promise things you can do.
+Parent's wedding speech | i | 400 | Your child, and a new one | Hold it together until the end.
+Retirement speech | i | 350 | People who'll be there on Monday | Thank them without the whole history.
+Anniversary toast | b | 160 | A couple married forty years | Find what it's made of.
+Award speech | i | 160 | A room that wants dinner | Thank few, and mean it.
+Nominate someone for an award | i | 300 | Judges who've never met them | Prove it with what they did.
+Eulogy | a | 500 | People in the front row | Bring them back for five minutes.
+Tribute to a difficult person | x | 450 | People with mixed feelings | Be truthful and still kind.
+Speech at a memorial for many | x | 350 | Families who each lost one | Speak to all without blurring any.

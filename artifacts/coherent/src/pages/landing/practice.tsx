@@ -70,6 +70,36 @@ function Arena() {
   );
 }
 
+/** The same news from three invented writers. */
+const TAKES = [
+  { name: "Plain", text: "The bakery closes on Friday. Forty years, two ovens, one family.", take: "Pattern: three counts, falling" },
+  { name: "Warm", text: "For forty years our street has woken to the smell of bread. On Saturday it will need an alarm clock.", take: "Pattern: a picture, then a turn" },
+  { name: "Dry", text: "The bakery is closing, which is a pity, because it was the only thing on our street that rose before noon.", take: "Word: rose, meaning two things at once" },
+];
+
+function WritersRoom() {
+  const [active, setActive] = useState(1);
+  const take = TAKES[active];
+  return (
+    <article className="mt-4 rounded-3xl bg-[#4453F4] p-6 text-white md:p-12">
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+        <h3 className="text-4xl font-bold leading-none tracking-tight md:text-5xl">Writers’ Room: learn to write from people who don't exist.</h3>
+        <p className="text-lg font-medium text-pretty">
+          Pick one of 480 briefs, from a difficult email to a sonnet, or describe your own. Three writers are made up for it, each with a style. One of them writes it, and you see how it's built: the structure, the patterns, the phrases and the words. Keep what you like in your word bank. Then write yours, part by part, on an open page or from memory, and get notes on your exact words, a score on six skills and your reader's honest reaction.
+        </p>
+      </div>
+      <Choices label="Choose a writer" options={TAKES.map((t) => t.name)} active={active} onChange={setActive} on="bg-background text-foreground" off="bg-background/20 hover:bg-background/30" className="mt-10" />
+      <div className="mt-6 grid gap-6 rounded-md bg-white p-6 text-background md:grid-cols-[1fr_auto] md:items-end md:p-8" aria-live="polite">
+        <div>
+          <p className="max-w-2xl text-2xl font-bold leading-snug tracking-tight text-pretty md:min-h-[4em] md:text-3xl md:leading-snug">{take.text}</p>
+          <p className="mt-4 font-semibold text-background/70">{take.take}</p>
+        </div>
+        <FeatureLink href="/writing">Start writing</FeatureLink>
+      </div>
+    </article>
+  );
+}
+
 export function Practice() {
   return (
     <section id="practice" className="scroll-mt-16 px-5 py-20 md:px-10 md:py-28">
@@ -77,6 +107,7 @@ export function Practice() {
         <SectionTitle>Which conversation is on your mind?</SectionTitle>
         <Simulations />
         <Arena />
+        <WritersRoom />
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <article className="flex flex-col rounded-3xl bg-white p-6 text-background md:p-10">
             <h3 className="text-3xl font-bold tracking-tight">Scenario Search</h3>

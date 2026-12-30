@@ -115,7 +115,7 @@
   --chart-5: 340 75% 55%;
 
   --app-font-sans: 'Urbanist Variable', 'Urbanist', ui-sans-serif, system-ui, sans-serif;
-  --app-font-serif: Georgia, serif;
+  --app-font-serif: 'Newsreader Variable', Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: 1rem; /* 16px */
   

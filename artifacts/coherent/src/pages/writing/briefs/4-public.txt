@@ -1,0 +1,97 @@
+# opinion | Opinion columns | Take a position in public and make it stick.
+Letter to the editor | b | 150 | Readers of your local paper | Make one point about one story, fast.
+Defend something unfashionable | b | 250 | People who gave it up | Make the case for handwriting, boredom or cash.
+Column on a local issue | i | 400 | Neighbours who drive | Argue for a safer street without losing them.
+Open with a scene | i | 200 | A reader who thinks it doesn't concern them | Start with a person, end with the point.
+Argue from one statistic | i | 300 | A reader who distrusts numbers | Say where it comes from and what it means.
+Change my mind column | i | 400 | Readers who know your old view | Say what you used to think and what moved you.
+Rebuttal | a | 350 | Readers of the column you're answering | State it fairly before you take it apart.
+Argue for a compromise | a | 400 | Two camps who both feel betrayed | Make the middle sound brave.
+Column with a joke in it | a | 350 | Readers who came for the humour | Be funny on the way to being serious.
+Against your own side | a | 400 | People who usually agree with you | Criticise as a friend.
+National op-ed | x | 600 | Policy people and the public at once | One argument, one new fact, one thing to do.
+Write about a tragedy | x | 400 | People who are grieving | Say something worth their attention.
+
+# journalism | News and features | Find the story and tell it straight.
+News in brief | b | 80 | Someone glancing at a phone | Who, what, when, where, why, in four sentences.
+Report on a local event | b | 260 | People who missed it | Most important first, colour after.
+Headline and first line | b | 40 | A reader choosing between ten stories | Be accurate and impossible to ignore.
+Profile of someone ordinary | i | 450 | Readers who've walked past them | Show them at work before you explain them.
+Report from a public meeting | i | 350 | Residents who stayed at home | Quote both sides at their best.
+Match report | i | 300 | Fans who saw the score | Find the moment it turned.
+Obituary | i | 350 | People who never met them | Tell the life, not the death.
+Feature opening | i | 200 | A weekend reader | Drop them into a place.
+Explainer | a | 450 | Readers who came late to the story | Answer the questions they're embarrassed to ask.
+Write up an interview | a | 450 | Readers who've read ten with the same person | Find what they hadn't said before.
+Investigation, first page | a | 400 | Readers, and the lawyers of those named | Say only what you can prove, and make it count.
+Long read | x | 700 | A reader with half an hour | Carry one person's story and one big question together.
+
+# speeches | Speeches and scripts | Writing that will be heard, not read.
+One-minute introduction of a speaker | b | 130 | An audience still finding seats | Make them lean in, then get off.
+Welcome speech | b | 200 | New students on their first day | Say what you wish someone had told you.
+Speech opening | i | 130 | People with phones in their hands | Skip the thanks and begin.
+Persuasive speech | i | 450 | A hall that hasn't decided | Use one line they'll repeat on the way home.
+Graduation speech | i | 500 | Students, parents and the ones who nearly didn't | Give advice that isn't on a mug.
+Podcast script | i | 350 | Someone washing up | Write for one pair of ears.
+Voice-over for a short film | i | 150 | A viewer watching the pictures | Say what they can't see.
+Campaign speech | a | 450 | People who've heard promises before | Name one problem and what you'd do on day one.
+Talk with one idea | a | 600 | Clever people outside your field | Story, idea, proof, and what it asks of them.
+Speech for someone else | a | 350 | A head teacher's voice, your words | Make it sound like them.
+Resignation speech | x | 300 | Supporters and cameras | Leave with dignity and no bitterness.
+Speech after a disaster | x | 350 | A town | Comfort them without explaining it away.
+
+# reviews | Reviews and criticism | Judge things well, and say why.
+Review a meal | b | 160 | Someone choosing where to go on Friday | Make them taste one dish.
+Review something you bought | b | 130 | Someone about to buy it | Say who it's for and who should skip it.
+Book review | i | 350 | Someone who hasn't read it | Judge it without giving away the end.
+Film review | i | 350 | Someone deciding tonight | Say what it's trying to do and whether it does.
+Album or gig review | i | 280 | A fan and a stranger | Put sound into words.
+Review an app or a game | b | 220 | Someone with ten minutes to try it | Say what it's like after a week.
+Exhibition review | a | 350 | Someone who thinks art isn't for them | Describe first, judge second.
+Write a bad review fairly | a | 300 | Readers, and the person who made it | Be hard on the work and decent to the maker.
+Praise without gushing | i | 220 | A reader who distrusts five stars | Earn each good word.
+Reconsider a classic | a | 450 | People who were made to read it at school | Say what holds up and what doesn't.
+Compare two versions | a | 350 | Fans of the first | Judge a remake on its own terms.
+Critical essay on something popular | x | 550 | People who love it | Take it seriously enough to argue with.
+
+# guides | Blogs and how-to | Useful writing from someone who's done it.
+How to do one thing | b | 260 | Someone who's never tried | Teach them to boil the perfect egg, or your own version.
+Five tips worth having | b | 260 | Someone who has read the obvious ones | Leave out anything they'd guess.
+What I wish I'd known | b | 300 | You, five years ago | Be specific enough to be useful.
+Travel guide to your own town | b | 350 | A visitor with one day | Send them where you'd go.
+Beginner's guide | i | 450 | Someone overwhelmed by the subject | Give them the smallest first step.
+Opening that keeps them reading | i | 120 | Someone who clicked by accident | Show you understand their problem.
+Compare two ways to do it | i | 350 | Someone stuck choosing | Say which, for whom.
+Honest story of a failure | i | 400 | People about to try the same | Give them the lesson without the self-pity.
+Case for changing a habit | i | 350 | Someone who has tried before | Make it feel possible by tonight.
+Answer a question nobody answers well | a | 400 | Someone on their fifth search result | Put the answer at the top.
+Definitive guide | a | 700 | Someone who'll bookmark it | Order it so they can enter anywhere.
+Write about yourself without being dull | x | 400 | Strangers | Make your week about them.
+
+# complaints | Complaints and petitions | Get action from people with the power to give it.
+Complain about a purchase | b | 150 | A customer service team | Facts, what you want, and by when.
+Write to your landlord | b | 160 | A landlord slow to repair | Put the leak, the dates and the deadline on record.
+Report a problem to the council | b | 140 | An official with a long list | Make it easy to act on.
+Petition | i | 200 | Passers-by with a pen | One demand, one reason, one name to send it to.
+Letter to your representative | i | 260 | A politician's assistant | Say you live there and what you're asking for.
+Appeal a decision | i | 300 | The person who made it | Show what they didn't know.
+Object to a planning application | i | 280 | A planning committee | Use reasons they're allowed to consider.
+Dispute a bill | i | 170 | A company that says you owe it | Set out the sums and stay polite.
+Challenge a fine | i | 200 | An adjudicator | Give evidence, not outrage.
+Complain about how you were treated | a | 280 | A hospital or school | Be calm about something that wasn't.
+Final letter before legal action | a | 240 | A company ignoring you | Be exact, civil and serious.
+Open letter | x | 450 | A powerful person, with the public watching | Speak to one and move many.
+
+# policy | Policy and formal letters | Clear writing for public life.
+Notice to the public | b | 100 | Everyone who uses the building | Say what's closing, when, and where to go.
+Formal invitation | b | 90 | A guest of honour | Get every detail right, and be gracious.
+Rules people will follow | i | 200 | Members of a shared garden | Give the reason beside each rule.
+Policy brief | i | 400 | An adviser with one page of attention | Problem, options, recommendation.
+Reply to a consultation | i | 350 | Officials counting responses | Answer their questions with evidence from your life.
+Terms in plain language | i | 280 | Customers who never read them | Keep the meaning and lose the fog.
+Letter from an embassy or office | i | 180 | A foreign counterpart | Be courteous and leave no doubt.
+Code of conduct | a | 350 | Volunteers of every age | Say what you expect without preaching.
+Impact statement | a | 350 | A panel deciding a new road | Say who gains, who loses and by how much.
+Affidavit-style statement | a | 300 | Someone testing every word | Only what you saw, heard and did.
+Joint statement | x | 220 | Two sides who don't agree on much | Say what you share in words both can sign.
+Preamble to a charter | x | 160 | People not yet born | Say who we are and what we're for.

@@ -1,0 +1,97 @@
+# emails | Emails | Everyday messages that get read, understood and answered.
+Ask a busy person for one thing | b | 90 | A senior colleague with forty unread emails | Ask for a decision by Thursday, and make saying yes take ten seconds.
+Follow up without nagging | b | 80 | A client who hasn't replied in two weeks | Remind them what you need and give them an easy way back in.
+Introduce two people | b | 100 | Two contacts who have never met | Say why each will be glad to know the other, then step out of the way.
+Say no and keep the relationship | i | 120 | A colleague who has asked for your help | Turn down the request clearly, with no fake excuse and no open door you don't mean.
+Tell them it will be late | i | 130 | A customer expecting delivery on Friday | Own the delay, give a new date you can keep, and say what you're doing meanwhile.
+Untangle a confused thread | i | 160 | Eight people who each think something different was agreed | Reset the facts, the decision and who does what.
+Email a stranger for advice | i | 120 | Someone in your field you admire | Earn fifteen minutes of their time without flattery or your life story.
+Correct a mistake you sent to everyone | a | 110 | Two hundred people who got the wrong figures | Put the right number first, and be brief about the apology.
+Disagree with your manager in writing | a | 170 | A manager who has already announced the plan | Raise one serious risk so that they thank you for it.
+Write across cultures | a | 150 | A new partner in Japan, writing in their second language | Be warm and exact, with no idioms and nothing left to guess.
+Answer an angry email calmly | x | 150 | A colleague who copied in your boss | Deal with the facts, leave the bait alone, and end it.
+Announce a change nobody asked for | x | 220 | A whole department losing its Fridays at home | Say what changes, why, and what won't, without spin.
+
+# reports | Reports and memos | Findings and recommendations a decision can rest on.
+Weekly status update | b | 150 | A manager who reads it on a phone | Say what moved, what's stuck and what you need, in that order.
+Write up a site visit | b | 220 | A colleague who couldn't come | Separate what you saw from what you think it means.
+One-page decision memo | i | 300 | Two directors with ten minutes | Put your recommendation in the first line, then defend it.
+Executive summary | i | 200 | A chief executive who won't read the other forty pages | Give them the whole report, if this is all they read.
+Explain a number that fell | i | 220 | A sales team that missed its target | Turn a chart into causes, without blaming anyone.
+Compare three options | i | 300 | A committee that likes the cheapest one | Judge all three by the same tests and pick one.
+Survey results | i | 260 | Staff who answered it and want to know what happens now | Report the uncomfortable result too.
+Incident report | a | 300 | An investigator who wasn't there | Set out what happened, minute by minute, with no guesses.
+Business case for a new hire | a | 320 | A finance director freezing budgets | Show what the empty seat costs.
+Lessons from a failed project | a | 350 | The next team to try it | Be honest about the cause and useful about the cure.
+Recommend shutting something down | x | 350 | A board that founded it | Make the case with respect and without flinching.
+Strategy memo with no slides | x | 500 | A leadership team that reads in silence first | Argue for one direction in full sentences, with its strongest objection answered.
+
+# proposals | Proposals and bids | Win the yes, the budget or the contract on paper.
+Propose a small improvement at work | b | 160 | Your team lead | Name one daily annoyance and a fix that costs almost nothing.
+Offer your service to a local business | b | 180 | A cafe owner with no website | Show you've noticed their problem before you mention your price.
+Project proposal | i | 350 | A client choosing between three suppliers | Move from their problem to your plan, cost and first step.
+Request a training budget | i | 200 | A manager who has heard it before | Tie the course to something the team needs this year.
+Propose a workshop to a school | i | 220 | A head teacher short of time and money | Make it easy to picture and easy to say yes to.
+Statement of work | i | 300 | A client who changes their mind | Fix what's in, what's out and what happens when it changes.
+Reply to a tender | a | 400 | A panel scoring against a checklist | Answer the question they asked, with proof beside every claim.
+Partnership proposal | a | 300 | A company bigger than yours | Show what they gain that they can't get alone.
+Research grant summary | a | 300 | A reviewer from outside your field | Make them see the gap, then want it filled.
+Rescue a proposal they rejected | x | 260 | The client who said it cost too much | Change the shape of the offer instead of only the price.
+Propose a merger of two teams | x | 400 | Two leaders who each want to run it | Put the work before the org chart.
+Bid as the most expensive option | x | 350 | A buyer who has two lower quotes | Make the price make sense without attacking anyone.
+
+# jobs | Job applications | CVs, cover letters and the messages around them.
+CV profile in four lines | b | 60 | A recruiter who gives each CV ten seconds | Say what you do, for whom and with what result.
+Turn duties into achievements | b | 120 | A hiring manager tired of "responsible for" | Rewrite five dull bullet points so each shows a result.
+Cover letter for your first job | b | 220 | A shop manager hiring three people | Prove you're reliable with things you've really done.
+Cover letter for a role you want badly | i | 280 | A hiring manager who wrote the advert | Match your best evidence to what they said they need.
+Change careers on paper | i | 280 | An employer who'll wonder why | Make the move look like a line, not a jump.
+Thank-you note after an interview | i | 100 | The person who interviewed you | Add one useful thought instead of only thanks.
+Profile for a professional network | i | 180 | People who find you by searching | Sound like a person, not a list of buzzwords.
+Explain a gap in your career | a | 150 | A recruiter scanning your dates | Say it plainly, once, and move to what you bring.
+Apply when you don't meet every requirement | a | 260 | A manager who asked for five years | Show why three of yours are worth it.
+Ask for a reference | b | 110 | A lecturer you haven't spoken to for two years | Remind them who you are and make the job easy.
+Answer "why do you want to work here?" | a | 150 | A company that gets the same answer every day | Give a reason that wouldn't fit their rival.
+Executive application letter | x | 350 | A board looking for its next leader | Set out what you'd do, without having seen inside.
+
+# feedback | Feedback and reviews at work | Honest words that people can use.
+Praise that says exactly what was good | b | 80 | A teammate who stayed late to fix it | Name what they did and what it changed.
+Ask for feedback on your work | b | 90 | A colleague who'll say "looks fine" | Ask questions that can't be answered that way.
+Self-review for the year | i | 280 | A manager who missed half of it | Claim your results without boasting or shrinking.
+Review a colleague's draft | i | 180 | A new writer who worked hard on it | Lead with the one change that matters most.
+Peer review | i | 200 | A colleague you like and find slow | Be fair in writing about both.
+Recommendation letter | i | 300 | A university choosing between good candidates | Tell one story only you could tell.
+Goals for the coming year | i | 180 | Someone you manage who wants to grow | Write goals they could check without you.
+Say a performance has slipped | a | 220 | Someone who used to be your best | Give facts and dates, and leave their character out of it.
+Comments on creative work | a | 180 | A designer whose idea misses the brief | Protect the good part while you change the direction.
+Feedback to your own manager | a | 180 | A manager who asked for honesty | Say one hard thing so that it can be heard.
+Formal warning letter | x | 260 | An employee who has had two talks already | Be exact, fair and human, all at once.
+Reject a strong candidate | x | 150 | Someone who came second | Give a real reason and leave them wanting to apply again.
+
+# projects | Projects and meetings | The writing that keeps a group moving.
+Meeting agenda people prepare for | b | 120 | Six people who usually arrive cold | Write each item as a question to answer.
+Minutes in ten lines | b | 150 | Someone who missed the meeting | Record decisions, owners and dates, and drop the rest.
+Hand over your work before a holiday | b | 220 | The colleague covering for you | Leave them nothing to ring you about.
+Project brief | i | 280 | A team starting on Monday | Say what done looks like and what isn't included.
+Task someone else can do | i | 140 | A freelancer in another time zone | Give the context, the steps and how you'll check it.
+Risk register in plain words | i | 220 | A sponsor who hates jargon | Say what could go wrong, how likely, and who's watching it.
+Kick-off note | i | 200 | A team that hasn't worked together | Set the purpose and three rules for how you'll work.
+Tell the sponsor it's in trouble | a | 240 | A sponsor who thinks it's green | Give the bad news with a choice attached.
+Write a process people follow | a | 300 | New starters on a night shift | Make each step one action, in the order it's done.
+Settle a dispute over who owns what | a | 200 | Two teams each sure it's the other's job | Draw the line in words nobody can bend.
+Project closing report | a | 320 | People funding the next one | Show what was promised, what was delivered and what you'd change.
+Vision for a two-year programme | x | 400 | Forty people who'll do the work | Make the end so clear they can plan backwards from it.
+
+# customers | Customer replies | Help, repair and reassure people who paid you.
+Answer a simple question well | b | 80 | A customer asking if it ships abroad | Answer first, then add the one thing they'd ask next.
+Welcome a new customer | b | 130 | Someone who signed up a minute ago | Get them to one small success today.
+Refund, given gladly | b | 100 | A buyer whose parcel arrived broken | Fix it in the first line.
+Refuse a refund kindly | i | 140 | A customer outside the return window | Say no once, clearly, and offer what you can do.
+Apologise for a real failure | i | 160 | A guest whose booking vanished | Name what went wrong and what it cost them.
+Reply to a one-star review | i | 110 | The reviewer, and everyone who reads it after | Be gracious to one and convincing to the rest.
+Help article | i | 260 | Someone stuck at eleven at night | Get them unstuck without calling you.
+Win back someone who left | i | 130 | A customer who cancelled last month | Give a reason to return that isn't only a discount.
+Explain a price rise | a | 200 | Subscribers who signed up at the old price | Be direct about how much, when and why.
+Service outage notice | a | 150 | Thousands of people who can't log in | Say what you know, what you don't, and when you'll write again.
+Tell customers their data leaked | x | 280 | People who trusted you with it | Give the facts, the danger and the steps, with no fog.
+End a relationship with a client | x | 180 | A client who shouts at your staff | Close the door politely and leave no gap in it.
