@@ -22,7 +22,8 @@ export type Mark<T> = { from: number; to: number; item: T };
 
 /** Where each quote is in a text. */
 export const marksIn = <T extends { quote: string }>(text: string, items: T[]): Mark<T>[] => items.flatMap((item) => {
-  const from = item.quote ? text.indexOf(item.quote) : -1;
+  // Whole words only, so "promise" isn't marked inside "promised".
+  const from = item.quote ? text.search(new RegExp(`(?<![\\p{L}\\p{N}])${escape(item.quote)}(?![\\p{L}\\p{N}])`, "u")) : -1;
   return from < 0 ? [] : [{ from, to: from + item.quote.length, item }];
 });
 
