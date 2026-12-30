@@ -242,8 +242,8 @@ type ChatParams = OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming
 export const openai = {
   chat: {
     completions: {
-      /** An answer that takes longer than `timeout` ms is asked for again, twice at most. */
-      create: async (params: ChatParams, options?: { timeout: number }): Promise<OpenAI.Chat.Completions.ChatCompletion> => {
+      /** An answer that takes longer than `timeout` ms is asked for again, twice at most, or `maxRetries` times. */
+      create: async (params: ChatParams, options?: { timeout: number; maxRetries?: number }): Promise<OpenAI.Chat.Completions.ChatCompletion> => {
         const { client, viaGateway } = textClient();
         const model = viaGateway && !params.model.includes("/") ? `openai/${params.model}` : params.model;
         return client.chat.completions.create({ ...params, model }, options);
