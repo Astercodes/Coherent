@@ -102,12 +102,12 @@ export function Home() {
     beam: busy ? 1.25 : typed || part !== "question" ? 1 : 0.62,
     colours: busy ? 1.35 : part === "sure" ? 1 : part === "answer" ? (answer.trim() ? 0.85 : 0.3) : 0.6,
     spread: part === "sure" ? 1 - sure / 100 : 0.45,
-    x: 0.5, y: part === "sure" ? 0.21 : 0.27, size: part === "sure" ? 0.12 : 0.165,
+    x: 0.5, y: part === "sure" ? 0.18 : 0.25, size: part === "sure" ? 0.12 : 0.165,
   }), [busy, typed, part, answer, sure]);
 
   return (
     <div className="pr-room">
-      <section className="pr-stage">
+      <section className="pr-stage pr-stage-home">
         <Stage light={light} />
         <div className="pr-floor" aria-hidden="true" />
         <div className="pr-corner">
@@ -119,7 +119,7 @@ export function Home() {
         <Moment key={part} focus={moved} className={part === "sure" ? "pr-front pr-front-sure" : "pr-front"}>
           {part === "question" && (
             <form className="contents" onSubmit={(e) => { e.preventDefault(); if (typed) go("answer"); }}>
-              <h1 className="pr-title">What are you trying<br />to work out?</h1>
+              <h1 className="pr-title">What are you trying <br className="sm:hidden" />to work out?</h1>
               <div className="pr-box">
                 <Write label="Your question" maxLength={600} placeholder="Ask it here" value={question} onChange={(e) => setQuestion(e.target.value)} onSend={() => { if (typed) go("answer"); }} />
               </div>
