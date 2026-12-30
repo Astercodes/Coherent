@@ -41,11 +41,12 @@ export function Collection({ thoughts, picked, onToggle, onChosen }: { thoughts:
   };
 
   return (
-    <section id="models" className="pr-section">
+    <section id="models" className="pr-section pr-models">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-        <div>
+        <div className="max-w-[42rem]">
           <h2 className="pr-head">{LENSES.length} models and frameworks</h2>
-          <p className="pr-body mt-3">{used.size ? `${used.size} lit. You've used them, or got them right in a drill.` : "They light up as you use them, or get them right in a drill."}</p>
+          <p className="pr-body mt-4">Prism puts your thinking to the test. Bring something you're trying to work out and give your first answer. A few of these models then question it, two of them argue over it, and you see how far your mind moved.</p>
+          <p className="pr-body mt-3 text-white!">You catch what you missed before it costs you, you can explain why you chose what you chose, and you pick up ways of thinking to use on the next one.</p>
         </div>
         <label className="pr-search"><Search className="h-[18px] w-[18px] shrink-0 opacity-60" aria-hidden="true" /><input type="search" aria-label="Search the models" placeholder="Search" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
       </div>
