@@ -4,7 +4,7 @@ import { ArrowRight, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { firstWord, sureWord, type Stop } from "./look";
 
-/** What you write goes straight on the dark, and grows as you write. */
+/** Where you write, inside a .pr-box. It grows as you write. */
 export function Write({ label, onSend, className, ...props }: { label: string; onSend?: () => void } & TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useLayoutEffect(() => {

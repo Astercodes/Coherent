@@ -150,7 +150,7 @@ export function Round({ turn, scene, talk, last, onDone, onNext, onCare }: {
       )}
       {typing ? (
         <form className="flex w-full flex-col items-center gap-4" onSubmit={(e) => { e.preventDefault(); void send(typed); }}>
-          <div className="pr-ask-line"><Write label="Your answer" autoFocus maxLength={3000} placeholder="Your answer" value={typed} onChange={(e) => setTyped(e.target.value)} onSend={() => void send(typed)} /></div>
+          <div className="pr-box"><Write label="Your answer" autoFocus maxLength={3000} placeholder="Your answer" value={typed} onChange={(e) => setTyped(e.target.value)} onSend={() => void send(typed)} /></div>
           <Go type="submit" disabled={!typed.trim()}>Answer</Go>
         </form>
       ) : (
