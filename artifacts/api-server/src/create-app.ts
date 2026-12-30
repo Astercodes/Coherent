@@ -1,6 +1,6 @@
 import express, { type ErrorRequestHandler, type Express, type IRouter } from "express";
 import pinoHttp from "pino-http";
-import { AiNotConfiguredError, withGatewayToken } from "@workspace/integrations-openai-ai-server";
+import { AiBusyError, AiNotConfiguredError, withGatewayToken } from "@workspace/integrations-openai-ai-server";
 import { authRouter, requireAuth } from "./lib/auth";
 import { logger } from "./lib/logger";
 import healthRouter from "./routes/health";
@@ -12,6 +12,10 @@ const handleError: ErrorRequestHandler = (err: unknown, req, res, next) => {
   }
   if (err instanceof AiNotConfiguredError) {
     res.status(503).json({ error: err.message });
+    return;
+  }
+  if (err instanceof AiBusyError) {
+    res.status(503).json({ error: "A lot is being asked of the AI right now. Wait a minute, then try again." });
     return;
   }
   const status = (err as { status?: unknown; type?: unknown }).type ? Number((err as { status?: unknown }).status) : 500;
