@@ -120,7 +120,7 @@ export function Home() {
           {part === "question" && (
             <form className="contents" onSubmit={(e) => { e.preventDefault(); if (typed) go("answer"); }}>
               <h1 className="pr-title">What are you trying<br />to work out?</h1>
-              <div className="pr-ask-line">
+              <div className="pr-box">
                 <Write label="Your question" maxLength={600} placeholder="Ask it here" value={question} onChange={(e) => setQuestion(e.target.value)} onSend={() => { if (typed) go("answer"); }} />
               </div>
               {typed ? <Go type="submit">Now answer it</Go> : (
@@ -135,7 +135,7 @@ export function Home() {
             <form className="contents" onSubmit={(e) => { e.preventDefault(); if (answer.trim()) go("sure"); }}>
               <button type="button" className="pr-back" onClick={() => go("question")}><ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{question}</span></button>
               <h1 className="pr-title">Your first answer?</h1>
-              <div className="pr-ask-line">
+              <div className="pr-box">
                 <Write label="Your first answer" maxLength={1500} placeholder="Before you think twice" value={answer} onChange={(e) => setAnswer(e.target.value)} onSend={() => { if (answer.trim()) go("sure"); }} />
               </div>
               <Go type="submit" disabled={!answer.trim()}>That's my answer</Go>
