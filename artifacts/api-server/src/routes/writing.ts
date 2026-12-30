@@ -100,12 +100,13 @@ router.post("/model", async (req, res): Promise<void> => {
   const words = Math.min(brief.words, LONGEST_MODEL);
   const short = words <= 70;
   const parts = short ? "1 to 3" : words <= 400 ? "3 to 5" : "4 to 6";
-  const each = Math.round(words / (words <= 400 ? 4 : 5) / 10) * 10;
+  // The AI loses count of words over a long piece, but keeps to a number of sentences.
+  const sentences = Math.max(2, Math.round(words / (words <= 400 ? 4 : 5) / 15));
 
   res.json(await ask(`${describe(brief)}
 
 You are ${about(writer)}
-Write this piece yourself, as well as it can be written, in about ${words} words, and never more than ${Math.round(words * 1.2)}.${short ? "" : ` That is only about ${each} words a part, so choose what to leave out.`}${opening ? ` You planned to open like this, and may improve it: "${opening}"` : ""}
+Write this piece yourself, as well as it can be written, in about ${words} words.${opening ? ` You planned to open like this, and may improve it: "${opening}"` : ""}
 Where the brief needs names, places or details, make up believable ones. Use what the person said about it when they said something. No placeholders in brackets.
 Someone will learn from every line, so make it worth stealing from: exact verbs and nouns, sentences of clearly different lengths and shapes, one or two turns of phrase that would work elsewhere, and particular details instead of general ones. Do everything the brief asks, and nothing it warns against. No stock phrases or office talk such as "my plate is full", "reach out" or "moving forward". Never the words delve, tapestry, testament or crucial.
 
@@ -113,7 +114,9 @@ Then show how it's built, by giving it in its parts.
 Return {"title": "...", "structure": {"name": "...", "why": "..."}, "parts": [{"name": "...", "does": "...", "text": "..."}]}
 - title: the piece's own title, headline or subject line.
 - structure: name is a short name for the shape of the whole piece that someone could use again, such as "Answer, reason, next step". why is one sentence on why that shape suits this reader.
-- parts: ${parts} parts, in order. name is what the part is, in at most four words. does is the job it does, as an instruction to someone writing their own, 16 words at most. text is that part of the finished piece, word for word, with \\n\\n between paragraphs and \\n only between lines of verse, dialogue, a greeting or sign-off, or a list. Sentences in ordinary prose run on in paragraphs. Together the texts are the whole piece, with nothing missing. Plain text with no markdown.`, words * 5 + 1500, (data) => {
+- parts: ${parts} parts, in order. name is what the part is, in at most four words. does is the job it does, as an instruction to someone writing their own, 16 words at most. text is that part of the finished piece, word for word, with \\n\\n between paragraphs and \\n only between lines of verse, dialogue, a greeting or sign-off, or a list. Sentences in ordinary prose run on in paragraphs. Together the texts are the whole piece, with nothing missing. Plain text with no markdown.${short ? "" : `
+
+Length is a strict limit: the whole piece is about ${words} words, and never more than ${Math.round(words * 1.2)}. So each part's text has only ${Math.max(1, sentences - 1)} to ${sentences + 1} sentences. A piece that runs over is a failure, however good it is. Choose one small moment or one line of thought, and leave the rest out.`}`, words * 5 + 1500, (data) => {
     const model = readModel(data);
     // A piece cut short, or one that skipped the work, is asked for again.
     return model && model.structure.name && model.title && wordsIn(modelText(model)) >= words * 0.45 ? model : null;
