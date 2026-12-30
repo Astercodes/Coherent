@@ -74,7 +74,7 @@ ${made ? `- title: what they're writing, in at most seven words, in sentence cas
 - voice: how their writing sounds and why it works, 22 words at most.
 - habits: three things you could spot on the page, such as "Ends paragraphs on the shortest sentence". 9 words at most each.
 - face: one of neutral, engaged, skeptical, impressed, resolute, laughing.
-- opening: the first sentence or two they'd write for this exact brief, 35 words at most. These are the real first words of the finished piece, never a comment on the piece or on how it's written. The three openings must take plainly different ways in.`, 1100, (data) => {
+- opening: the first sentence or two they'd write for this exact brief, 35 words at most. These are the real first words of the finished piece, never a comment on the piece or on how it's written. The three openings must take plainly different ways in.`, 2000, (data) => {
     const writers = list(data.writers).flatMap((w) => {
       const writer = readWriter(w);
       const opening = prose(w?.opening, 400);
@@ -99,11 +99,13 @@ router.post("/model", async (req, res): Promise<void> => {
   const opening = prose((body.writer as Record<string, unknown>).opening, 400);
   const words = Math.min(brief.words, LONGEST_MODEL);
   const short = words <= 70;
+  const parts = short ? "1 to 3" : words <= 400 ? "3 to 5" : "4 to 6";
+  const each = Math.round(words / (words <= 400 ? 4 : 5) / 10) * 10;
 
   res.json(await ask(`${describe(brief)}
 
 You are ${about(writer)}
-Write this piece yourself, as well as it can be written, in about ${words} words.${opening ? ` You planned to open like this, and may improve it: "${opening}"` : ""}
+Write this piece yourself, as well as it can be written, in about ${words} words, and never more than ${Math.round(words * 1.2)}.${short ? "" : ` That is only about ${each} words a part, so choose what to leave out.`}${opening ? ` You planned to open like this, and may improve it: "${opening}"` : ""}
 Where the brief needs names, places or details, make up believable ones. Use what the person said about it when they said something. No placeholders in brackets.
 Someone will learn from every line, so make it worth stealing from: exact verbs and nouns, sentences of clearly different lengths and shapes, one or two turns of phrase that would work elsewhere, and particular details instead of general ones. Do everything the brief asks, and nothing it warns against. No stock phrases or office talk such as "my plate is full", "reach out" or "moving forward". Never the words delve, tapestry, testament or crucial.
 
@@ -111,7 +113,7 @@ Then show how it's built, by giving it in its parts.
 Return {"title": "...", "structure": {"name": "...", "why": "..."}, "parts": [{"name": "...", "does": "...", "text": "..."}]}
 - title: the piece's own title, headline or subject line.
 - structure: name is a short name for the shape of the whole piece that someone could use again, such as "Answer, reason, next step". why is one sentence on why that shape suits this reader.
-- parts: ${short ? "1 to 3" : "3 to 6"} parts, in order. name is what the part is, in at most four words. does is the job it does, as an instruction to someone writing their own, 16 words at most. text is that part of the finished piece, word for word, with \\n\\n between paragraphs and \\n only between lines of verse, dialogue, a greeting or sign-off, or a list. Sentences in ordinary prose run on in paragraphs. Together the texts are the whole piece, with nothing missing. Plain text with no markdown.`, Math.round(words * 2.2) + 900, (data) => {
+- parts: ${parts} parts, in order. name is what the part is, in at most four words. does is the job it does, as an instruction to someone writing their own, 16 words at most. text is that part of the finished piece, word for word, with \\n\\n between paragraphs and \\n only between lines of verse, dialogue, a greeting or sign-off, or a list. Sentences in ordinary prose run on in paragraphs. Together the texts are the whole piece, with nothing missing. Plain text with no markdown.`, words * 5 + 1500, (data) => {
     const model = readModel(data);
     // A piece cut short, or one that skipped the work, is asked for again.
     return model && model.structure.name && model.title && wordsIn(modelText(model)) >= words * 0.45 ? model : null;
@@ -144,7 +146,7 @@ Return {"tools": [{"kind": "word|phrase|pattern", "name": "...", "quote": "...",
 - quote: copied exactly from the piece, character for character. For a word, just that word as it appears. For a pattern, the whole sentence or sentences, 45 words at most. Quotes must not overlap one another unless one is a pattern.
 - meaning: what the word or phrase means here, or for a pattern what it does to the reader. 20 words at most.
 - use: when to reach for it. For a pattern, a formula to fill in, such as "[Long sentence with two details]. [Three-word verdict]." 20 words at most.
-- example: it at work in a new sentence about something completely different.`, 2000, (data) => {
+- example: it at work in a new sentence about something completely different.`, 4000, (data) => {
     const seen = new Set<string>();
     const tools = readTools(data.tools).flatMap((t): Tool[] => {
       // Only what is really on the page can be pointed to.
@@ -250,7 +252,7 @@ Return {"summary": "...", "reader": "...", "skills": {"structure": 0, "clarity":
 - notes: ${wordsIn(draft) < 60 ? "3 or 4" : "5 to 8"} margin notes on exact places, about a third of them good. quote is copied exactly from their draft, 2 to 25 words, and quotes must not overlap. note says why it works or what's wrong, 24 words at most. better is how that quote could read instead, or an empty string when good is true. Only offer it if it truly beats what they wrote: more exact, not merely longer or plainer. If a line is already strong, say so.
 - patterns: which of the patterns shown they really used, each with the exact quote. An empty list if none.
 - rework: their weakest sentence or two, copied exactly, then text: how you'd write it, keeping their meaning, and why: the one move you made, 20 words at most. Use null for rework if nothing there is weak enough to need it.
-${before ? "- changed: what got better or worse since the last draft, 35 words at most.\n" : ""}- next: the single thing to work on in the next draft, as an instruction of 22 words at most.`, 2200, (data) => {
+${before ? "- changed: what got better or worse since the last draft, 35 words at most.\n" : ""}- next: the single thing to work on in the next draft, as an instruction of 22 words at most.`, 4000, (data) => {
     const summary = text(data.summary, 700);
     const reader = text(data.reader, 400);
     const next = text(data.next, 300);

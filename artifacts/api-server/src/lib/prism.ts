@@ -31,14 +31,19 @@ async function firstToAnswer(params: Omit<Parameters<typeof openai.chat.completi
   throw new AiBusyError();
 }
 
-/** Asks for JSON until `read` accepts it, twice at most. A long answer needs longer than `stalled` ms. */
+/** Asks for JSON until `read` accepts it, twice at most, with twice the room if the first was cut short. A long answer needs longer than `stalled` ms. */
 export async function askFor<T>(rules: string, prompt: string, maxTokens: number, read: (data: Record<string, unknown>) => T | null, stalled = STALLED): Promise<T | { care: string }> {
+  let room = maxTokens;
   for (let attempt = 0; attempt < 2; attempt++) {
     const completion = await firstToAnswer({
-      max_completion_tokens: maxTokens,
+      max_completion_tokens: room,
       response_format: { type: "json_object" },
       messages: [{ role: "system", content: rules }, { role: "user", content: prompt }],
     }, stalled);
+    if (completion.choices[0]?.finish_reason === "length") {
+      console.warn(`An answer was cut short at ${room} tokens`);
+      room *= 2;
+    }
     let data: Record<string, unknown>;
     try {
       data = JSON.parse(completion.choices[0]?.message?.content?.match(/\{[\s\S]*\}/)?.[0] ?? "") as Record<string, unknown>;
