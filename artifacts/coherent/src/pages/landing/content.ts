@@ -183,6 +183,7 @@ export const FEATURES = [
     items: [
       { name: "Simulations", href: "/simulations", text: "100 one-to-one conversations, typed or spoken, with scores" },
       { name: "Arena", href: "/arena", text: "65 kinds of room, 761 scenarios, pitches with your slides, world news by country and industry, and a daily mix of new topics to learn" },
+      { name: "Writers’ Room", href: "/writing", text: "480 writing briefs at 40 desks, with invented writers to learn from, a word bank, and notes on every draft" },
       { name: "Missions", href: "/missions", text: "Small tasks to try with real people" },
       { name: "Scenario Search", href: "/scenario", text: "Describe a situation, get a plan" },
     ],

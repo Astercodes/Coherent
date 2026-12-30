@@ -30,6 +30,7 @@ const ObservatorySession = lazy(() => import("@/pages/observatory/session"));
 const Models = lazy(() => import("@/pages/models"));
 const ModelDetail = lazy(() => import("@/pages/models/profile"));
 const Prism = lazy(() => import("@/pages/prism"));
+const Writing = lazy(() => import("@/pages/writing"));
 const Library = lazy(() => import("@/pages/library/index"));
 
 const statusOf = (error: unknown) =>
@@ -90,6 +91,8 @@ function Workspace() {
             <Route path="/goals" component={Goals} />
             <Route path="/prism/:id?" component={Prism} />
             <Route path="/arena" component={Arena} />
+            <Route path="/writing" component={Writing} />
+            <Route path="/writing/*" component={Writing} />
             <Route path="/observatory" component={Observatory} />
             <Route path="/observatory/:id" component={ObservatorySession} />
             <Route path="/models" component={Models} />

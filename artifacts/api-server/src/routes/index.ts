@@ -13,6 +13,7 @@ import observatoryRouter from "./observatory";
 import profilesRouter from "./profiles";
 import libraryRouter from "./library";
 import prismRouter from "./prism";
+import writingRouter from "./writing";
 import filesRouter from "./files";
 
 const router: IRouter = Router();
@@ -31,6 +32,7 @@ router.use("/observatory", observatoryRouter);
 router.use("/models", profilesRouter);
 router.use("/library", libraryRouter);
 router.use("/prism", prismRouter);
+router.use("/writing", writingRouter);
 router.use("/files", filesRouter);
 
 export default router;

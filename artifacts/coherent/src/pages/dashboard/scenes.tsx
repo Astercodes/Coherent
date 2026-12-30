@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Person, type Expression } from "@/components/practice/person";
 import { cog } from "@/pages/goals/gears";
 
-export type SceneId = "simulations" | "arena" | "missions" | "scenario" | "dissector" | "observatory" | "library" | "models" | "prism" | "vault" | "goals" | "portfolio";
+export type SceneId = "simulations" | "arena" | "writing" | "missions" | "scenario" | "dissector" | "observatory" | "library" | "models" | "prism" | "vault" | "goals" | "portfolio";
 
 /** Someone in a room. `size` is their width, and `x` and `y` are where their shoulders meet the floor. */
 function Someone({ x, y = 120, size, color, index, emotion, talking }: { x: number; y?: number; size: number; color: string; index: number; emotion?: Expression; talking?: boolean }) {
@@ -103,6 +103,16 @@ export const SCENES: Record<SceneId, (lit: boolean) => ReactNode> = {
           <Someone x={x} y={98} size={38} color={color} index={index} emotion={lit ? face : "bored"} />
         </g>
       ))}
+    </>
+  ),
+  writing: (lit) => (
+    <>
+      <path d="M96 14h84v92H96z" fill="var(--ink)" transform="rotate(5 138 60)" />
+      <path d="M90 12h84v94H90z" fill="var(--pale)" />
+      {[60, 48, 62, 38, 56, 26].map((w, i) => <path key={i} d={`M102 ${28 + i * 12}h${w}`} stroke={i === 1 || i === 4 ? "var(--pop)" : "var(--ink)"} strokeWidth="5" strokeLinecap="round" />)}
+      <path d="M158 92 196 40l10 7-38 52-13 6z" fill="var(--ink)" />
+      <path d="M0 104h240v16H0z" fill="var(--ink)" />
+      <Someone x={46} y={112} size={62} color="#FF7AB8" index={2} emotion={lit ? "engaged" : "bored"} />
     </>
   ),
   prism: (lit) => (

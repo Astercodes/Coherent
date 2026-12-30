@@ -1,0 +1,111 @@
+# stories | Short stories | Make something happen to someone, and make us care.
+Story in 100 words | b | 100 | A reader on a train | One moment, one change.
+First paragraph | b | 120 | An editor with a tall pile | Give us a person who wants something.
+Something is missing | b | 300 | A reader who likes to guess | Someone comes home and one thing is wrong.
+Two strangers and a delay | i | 400 | A reader who has waited too | Let a cancelled train change one of them.
+Mystery opening | i | 350 | A reader who thinks they'll solve it | Plant a clue in plain sight.
+Ghost story | i | 450 | Someone reading alone | Frighten them with what isn't there.
+Tell it out of order | a | 450 | A patient reader | Begin at the end and still surprise us.
+Unreliable narrator | a | 450 | A reader who's too trusting | Let us see what the teller won't admit.
+Science fiction with one change | i | 450 | Readers who don't like science fiction | Change one rule of the world and follow a family.
+Love story without the word love | a | 400 | A romantic and a cynic | Show it in what they do.
+Ending | a | 200 | Someone who's stayed to the last page | Make it surprising, then inevitable.
+A whole life in 600 words | x | 600 | Anyone who has lost time | Choose seven moments.
+
+# dialogue | Dialogue | People talking, and what they aren't saying.
+Two people want different things | b | 220 | A reader listening in | Let it start with the washing-up.
+Make two voices sound different | b | 200 | A reader with the names covered up | A grandmother and a teenager order lunch.
+Argument about something else | i | 280 | A reader who works out what it's really about | They fight over a parking space.
+Someone is lying | i | 280 | A reader who knows it before the other person does | Never say so.
+Break-up in a public place | i | 320 | A reader at the next table | Keep it quiet.
+Cut the small talk | i | 180 | An impatient reader | Start as late as you can and leave early.
+Dialogue with action | i | 260 | A reader who wants to see it | Give their hands something to do.
+Interrogation | a | 380 | A reader taking sides | Let the power change hands once.
+Dialect and accent with respect | a | 260 | Someone who speaks that way | Use rhythm and word choice, not odd spelling.
+Family dinner with six voices | a | 450 | A reader who has had that dinner | Keep everyone clear without a crowd of "he said".
+Confession | a | 300 | A reader who saw it coming | Make them circle it first.
+Conversation with nothing said aloud | x | 320 | A very careful reader | Two old friends discuss the weather, and it's goodbye.
+
+# description | Description | Put a reader somewhere with a few exact words.
+A room that shows who lives there | b | 150 | Someone who never meets them | Don't describe the person.
+Weather without cliches | b | 100 | A reader who skips weather | Find one detail nobody else would.
+Use the other four senses | b | 150 | A reader with their eyes shut | Describe a market without sight.
+A place you know well | b | 200 | Someone who'll never go | Pick five details, not fifteen.
+A crowd | i | 200 | A reader who wants to be in it | Move from the noise to one face.
+The same place, twice | i | 300 | A reader who feels the difference | Before the news and after it.
+Food that makes them hungry | i | 160 | Someone who's just eaten | Avoid the word delicious.
+A machine or a tool | i | 160 | Someone who's never held one | Make it as alive as an animal.
+A landscape with a mood | i | 220 | A reader who's never been told the mood | Let the verbs do it.
+A face | a | 130 | A reader sick of piercing eyes | Skip the colour of the eyes.
+Silence | a | 150 | A reader who listens | Describe it by what it holds.
+A city at four in the morning | x | 350 | Someone asleep in it | Move through it like a camera with a memory.
+
+# characters | Characters | Build people who feel as if they were alive before page one.
+Someone in three details | b | 80 | A reader meeting them once | Choose what they carry, wear and avoid.
+A habit that says everything | b | 150 | A reader who likes to notice | Show it, don't explain it.
+What's in their bag | b | 150 | A detective | Tell us their week from the contents.
+Someone who wants something badly | i | 280 | A reader who'll root for them | Put it just out of reach.
+Villain who thinks they're right | i | 300 | A reader who half agrees | Let them make their case.
+A child, without being cute | i | 250 | Anyone who remembers being seven | Take their logic seriously.
+Someone very unlike you | i | 300 | Someone like them | Find what you share, then the difference.
+Introduce a hero without praise | i | 220 | A reader who dislikes heroes | Let someone else be wrong about them.
+Character who changes their mind | a | 400 | A reader who doubts people change | Make it cost something.
+Inner voice | a | 250 | A reader inside their head | Let it disagree with what they say aloud.
+Two old friends, one secret | a | 350 | A reader who knows it | Show how it bends everything.
+Someone unlikeable we can't leave | x | 400 | A reader who tries to | Give them wit, need or both.
+
+# poetry | Poetry | Few words, each doing the work of ten.
+Poem from a list | b | 60 | Someone who says they don't like poetry | Name ten things from your kitchen table and stop at the right one.
+Haiku, three of them | b | 40 | Someone looking out of a window | One season, one moment, one turn.
+Poem to a person | b | 90 | Them, though they may never see it | Use something only you two know.
+Free verse about a small thing | i | 100 | A reader who's in a hurry | Slow them down over a bus ticket.
+Rhyme that doesn't creak | i | 100 | A reader who hears it coming | Hide some of the rhymes inside the lines.
+Sonnet | a | 120 | A reader who counts | Turn it at line nine.
+Poem with a refrain | i | 120 | People listening in a circle | Let the repeated line mean more each time.
+Spoken word piece | i | 260 | A crowd in a bar | Give it a beat and a build.
+Poem of one long metaphor | a | 100 | A reader who follows it down | Never explain it.
+Elegy | a | 130 | Those who miss them too | Keep one ordinary object in it.
+Prose poem | a | 150 | Someone who thinks it's just a paragraph | Let the sound carry it.
+Poem about an idea without naming it | x | 110 | A reader who'll name it for you | Freedom, regret or home.
+
+# screen | Scripts for screen and stage | Write what we can see and hear.
+Scene with two people and a table | b | 260 | An actor reading it cold | Give each of them a want.
+Turn a paragraph into a scene | b | 260 | A director | Show what the prose only told.
+Opening image | b | 120 | Someone deciding whether to keep watching | Tell us the world without a word of speech.
+Advert in thirty seconds | i | 90 | A viewer reaching for the remote | One idea and one laugh or lump in the throat.
+Comedy sketch | i | 350 | A live audience | One silly rule, taken further each time.
+Logline and short synopsis | i | 180 | A producer between meetings | Who, what they want, what's in the way.
+Monologue | i | 260 | An audience in the dark | Let them change by the last line.
+Scene with no dialogue | a | 280 | A viewer watching with the sound off | Tell the whole break-up.
+Documentary narration | a | 260 | A viewer who thinks they know it | Leave room for the pictures.
+Radio play scene | a | 350 | Someone who can't see anything | Build a storm out of sound.
+Pilot, first two pages | a | 450 | A reader paid to stop reading | World, tone, person, trouble.
+Climax of a play | x | 450 | Everyone who's waited two hours | Everything unsaid gets said.
+
+# children | Children's stories | Simple words, big feelings and a good reason to turn the page.
+Picture book in 200 words | b | 200 | A four-year-old and the adult reading aloud | Leave the pictures something to do.
+Bedtime story | b | 260 | A child who isn't sleepy | Let the sentences get slower.
+Animal with a problem | b | 260 | A five-year-old | Let the animal solve it.
+Rhyming story | i | 200 | A child who joins in | Make it work read aloud, every time.
+Explain a big feeling | i | 220 | A child starting a new school | Never mention the lesson.
+Funny story with a rule of three | i | 260 | Seven-year-olds at the back | Break the pattern at the right moment.
+Fable for today | i | 220 | A child, and the adult behind them | A moral that nobody states.
+Adventure, chapter one | i | 450 | A nine-year-old with a torch | End where they can't stop.
+Folk tale retold | a | 400 | Children who know the old one | Keep its bones, and move it to your street.
+Story about losing someone | a | 350 | A child who has | Be honest and gentle.
+Story for a child learning to read | a | 120 | A child sounding out each word | Short words, real story.
+Story that works for all ages | x | 500 | Three generations on one sofa | Give each one something the others miss.
+
+# humour | Humour and satire | Be funny on the page, on purpose.
+Funny complaint | b | 180 | A sock manufacturer | Take something tiny extremely seriously.
+Observational piece | b | 220 | People who've also queued | Notice what everyone does and nobody says.
+Excuse letter that gets out of hand | b | 200 | A teacher | Each sentence makes it worse.
+Mock instructions | i | 220 | Someone who's doing it anyway | How to lose an argument with a toddler.
+Diary of someone who thinks they're a genius | i | 300 | A reader who can see they aren't | Never wink.
+Parody of a style | i | 260 | Someone who knows the original | A wine review, for tap water.
+Satirical news story | i | 260 | People who read the real one | Be absurd with a straight face.
+Funny toast without cruelty | i | 220 | A room with their mother in it | Tease up, not down.
+Build a running joke | a | 350 | A reader who thinks it's over | Bring it back three times.
+Satire with a point | a | 400 | The people it's about | Make the target power, not people without it.
+Funny and sad at once | a | 350 | A reader caught out | Let the joke carry the grief.
+Comic essay | x | 550 | A reader who won't laugh easily | Vary the joke, the length and the speed.
